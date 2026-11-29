@@ -7,10 +7,10 @@
     "name": "晚報版",
     "scheduledTime": "16:00"
   },
-  "generatedAt": "2026-11-28T21:31:14+08:00",
-  "updatedAt": "2026-11-28 21:31",
-  "date": "2026-11-28",
-  "weekday": "星期六",
+  "generatedAt": "2026-11-29T16:00:16+08:00",
+  "updatedAt": "2026-11-29 16:00",
+  "date": "2026-11-29",
+  "weekday": "星期日",
   "dataMode": "live",
   "threshold": 80,
   "scoreWeights": {
@@ -3555,31 +3555,32 @@
     ]
   },
   "leadIds": [
-    "s9c518901",
-    "sd362a38e"
+    "sbbe49ee4",
+    "s970a24be"
   ],
   "stories": [
     {
-      "id": "s9c518901",
+      "id": "sbbe49ee4",
       "section": "business_tech",
-      "title": "標普下調法國信評展望至負向2027年赤字目標受考驗",
+      "title": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674547/o/f3e43e6fba2f88aa171d2f50a1a64c90.jpg\" alt=\"Reuters/TPG\" /><p>2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。標普指出,經濟成長疲弱、利息支出增加,加上國會難以就財政措施達成共識,使政府削減赤字更為困難。",
+      "summary": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。 SpaceX與Google已簽多年期雲端協議,Google自今年10月起至2029年6月每月付9.2億美元。 協議涵蓋約11萬顆輝達GPU;SpaceX與Anthropic、Google運算容量合約總值逾700億美元。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674547",
-      "publishedAt": "2026-11-28T19:00:20+08:00",
-      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 95,
+      "url": "https://news.cnyes.com/news/id/6674586",
+      "publishedAt": "2026-11-29T11:19:37+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/1e5c16e2579f26224338d190e2b214d8006dc72350bf2ca523e139de2b81ce04/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fzh-tw%2Fnewtalk.tw%2F060d7442fc6ea10ce119f1ca4dc2ba6f.jpg_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 96,
       "scoreBreakdown": {
-        "resonance": 30,
+        "resonance": 35,
         "impact": 35,
         "data": 20,
-        "durability": 10
+        "durability": 6
       },
-      "mediaCount": 2,
+      "mediaCount": 3,
       "impactCategories": [
+        "財報與資本配置",
         "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
@@ -3587,22 +3588,22 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "法國政府在2027年預算案中,目標將公共赤字占GDP比重由今年估計的5.4%降至5.0%,並預估明年經濟成長1.0%。",
-          "metric": "1.0%",
+          "text": "根據雙方今年 6 月公布的內容,Google 自今年 10 月至 2029 年 6 月,每月將支付 SpaceX 9.2 億美元(約新台幣 303.62 億元),取得包括約 11 萬顆輝達(Nvidia)圖形處理器(GPU)、中央處理器(CPU)、記憶體及其他設備在內的運算資源。",
+          "metric": "303.62億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "協議涵蓋約11萬顆輝達GPU;SpaceX與Anthropic、Google運算容量合約總值逾700億美元。",
+          "metric": "700億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "若第四季經濟零成長,2026年全年僅成長0.1%,低於法國政府在預算案中採用的0.5%。",
-          "metric": "0.1%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "法國國家統計局同日將第三季GDP由初估季減0.1%下修至季減0.2%,第二季則與前季持平。",
-          "metric": "0.1%",
+          "text": "SpaceX第三季財報顯示,隨著Colossus II機房擴建,公司算力設施額定容量由6月底的1.4GW增至9月底的1.7GW。",
+          "metric": "1.4gw",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3610,43 +3611,52 @@
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
-          "angle": "市場定價與外資籌碼",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
-          "url": "https://news.cnyes.com/news/id/6674547",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "Google每月砸303億租算力!SpaceX再傳擴大合作 馬斯克喊別賣股票",
+          "angle": "先進技術與算力規格",
+          "focus": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "excerpt": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "url": "https://tw.news.yahoo.com/google%E6%AF%8F%E6%9C%88%E7%A0%B8303%E5%84%84%E7%A7%9F%E7%AE%97%E5%8A%9B-spacex%E5%86%8D%E5%82%B3%E6%93%B4%E5%A4%A7%E5%90%88%E4%BD%9C-%E9%A6%AC%E6%96%AF%E5%85%8B%E5%96%8A%E5%88%A5%E8%B3%A3%E8%82%A1%E7%A5%A8-031937062.html",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "headline": "法國預算赤字難減 標普下調主權信評展望至負面",
-          "angle": "市場定價與外資籌碼",
-          "focus": "國際信評機構「標準普爾」(S&P),今天維持法國A+主權信評不變,但將信評展望由「穩定」下調至「負面」。",
-          "excerpt": "國際信評機構「標準普爾」(S&P),今天維持法國A+主權信評不變,但將信評展望由「穩定」下調至「負面」。",
-          "url": "https://www.cna.com.tw/news/afe/202611280012.aspx",
+          "media": "鉅亨網 Anue",
+          "headline": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
+          "angle": "先進技術與算力規格",
+          "focus": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "excerpt": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "url": "https://news.cnyes.com/news/id/6674586",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "馬斯克:Google有意擴大租用SpaceX算力",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "excerpt": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657175",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "法國政府在2027年預算案中,目標將公共赤字占GDP比重由今年估計的5.4%降至5.0%,並預估明年經濟成長1.0%。",
-          "metric": "1.0%",
+          "text": "根據雙方今年 6 月公布的內容,Google 自今年 10 月至 2029 年 6 月,每月將支付 SpaceX 9.2 億美元(約新台幣 303.62 億元),取得包括約 11 萬顆輝達(Nvidia)圖形處理器(GPU)、中央處理器(CPU)、記憶體及其他設備在內的運算資源。",
+          "metric": "303.62億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "協議涵蓋約11萬顆輝達GPU;SpaceX與Anthropic、Google運算容量合約總值逾700億美元。",
+          "metric": "700億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "若第四季經濟零成長,2026年全年僅成長0.1%,低於法國政府在預算案中採用的0.5%。",
-          "metric": "0.1%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "法國國家統計局同日將第三季GDP由初估季減0.1%下修至季減0.2%,第二季則與前季持平。",
-          "metric": "0.1%",
+          "text": "SpaceX第三季財報顯示,隨著Colossus II機房擴建,公司算力設施額定容量由6月底的1.4GW增至9月底的1.7GW。",
+          "metric": "1.4gw",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3654,582 +3664,713 @@
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
-          "angle": "市場定價與外資籌碼",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
-          "url": "https://news.cnyes.com/news/id/6674547",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "Google每月砸303億租算力!SpaceX再傳擴大合作 馬斯克喊別賣股票",
+          "angle": "先進技術與算力規格",
+          "focus": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "excerpt": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "url": "https://tw.news.yahoo.com/google%E6%AF%8F%E6%9C%88%E7%A0%B8303%E5%84%84%E7%A7%9F%E7%AE%97%E5%8A%9B-spacex%E5%86%8D%E5%82%B3%E6%93%B4%E5%A4%A7%E5%90%88%E4%BD%9C-%E9%A6%AC%E6%96%AF%E5%85%8B%E5%96%8A%E5%88%A5%E8%B3%A3%E8%82%A1%E7%A5%A8-031937062.html",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "headline": "法國預算赤字難減 標普下調主權信評展望至負面",
-          "angle": "市場定價與外資籌碼",
-          "focus": "國際信評機構「標準普爾」(S&P),今天維持法國A+主權信評不變,但將信評展望由「穩定」下調至「負面」。",
-          "excerpt": "國際信評機構「標準普爾」(S&P),今天維持法國A+主權信評不變,但將信評展望由「穩定」下調至「負面」。",
-          "url": "https://www.cna.com.tw/news/afe/202611280012.aspx",
+          "media": "鉅亨網 Anue",
+          "headline": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
+          "angle": "先進技術與算力規格",
+          "focus": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "excerpt": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "url": "https://news.cnyes.com/news/id/6674586",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "馬斯克:Google有意擴大租用SpaceX算力",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "excerpt": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657175",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674547",
-          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/google%E6%AF%8F%E6%9C%88%E7%A0%B8303%E5%84%84%E7%A7%9F%E7%AE%97%E5%8A%9B-spacex%E5%86%8D%E5%82%B3%E6%93%B4%E5%A4%A7%E5%90%88%E4%BD%9C-%E9%A6%AC%E6%96%AF%E5%85%8B%E5%96%8A%E5%88%A5%E8%B3%A3%E8%82%A1%E7%A5%A8-031937062.html",
+          "headline": "Google每月砸303億租算力!SpaceX再傳擴大合作 馬斯克喊別賣股票",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202611280012.aspx",
-          "headline": "法國預算赤字難減 標普下調主權信評展望至負面",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674586",
+          "headline": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674548",
+          "headline": "馬斯克稱Google有意向SpaceX加租算力既有合約每月9.2億美元",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674544",
+          "headline": "馬斯克稱Google有意加租SpaceX算力原合約涵蓋約11萬顆輝達GPU",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657175",
+          "headline": "馬斯克:Google有意擴大租用SpaceX算力",
           "lang": "zh"
         }
       ],
       "rank": 1
     },
     {
-      "id": "sd362a38e",
-      "section": "business_tech",
-      "title": "瑞銀稱美國出口管制衝擊有限!看好AI晶片供應鏈:台積電、鴻海等6檔獲買進評級",
+      "id": "s970a24be",
+      "section": "deep",
+      "title": "廢除非核家園公投案通過 政院強調遵循三原則審慎作業",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。 東南亞資料中心僅占AI GPU運算量5%至10%,非美產能約3至4GW影響可控。 維持台積電、日月光投控、聯發科、台達電、鴻海、緯穎買進;看好AI需求續強。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674396",
-      "publishedAt": "2026-11-28T18:10:05+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674396/xl/a0975a8162c935f696b21e64e40db7dd.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 92,
+      "summary": "全國性公投第22案「廢除非核家園」以743萬張同意票,跨過四分之一門檻,順利過關。國民黨主席鄭麗文表示,台灣應儘速全面重啟核能,迎接零碳與AI時代。不過,民間團體認為,公投主文過於模糊,未說明核電與振興經濟的具體關聯,恐怕難以轉化為可執行的能源政策。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/837834",
+      "publishedAt": "2026-11-29T15:09:39+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/29/35564894.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 96,
       "scoreBreakdown": {
-        "resonance": 30,
+        "resonance": 32,
         "impact": 34,
         "data": 20,
-        "durability": 8
+        "durability": 10
       },
       "mediaCount": 2,
       "impactCategories": [
-        "供應鏈與整併",
-        "技術與算力突破"
+        "技術與算力突破",
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "東南亞資料中心僅占AI GPU運算量5%至10%,非美產能約3至4GW影響可控。",
-          "metric": "10%",
+          "text": "彭博報導,台灣廢除非核家園公投28日投票過關,全台約2000萬名具投票資格的選民中,超過700萬人投下同意票,為台灣重啟核電注入新動力,進一步確立台灣核能政策方向的轉變。",
+          "metric": "2000萬",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
+            "經濟日報"
           ]
         },
         {
-          "text": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "metric": "",
+          "text": "今年全國性公投第22案「核電公投」,同意票衝破743萬票,有效同意票數對投票權人總數百分比為36.87%,同意票不僅多過於不同意票,同時也跨越法定門檻,為近八年四次核電相關公投中,第二次通過的公投案。",
+          "metric": "36.87%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報"
           ]
         },
         {
-          "text": "維持台積電、日月光投控、聯發科、台達電、鴻海、緯穎買進;看好AI需求續強。",
-          "metric": "",
+          "text": "全國性公投第22案「廢除非核家園」以743萬張同意票,跨過四分之一門檻,順利過關。",
+          "metric": "743萬",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報",
+            "公視新聞網"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "瑞銀稱美國出口管制衝擊有限!看好AI晶片供應鏈:台積電、鴻海等6檔獲買進評級",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "excerpt": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "url": "https://news.cnyes.com/news/id/6674396",
+          "media": "經濟日報",
+          "headline": "廢除非核家園公投743萬人力挺!彭博:晶片重鎮台灣迎核能政策轉折",
+          "angle": "政策法規與公共治理",
+          "focus": "彭博報導,台灣廢除非核家園公投28日投票過關,全台約2000萬名具投票資格的選民中,超過700萬人投下同意票,為台灣重啟核電注入新動力,進一步確立台灣核能政策方向的轉變。",
+          "excerpt": "彭博報導,台灣廢除非核家園公投28日投票過關,全台約2000萬名具投票資格的選民中,超過700萬人投下同意票,為台灣重啟核電注入新動力,進一步確立台灣核能政策方向的轉變。",
+          "url": "https://money.udn.com/money/story/5599/9909045",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "瑞銀稱美國出口管制衝擊有限!看好AI晶片供應鏈:台積電、鴻海等6檔獲買進評級",
-          "angle": "先進技術與算力規格",
-          "focus": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "excerpt": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%91%9E%E9%8A%80%E7%A8%B1%E7%BE%8E%E5%9C%8B%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E8%A1%9D%E6%93%8A%E6%9C%89%E9%99%90-%E7%9C%8B%E5%A5%BDai%E6%99%B6%E7%89%87%E4%BE%9B%E6%87%89%E9%8F%88-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7%E7%AD%896%E6%AA%94%E7%8D%B2%E8%B2%B7%E9%80%B2%E8%A9%95%E7%B4%9A-101005875.html",
+          "media": "公視新聞網",
+          "headline": "廢除非核家園公投案通過 政院強調遵循三原則審慎作業",
+          "angle": "政策法規與公共治理",
+          "focus": "全國性公投第22案「廢除非核家園」以743萬張同意票,跨過四分之一門檻,順利過關。",
+          "excerpt": "全國性公投第22案「廢除非核家園」以743萬張同意票,跨過四分之一門檻,順利過關。",
+          "url": "https://news.pts.org.tw/article/837834",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "東南亞資料中心僅占AI GPU運算量5%至10%,非美產能約3至4GW影響可控。",
-          "metric": "10%",
+          "text": "彭博報導,台灣廢除非核家園公投28日投票過關,全台約2000萬名具投票資格的選民中,超過700萬人投下同意票,為台灣重啟核電注入新動力,進一步確立台灣核能政策方向的轉變。",
+          "metric": "2000萬",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
+            "經濟日報"
           ]
         },
         {
-          "text": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "metric": "",
+          "text": "今年全國性公投第22案「核電公投」,同意票衝破743萬票,有效同意票數對投票權人總數百分比為36.87%,同意票不僅多過於不同意票,同時也跨越法定門檻,為近八年四次核電相關公投中,第二次通過的公投案。",
+          "metric": "36.87%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報"
           ]
         },
         {
-          "text": "維持台積電、日月光投控、聯發科、台達電、鴻海、緯穎買進;看好AI需求續強。",
-          "metric": "",
+          "text": "全國性公投第22案「廢除非核家園」以743萬張同意票,跨過四分之一門檻,順利過關。",
+          "metric": "743萬",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報",
+            "公視新聞網"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "瑞銀稱美國出口管制衝擊有限!看好AI晶片供應鏈:台積電、鴻海等6檔獲買進評級",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "excerpt": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "url": "https://news.cnyes.com/news/id/6674396",
+          "media": "經濟日報",
+          "headline": "廢除非核家園公投743萬人力挺!彭博:晶片重鎮台灣迎核能政策轉折",
+          "angle": "政策法規與公共治理",
+          "focus": "彭博報導,台灣廢除非核家園公投28日投票過關,全台約2000萬名具投票資格的選民中,超過700萬人投下同意票,為台灣重啟核電注入新動力,進一步確立台灣核能政策方向的轉變。",
+          "excerpt": "彭博報導,台灣廢除非核家園公投28日投票過關,全台約2000萬名具投票資格的選民中,超過700萬人投下同意票,為台灣重啟核電注入新動力,進一步確立台灣核能政策方向的轉變。",
+          "url": "https://money.udn.com/money/story/5599/9909045",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "瑞銀稱美國出口管制衝擊有限!看好AI晶片供應鏈:台積電、鴻海等6檔獲買進評級",
-          "angle": "先進技術與算力規格",
-          "focus": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "excerpt": "瑞銀稱美國收緊AI晶片出口管制,對全球AI GPU供應鏈直接衝擊有限。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%91%9E%E9%8A%80%E7%A8%B1%E7%BE%8E%E5%9C%8B%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E8%A1%9D%E6%93%8A%E6%9C%89%E9%99%90-%E7%9C%8B%E5%A5%BDai%E6%99%B6%E7%89%87%E4%BE%9B%E6%87%89%E9%8F%88-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7%E7%AD%896%E6%AA%94%E7%8D%B2%E8%B2%B7%E9%80%B2%E8%A9%95%E7%B4%9A-101005875.html",
+          "media": "公視新聞網",
+          "headline": "廢除非核家園公投案通過 政院強調遵循三原則審慎作業",
+          "angle": "政策法規與公共治理",
+          "focus": "全國性公投第22案「廢除非核家園」以743萬張同意票,跨過四分之一門檻,順利過關。",
+          "excerpt": "全國性公投第22案「廢除非核家園」以743萬張同意票,跨過四分之一門檻,順利過關。",
+          "url": "https://news.pts.org.tw/article/837834",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674396",
-          "headline": "瑞銀稱美國出口管制衝擊有限!看好AI晶片供應鏈:台積電、鴻海等6檔獲買進評級",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5599/9909045",
+          "headline": "廢除非核家園公投743萬人力挺!彭博:晶片重鎮台灣迎核能政策轉折",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%91%9E%E9%8A%80%E7%A8%B1%E7%BE%8E%E5%9C%8B%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E8%A1%9D%E6%93%8A%E6%9C%89%E9%99%90-%E7%9C%8B%E5%A5%BDai%E6%99%B6%E7%89%87%E4%BE%9B%E6%87%89%E9%8F%88-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7%E7%AD%896%E6%AA%94%E7%8D%B2%E8%B2%B7%E9%80%B2%E8%A9%95%E7%B4%9A-101005875.html",
-          "headline": "瑞銀稱美國出口管制衝擊有限!看好AI晶片供應鏈:台積電、鴻海等6檔獲買進評級",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9908414",
+          "headline": "廢除非核家園公投 通過",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E9%BB%83%E6%A8%82%E4%BA%8B%E4%BB%B6%E5%BE%8C-%E7%BE%8E%E5%9C%8B%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E5%8D%87%E7%B4%9A-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%9A%AB%E5%81%9C%E9%83%A8%E5%88%86%E4%B8%AD%E5%9C%8B%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E8%A8%82%E5%96%AE-223816795.html",
-          "headline": "黃樂事件後》美國出口管制升級 台積電暫停部分中國先進製程訂單",
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/837834",
+          "headline": "廢除非核家園公投案通過 政院強調遵循三原則審慎作業",
           "lang": "zh"
         }
       ],
       "rank": 2
     },
     {
-      "id": "sf04be30e",
+      "id": "s89079874",
       "section": "business_tech",
-      "title": "黃仁勳深陷調查風暴恐缺席輝達GTC!大會首次落地華盛頓、算力商機與美國戰略成焦點",
+      "title": "大選前響起警報 法國信評展望遭標普下調至負面",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。 黃仁勳12月1日、3日分別接受眾院閉門問詢與參院聽證,國安及出口管制壓力升高。 AI投資降溫下,輝達須證明Vera Rubin、代理與物理AI可帶動新算力需求與收入。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674394",
-      "publishedAt": "2026-11-28T20:10:05+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674394/xl/a3867c18db4141b1492f020abffb85aa.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 92,
+      "summary": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5599/9907014",
+      "publishedAt": "2026-11-29T10:02:59+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/29/35564375.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 93,
       "scoreBreakdown": {
         "resonance": 30,
-        "impact": 34,
+        "impact": 33,
         "data": 20,
-        "durability": 8
+        "durability": 10
       },
       "mediaCount": 2,
       "impactCategories": [
+        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "SemiAnalysis估SpaceX 1年半內建13GW AI算力。",
-          "metric": "13gw",
+          "text": "法國政府在2027年預算案中,目標將公共赤字占GDP比重由今年估計的5.4%降至5.0%,並預估明年經濟成長1.0%。",
+          "metric": "1.0%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "傑克森稱SpaceX出租約32.5萬顆輝達晶片給Anthropic,合約最高1,205億美元,將閒置算力變現。",
-          "metric": "1205億美元",
+          "text": "若第四季經濟零成長,2026年全年僅成長0.1%,低於法國政府在預算案中採用的0.5%。",
+          "metric": "0.1%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "SpaceX公開說明書並規劃向外部客戶出售多餘運算容量、投入約20億美元購買渦輪機供資料中心用電。",
-          "metric": "20億美元",
+          "text": "法國國家統計局同日將第三季GDP由初估季減0.1%下修至季減0.2%,第二季則與前季持平。",
+          "metric": "0.1%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "黃仁勳深陷調查風暴恐缺席輝達GTC!大會首次落地華盛頓、算力商機與美國戰略成焦點",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "excerpt": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "url": "https://news.cnyes.com/news/id/6674394",
+          "media": "經濟日報",
+          "headline": "大選前響起警報 法國信評展望遭標普下調至負面",
+          "angle": "市場定價與外資籌碼",
+          "focus": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "excerpt": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "url": "https://money.udn.com/money/story/5599/9907014",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "黃仁勳深陷調查風暴恐缺席輝達GTC!大會首次落地華盛頓、算力商機與美國戰略成焦點",
-          "angle": "深度調查與結構剖析",
-          "focus": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "excerpt": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E6%B7%B1%E9%99%B7%E8%AA%BF%E6%9F%A5%E9%A2%A8%E6%9A%B4%E6%81%90%E7%BC%BA%E5%B8%AD%E8%BC%9D%E9%81%94gtc-%E5%A4%A7%E6%9C%83%E9%A6%96%E6%AC%A1%E8%90%BD%E5%9C%B0%E8%8F%AF%E7%9B%9B%E9%A0%93-%E7%AE%97%E5%8A%9B%E5%95%86%E6%A9%9F%E8%88%87%E7%BE%8E%E5%9C%8B%E6%88%B0%E7%95%A5%E6%88%90%E7%84%A6%E9%BB%9E-121005448.html",
+          "media": "鉅亨網 Anue",
+          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "url": "https://news.cnyes.com/news/id/6674547",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "SemiAnalysis估SpaceX 1年半內建13GW AI算力。",
-          "metric": "13gw",
+          "text": "法國政府在2027年預算案中,目標將公共赤字占GDP比重由今年估計的5.4%降至5.0%,並預估明年經濟成長1.0%。",
+          "metric": "1.0%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "傑克森稱SpaceX出租約32.5萬顆輝達晶片給Anthropic,合約最高1,205億美元,將閒置算力變現。",
-          "metric": "1205億美元",
+          "text": "若第四季經濟零成長,2026年全年僅成長0.1%,低於法國政府在預算案中採用的0.5%。",
+          "metric": "0.1%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "SpaceX公開說明書並規劃向外部客戶出售多餘運算容量、投入約20億美元購買渦輪機供資料中心用電。",
-          "metric": "20億美元",
+          "text": "法國國家統計局同日將第三季GDP由初估季減0.1%下修至季減0.2%,第二季則與前季持平。",
+          "metric": "0.1%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "黃仁勳深陷調查風暴恐缺席輝達GTC!大會首次落地華盛頓、算力商機與美國戰略成焦點",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "excerpt": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "url": "https://news.cnyes.com/news/id/6674394",
+          "media": "經濟日報",
+          "headline": "大選前響起警報 法國信評展望遭標普下調至負面",
+          "angle": "市場定價與外資籌碼",
+          "focus": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "excerpt": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "url": "https://money.udn.com/money/story/5599/9907014",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "黃仁勳深陷調查風暴恐缺席輝達GTC!大會首次落地華盛頓、算力商機與美國戰略成焦點",
-          "angle": "深度調查與結構剖析",
-          "focus": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "excerpt": "輝達GTC 11月30日至12月3日移師華府,黃仁勳主題演講改由副總裁巴克代打。",
-          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E6%B7%B1%E9%99%B7%E8%AA%BF%E6%9F%A5%E9%A2%A8%E6%9A%B4%E6%81%90%E7%BC%BA%E5%B8%AD%E8%BC%9D%E9%81%94gtc-%E5%A4%A7%E6%9C%83%E9%A6%96%E6%AC%A1%E8%90%BD%E5%9C%B0%E8%8F%AF%E7%9B%9B%E9%A0%93-%E7%AE%97%E5%8A%9B%E5%95%86%E6%A9%9F%E8%88%87%E7%BE%8E%E5%9C%8B%E6%88%B0%E7%95%A5%E6%88%90%E7%84%A6%E9%BB%9E-121005448.html",
+          "media": "鉅亨網 Anue",
+          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "url": "https://news.cnyes.com/news/id/6674547",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674394",
-          "headline": "黃仁勳深陷調查風暴恐缺席輝達GTC!大會首次落地華盛頓、算力商機與美國戰略成焦點",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E6%B7%B1%E9%99%B7%E8%AA%BF%E6%9F%A5%E9%A2%A8%E6%9A%B4%E6%81%90%E7%BC%BA%E5%B8%AD%E8%BC%9D%E9%81%94gtc-%E5%A4%A7%E6%9C%83%E9%A6%96%E6%AC%A1%E8%90%BD%E5%9C%B0%E8%8F%AF%E7%9B%9B%E9%A0%93-%E7%AE%97%E5%8A%9B%E5%95%86%E6%A9%9F%E8%88%87%E7%BE%8E%E5%9C%8B%E6%88%B0%E7%95%A5%E6%88%90%E7%84%A6%E9%BB%9E-121005448.html",
-          "headline": "黃仁勳深陷調查風暴恐缺席輝達GTC!大會首次落地華盛頓、算力商機與美國戰略成焦點",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5599/9907014",
+          "headline": "大選前響起警報 法國信評展望遭標普下調至負面",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674397",
-          "headline": "SpaceX不需要贏AI競賽也能斬獲「最大財富」!出租32.5萬顆輝達晶片給Anthropic、布局AI算力商機",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/spacex%E4%B8%8D%E9%9C%80%E8%A6%81%E8%B4%8Fai%E7%AB%B6%E8%B3%BD%E4%B9%9F%E8%83%BD%E6%96%AC%E7%8D%B2-%E6%9C%80%E5%A4%A7%E8%B2%A1%E5%AF%8C-%E5%87%BA%E7%A7%9F32-5%E8%90%AC%E9%A1%86%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87%E7%B5%A6anthropic-%E5%B8%83%E5%B1%80ai%E7%AE%97%E5%8A%9B%E5%95%86%E6%A9%9F-111004448.html",
-          "headline": "SpaceX不需要贏AI競賽也能斬獲「最大財富」!出租32.5萬顆輝達晶片給Anthropic、布局AI算力商機",
+          "url": "https://news.cnyes.com/news/id/6674547",
+          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
           "lang": "zh"
         }
       ],
       "rank": 3
     },
     {
-      "id": "s08d32513",
+      "id": "s227c6725",
       "section": "business_tech",
-      "title": "〈熱門股〉健策三片式均熱片明年量產 周漲逾3成",
+      "title": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>散熱廠健策(3653-TW)指出,目前訂單能見度達6個月,三片式均熱片將於明年量產,可望帶動毛利表現,明年展望正面,並預期未來多數客戶有望採用,激勵健策本周大漲逾3成,站上年線。 </p> <p>健策本周漲31.58%,周五(27日)一度站回5000元關卡,最高漲至5040元,終場收4885元,本周同步收復5日線、半年線以及年線。本周三大法人連續3個交易日買超,合計買超184張。 </p> <p>隨著AI散熱產品需求提升,健策今年前三季散熱產品營收比重達76%,公司指出,目前訂單能見度達6個月,新一代三片式均熱片將於明年量產,並預期將不只一家客戶採用,展望正向。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674169",
-      "publishedAt": "2026-11-28T10:10:06+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674169/xl/92b5d2401ac879bd445ecccd14cf0245.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 92,
+      "summary": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。中華民國工商協進會今天發布新聞稿,今年九合一地方公職人員選舉暨全國性公民投票第22案結果揭曉,工商協進會理事長吳東亮首先向所有新任及連任的縣市首長與民意代表表達誠摯祝賀。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.stock.yahoo.com/news/%E4%B9%9D%E5%90%88-%E9%81%B8%E8%88%89%E8%90%BD%E5%B9%95-%E5%B7%A5%E5%95%86%E5%8D%94%E9%80%B2%E6%9C%83-%E7%9B%BC%E4%B8%AD%E5%A4%AE%E5%9C%B0%E6%96%B9%E6%94%9C%E6%89%8B%E6%8B%9A%E7%B6%93%E6%BF%9F-054815218.html",
+      "publishedAt": "2026-11-29T14:00:28+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261129/1200x858_wmky_553131963923_202606180022000000.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 89,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 20,
-        "durability": 10
+        "resonance": 35,
+        "impact": 34,
+        "data": 12,
+        "durability": 8
       },
-      "mediaCount": 1,
+      "mediaCount": 3,
       "impactCategories": [
-        "財報與資本配置",
         "供應鏈與整併",
-        "技術與算力突破"
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "健策本周漲31.58%,周五(27日)一度站回5000元關卡,最高漲至5040元,終場收4885元,本周同步收復5日線、半年線以及年線。",
-          "metric": "31.58%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "隨著AI散熱產品需求提升,健策今年前三季散熱產品營收比重達76%,公司指出,目前訂單能見度達6個月,新一代三片式均熱片將於明年量產,並預期將不只一家客戶採用,展望正向。",
-          "metric": "76%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "本周三大法人連續3個交易日買超,合計買超184張。",
+          "text": "九合一地方公職人員選舉暨全國性公民投票結果揭曉,工商協進會理事長吳東亮29日表示,此次選舉與公投結果充分反映台灣選民高度成熟的民主素養,也清楚展現社會大眾對地方建設發展及能源政策務實調整的深切期待。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "工商協進會指出,台灣各縣市與產業聚落各有特色且高度互補,共同構成台灣經濟不可或缺的核心引擎。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "而對於廢除非核家園的公投案獲得多數民意支持通過,工商協進會認為,這反映社會大眾與產業界對穩定供電、合理電價及低碳轉型的高度關切。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉健策三片式均熱片明年量產 周漲逾3成",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "散熱廠健策(3653-TW)指出,目前訂單能見度達6個月,三片式均熱片將於明年量產,可望帶動毛利表現,明年展望正面,並預期未來多數客戶有望採用,激勵健策本周大漲逾3成,站上年線。",
-          "excerpt": "散熱廠健策(3653-TW)指出,目前訂單能見度達6個月,三片式均熱片將於明年量產,可望帶動毛利表現,明年展望正面,並預期未來多數客戶有望採用,激勵健策本周大漲逾3成,站上年線。",
-          "url": "https://news.cnyes.com/news/id/6674169",
+          "media": "經濟日報",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "angle": "產業動態與市場焦點",
+          "focus": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作…",
+          "excerpt": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作…",
+          "url": "https://money.udn.com/money/story/5612/9909123",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "angle": "政策法規與公共治理",
+          "focus": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "excerpt": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "url": "https://tw.stock.yahoo.com/news/%E4%B9%9D%E5%90%88-%E9%81%B8%E8%88%89%E8%90%BD%E5%B9%95-%E5%B7%A5%E5%95%86%E5%8D%94%E9%80%B2%E6%9C%83-%E7%9B%BC%E4%B8%AD%E5%A4%AE%E5%9C%B0%E6%96%B9%E6%94%9C%E6%89%8B%E6%8B%9A%E7%B6%93%E6%BF%9F-054815218.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "angle": "深度調查與結構剖析",
+          "focus": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "excerpt": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "url": "https://www.cna.com.tw/news/afe/202611290087.aspx",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "健策本周漲31.58%,周五(27日)一度站回5000元關卡,最高漲至5040元,終場收4885元,本周同步收復5日線、半年線以及年線。",
-          "metric": "31.58%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "隨著AI散熱產品需求提升,健策今年前三季散熱產品營收比重達76%,公司指出,目前訂單能見度達6個月,新一代三片式均熱片將於明年量產,並預期將不只一家客戶採用,展望正向。",
-          "metric": "76%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "本周三大法人連續3個交易日買超,合計買超184張。",
+          "text": "九合一地方公職人員選舉暨全國性公民投票結果揭曉,工商協進會理事長吳東亮29日表示,此次選舉與公投結果充分反映台灣選民高度成熟的民主素養,也清楚展現社會大眾對地方建設發展及能源政策務實調整的深切期待。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "工商協進會指出,台灣各縣市與產業聚落各有特色且高度互補,共同構成台灣經濟不可或缺的核心引擎。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "而對於廢除非核家園的公投案獲得多數民意支持通過,工商協進會認為,這反映社會大眾與產業界對穩定供電、合理電價及低碳轉型的高度關切。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉健策三片式均熱片明年量產 周漲逾3成",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "散熱廠健策(3653-TW)指出,目前訂單能見度達6個月,三片式均熱片將於明年量產,可望帶動毛利表現,明年展望正面,並預期未來多數客戶有望採用,激勵健策本周大漲逾3成,站上年線。",
-          "excerpt": "散熱廠健策(3653-TW)指出,目前訂單能見度達6個月,三片式均熱片將於明年量產,可望帶動毛利表現,明年展望正面,並預期未來多數客戶有望採用,激勵健策本周大漲逾3成,站上年線。",
-          "url": "https://news.cnyes.com/news/id/6674169",
+          "media": "經濟日報",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "angle": "產業動態與市場焦點",
+          "focus": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作…",
+          "excerpt": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作…",
+          "url": "https://money.udn.com/money/story/5612/9909123",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "angle": "政策法規與公共治理",
+          "focus": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "excerpt": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "url": "https://tw.stock.yahoo.com/news/%E4%B9%9D%E5%90%88-%E9%81%B8%E8%88%89%E8%90%BD%E5%B9%95-%E5%B7%A5%E5%95%86%E5%8D%94%E9%80%B2%E6%9C%83-%E7%9B%BC%E4%B8%AD%E5%A4%AE%E5%9C%B0%E6%96%B9%E6%94%9C%E6%89%8B%E6%8B%9A%E7%B6%93%E6%BF%9F-054815218.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "angle": "深度調查與結構剖析",
+          "focus": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "excerpt": "九合一大選落幕,工商協進會今天表示,期盼選後朝野良性協作,中央地方攜手拚經濟;針對公投獲通過,工商協進會表示,籲行政與立法部門務實對話,盡速完善相關法制配套並調整能源配比,建立穩定、多元且具競爭力的電力供應體系。",
+          "url": "https://www.cna.com.tw/news/afe/202611290087.aspx",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674169",
-          "headline": "〈熱門股〉健策三片式均熱片明年量產 周漲逾3成",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9909123",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "lang": "zh"
+        },
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9909122",
+          "headline": "九合一選舉落幕 工商協進會籲政府調整能源配比、朝野攜手拚經濟",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E4%B9%9D%E5%90%88-%E9%81%B8%E8%88%89%E8%90%BD%E5%B9%95-%E5%B7%A5%E5%95%86%E5%8D%94%E9%80%B2%E6%9C%83-%E7%9B%BC%E4%B8%AD%E5%A4%AE%E5%9C%B0%E6%96%B9%E6%94%9C%E6%89%8B%E6%8B%9A%E7%B6%93%E6%BF%9F-054815218.html",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/afe/202611290087.aspx",
+          "headline": "九合一選舉落幕 工商協進會:盼中央地方攜手拚經濟",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/2026%E9%81%B8%E8%88%89%E8%90%BD%E5%B9%95-%E5%B7%A5%E5%95%86%E5%8D%94%E9%80%B2%E6%9C%83%E7%B1%B2%E4%B8%AD%E5%A4%AE%E5%9C%B0%E6%96%B9%E6%94%9C%E6%89%8B%E6%8B%9A%E7%B6%93%E6%BF%9F-050254326.html",
+          "headline": "2026選舉落幕 工商協進會籲中央地方攜手拚經濟",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E4%B9%9D%E5%90%88-%E9%81%B8%E8%88%89%E9%81%8E%E5%BE%8C-%E5%B7%A5%E5%95%86%E5%8D%94%E9%80%B2%E6%9C%83%E5%91%BC%E7%B1%B2%E6%9C%9D%E9%87%8E%E8%89%AF%E6%80%A7%E5%8D%94%E4%BD%9C-%E4%B8%AD%E5%A4%AE%E5%9C%B0%E6%96%B9%E6%94%9C%E6%89%8B%E6%8B%9A%E7%B6%93%E6%BF%9F-050228466.html",
+          "headline": "九合一選舉過後 工商協進會呼籲朝野良性協作、中央地方攜手拚經濟",
           "lang": "zh"
         }
       ],
       "rank": 4
     },
     {
-      "id": "s7c41db9d",
+      "id": "s37497c18",
       "section": "business_tech",
-      "title": "〈熱門股〉川湖獲法人力挺谷底反彈周漲逾3成 新廠擴建時程提前2年",
+      "title": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>伺服器滑軌龍頭川湖(2059-TW)受惠AI伺服器需求強勁及投信連續買超力挺,本周股價展開強勁谷底反彈,單周大漲31.31%,27日股價終止連四紅拉回130元、收在7025元,穩居股后寶座,周成交量3971張。</p> <p>川湖已啟動100億元無擔保可轉換公司債CB3及CB4募資案並於11月25日送件生效,資金將用於認購子公司川益科技現金增資股。該擴產案總投資金額達197.12億元,用於興建川益三廠與五廠並購置設備,擴建時程較原先規畫提前1.5年至2年,新廠面積為一、二期的2倍,全力鎖定雲端服務業者擴充算力帶來的AI伺服器滑軌需求。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674232",
-      "publishedAt": "2026-11-28T10:00:06+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674232/xl/c2499c6987880dd4bfb098fa691e87c5.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 92,
+      "summary": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9908725",
+      "publishedAt": "2026-11-29T09:54:28+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261129/1200x800_wmky_233813169197_202605170022000000.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 89,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 20,
+        "resonance": 35,
+        "impact": 34,
+        "data": 10,
         "durability": 10
       },
-      "mediaCount": 1,
+      "mediaCount": 3,
       "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "該擴產案總投資金額達197.12億元,用於興建川益三廠與五廠並購置設備,擴建時程較原先規畫提前1.5年至2年,新廠面積為一、二期的2倍,全力鎖定雲端服務業者擴充算力帶來的AI伺服器滑軌需求。",
-          "metric": "197.12億元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "川湖7月及8月單月營收曾衝上64億元高檔,9月與10月受客戶新舊平台轉換及供應鏈長短料干擾,單月營收略微回落至44億元至45億元區間。",
-          "metric": "44億元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "伺服器滑軌龍頭川湖(2059-TW)受惠AI伺服器需求強勁及投信連續買超力挺,本周股價展開強勁谷底反彈,單周大漲31.31%,27日股價終止連四紅拉回130元、收在7025元,穩居股后寶座,周成交量3971張。",
-          "metric": "31.31%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉川湖獲法人力挺谷底反彈周漲逾3成 新廠擴建時程提前2年",
-          "angle": "資本預算與財報配置",
-          "focus": "伺服器滑軌龍頭川湖(2059-TW)受惠AI伺服器需求強勁及投信連續買超力挺,本周股價展開強勁谷底反彈,單周大漲31.31%,27日股價終止連四紅拉回130元、收在7025元,穩居股后寶座,周成交量3971張。",
-          "excerpt": "伺服器滑軌龍頭川湖(2059-TW)受惠AI伺服器需求強勁及投信連續買超力挺,本周股價展開強勁谷底反彈,單周大漲31.31%,27日股價終止連四紅拉回130元、收在7025元,穩居股后寶座,周成交量3971張。",
-          "url": "https://news.cnyes.com/news/id/6674232",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "該擴產案總投資金額達197.12億元,用於興建川益三廠與五廠並購置設備,擴建時程較原先規畫提前1.5年至2年,新廠面積為一、二期的2倍,全力鎖定雲端服務業者擴充算力帶來的AI伺服器滑軌需求。",
-          "metric": "197.12億元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "川湖7月及8月單月營收曾衝上64億元高檔,9月與10月受客戶新舊平台轉換及供應鏈長短料干擾,單月營收略微回落至44億元至45億元區間。",
-          "metric": "44億元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "伺服器滑軌龍頭川湖(2059-TW)受惠AI伺服器需求強勁及投信連續買超力挺,本周股價展開強勁谷底反彈,單周大漲31.31%,27日股價終止連四紅拉回130元、收在7025元,穩居股后寶座,周成交量3971張。",
-          "metric": "31.31%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉川湖獲法人力挺谷底反彈周漲逾3成 新廠擴建時程提前2年",
-          "angle": "資本預算與財報配置",
-          "focus": "伺服器滑軌龍頭川湖(2059-TW)受惠AI伺服器需求強勁及投信連續買超力挺,本周股價展開強勁谷底反彈,單周大漲31.31%,27日股價終止連四紅拉回130元、收在7025元,穩居股后寶座,周成交量3971張。",
-          "excerpt": "伺服器滑軌龍頭川湖(2059-TW)受惠AI伺服器需求強勁及投信連續買超力挺,本周股價展開強勁谷底反彈,單周大漲31.31%,27日股價終止連四紅拉回130元、收在7025元,穩居股后寶座,周成交量3971張。",
-          "url": "https://news.cnyes.com/news/id/6674232",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674232",
-          "headline": "〈熱門股〉川湖獲法人力挺谷底反彈周漲逾3成 新廠擴建時程提前2年",
-          "lang": "zh"
-        }
-      ],
-      "rank": 5
-    },
-    {
-      "id": "s26433d4f",
-      "section": "business_tech",
-      "title": "〈第一金法說〉AI重點筆記2026/11/27",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "前三季金控稅後淨利262.25億元、年增26.9%,每股純益1.82元;第一銀行獲利232億元續創新高 一銀總放款3.09兆元、年增12.9%,中小企業放款破1兆元;財管手收85.4億元、年增30.8% 董事會10/22通過推動公股投信整併,將由第一金投信擔任存續公司,打造國家級資產管理平台",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674426",
-      "publishedAt": "2026-11-28T13:14:00+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674426/xl/754a60595e7a3311d5cc3c912e6b8614.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 92,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 20,
-        "durability": 10
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
         "利率與法規政策",
         "供應鏈與整併"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "子公司獲利: 銀行端合計稅後純益 268.86 億元、年增 54%(台新銀 193.4 億元、年增 25.1%;新光銀 75.46 億元、年增 86.7%);新光人壽稅後純益 322.15 億元;台新證券受惠股市交投熱絡,稅後純益達 93.16 億元、年增 234.4%。",
-          "metric": "268.86億元",
+          "text": "台灣與日本、韓國、歐盟、瑞士等同列15%關稅組別,相較越南的25%至100.17%、中國的50%至125.17%,具備相對有利的出口條件。",
+          "metric": "100.17%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "metric": "15%",
+          "confirmed_by": [
+            "經濟日報",
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA"
+          ]
+        },
+        {
+          "text": "台灣要爭取的,不只是一張訂單,而是不可取代的產業地位。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://money.udn.com/money/story/5612/9908725",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014053923.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://www.cna.com.tw/news/afe/202611290032.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "台灣與日本、韓國、歐盟、瑞士等同列15%關稅組別,相較越南的25%至100.17%、中國的50%至125.17%,具備相對有利的出口條件。",
+          "metric": "100.17%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "metric": "15%",
+          "confirmed_by": [
+            "經濟日報",
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA"
+          ]
+        },
+        {
+          "text": "台灣要爭取的,不只是一張訂單,而是不可取代的產業地位。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://money.udn.com/money/story/5612/9908725",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014053923.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://www.cna.com.tw/news/afe/202611290032.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9908725",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014053923.html",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/afe/202611290032.aspx",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014007703.html",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "lang": "zh"
+        }
+      ],
+      "rank": 5
+    },
+    {
+      "id": "sd8d5c126",
+      "section": "business_tech",
+      "title": "Nippon Chemi-Con推AI伺服器用固態鋁電容南投埔里廠列量產據點",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674809/o/467e344d8969b8550f02817da909c977.jpg\" alt=\"PXJ系列固態鋁電容。圖片來源:Nippon Chemi-Con\" /><p>2026年11月29日(優分析/產業資料中心報導)⸺ Nippon Chemi-Con(6997-JP)擴充AI伺服器用固態鋁電容產品線,新增支援48V直流供電系統的PXJ系列規格,目前已提供樣品,預計2027年6月起量產,生產據點包括南投埔里廠及日本宮城廠。</p> <p>公司指出,隨AI伺服器功耗提高,電源系統對高容量電容的需求增加。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6674809",
+      "publishedAt": "2026-11-29T14:30:06+08:00",
+      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 88,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 35,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "若要達標,下半年度相關營收須達125億日圓,較上半年度增加約56%。",
+          "metric": "125億",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "銀行業務: 台新銀前三季利息淨收益 304.18 億元(年增 24.3%)、手續費淨收益 161.87 億元(年增 25.1%),總放款 2 兆 594 億元(年增 8.6%)。",
-          "metric": "161.87億元",
+          "text": "Nippon Chemi-Con在2026年4至9月的AI伺服器相關營收為80億日圓,截至2027年3月的全年目標為205億日圓。",
+          "metric": "205億",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "壽險業務: 新光人壽前三季初年度保費(FYP)1,037 億元(年增 30%),外幣保單占 FYP 68.9%;9 月底淨值資產比達 10%,CSM 餘額 2,986 億元(新契約 CSM 493 億元,達成率約 70%)。",
-          "metric": "1037億元",
+          "text": "公司指出,隨AI伺服器功耗提高,電源系統對高容量電容的需求增加。",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -4238,33 +4379,33 @@
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈第一金法說〉AI重點筆記2026/11/27",
-          "angle": "資本預算與財報配置",
-          "focus": "前三季金控稅後淨利262.25億元、年增26.9%,每股純益1.82元;第一銀行獲利232億元續創新高 一銀總放款3.09兆元、年增12.9%,中小企業放款破1兆元;財管手收85.4億元、年增30.8% 董事會10/22通過推動公股投信整併…",
-          "excerpt": "前三季金控稅後淨利262.25億元、年增26.9%,每股純益1.82元;第一銀行獲利232億元續創新高 一銀總放款3.09兆元、年增12.9%,中小企業放款破1兆元;財管手收85.4億元、年增30.8% 董事會10/22通過推動公股投信整併…",
-          "url": "https://news.cnyes.com/news/id/6674426",
+          "headline": "Nippon Chemi-Con推AI伺服器用固態鋁電容南投埔里廠列量產據點",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ Nippon Chemi-Con(6997-JP)擴充AI伺服器用固態鋁電容產品線,新增支援48V直流供電系統的PXJ系列規格,目前已提供樣品,預計2027年6月起量產,生產據點包括南投埔里廠及日本宮城廠。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ Nippon Chemi-Con(6997-JP)擴充AI伺服器用固態鋁電容產品線,新增支援48V直流供電系統的PXJ系列規格,目前已提供樣品,預計2027年6月起量產,生產據點包括南投埔里廠及日本宮城廠。",
+          "url": "https://news.cnyes.com/news/id/6674809",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "子公司獲利: 銀行端合計稅後純益 268.86 億元、年增 54%(台新銀 193.4 億元、年增 25.1%;新光銀 75.46 億元、年增 86.7%);新光人壽稅後純益 322.15 億元;台新證券受惠股市交投熱絡,稅後純益達 93.16 億元、年增 234.4%。",
-          "metric": "268.86億元",
+          "text": "若要達標,下半年度相關營收須達125億日圓,較上半年度增加約56%。",
+          "metric": "125億",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "銀行業務: 台新銀前三季利息淨收益 304.18 億元(年增 24.3%)、手續費淨收益 161.87 億元(年增 25.1%),總放款 2 兆 594 億元(年增 8.6%)。",
-          "metric": "161.87億元",
+          "text": "Nippon Chemi-Con在2026年4至9月的AI伺服器相關營收為80億日圓,截至2027年3月的全年目標為205億日圓。",
+          "metric": "205億",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "壽險業務: 新光人壽前三季初年度保費(FYP)1,037 億元(年增 30%),外幣保單占 FYP 68.9%;9 月底淨值資產比達 10%,CSM 餘額 2,986 億元(新契約 CSM 493 億元,達成率約 70%)。",
-          "metric": "1037億元",
+          "text": "公司指出,隨AI伺服器功耗提高,電源系統對高容量電容的需求增加。",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -4273,11 +4414,11 @@
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈第一金法說〉AI重點筆記2026/11/27",
-          "angle": "資本預算與財報配置",
-          "focus": "前三季金控稅後淨利262.25億元、年增26.9%,每股純益1.82元;第一銀行獲利232億元續創新高 一銀總放款3.09兆元、年增12.9%,中小企業放款破1兆元;財管手收85.4億元、年增30.8% 董事會10/22通過推動公股投信整併…",
-          "excerpt": "前三季金控稅後淨利262.25億元、年增26.9%,每股純益1.82元;第一銀行獲利232億元續創新高 一銀總放款3.09兆元、年增12.9%,中小企業放款破1兆元;財管手收85.4億元、年增30.8% 董事會10/22通過推動公股投信整併…",
-          "url": "https://news.cnyes.com/news/id/6674426",
+          "headline": "Nippon Chemi-Con推AI伺服器用固態鋁電容南投埔里廠列量產據點",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ Nippon Chemi-Con(6997-JP)擴充AI伺服器用固態鋁電容產品線,新增支援48V直流供電系統的PXJ系列規格,目前已提供樣品,預計2027年6月起量產,生產據點包括南投埔里廠及日本宮城廠。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ Nippon Chemi-Con(6997-JP)擴充AI伺服器用固態鋁電容產品線,新增支援48V直流供電系統的PXJ系列規格,目前已提供樣品,預計2027年6月起量產,生產據點包括南投埔里廠及日本宮城廠。",
+          "url": "https://news.cnyes.com/news/id/6674809",
           "lang": "zh"
         }
       ],
@@ -4285,43 +4426,31 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674426",
-          "headline": "〈第一金法說〉AI重點筆記2026/11/27",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674366",
-          "headline": "〈台新新光金法說〉AI重點筆記2026/11/27",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6673135",
-          "headline": "〈國泰金法說〉AI重點筆記2026/11/27",
+          "url": "https://news.cnyes.com/news/id/6674809",
+          "headline": "Nippon Chemi-Con推AI伺服器用固態鋁電容南投埔里廠列量產據點",
           "lang": "zh"
         }
       ],
       "rank": 6
     },
     {
-      "id": "s6bbce90a",
+      "id": "sf1bb5438",
       "section": "business_tech",
-      "title": "景碩602億元ABF擴產案獲准既有產線近滿載、首波增量看2027年中",
+      "title": "台積電展示AI設計套件A14布局布線可由AI輔助",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674549/o/6ac19eee53f223619a15f56bcd864ee4.jpg\" alt=\"景碩歷史資本支出走勢。圖片來源:優分析產業資料庫\" /><p>2026年11月28日(優分析/產業資料中心報導)⸺ 經濟部「投資台灣事務所」27日通過景碩(3189-TW)擴大投資案。景碩規劃投入新台幣601.7億元擴建北部廠區、添購設備,以增加高階ABF載板產能,預計增聘1,074人。</p> <p>景碩24日在法說會表示,現有ABF載板產能利用率約95%,再靠加班也難以增加產出。",
+      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674827/o/d97a7bfc138bbbd7156906b2790abdf7.jpg\" alt=\"台積電。圖片來源:Reuters/TPG\" /><p>2026年11月29日(優分析/產業資料中心報導)⸺ 台積電TSMC(2330-TW)在11月24日的慕尼黑開放創新平台(OIP)研討會展示AI設計套件(ADK),讓AI代理程式搭配既有的電子設計自動化(EDA)工具,為1.4奈米級A14製程產生布局布線的參考流程。</p> <p>傳統製程設計套件(PDK)提供電晶體模型與製造規則,讓設計工具知道哪些電路做得出來。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674549",
-      "publishedAt": "2026-11-28T19:00:21+08:00",
+      "url": "https://news.cnyes.com/news/id/6674827",
+      "publishedAt": "2026-11-29T15:30:07+08:00",
       "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
       "imageCredit": "鉅亨網 Anue",
-      "score": 92,
+      "score": 88,
       "scoreBreakdown": {
         "resonance": 27,
-        "impact": 35,
+        "impact": 33,
         "data": 20,
-        "durability": 10
+        "durability": 8
       },
       "mediaCount": 1,
       "impactCategories": [
@@ -4332,22 +4461,22 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "景碩24日在法說會表示,現有ABF載板產能利用率約95%,再靠加班也難以增加產出。",
-          "metric": "95%",
+          "text": "2026年11月29日(優分析/產業資料中心報導)⸺ 台積電TSMC(2330-TW)在11月24日的慕尼黑開放創新平台(OIP)研討會展示AI設計套件(ADK),讓AI代理程式搭配既有的電子設計自動化(EDA)工具,為1.4奈米級A14製程產生布局布線的參考流程。",
+          "metric": "1.4奈米",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "景碩18日宣布,輝達將投入逾10億美元購置桃園幼獅廠設備,以取得2027年下半年以後的載板供應。",
-          "metric": "10億美元",
+          "text": "這次展示聚焦在電路設計完成後的實體布局,並未涵蓋晶片架構與邏輯設計。",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "景碩規劃投入新台幣601.7億元擴建北部廠區、添購設備,以增加高階ABF載板產能,預計增聘1,074人。",
-          "metric": "601.7億元",
+          "text": "台積電10月法說則表示,已著手準備A14產能,預計2027年試產、2028年量產。",
+          "metric": "2027年",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -4356,33 +4485,33 @@
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "景碩602億元ABF擴產案獲准既有產線近滿載、首波增量看2027年中",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 經濟部「投資台灣事務所」27日通過景碩(3189-TW)擴大投資案。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 經濟部「投資台灣事務所」27日通過景碩(3189-TW)擴大投資案。",
-          "url": "https://news.cnyes.com/news/id/6674549",
+          "headline": "台積電展示AI設計套件A14布局布線可由AI輔助",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 台積電TSMC(2330-TW)在11月24日的慕尼黑開放創新平台(OIP)研討會展示AI設計套件(ADK),讓AI代理程式搭配既有的電子設計自動化(EDA)工具,為1.4奈米級A14製程產生布局布線的參考流程。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 台積電TSMC(2330-TW)在11月24日的慕尼黑開放創新平台(OIP)研討會展示AI設計套件(ADK),讓AI代理程式搭配既有的電子設計自動化(EDA)工具,為1.4奈米級A14製程產生布局布線的參考流程。",
+          "url": "https://news.cnyes.com/news/id/6674827",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "景碩24日在法說會表示,現有ABF載板產能利用率約95%,再靠加班也難以增加產出。",
-          "metric": "95%",
+          "text": "2026年11月29日(優分析/產業資料中心報導)⸺ 台積電TSMC(2330-TW)在11月24日的慕尼黑開放創新平台(OIP)研討會展示AI設計套件(ADK),讓AI代理程式搭配既有的電子設計自動化(EDA)工具,為1.4奈米級A14製程產生布局布線的參考流程。",
+          "metric": "1.4奈米",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "景碩18日宣布,輝達將投入逾10億美元購置桃園幼獅廠設備,以取得2027年下半年以後的載板供應。",
-          "metric": "10億美元",
+          "text": "這次展示聚焦在電路設計完成後的實體布局,並未涵蓋晶片架構與邏輯設計。",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "景碩規劃投入新台幣601.7億元擴建北部廠區、添購設備,以增加高階ABF載板產能,預計增聘1,074人。",
-          "metric": "601.7億元",
+          "text": "台積電10月法說則表示,已著手準備A14產能,預計2027年試產、2028年量產。",
+          "metric": "2027年",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -4391,11 +4520,11 @@
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "景碩602億元ABF擴產案獲准既有產線近滿載、首波增量看2027年中",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 經濟部「投資台灣事務所」27日通過景碩(3189-TW)擴大投資案。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 經濟部「投資台灣事務所」27日通過景碩(3189-TW)擴大投資案。",
-          "url": "https://news.cnyes.com/news/id/6674549",
+          "headline": "台積電展示AI設計套件A14布局布線可由AI輔助",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 台積電TSMC(2330-TW)在11月24日的慕尼黑開放創新平台(OIP)研討會展示AI設計套件(ADK),讓AI代理程式搭配既有的電子設計自動化(EDA)工具,為1.4奈米級A14製程產生布局布線的參考流程。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 台積電TSMC(2330-TW)在11月24日的慕尼黑開放創新平台(OIP)研討會展示AI設計套件(ADK),讓AI代理程式搭配既有的電子設計自動化(EDA)工具,為1.4奈米級A14製程產生布局布線的參考流程。",
+          "url": "https://news.cnyes.com/news/id/6674827",
           "lang": "zh"
         }
       ],
@@ -4403,63 +4532,56 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674549",
-          "headline": "景碩602億元ABF擴產案獲准既有產線近滿載、首波增量看2027年中",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674470",
-          "headline": "景碩601.7億元ABF擴產案獲准既有產線近滿載、首波增量看2027年中",
+          "url": "https://news.cnyes.com/news/id/6674827",
+          "headline": "台積電展示AI設計套件A14布局布線可由AI輔助",
           "lang": "zh"
         }
       ],
       "rank": 7
     },
     {
-      "id": "s12bae2af",
+      "id": "s0ff027ae",
       "section": "business_tech",
-      "title": "熱門股〉貿聯-KY獲利創高、展望正向 投信11月來大買力挺周漲29%",
+      "title": "「AI股神」高喊抄底!稱Anthropic被嚴重低估、看好2027年AI實驗室營收破1兆美元",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>連接線大廠貿聯-KY(3665-TW)獲利創高、展望維持正向,雖然遭到外資連續多日調節,但投信積極承接,連12個交易日買超共1.08萬張,11月以來更僅有1日賣超,近1個月總計買超1.26萬張,也帶動貿聯股價本周跌深反彈,周漲29%。</p> <p>貿聯第三季稅後純益42.93億元,季增44%、年增63.33%,每股純益21.83元,創單季歷史新高;累計前三季稅後純益95.49億元,年增52.41%,每股純益48.77元,創同期歷史新高,並超越去年全年。",
+      "summary": "「AI股神」Aschenbrenner稱AI股回檔是買點,今年累報酬降至88.5%。 他將Anthropic列核心持股,稱估值被嚴重低估;自2025年初建倉以來已漲14.8倍。 他預測AI實驗室2027年底年化營收破1兆美元,但警告監管封鎖恐致AI股跌80%。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674416",
-      "publishedAt": "2026-11-28T12:40:54+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674416/xl/1ca384d59b0f1358fc7c73ee2d906509.jpg",
+      "url": "https://news.cnyes.com/news/id/6674507",
+      "publishedAt": "2026-11-29T08:00:07+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674507/xl/01b52806c46c45d942afdca366cc0502.jpg",
       "imageCredit": "鉅亨網 Anue",
-      "score": 92,
+      "score": 87,
       "scoreBreakdown": {
         "resonance": 27,
-        "impact": 35,
+        "impact": 34,
         "data": 20,
-        "durability": 10
+        "durability": 6
       },
       "mediaCount": 1,
       "impactCategories": [
         "財報與資本配置",
-        "供應鏈與整併",
-        "公共治理與結構轉型"
+        "利率與法規政策"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "貿聯第三季稅後純益42.93億元,季增44%、年增63.33%,每股純益21.83元,創單季歷史新高;累計前三季稅後純益95.49億元,年增52.41%,每股純益48.77元,創同期歷史新高,並超越去年全年。",
-          "metric": "42.93億元",
+          "text": "他預測AI實驗室2027年底年化營收破1兆美元,但警告監管封鎖恐致AI股跌80%。",
+          "metric": "80%",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "連接線大廠貿聯-KY(3665-TW)獲利創高、展望維持正向,雖然遭到外資連續多日調節,但投信積極承接,連12個交易日買超共1.08萬張,11月以來更僅有1日賣超,近1個月總計買超1.26萬張,也帶動貿聯股價本周跌深反彈,周漲29%。",
-          "metric": "1.08萬",
+          "text": "「AI股神」Aschenbrenner稱AI股回檔是買點,今年累報酬降至88.5%。",
+          "metric": "88.5%",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "鄧劍華指出,隨著客戶拓展新應用及新市場,貿聯將深化跨國及跨區域合作,整合全球專業知識與製造資源,提升承接大型專案的能力;在營運策略上,除追求規模成長,也將重視投資報酬及資本紀律,將技術實力與營運規模轉化為更高獲利、資本運用效率及穩定現金流。",
-          "metric": "",
+          "text": "他將Anthropic列核心持股,稱估值被嚴重低估;自2025年初建倉以來已漲14.8倍。",
+          "metric": "14.8倍",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -4468,33 +4590,33 @@
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "熱門股〉貿聯-KY獲利創高、展望正向 投信11月來大買力挺周漲29%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "連接線大廠貿聯-KY(3665-TW)獲利創高、展望維持正向,雖然遭到外資連續多日調節,但投信積極承接,連12個交易日買超共1.08萬張,11月以來更僅有1日賣超,近1個月總計買超1.26萬張,也帶動貿聯股價本周跌深反彈,周漲29%。",
-          "excerpt": "連接線大廠貿聯-KY(3665-TW)獲利創高、展望維持正向,雖然遭到外資連續多日調節,但投信積極承接,連12個交易日買超共1.08萬張,11月以來更僅有1日賣超,近1個月總計買超1.26萬張,也帶動貿聯股價本周跌深反彈,周漲29%。",
-          "url": "https://news.cnyes.com/news/id/6674416",
+          "headline": "「AI股神」高喊抄底!稱Anthropic被嚴重低估、看好2027年AI實驗室營收破1兆美元",
+          "angle": "資本預算與財報配置",
+          "focus": "「AI股神」Aschenbrenner稱AI股回檔是買點,今年累報酬降至88.5%。",
+          "excerpt": "「AI股神」Aschenbrenner稱AI股回檔是買點,今年累報酬降至88.5%。",
+          "url": "https://news.cnyes.com/news/id/6674507",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "貿聯第三季稅後純益42.93億元,季增44%、年增63.33%,每股純益21.83元,創單季歷史新高;累計前三季稅後純益95.49億元,年增52.41%,每股純益48.77元,創同期歷史新高,並超越去年全年。",
-          "metric": "42.93億元",
+          "text": "他預測AI實驗室2027年底年化營收破1兆美元,但警告監管封鎖恐致AI股跌80%。",
+          "metric": "80%",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "連接線大廠貿聯-KY(3665-TW)獲利創高、展望維持正向,雖然遭到外資連續多日調節,但投信積極承接,連12個交易日買超共1.08萬張,11月以來更僅有1日賣超,近1個月總計買超1.26萬張,也帶動貿聯股價本周跌深反彈,周漲29%。",
-          "metric": "1.08萬",
+          "text": "「AI股神」Aschenbrenner稱AI股回檔是買點,今年累報酬降至88.5%。",
+          "metric": "88.5%",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "鄧劍華指出,隨著客戶拓展新應用及新市場,貿聯將深化跨國及跨區域合作,整合全球專業知識與製造資源,提升承接大型專案的能力;在營運策略上,除追求規模成長,也將重視投資報酬及資本紀律,將技術實力與營運規模轉化為更高獲利、資本運用效率及穩定現金流。",
-          "metric": "",
+          "text": "他將Anthropic列核心持股,稱估值被嚴重低估;自2025年初建倉以來已漲14.8倍。",
+          "metric": "14.8倍",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -4503,11 +4625,11 @@
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "熱門股〉貿聯-KY獲利創高、展望正向 投信11月來大買力挺周漲29%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "連接線大廠貿聯-KY(3665-TW)獲利創高、展望維持正向,雖然遭到外資連續多日調節,但投信積極承接,連12個交易日買超共1.08萬張,11月以來更僅有1日賣超,近1個月總計買超1.26萬張,也帶動貿聯股價本周跌深反彈,周漲29%。",
-          "excerpt": "連接線大廠貿聯-KY(3665-TW)獲利創高、展望維持正向,雖然遭到外資連續多日調節,但投信積極承接,連12個交易日買超共1.08萬張,11月以來更僅有1日賣超,近1個月總計買超1.26萬張,也帶動貿聯股價本周跌深反彈,周漲29%。",
-          "url": "https://news.cnyes.com/news/id/6674416",
+          "headline": "「AI股神」高喊抄底!稱Anthropic被嚴重低估、看好2027年AI實驗室營收破1兆美元",
+          "angle": "資本預算與財報配置",
+          "focus": "「AI股神」Aschenbrenner稱AI股回檔是買點,今年累報酬降至88.5%。",
+          "excerpt": "「AI股神」Aschenbrenner稱AI股回檔是買點,今年累報酬降至88.5%。",
+          "url": "https://news.cnyes.com/news/id/6674507",
           "lang": "zh"
         }
       ],
@@ -4515,42 +4637,55 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674416",
-          "headline": "熱門股〉貿聯-KY獲利創高、展望正向 投信11月來大買力挺周漲29%",
+          "url": "https://news.cnyes.com/news/id/6674507",
+          "headline": "「AI股神」高喊抄底!稱Anthropic被嚴重低估、看好2027年AI實驗室營收破1兆美元",
           "lang": "zh"
         }
       ],
       "rank": 8
     },
     {
-      "id": "s254b90c7",
+      "id": "sa3ea36a8",
       "section": "business_tech",
-      "title": "野村重申「這幾檔」台股「買入」評級!看好2027年AI伺服器市場、上調營收預估",
+      "title": "DRAM缺到上拍賣網站!提前備貨撐不住大廠搶長約、小廠找掮客",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
+      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674826/o/d74d29e72f74d8ba4b6f1be570f6ab35.jpg\" alt=\"圖片來源:Reuters/TPG\" /><p>2026年11月29日(優分析/產業資料中心報導)⸺ 記憶體缺貨拖得比預期久,電子廠的採購方式也變了。部分手機品牌上半年預期記憶體還會漲價,提前拉貨,先靠手上的庫存支應生產。如今部分市場庫存已偏低,手機用DRAM配額仍緊,原先備下的貨愈來愈難填補缺口。對電子廠來說,問題已從買得貴,變成下了單也不一定拿得到貨。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674424",
-      "publishedAt": "2026-11-28T17:10:03+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674424/xl/5e3fbf4c0083ef153589f6b73355f58b.jpg",
+      "url": "https://news.cnyes.com/news/id/6674826",
+      "publishedAt": "2026-11-29T15:30:07+08:00",
+      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
       "imageCredit": "鉅亨網 Anue",
-      "score": 91,
+      "score": 85,
       "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 35,
+        "resonance": 27,
+        "impact": 30,
         "data": 20,
-        "durability": 6
+        "durability": 8
       },
-      "mediaCount": 2,
+      "mediaCount": 1,
       "impactCategories": [
-        "財報與資本配置",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
+          "text": "Counterpoint預估,全球智慧手機出貨量2026年年減13.9%,2027年再減6%。",
+          "metric": "13.9%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "IDC在10月底指出,手機用記憶體成本較一年前增加約350%;Counterpoint Research則預期,手機用低功耗DRAM(Lpddr)價格2027年初仍可能上漲,200美元以下機型首當其衝。",
+          "metric": "200美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "缺料與成本上升,也讓部分手機品牌縮減產品線。",
           "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
@@ -4560,27 +4695,32 @@
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "野村重申「這幾檔」台股「買入」評級!看好2027年AI伺服器市場、上調營收預估",
+          "headline": "DRAM缺到上拍賣網站!提前備貨撐不住大廠搶長約、小廠找掮客",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "excerpt": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "url": "https://news.cnyes.com/news/id/6674424",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "野村重申「這幾檔」台股「買入」評級!看好2027年AI伺服器市場、上調營收預估",
-          "angle": "資本預算與財報配置",
-          "focus": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "excerpt": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "url": "https://tw.stock.yahoo.com/news/%E9%87%8E%E6%9D%91%E9%87%8D%E7%94%B3-%E9%80%99%E5%B9%BE%E6%AA%94-%E5%8F%B0%E8%82%A1-%E8%B2%B7%E5%85%A5-%E8%A9%95%E7%B4%9A-091003849.html",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 記憶體缺貨拖得比預期久,電子廠的採購方式也變了。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 記憶體缺貨拖得比預期久,電子廠的採購方式也變了。",
+          "url": "https://news.cnyes.com/news/id/6674826",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
+          "text": "Counterpoint預估,全球智慧手機出貨量2026年年減13.9%,2027年再減6%。",
+          "metric": "13.9%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "IDC在10月底指出,手機用記憶體成本較一年前增加約350%;Counterpoint Research則預期,手機用低功耗DRAM(Lpddr)價格2027年初仍可能上漲,200美元以下機型首當其衝。",
+          "metric": "200美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "缺料與成本上升,也讓部分手機品牌縮減產品線。",
           "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
@@ -4590,20 +4730,11 @@
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "野村重申「這幾檔」台股「買入」評級!看好2027年AI伺服器市場、上調營收預估",
+          "headline": "DRAM缺到上拍賣網站!提前備貨撐不住大廠搶長約、小廠找掮客",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "excerpt": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "url": "https://news.cnyes.com/news/id/6674424",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "野村重申「這幾檔」台股「買入」評級!看好2027年AI伺服器市場、上調營收預估",
-          "angle": "資本預算與財報配置",
-          "focus": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "excerpt": "野村上調2026、2027年AI伺服器營收預估7%、32%,看好ASP上升帶動成長 台積電CoWoS產能估2027年181萬片、2028年234萬片;輝達占比約54%至56% 野村仍給台積電、聯電、聯發科、鴻海、緯創買進;惟2027年起留意缺料、BIS新規與資料中心建置受阻",
-          "url": "https://tw.stock.yahoo.com/news/%E9%87%8E%E6%9D%91%E9%87%8D%E7%94%B3-%E9%80%99%E5%B9%BE%E6%AA%94-%E5%8F%B0%E8%82%A1-%E8%B2%B7%E5%85%A5-%E8%A9%95%E7%B4%9A-091003849.html",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 記憶體缺貨拖得比預期久,電子廠的採購方式也變了。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 記憶體缺貨拖得比預期久,電子廠的採購方式也變了。",
+          "url": "https://news.cnyes.com/news/id/6674826",
           "lang": "zh"
         }
       ],
@@ -4611,250 +4742,29 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674424",
-          "headline": "野村重申「這幾檔」台股「買入」評級!看好2027年AI伺服器市場、上調營收預估",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E9%87%8E%E6%9D%91%E9%87%8D%E7%94%B3-%E9%80%99%E5%B9%BE%E6%AA%94-%E5%8F%B0%E8%82%A1-%E8%B2%B7%E5%85%A5-%E8%A9%95%E7%B4%9A-091003849.html",
-          "headline": "野村重申「這幾檔」台股「買入」評級!看好2027年AI伺服器市場、上調營收預估",
+          "url": "https://news.cnyes.com/news/id/6674826",
+          "headline": "DRAM缺到上拍賣網站!提前備貨撐不住大廠搶長約、小廠找掮客",
           "lang": "zh"
         }
       ],
       "rank": 9
     },
     {
-      "id": "sd92fa0d2",
+      "id": "s4cf3f64d",
       "section": "business_tech",
-      "title": "德國議會通過2027年預算核心預算淨舉債較原案多42億歐元",
+      "title": "三星首款人形機器人傳明年CES亮相先瞄準工廠抓取作業",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674467/o/dceaa7068aa6caaebdcb4ae06262873a.jpg\" alt=\"位於柏林的德國聯邦財政部大樓。資料照片/Reuters Pictures\" /><p>2026年11月28日(優分析/產業資料中心報導)⸺ 德國聯邦議院27日通過2027年聯邦預算,核心預算支出為5,559.4億歐元,較2026年預算增加約6%,但只比政府原案多5.1億歐元。相較之下,核心預算淨舉債提高至1,229.7億歐元,比原案多42.4億歐元,也高於2026年預算的980億歐元。</p> <p>這次調整更明顯的是支出結構。",
+      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674825/o/85a163d348576469c73bddd4377316b9.jpg\" alt=\"Reuters/TPG\" /><p>2026年11月29日(優分析/產業資料中心報導)⸺ 三星電子(005930-KR)傳已向董事會展示首款人形機器人原型,計畫於2027年1月在美國拉斯維加斯消費電子展(CES)首次公開亮相。知情人士指出,三星上週在首爾研發中心展示全身動作控制,以及用手臂和手部抓取、移動物件的能力。三星對消息不予置評。</p> <p>三星現階段把研發重點放在手部操作。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674467",
-      "publishedAt": "2026-11-28T14:30:07+08:00",
+      "url": "https://news.cnyes.com/news/id/6674825",
+      "publishedAt": "2026-11-29T15:30:06+08:00",
       "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
       "imageCredit": "鉅亨網 Anue",
-      "score": 90,
+      "score": 85,
       "scoreBreakdown": {
         "resonance": 27,
-        "impact": 35,
-        "data": 20,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "利率與法規政策",
-        "供應鏈與整併",
-        "技術與算力突破",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "核心預算內的投資經費增至618.5億歐元,比政府原案多55.8億歐元,較2026年預算增加約6%。",
-          "metric": "618.5億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "相較之下,核心預算淨舉債提高至1,229.7億歐元,比原案多42.4億歐元,也高於2026年預算的980億歐元。",
-          "metric": "1229.7億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "2026年11月28日(優分析/產業資料中心報導)⸺ 德國聯邦議院27日通過2027年聯邦預算,核心預算支出為5,559.4億歐元,較2026年預算增加約6%,但只比政府原案多5.1億歐元。",
-          "metric": "5559.4億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "德國議會通過2027年預算核心預算淨舉債較原案多42億歐元",
-          "angle": "產業動態與市場焦點",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 德國聯邦議院27日通過2027年聯邦預算,核心預算支出為5,559.4億歐元,較2026年預算增加約6%,但只比政府原案多5.1億歐元。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 德國聯邦議院27日通過2027年聯邦預算,核心預算支出為5,559.4億歐元,較2026年預算增加約6%,但只比政府原案多5.1億歐元。",
-          "url": "https://news.cnyes.com/news/id/6674467",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "核心預算內的投資經費增至618.5億歐元,比政府原案多55.8億歐元,較2026年預算增加約6%。",
-          "metric": "618.5億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "相較之下,核心預算淨舉債提高至1,229.7億歐元,比原案多42.4億歐元,也高於2026年預算的980億歐元。",
-          "metric": "1229.7億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "2026年11月28日(優分析/產業資料中心報導)⸺ 德國聯邦議院27日通過2027年聯邦預算,核心預算支出為5,559.4億歐元,較2026年預算增加約6%,但只比政府原案多5.1億歐元。",
-          "metric": "5559.4億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "德國議會通過2027年預算核心預算淨舉債較原案多42億歐元",
-          "angle": "產業動態與市場焦點",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 德國聯邦議院27日通過2027年聯邦預算,核心預算支出為5,559.4億歐元,較2026年預算增加約6%,但只比政府原案多5.1億歐元。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 德國聯邦議院27日通過2027年聯邦預算,核心預算支出為5,559.4億歐元,較2026年預算增加約6%,但只比政府原案多5.1億歐元。",
-          "url": "https://news.cnyes.com/news/id/6674467",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674467",
-          "headline": "德國議會通過2027年預算核心預算淨舉債較原案多42億歐元",
-          "lang": "zh"
-        }
-      ],
-      "rank": 10
-    },
-    {
-      "id": "se6cd29f9",
-      "section": "business_tech",
-      "title": "民主黨卡位AI、黃仁勳一度遭撤換…這檔落難千金浮現絕佳買點?杜大師點名「這5類股」獲利翻倍",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674566/o/cfc280e404409d0db290adc0cb851b3a.jpg\" alt=\"優分析製作\" /><p class=\"ng-star-inserted\">過去這一個月,全球科技界與金融市場經歷了一場前所未見的「AI 完美風暴」。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674566",
-      "publishedAt": "2026-11-28T20:30:04+08:00",
-      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 90,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 18,
-        "durability": 10
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
-        "利率與法規政策",
-        "供應鏈與整併",
-        "技術與算力突破",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "然而,這場恐慌在 11 月 23 日迎來戲劇性轉折——黃仁勳強勢回任執行長寶座,台指期夜盤隨即噴出漲停,台股現貨狂飆 3,300 點上演報復性 V 轉!",
-          "metric": "3300點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "一邊是美國期中選舉後政治局勢動盪,民主黨主政的藍州對 AI 資料中心的高耗能、高碳排祭出嚴格審查;另一邊,輝達(Nvidia)精神領袖黃仁勳竟爆出遭董事會撤換、下台 11 天的震撼彈,引發全球供應鏈大恐慌,台股更在一個月內暴跌逾 14,000 點、無情摜破年線。",
-          "metric": "14000點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "」股市老先覺杜金龍指出,市場恐慌時往往不分青紅皂白「無差別下殺」,但隨著政治與人事雜音消除,明年能夠無視政治干擾、甚至獲利預估成長高達 100% 的「5 類核心主流股」已經浮出水面;其中,一檔在風暴中展現極強韌性的「落難千金」,更成為老手眼中性價比最高的進攻首選!",
-          "metric": "100%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "民主黨卡位AI、黃仁勳一度遭撤換…這檔落難千金浮現絕佳買點?杜大師點名「這5類股」獲利翻倍",
-          "angle": "資本預算與財報配置",
-          "focus": "過去這一個月,全球科技界與金融市場經歷了一場前所未見的「AI 完美風暴」。",
-          "excerpt": "過去這一個月,全球科技界與金融市場經歷了一場前所未見的「AI 完美風暴」。",
-          "url": "https://news.cnyes.com/news/id/6674566",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "然而,這場恐慌在 11 月 23 日迎來戲劇性轉折——黃仁勳強勢回任執行長寶座,台指期夜盤隨即噴出漲停,台股現貨狂飆 3,300 點上演報復性 V 轉!",
-          "metric": "3300點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "一邊是美國期中選舉後政治局勢動盪,民主黨主政的藍州對 AI 資料中心的高耗能、高碳排祭出嚴格審查;另一邊,輝達(Nvidia)精神領袖黃仁勳竟爆出遭董事會撤換、下台 11 天的震撼彈,引發全球供應鏈大恐慌,台股更在一個月內暴跌逾 14,000 點、無情摜破年線。",
-          "metric": "14000點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "」股市老先覺杜金龍指出,市場恐慌時往往不分青紅皂白「無差別下殺」,但隨著政治與人事雜音消除,明年能夠無視政治干擾、甚至獲利預估成長高達 100% 的「5 類核心主流股」已經浮出水面;其中,一檔在風暴中展現極強韌性的「落難千金」,更成為老手眼中性價比最高的進攻首選!",
-          "metric": "100%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "民主黨卡位AI、黃仁勳一度遭撤換…這檔落難千金浮現絕佳買點?杜大師點名「這5類股」獲利翻倍",
-          "angle": "資本預算與財報配置",
-          "focus": "過去這一個月,全球科技界與金融市場經歷了一場前所未見的「AI 完美風暴」。",
-          "excerpt": "過去這一個月,全球科技界與金融市場經歷了一場前所未見的「AI 完美風暴」。",
-          "url": "https://news.cnyes.com/news/id/6674566",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6674566",
-          "headline": "民主黨卡位AI、黃仁勳一度遭撤換…這檔落難千金浮現絕佳買點?杜大師點名「這5類股」獲利翻倍",
-          "lang": "zh"
-        }
-      ],
-      "rank": 11
-    },
-    {
-      "id": "s4ba5fa96",
-      "section": "business_tech",
-      "title": "台積電德州廠2031年才商轉?2奈米與台灣差6年 魏哲家談赴美擴產",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "台積電美國德州設廠計畫曝光更多細節。根據美國科技媒體《Tom's Hardware》報導,台積電正評估投資226億美元,在德州興建先進製程晶圓廠園區,規劃2027年動工、2031年商轉,與台灣2奈米量",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%BE%B7%E5%B7%9E%E5%BB%A02031%E5%B9%B4%E6%89%8D%E5%95%86%E8%BD%89-2%E5%A5%88%E7%B1%B3%E8%88%87%E5%8F%B0%E7%81%A3%E5%B7%AE6%E5%B9%B4-%E9%AD%8F%E5%93%B2%E5%AE%B6%E8%AB%87%E8%B5%B4%E7%BE%8E%E6%93%B4%E7%94%A2-033000006.html",
-      "publishedAt": "2026-11-28T11:30:00+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/64e9f81bf5c962a0507bba311b8fdf6c5a5da771c34199174b77ba3b845056a1/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpeoplenews.tw%2F46b8eb95a59169f809a3466f6623841f.png",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
+        "impact": 30,
         "data": 20,
         "durability": 8
       },
@@ -4866,7 +4776,126 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "台積電美國德州設廠計畫曝光更多細節。",
+          "text": "三星機器人實驗室主管Kris Hauser今年9月曾以抓取成功率為例,指出即使達到99%,工廠也未必願意導入,產線要求可能高達99.99%。",
+          "metric": "99.99%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "三星早在2024年底就宣布將南韓機器人公司Rainbow Robotics的持股提高至35%,成為最大股東。",
+          "metric": "35%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "這是他用來說明工廠要求的例子,並非三星原型已達到的水準。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "三星首款人形機器人傳明年CES亮相先瞄準工廠抓取作業",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 三星電子(005930-KR)傳已向董事會展示首款人形機器人原型,計畫於2027年1月在美國拉斯維加斯消費電子展(CES)首次公開亮相。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 三星電子(005930-KR)傳已向董事會展示首款人形機器人原型,計畫於2027年1月在美國拉斯維加斯消費電子展(CES)首次公開亮相。",
+          "url": "https://news.cnyes.com/news/id/6674825",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "鉅亨網 Anue報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "coreFacts": [
+        {
+          "text": "三星機器人實驗室主管Kris Hauser今年9月曾以抓取成功率為例,指出即使達到99%,工廠也未必願意導入,產線要求可能高達99.99%。",
+          "metric": "99.99%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "三星早在2024年底就宣布將南韓機器人公司Rainbow Robotics的持股提高至35%,成為最大股東。",
+          "metric": "35%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "這是他用來說明工廠要求的例子,並非三星原型已達到的水準。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "三星首款人形機器人傳明年CES亮相先瞄準工廠抓取作業",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 三星電子(005930-KR)傳已向董事會展示首款人形機器人原型,計畫於2027年1月在美國拉斯維加斯消費電子展(CES)首次公開亮相。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 三星電子(005930-KR)傳已向董事會展示首款人形機器人原型,計畫於2027年1月在美國拉斯維加斯消費電子展(CES)首次公開亮相。",
+          "url": "https://news.cnyes.com/news/id/6674825",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "鉅亨網 Anue報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674825",
+          "headline": "三星首款人形機器人傳明年CES亮相先瞄準工廠抓取作業",
+          "lang": "zh"
+        }
+      ],
+      "rank": 10
+    },
+    {
+      "id": "sfdcaf44f",
+      "section": "business_tech",
+      "title": "北京觀察》台灣也在14國名單內!美擬以「產能過剩」課新關稅 中美貿易休戰若破局,對中稅率恐飆上40%",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "中美貿易休戰倒數,華府醞釀新一輪關稅攻勢。若雙方未能在明年1月10日前延長貿易休戰,對中國相關商品的關稅稅率更可能攀升至40%。從產能過剩到貿易失衡,美國正試圖將關稅工具擴大為重塑全球供應鏈的政策槓桿。最新政策動向顯示,華府擬以「產能過剩」為由,對包括中國在內的14個經濟體加徵關稅,其中中國一般商品可能適用最高20%的稅率。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E5%8C%97%E4%BA%AC%E8%A7%80%E5%AF%9F-%E5%8F%B0%E7%81%A3%E4%B9%9F%E5%9C%A814%E5%9C%8B%E5%90%8D%E5%96%AE%E5%85%A7-%E7%BE%8E%E6%93%AC%E4%BB%A5-%E7%94%A2%E8%83%BD%E9%81%8E%E5%89%A9-%E8%AA%B2%E6%96%B0%E9%97%9C%E7%A8%85-030000081.html",
+      "publishedAt": "2026-11-29T11:00:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/44a633b7e996ef42405185f59fa024140e847282cd948b4302623ba0a655d6de/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fstormmediagroup.com%2F0e198cb0e35b37b000db6a75d9cad641_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 85,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 34,
+        "data": 14,
+        "durability": 10
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "利率與法規政策",
+        "供應鏈與整併"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "若雙方未能在明年1月10日前延長貿易休戰,對中國相關商品的關稅稅率更可能攀升至40%。",
+          "metric": "40%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "最新政策動向顯示,華府擬以「產能過剩」為由,對包括中國在內的14個經濟體加徵關稅,其中中國一般商品可能適用最高20%的稅率。",
+          "metric": "20%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "中美貿易休戰倒數,華府醞釀新一輪關稅攻勢。",
           "metric": "",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
@@ -4876,18 +4905,32 @@
       "media_perspectives": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "台積電德州廠2031年才商轉?2奈米與台灣差6年 魏哲家談赴美擴產",
-          "angle": "先進技術與算力規格",
-          "focus": "台積電美國德州設廠計畫曝光更多細節。",
-          "excerpt": "台積電美國德州設廠計畫曝光更多細節。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%BE%B7%E5%B7%9E%E5%BB%A02031%E5%B9%B4%E6%89%8D%E5%95%86%E8%BD%89-2%E5%A5%88%E7%B1%B3%E8%88%87%E5%8F%B0%E7%81%A3%E5%B7%AE6%E5%B9%B4-%E9%AD%8F%E5%93%B2%E5%AE%B6%E8%AB%87%E8%B5%B4%E7%BE%8E%E6%93%B4%E7%94%A2-033000006.html",
+          "headline": "北京觀察》台灣也在14國名單內!美擬以「產能過剩」課新關稅 中美貿易休戰若破局,對中稅率恐飆上40%",
+          "angle": "利率匯率與總經政策",
+          "focus": "中美貿易休戰倒數,華府醞釀新一輪關稅攻勢。",
+          "excerpt": "中美貿易休戰倒數,華府醞釀新一輪關稅攻勢。",
+          "url": "https://tw.news.yahoo.com/%E5%8C%97%E4%BA%AC%E8%A7%80%E5%AF%9F-%E5%8F%B0%E7%81%A3%E4%B9%9F%E5%9C%A814%E5%9C%8B%E5%90%8D%E5%96%AE%E5%85%A7-%E7%BE%8E%E6%93%AC%E4%BB%A5-%E7%94%A2%E8%83%BD%E9%81%8E%E5%89%A9-%E8%AA%B2%E6%96%B0%E9%97%9C%E7%A8%85-030000081.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "台積電美國德州設廠計畫曝光更多細節。",
+          "text": "若雙方未能在明年1月10日前延長貿易休戰,對中國相關商品的關稅稅率更可能攀升至40%。",
+          "metric": "40%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "最新政策動向顯示,華府擬以「產能過剩」為由,對包括中國在內的14個經濟體加徵關稅,其中中國一般商品可能適用最高20%的稅率。",
+          "metric": "20%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "中美貿易休戰倒數,華府醞釀新一輪關稅攻勢。",
           "metric": "",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
@@ -4897,11 +4940,11 @@
       "mediaPerspectives": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "台積電德州廠2031年才商轉?2奈米與台灣差6年 魏哲家談赴美擴產",
-          "angle": "先進技術與算力規格",
-          "focus": "台積電美國德州設廠計畫曝光更多細節。",
-          "excerpt": "台積電美國德州設廠計畫曝光更多細節。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%BE%B7%E5%B7%9E%E5%BB%A02031%E5%B9%B4%E6%89%8D%E5%95%86%E8%BD%89-2%E5%A5%88%E7%B1%B3%E8%88%87%E5%8F%B0%E7%81%A3%E5%B7%AE6%E5%B9%B4-%E9%AD%8F%E5%93%B2%E5%AE%B6%E8%AB%87%E8%B5%B4%E7%BE%8E%E6%93%B4%E7%94%A2-033000006.html",
+          "headline": "北京觀察》台灣也在14國名單內!美擬以「產能過剩」課新關稅 中美貿易休戰若破局,對中稅率恐飆上40%",
+          "angle": "利率匯率與總經政策",
+          "focus": "中美貿易休戰倒數,華府醞釀新一輪關稅攻勢。",
+          "excerpt": "中美貿易休戰倒數,華府醞釀新一輪關稅攻勢。",
+          "url": "https://tw.news.yahoo.com/%E5%8C%97%E4%BA%AC%E8%A7%80%E5%AF%9F-%E5%8F%B0%E7%81%A3%E4%B9%9F%E5%9C%A814%E5%9C%8B%E5%90%8D%E5%96%AE%E5%85%A7-%E7%BE%8E%E6%93%AC%E4%BB%A5-%E7%94%A2%E8%83%BD%E9%81%8E%E5%89%A9-%E8%AA%B2%E6%96%B0%E9%97%9C%E7%A8%85-030000081.html",
           "lang": "zh"
         }
       ],
@@ -4909,8 +4952,104 @@
       "sources": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%BE%B7%E5%B7%9E%E5%BB%A02031%E5%B9%B4%E6%89%8D%E5%95%86%E8%BD%89-2%E5%A5%88%E7%B1%B3%E8%88%87%E5%8F%B0%E7%81%A3%E5%B7%AE6%E5%B9%B4-%E9%AD%8F%E5%93%B2%E5%AE%B6%E8%AB%87%E8%B5%B4%E7%BE%8E%E6%93%B4%E7%94%A2-033000006.html",
-          "headline": "台積電德州廠2031年才商轉?2奈米與台灣差6年 魏哲家談赴美擴產",
+          "url": "https://tw.news.yahoo.com/%E5%8C%97%E4%BA%AC%E8%A7%80%E5%AF%9F-%E5%8F%B0%E7%81%A3%E4%B9%9F%E5%9C%A814%E5%9C%8B%E5%90%8D%E5%96%AE%E5%85%A7-%E7%BE%8E%E6%93%AC%E4%BB%A5-%E7%94%A2%E8%83%BD%E9%81%8E%E5%89%A9-%E8%AA%B2%E6%96%B0%E9%97%9C%E7%A8%85-030000081.html",
+          "headline": "北京觀察》台灣也在14國名單內!美擬以「產能過剩」課新關稅 中美貿易休戰若破局,對中稅率恐飆上40%",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%9C%8B301%E7%94%A2%E8%83%BD%E9%81%8E%E5%89%A9%E8%AA%BF%E6%9F%A5%E5%87%BA%E7%88%90-%E5%8F%B0%E7%81%A3%E9%97%9C%E7%A8%85%E4%B8%8A%E9%99%9015-%E4%B8%8D%E7%96%8A%E5%8A%A0%E6%9C%80%E6%83%A0%E5%9C%8B%E7%A8%85%E7%8E%87-014000354.html",
+          "headline": "美國301產能過剩調查出爐:台灣關稅上限15%,不疊加最惠國稅率",
+          "lang": "zh"
+        }
+      ],
+      "rank": 11
+    },
+    {
+      "id": "s7da70fa8",
+      "section": "deep",
+      "title": "兌現選前承諾蔣萬安染髮謝票 擬捐出全數補助款設市民智庫",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "台北市長選舉落幕,成功連任的台北市長蔣萬安,兌現選前承諾,今(29)日以全新染髮造型,展開車掃謝票,也透露將把選舉補助款全數捐出成立研究智庫。而挑戰市長失利的民進黨立委沈伯洋,今日也展開謝票行程,表示未來將運用政治獻金及選舉補助款,籌設台北研究院。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/837833",
+      "publishedAt": "2026-11-29T14:04:09+08:00",
+      "imageUrl": "https://news-data.pts.org.tw/media/303269/conversions/tj0FUnKraHHYpWBUeQF6Qx5qwxfbHm27ZAR9IQjb-og_jpg.jpg",
+      "imageCredit": "公視新聞網",
+      "score": 83,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 28,
+        "data": 15,
+        "durability": 10
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "利率與法規政策"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "而挑戰市長失利的民進黨立委沈伯洋,今日也展開謝票行程,表示未來將運用政治獻金及選舉補助款,籌設台北研究院。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "台北市長選舉落幕,成功連任的台北市長蔣萬安,兌現選前承諾,今(29)日以全新染髮造型,展開車掃謝票,也透露將把選舉補助款全數捐出成立研究智庫。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "公視新聞網",
+          "headline": "兌現選前承諾蔣萬安染髮謝票 擬捐出全數補助款設市民智庫",
+          "angle": "政策法規與公共治理",
+          "focus": "台北市長選舉落幕,成功連任的台北市長蔣萬安,兌現選前承諾,今(29)日以全新染髮造型,展開車掃謝票,也透露將把選舉補助款全數捐出成立研究智庫。",
+          "excerpt": "台北市長選舉落幕,成功連任的台北市長蔣萬安,兌現選前承諾,今(29)日以全新染髮造型,展開車掃謝票,也透露將把選舉補助款全數捐出成立研究智庫。",
+          "url": "https://news.pts.org.tw/article/837833",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "而挑戰市長失利的民進黨立委沈伯洋,今日也展開謝票行程,表示未來將運用政治獻金及選舉補助款,籌設台北研究院。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "台北市長選舉落幕,成功連任的台北市長蔣萬安,兌現選前承諾,今(29)日以全新染髮造型,展開車掃謝票,也透露將把選舉補助款全數捐出成立研究智庫。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "公視新聞網",
+          "headline": "兌現選前承諾蔣萬安染髮謝票 擬捐出全數補助款設市民智庫",
+          "angle": "政策法規與公共治理",
+          "focus": "台北市長選舉落幕,成功連任的台北市長蔣萬安,兌現選前承諾,今(29)日以全新染髮造型,展開車掃謝票,也透露將把選舉補助款全數捐出成立研究智庫。",
+          "excerpt": "台北市長選舉落幕,成功連任的台北市長蔣萬安,兌現選前承諾,今(29)日以全新染髮造型,展開車掃謝票,也透露將把選舉補助款全數捐出成立研究智庫。",
+          "url": "https://news.pts.org.tw/article/837833",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/837833",
+          "headline": "兌現選前承諾蔣萬安染髮謝票 擬捐出全數補助款設市民智庫",
           "lang": "zh"
         }
       ],
@@ -4918,11 +5057,11 @@
     }
   ],
   "stats": {
-    "clusters": 287,
+    "clusters": 248,
     "passed": 12,
-    "totalQualified": 51,
-    "below_threshold": 236,
-    "articlesAnalysed": 369
+    "totalQualified": 46,
+    "below_threshold": 202,
+    "articlesAnalysed": 317
   },
   "sourcesStatus": [
     {
@@ -4931,7 +5070,7 @@
       "group": "business",
       "section": "產業與科技",
       "ok": true,
-      "count": 67,
+      "count": 74,
       "error": null
     },
     {
@@ -4940,7 +5079,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 76,
+      "count": 64,
       "error": null
     },
     {
@@ -4958,7 +5097,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 185,
+      "count": 147,
       "error": null
     },
     {
@@ -4967,7 +5106,7 @@
       "group": "business",
       "section": "產經與財經政策",
       "ok": true,
-      "count": 30,
+      "count": 29,
       "error": null
     },
     {
@@ -4976,7 +5115,7 @@
       "group": "business",
       "section": "財經政策與產業",
       "ok": true,
-      "count": 38,
+      "count": 40,
       "error": null
     },
     {
@@ -4985,7 +5124,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 25,
+      "count": 15,
       "error": null
     },
     {
@@ -4994,7 +5133,7 @@
       "group": "business",
       "section": "Finance & Markets",
       "ok": true,
-      "count": 4,
+      "count": 2,
       "error": null
     },
     {
@@ -5039,7 +5178,7 @@
       "group": "deep",
       "section": "PNN 議題中心",
       "ok": true,
-      "count": 10,
+      "count": 16,
       "error": null
     }
   ]
