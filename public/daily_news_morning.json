@@ -7,8 +7,8 @@
     "name": "晨報版",
     "scheduledTime": "07:30"
   },
-  "generatedAt": "2026-11-29T09:15:20+08:00",
-  "updatedAt": "2026-11-29 09:15",
+  "generatedAt": "2026-11-29T12:31:07+08:00",
+  "updatedAt": "2026-11-29 12:31",
   "date": "2026-11-29",
   "weekday": "星期日",
   "dataMode": "live",
@@ -205,7 +205,7 @@
         "changePct": 5.13,
         "source": "國家發展委員會",
         "status": "ok",
-        "value": 41,
+        "value": 40,
         "light": "紅燈（連10紅）",
         "asOf": "2026-09"
       }
@@ -395,7 +395,7 @@
         "changePct": 5.13,
         "source": "國家發展委員會",
         "status": "ok",
-        "value": 41,
+        "value": 40,
         "light": "紅燈（連10紅）",
         "asOf": "2026-09"
       }
@@ -1895,7 +1895,7 @@
       "changePct": 5.13,
       "source": "國家發展委員會",
       "status": "ok",
-      "value": 41,
+      "value": 40,
       "light": "紅燈（連10紅）",
       "asOf": "2026-09"
     }
@@ -3555,30 +3555,30 @@
     ]
   },
   "leadIds": [
-    "s0b4804e7",
-    "s8451694f"
+    "sbbe49ee4",
+    "s89079874"
   ],
   "stories": [
     {
-      "id": "s0b4804e7",
+      "id": "sbbe49ee4",
       "section": "business_tech",
-      "title": "馬斯克稱Google有意向SpaceX加租算力既有合約每月9.2億美元",
+      "title": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674548/o/5371f222847cb7a958636cc91a8711c8.jpg\" alt=\"Reuters/TPG\" /><p>2026年11月28日(優分析/產業資料中心報導)⸺ 馬斯克28日在社群平台X表示,Google有意向SpaceX租用更多算力,但未透露新增規模或時程。Google與SpaceX均未立即回應路透詢問。</p> <p>雙方已在SpaceX上市前簽下多年期雲端服務合約。",
+      "summary": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。 SpaceX與Google已簽多年期雲端協議,Google自今年10月起至2029年6月每月付9.2億美元。 協議涵蓋約11萬顆輝達GPU;SpaceX與Anthropic、Google運算容量合約總值逾700億美元。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6674548",
-      "publishedAt": "2026-11-29T02:03:16+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/28/35563788.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 91,
+      "url": "https://news.cnyes.com/news/id/6674586",
+      "publishedAt": "2026-11-29T11:19:37+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/1e5c16e2579f26224338d190e2b214d8006dc72350bf2ca523e139de2b81ce04/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fzh-tw%2Fnewtalk.tw%2F060d7442fc6ea10ce119f1ca4dc2ba6f.jpg_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 96,
       "scoreBreakdown": {
-        "resonance": 30,
+        "resonance": 35,
         "impact": 35,
         "data": 20,
         "durability": 6
       },
-      "mediaCount": 2,
+      "mediaCount": 3,
       "impactCategories": [
         "財報與資本配置",
         "利率與法規政策",
@@ -3588,22 +3588,22 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
+          "text": "根據雙方今年 6 月公布的內容,Google 自今年 10 月至 2029 年 6 月,每月將支付 SpaceX 9.2 億美元(約新台幣 303.62 億元),取得包括約 11 萬顆輝達(Nvidia)圖形處理器(GPU)、中央處理器(CPU)、記憶體及其他設備在內的運算資源。",
+          "metric": "303.62億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "協議涵蓋約11萬顆輝達GPU;SpaceX與Anthropic、Google運算容量合約總值逾700億美元。",
+          "metric": "700億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
           "text": "SpaceX第三季財報顯示,隨著Colossus II機房擴建,公司算力設施額定容量由6月底的1.4GW增至9月底的1.7GW。",
           "metric": "1.4gw",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "依6月揭露的條款,Google自2026年10月至2029年6月約定每月支付9.2億美元,租用的算力涵蓋約11萬顆輝達NVIDIA(Nvda-US) GPU,以及處理器、記憶體等相關設備。",
-          "metric": "9.2億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "SpaceX在6月監管文件中揭露,與兩家業者簽訂的算力合約合計逾700億美元。",
-          "metric": "700億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3611,43 +3611,52 @@
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "Google 擬向 SpaceX 租更多算力 馬斯克發文: GPU 平均租金上漲",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "Google每月砸303億租算力!SpaceX再傳擴大合作 馬斯克喊別賣股票",
           "angle": "先進技術與算力規格",
-          "focus": "馬斯克表示,Google有意向SpaceX租用更多算力。",
-          "excerpt": "馬斯克表示,Google有意向SpaceX租用更多算力。",
-          "url": "https://money.udn.com/money/story/123398/9908311",
+          "focus": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "excerpt": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "url": "https://tw.news.yahoo.com/google%E6%AF%8F%E6%9C%88%E7%A0%B8303%E5%84%84%E7%A7%9F%E7%AE%97%E5%8A%9B-spacex%E5%86%8D%E5%82%B3%E6%93%B4%E5%A4%A7%E5%90%88%E4%BD%9C-%E9%A6%AC%E6%96%AF%E5%85%8B%E5%96%8A%E5%88%A5%E8%B3%A3%E8%82%A1%E7%A5%A8-031937062.html",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
-          "headline": "馬斯克稱Google有意向SpaceX加租算力既有合約每月9.2億美元",
+          "headline": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
           "angle": "先進技術與算力規格",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 馬斯克28日在社群平台X表示,Google有意向SpaceX租用更多算力,但未透露新增規模或時程。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 馬斯克28日在社群平台X表示,Google有意向SpaceX租用更多算力,但未透露新增規模或時程。",
-          "url": "https://news.cnyes.com/news/id/6674548",
+          "focus": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "excerpt": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "url": "https://news.cnyes.com/news/id/6674586",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "馬斯克:Google有意擴大租用SpaceX算力",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "excerpt": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657175",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
+          "text": "根據雙方今年 6 月公布的內容,Google 自今年 10 月至 2029 年 6 月,每月將支付 SpaceX 9.2 億美元(約新台幣 303.62 億元),取得包括約 11 萬顆輝達(Nvidia)圖形處理器(GPU)、中央處理器(CPU)、記憶體及其他設備在內的運算資源。",
+          "metric": "303.62億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "協議涵蓋約11萬顆輝達GPU;SpaceX與Anthropic、Google運算容量合約總值逾700億美元。",
+          "metric": "700億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
           "text": "SpaceX第三季財報顯示,隨著Colossus II機房擴建,公司算力設施額定容量由6月底的1.4GW增至9月底的1.7GW。",
           "metric": "1.4gw",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "依6月揭露的條款,Google自2026年10月至2029年6月約定每月支付9.2億美元,租用的算力涵蓋約11萬顆輝達NVIDIA(Nvda-US) GPU,以及處理器、記憶體等相關設備。",
-          "metric": "9.2億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "SpaceX在6月監管文件中揭露,與兩家業者簽訂的算力合約合計逾700億美元。",
-          "metric": "700億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3655,30 +3664,45 @@
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "Google 擬向 SpaceX 租更多算力 馬斯克發文: GPU 平均租金上漲",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "Google每月砸303億租算力!SpaceX再傳擴大合作 馬斯克喊別賣股票",
           "angle": "先進技術與算力規格",
-          "focus": "馬斯克表示,Google有意向SpaceX租用更多算力。",
-          "excerpt": "馬斯克表示,Google有意向SpaceX租用更多算力。",
-          "url": "https://money.udn.com/money/story/123398/9908311",
+          "focus": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "excerpt": "美國科技富豪馬斯克(Elon Musk)近日透露,Google 有意向太空探索科技公司 SpaceX 租用更多運算資源,持續擴大雙方合作。",
+          "url": "https://tw.news.yahoo.com/google%E6%AF%8F%E6%9C%88%E7%A0%B8303%E5%84%84%E7%A7%9F%E7%AE%97%E5%8A%9B-spacex%E5%86%8D%E5%82%B3%E6%93%B4%E5%A4%A7%E5%90%88%E4%BD%9C-%E9%A6%AC%E6%96%AF%E5%85%8B%E5%96%8A%E5%88%A5%E8%B3%A3%E8%82%A1%E7%A5%A8-031937062.html",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
-          "headline": "馬斯克稱Google有意向SpaceX加租算力既有合約每月9.2億美元",
+          "headline": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
           "angle": "先進技術與算力規格",
-          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 馬斯克28日在社群平台X表示,Google有意向SpaceX租用更多算力,但未透露新增規模或時程。",
-          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 馬斯克28日在社群平台X表示,Google有意向SpaceX租用更多算力,但未透露新增規模或時程。",
-          "url": "https://news.cnyes.com/news/id/6674548",
+          "focus": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "excerpt": "馬斯克稱Google有意向SpaceX租用更多運算資源,未透露細節。",
+          "url": "https://news.cnyes.com/news/id/6674586",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "馬斯克:Google有意擴大租用SpaceX算力",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "excerpt": "〔財經頻道/綜合報導〕美國科技富豪馬斯克(Elon Musk)週六(29日)在社群平台X發文表示,Google有意向SpaceX租用更多運算資源,但並未透露雙方進一步合作的細節。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657175",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/123398/9908311",
-          "headline": "Google 擬向 SpaceX 租更多算力 馬斯克發文: GPU 平均租金上漲",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/google%E6%AF%8F%E6%9C%88%E7%A0%B8303%E5%84%84%E7%A7%9F%E7%AE%97%E5%8A%9B-spacex%E5%86%8D%E5%82%B3%E6%93%B4%E5%A4%A7%E5%90%88%E4%BD%9C-%E9%A6%AC%E6%96%AF%E5%85%8B%E5%96%8A%E5%88%A5%E8%B3%A3%E8%82%A1%E7%A5%A8-031937062.html",
+          "headline": "Google每月砸303億租算力!SpaceX再傳擴大合作 馬斯克喊別賣股票",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674586",
+          "headline": "馬斯克透露Google有意擴大租用SpaceX算力!每月支付9.2億美元",
           "lang": "zh"
         },
         {
@@ -3692,38 +3716,356 @@
           "url": "https://news.cnyes.com/news/id/6674544",
           "headline": "馬斯克稱Google有意加租SpaceX算力原合約涵蓋約11萬顆輝達GPU",
           "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657175",
+          "headline": "馬斯克:Google有意擴大租用SpaceX算力",
+          "lang": "zh"
         }
       ],
       "rank": 1
     },
     {
-      "id": "s8451694f",
+      "id": "s89079874",
       "section": "business_tech",
-      "title": "1表看》Q4營收上看30%!臻鼎、台虹、台郡…5大軟板廠 PCB女王1次評:目標價同步曝光",
+      "title": "大選前響起警報 法國信評展望遭標普下調至負面",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "軟板廠10月營收平均月增2.08%,表現符合預期,其中臻鼎-KY(4958)反應美系新手機備貨訂單高峰尾聲,10月營收除月增3.18%,更創下新高表現,也是PCB女王、統一投顧總經理廖婉婷盤點的5檔軟",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/1%E8%A1%A8%E7%9C%8B-q4%E7%87%9F%E6%94%B6%E4%B8%8A%E7%9C%8B30-%E8%87%BB%E9%BC%8E-%E5%8F%B0%E8%99%B9-%E5%8F%B0%E9%83%A1-210030634.html",
-      "publishedAt": "2026-11-29T05:00:30+08:00",
-      "imageUrl": null,
-      "imageCredit": null,
-      "score": 87,
+      "summary": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5599/9907014",
+      "publishedAt": "2026-11-29T10:02:59+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/29/35564375.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 93,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
+        "resonance": 30,
+        "impact": 33,
         "data": 20,
-        "durability": 6
+        "durability": 10
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
+        "利率與法規政策",
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "法國政府在2027年預算案中,目標將公共赤字占GDP比重由今年估計的5.4%降至5.0%,並預估明年經濟成長1.0%。",
+          "metric": "1.0%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "若第四季經濟零成長,2026年全年僅成長0.1%,低於法國政府在預算案中採用的0.5%。",
+          "metric": "0.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "法國國家統計局同日將第三季GDP由初估季減0.1%下修至季減0.2%,第二季則與前季持平。",
+          "metric": "0.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "大選前響起警報 法國信評展望遭標普下調至負面",
+          "angle": "市場定價與外資籌碼",
+          "focus": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "excerpt": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "url": "https://money.udn.com/money/story/5599/9907014",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "url": "https://news.cnyes.com/news/id/6674547",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "法國政府在2027年預算案中,目標將公共赤字占GDP比重由今年估計的5.4%降至5.0%,並預估明年經濟成長1.0%。",
+          "metric": "1.0%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "若第四季經濟零成長,2026年全年僅成長0.1%,低於法國政府在預算案中採用的0.5%。",
+          "metric": "0.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "法國國家統計局同日將第三季GDP由初估季減0.1%下修至季減0.2%,第二季則與前季持平。",
+          "metric": "0.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "大選前響起警報 法國信評展望遭標普下調至負面",
+          "angle": "市場定價與外資籌碼",
+          "focus": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "excerpt": "-- 法國信用評級被標普全球評級列入負面觀察名單,因該國大選前經濟衰退疊加了政治和預算動盪。",
+          "url": "https://money.udn.com/money/story/5599/9907014",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "excerpt": "2026年11月28日(優分析/產業資料中心報導)⸺ 標普全球評級(S&P Global Ratings)27日將法國主權信用評等展望由「穩定」調為「負向」,長期評等維持A+,短期評等維持A-1。",
+          "url": "https://news.cnyes.com/news/id/6674547",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5599/9907014",
+          "headline": "大選前響起警報 法國信評展望遭標普下調至負面",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674547",
+          "headline": "標普下調法國信評展望至負向2027年赤字目標受考驗",
+          "lang": "zh"
+        }
+      ],
+      "rank": 2
+    },
+    {
+      "id": "se42f6259",
+      "section": "deep",
+      "title": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。儘管通膨壓縮年終假期購物預算,消費者仍搶購熱門玩具及搭載人工智慧(AI)功能的科技產品,並囤購生活必需品。路透社報導,這項支出總額高於奧多比(AdobeAnalytics)原先預估的約129億美元,部分受惠於服飾與家電的折扣促銷。零售商藉此吸引承受通膨與高油價壓力的美國消費者。奧多比報告指出,電子產品與遊戲相關商品是銷售最強勁的類別之一,不過消費者也趁折扣囤購清潔用品、寵物照護產品及個人衛生用品等日常必需品。這些數據出爐之際,通膨率達3.8%,持續對家庭財務造成壓力。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
+      "publishedAt": "2026-11-29T08:07:49+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261129/1067x799_345031783745.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 91,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 28,
+        "data": 18,
+        "durability": 10
+      },
+      "mediaCount": 4,
+      "impactCategories": [
+        "利率與法規政策"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "報告指出,奧多比預期,美國網路星期一的網購支出將增加6.2%,達151億美元,帶動5天感恩節購物檔期整體銷售額達到約475億美元。",
+          "metric": "151億美元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "metric": "131億美元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA",
+            "自由財經"
+          ]
+        },
+        {
+          "text": "地理空間分析公司PassBy指出,黑色星期五當天,美國實體商店來客數較去年同期減少2.2%,接近9.3億次。",
+          "metric": "2.2%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA",
+            "自由財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "angle": "利率匯率與總經政策",
+          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "angle": "利率匯率與總經政策",
+          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "url": "https://www.cna.com.tw/news/aopl/202611290012.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "angle": "產業動態與市場焦點",
+          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657068",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "報告指出,奧多比預期,美國網路星期一的網購支出將增加6.2%,達151億美元,帶動5天感恩節購物檔期整體銷售額達到約475億美元。",
+          "metric": "151億美元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "metric": "131億美元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA",
+            "自由財經"
+          ]
+        },
+        {
+          "text": "地理空間分析公司PassBy指出,黑色星期五當天,美國實體商店來客數較去年同期減少2.2%,接近9.3億次。",
+          "metric": "2.2%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA",
+            "自由財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "angle": "利率匯率與總經政策",
+          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "angle": "利率匯率與總經政策",
+          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "url": "https://www.cna.com.tw/news/aopl/202611290012.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "angle": "產業動態與市場焦點",
+          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657068",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/aopl/202611290012.aspx",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657068",
+          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "lang": "zh"
+        },
+        {
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/837780",
+          "headline": "美黑色星期五買氣旺 感恩節網購增逾1成",
+          "lang": "zh"
+        }
+      ],
+      "rank": 3
+    },
+    {
+      "id": "s37497c18",
+      "section": "business_tech",
+      "title": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9908725",
+      "publishedAt": "2026-11-29T09:54:28+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261129/1200x800_wmky_233813169197_202605170022000000.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 89,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 34,
+        "data": 10,
+        "durability": 10
+      },
+      "mediaCount": 3,
+      "impactCategories": [
+        "利率與法規政策",
         "供應鏈與整併"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "軟板廠10月營收平均月增2.08%,表現符合預期,其中臻鼎-KY(4958)反應美系新手機備貨訂單高峰尾聲,10月營收除月增3.18%,更創下新高表現,也是PCB女王、統一投顧總經理廖婉婷盤點的5檔軟",
+          "text": "台灣與日本、韓國、歐盟、瑞士等同列15%關稅組別,相較越南的25%至100.17%、中國的50%至125.17%,具備相對有利的出口條件。",
+          "metric": "100.17%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "metric": "15%",
+          "confirmed_by": [
+            "經濟日報",
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "台灣要爭取的,不只是一張訂單,而是不可取代的產業地位。",
           "metric": "",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
@@ -3732,19 +4074,53 @@
       ],
       "media_perspectives": [
         {
+          "media": "經濟日報",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://money.udn.com/money/story/5612/9908725",
+          "lang": "zh"
+        },
+        {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "1表看》Q4營收上看30%!臻鼎、台虹、台郡…5大軟板廠 PCB女王1次評:目標價同步曝光",
-          "angle": "資本預算與財報配置",
-          "focus": "軟板廠10月營收平均月增2.08%,表現符合預期,其中臻鼎-KY(4958)反應美系新手機備貨訂單高峰尾聲,10月營收除月增3.18%,更創下新高表現,也是PCB女王、統一投顧總經理廖婉婷盤點的5檔軟",
-          "excerpt": "軟板廠10月營收平均月增2.08%,表現符合預期,其中臻鼎-KY(4958)反應美系新手機備貨訂單高峰尾聲,10月營收除月增3.18%,更創下新高表現,也是PCB女王、統一投顧總經理廖婉婷盤點的5檔軟",
-          "url": "https://tw.stock.yahoo.com/news/1%E8%A1%A8%E7%9C%8B-q4%E7%87%9F%E6%94%B6%E4%B8%8A%E7%9C%8B30-%E8%87%BB%E9%BC%8E-%E5%8F%B0%E8%99%B9-%E5%8F%B0%E9%83%A1-210030634.html",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014053923.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://www.cna.com.tw/news/afe/202611290032.aspx",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "軟板廠10月營收平均月增2.08%,表現符合預期,其中臻鼎-KY(4958)反應美系新手機備貨訂單高峰尾聲,10月營收除月增3.18%,更創下新高表現,也是PCB女王、統一投顧總經理廖婉婷盤點的5檔軟",
+          "text": "台灣與日本、韓國、歐盟、瑞士等同列15%關稅組別,相較越南的25%至100.17%、中國的50%至125.17%,具備相對有利的出口條件。",
+          "metric": "100.17%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "metric": "15%",
+          "confirmed_by": [
+            "經濟日報",
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "台灣要爭取的,不只是一張訂單,而是不可取代的產業地位。",
           "metric": "",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
@@ -3753,25 +4129,61 @@
       ],
       "mediaPerspectives": [
         {
+          "media": "經濟日報",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://money.udn.com/money/story/5612/9908725",
+          "lang": "zh"
+        },
+        {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "1表看》Q4營收上看30%!臻鼎、台虹、台郡…5大軟板廠 PCB女王1次評:目標價同步曝光",
-          "angle": "資本預算與財報配置",
-          "focus": "軟板廠10月營收平均月增2.08%,表現符合預期,其中臻鼎-KY(4958)反應美系新手機備貨訂單高峰尾聲,10月營收除月增3.18%,更創下新高表現,也是PCB女王、統一投顧總經理廖婉婷盤點的5檔軟",
-          "excerpt": "軟板廠10月營收平均月增2.08%,表現符合預期,其中臻鼎-KY(4958)反應美系新手機備貨訂單高峰尾聲,10月營收除月增3.18%,更創下新高表現,也是PCB女王、統一投顧總經理廖婉婷盤點的5檔軟",
-          "url": "https://tw.stock.yahoo.com/news/1%E8%A1%A8%E7%9C%8B-q4%E7%87%9F%E6%94%B6%E4%B8%8A%E7%9C%8B30-%E8%87%BB%E9%BC%8E-%E5%8F%B0%E8%99%B9-%E5%8F%B0%E9%83%A1-210030634.html",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014053923.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "excerpt": "美國無人機關稅出爐,台灣與日韓、歐盟等國同享15%低稅率,相較其他競爭對手具優勢,為台廠搶攻美國非紅供應鏈開啟機會。",
+          "url": "https://www.cna.com.tw/news/afe/202611290032.aspx",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9908725",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "lang": "zh"
+        },
+        {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/1%E8%A1%A8%E7%9C%8B-q4%E7%87%9F%E6%94%B6%E4%B8%8A%E7%9C%8B30-%E8%87%BB%E9%BC%8E-%E5%8F%B0%E8%99%B9-%E5%8F%B0%E9%83%A1-210030634.html",
-          "headline": "1表看》Q4營收上看30%!臻鼎、台虹、台郡…5大軟板廠 PCB女王1次評:目標價同步曝光",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014053923.html",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/afe/202611290032.aspx",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%81%A3%E6%90%B6%E7%BE%8E%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%97%9C%E7%A8%85%E5%88%A9%E5%A4%9A-%E6%A5%AD%E8%80%85-%E6%8B%9A%E9%80%B2%E6%A0%B8%E5%BF%83%E4%BE%9B%E6%87%89%E9%8F%88-014007703.html",
+          "headline": "台灣搶美無人機關稅利多 業者:拚進核心供應鏈",
           "lang": "zh"
         }
       ],
-      "rank": 2
+      "rank": 4
     },
     {
       "id": "s0ff027ae",
@@ -3876,142 +4288,244 @@
           "lang": "zh"
         }
       ],
-      "rank": 3
+      "rank": 5
     },
     {
-      "id": "se42f6259",
+      "id": "sf4d92286",
       "section": "business_tech",
-      "title": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+      "title": "華通泰國二廠鎖定衛星板廠房預計2027年完工",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。儘管通膨壓縮年終假期購物預算,消費者仍搶購熱門玩具及搭載人工智慧(AI)功能的科技產品,並囤購生活必需品。路透社報導,這項支出總額高於奧多比(AdobeAnalytics)原先預估的約129億美元,部分受惠於服飾與家電的折扣促銷。零售商藉此吸引承受通膨與高油價壓力的美國消費者。奧多比報告指出,電子產品與遊戲相關商品是銷售最強勁的類別之一,不過消費者也趁折扣囤購清潔用品、寵物照護產品及個人衛生用品等日常必需品。這些數據出爐之際,通膨率達3.8%,持續對家庭財務造成壓力。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
-      "publishedAt": "2026-11-29T08:07:49+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/webphotos/WebCover/800/20261129/1067x799_345031783745.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 83,
+      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6674736/o/6d6da36bda88b8af0f90388b286fadb1.jpg\" alt=\"優分析產業資料庫\" /><p>2026年11月29日(優分析/產業資料中心報導)⸺ 華通(2313-TW)泰國擴產有了新進展。公司在11月27日法說會表示,泰國二廠已在興建,預計2027年完工。相較於最初未定產品用途,二廠目前已明確鎖定衛星用印刷電路板(PCB)。</p> <p>華通泰國一廠已出貨,先從製程較簡單的硬板做起,再逐步導入衛星用板。這次二廠在建設期間就明確了產品方向。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6674736",
+      "publishedAt": "2026-11-29T11:30:15+08:00",
+      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 84,
       "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 24,
-        "data": 18,
-        "durability": 6
+        "resonance": 27,
+        "impact": 33,
+        "data": 14,
+        "durability": 10
       },
-      "mediaCount": 4,
+      "mediaCount": 1,
       "impactCategories": [
-        "利率與法規政策"
+        "財報與資本配置",
+        "供應鏈與整併",
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "報告指出,奧多比預期,美國網路星期一的網購支出將增加6.2%,達151億美元,帶動5天感恩節購物檔期整體銷售額達到約475億美元。",
-          "metric": "151億美元",
+          "text": "華通泰國一廠已出貨,先從製程較簡單的硬板做起,再逐步導入衛星用板。",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "metric": "131億美元",
+          "text": "公司在11月27日法說會表示,泰國二廠已在興建,預計2027年完工。",
+          "metric": "2027年",
           "confirmed_by": [
-            "中央社 CNA",
-            "工商時報 / Yahoo 財經",
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "地理空間分析公司PassBy指出,黑色星期五當天,美國實體商店來客數較去年同期減少2.2%,接近9.3億次。",
-          "metric": "2.2%",
+          "text": "相較於最初未定產品用途,二廠目前已明確鎖定衛星用印刷電路板(Pcb)。",
+          "metric": "",
           "confirmed_by": [
-            "中央社 CNA",
-            "工商時報 / Yahoo 財經",
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "折扣難抵通膨 美國黑色星期五網購熱 門市冷",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國黑色星期五網購熱、門市冷。",
-          "excerpt": "美國黑色星期五網購熱、門市冷。",
-          "url": "https://money.udn.com/money/story/10511/9908312",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
-          "angle": "利率匯率與總經政策",
-          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
-          "angle": "利率匯率與總經政策",
-          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "url": "https://www.cna.com.tw/news/aopl/202611290012.aspx",
+          "media": "鉅亨網 Anue",
+          "headline": "華通泰國二廠鎖定衛星板廠房預計2027年完工",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 華通(2313-TW)泰國擴產有了新進展。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 華通(2313-TW)泰國擴產有了新進展。",
+          "url": "https://news.cnyes.com/news/id/6674736",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "報告指出,奧多比預期,美國網路星期一的網購支出將增加6.2%,達151億美元,帶動5天感恩節購物檔期整體銷售額達到約475億美元。",
-          "metric": "151億美元",
+          "text": "華通泰國一廠已出貨,先從製程較簡單的硬板做起,再逐步導入衛星用板。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "公司在11月27日法說會表示,泰國二廠已在興建,預計2027年完工。",
+          "metric": "2027年",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "相較於最初未定產品用途,二廠目前已明確鎖定衛星用印刷電路板(Pcb)。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "華通泰國二廠鎖定衛星板廠房預計2027年完工",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "2026年11月29日(優分析/產業資料中心報導)⸺ 華通(2313-TW)泰國擴產有了新進展。",
+          "excerpt": "2026年11月29日(優分析/產業資料中心報導)⸺ 華通(2313-TW)泰國擴產有了新進展。",
+          "url": "https://news.cnyes.com/news/id/6674736",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674736",
+          "headline": "華通泰國二廠鎖定衛星板廠房預計2027年完工",
+          "lang": "zh"
+        }
+      ],
+      "rank": 6
+    },
+    {
+      "id": "s1bc6254f",
+      "section": "business_tech",
+      "title": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9908733",
+      "publishedAt": "2026-11-29T10:00:23+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 83,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 28,
+        "data": 14,
+        "durability": 6
+      },
+      "mediaCount": 3,
+      "impactCategories": [
+        "利率與法規政策"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "台股上週五漲156.27點,收在39308.08點,週線收紅大漲3274點,呈現震盪反彈格局;不過外資連續10個交易日賣超逾5004億元,成為台股反彈過程中的隱憂。",
+          "metric": "39308.08點",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "metric": "131億美元",
+          "text": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "metric": "3274點",
           "confirmed_by": [
+            "經濟日報",
             "中央社 CNA",
-            "工商時報 / Yahoo 財經",
-            "自由財經"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "地理空間分析公司PassBy指出,黑色星期五當天,美國實體商店來客數較去年同期減少2.2%,接近9.3億次。",
-          "metric": "2.2%",
+          "text": "不過,台指期盤後震盪,終場下跌197點,收在39153點,顯示台股短線觀望氣氛持續。",
+          "metric": "39153點",
           "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
+          "angle": "利率匯率與總經政策",
+          "focus": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "excerpt": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "url": "https://money.udn.com/money/story/5612/9908733",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
+          "angle": "利率匯率與總經政策",
+          "focus": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "excerpt": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "url": "https://www.cna.com.tw/news/afe/202611290035.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
+          "angle": "利率匯率與總經政策",
+          "focus": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "excerpt": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%81%B8%E5%BE%8C%E5%8B%95%E5%90%91-%E6%8A%95%E9%A1%A7-%E8%81%9A%E7%84%A6%E9%BB%83%E4%BB%81%E5%8B%B3%E8%81%BD%E8%AD%89%E6%9C%83-%E7%BE%8E%E5%88%A9%E7%8E%87%E6%B1%BA%E7%AD%96-014914166.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "台股上週五漲156.27點,收在39308.08點,週線收紅大漲3274點,呈現震盪反彈格局;不過外資連續10個交易日賣超逾5004億元,成為台股反彈過程中的隱憂。",
+          "metric": "39308.08點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "metric": "3274點",
+          "confirmed_by": [
+            "經濟日報",
             "中央社 CNA",
-            "工商時報 / Yahoo 財經",
-            "自由財經"
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "不過,台指期盤後震盪,終場下跌197點,收在39153點,顯示台股短線觀望氣氛持續。",
+          "metric": "39153點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "折扣難抵通膨 美國黑色星期五網購熱 門市冷",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
           "angle": "利率匯率與總經政策",
-          "focus": "美國黑色星期五網購熱、門市冷。",
-          "excerpt": "美國黑色星期五網購熱、門市冷。",
-          "url": "https://money.udn.com/money/story/10511/9908312",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
-          "angle": "利率匯率與總經政策",
-          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
+          "focus": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "excerpt": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "url": "https://money.udn.com/money/story/5612/9908733",
           "lang": "zh"
         },
         {
           "media": "中央社 CNA",
-          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
           "angle": "利率匯率與總經政策",
-          "focus": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "excerpt": "奧多比分析公司數據顯示,美國黑色星期五網購支出成長11%,達131億美元,超越原先預測。",
-          "url": "https://www.cna.com.tw/news/aopl/202611290012.aspx",
+          "focus": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "excerpt": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "url": "https://www.cna.com.tw/news/afe/202611290035.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
+          "angle": "利率匯率與總經政策",
+          "focus": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "excerpt": "台股上週強勢反彈3274點,在選前觀望氣氛下指數未收復4萬關卡。",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%81%B8%E5%BE%8C%E5%8B%95%E5%90%91-%E6%8A%95%E9%A1%A7-%E8%81%9A%E7%84%A6%E9%BB%83%E4%BB%81%E5%8B%B3%E8%81%BD%E8%AD%89%E6%9C%83-%E7%BE%8E%E5%88%A9%E7%8E%87%E6%B1%BA%E7%AD%96-014914166.html",
           "lang": "zh"
         }
       ],
@@ -4019,30 +4533,30 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/10511/9908312",
-          "headline": "折扣難抵通膨 美國黑色星期五網購熱 門市冷",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E9%BB%91%E8%89%B2%E6%98%9F%E6%9C%9F%E4%BA%94%E7%B6%B2%E8%B3%BC%E5%B9%B4%E5%A2%9E11-%E5%AF%A6%E9%AB%94%E5%BA%97%E4%BE%86%E5%AE%A2%E6%95%B8%E6%B8%9B2-2-000749289.html",
-          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "url": "https://money.udn.com/money/story/5612/9908733",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
           "lang": "zh"
         },
         {
           "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202611290012.aspx",
-          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "url": "https://www.cna.com.tw/news/afe/202611290035.aspx",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
           "lang": "zh"
         },
         {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5657068",
-          "headline": "美國黑色星期五網購年增11% 實體店來客數減2.2%",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%81%B8%E5%BE%8C%E5%8B%95%E5%90%91-%E6%8A%95%E9%A1%A7-%E8%81%9A%E7%84%A6%E9%BB%83%E4%BB%81%E5%8B%B3%E8%81%BD%E8%AD%89%E6%9C%83-%E7%BE%8E%E5%88%A9%E7%8E%87%E6%B1%BA%E7%AD%96-014914166.html",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%81%B8%E5%BE%8C%E5%8B%95%E5%90%91-%E6%8A%95%E9%A1%A7-%E8%81%9A%E7%84%A6%E9%BB%83%E4%BB%81%E5%8B%B3%E8%81%BD%E8%AD%89%E6%9C%83-%E7%BE%8E%E5%88%A9%E7%8E%87%E6%B1%BA%E7%AD%96-014855311.html",
+          "headline": "台股選後動向 投顧:聚焦黃仁勳聽證會、美利率決策",
           "lang": "zh"
         }
       ],
-      "rank": 4
+      "rank": 7
     },
     {
       "id": "s13d50c57",
@@ -4147,7 +4661,190 @@
           "lang": "zh"
         }
       ],
-      "rank": 5
+      "rank": 8
+    },
+    {
+      "id": "sfd60d76f",
+      "section": "business_tech",
+      "title": "蘋果成AI競賽最大贏家?今年股價飆32%稱霸科技七巨頭、美國iPhone市占率升至57%",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "蘋果今年股價累漲32.30%,領先科技七巨頭,成AI概念股修正下的亮點。 Counterpoint稱蘋果第三季美國智慧機市占升至57%,為主要廠商中唯一未受出貨下滑影響。 記憶體成本高企壓抑整體手機出貨,蘋果估第4季營收年增7%至10%。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6674420",
+      "publishedAt": "2026-11-29T10:10:05+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674420/xl/00252503c8b911fd5aeddab0da5a72fb.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 83,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 30,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "記憶體成本高企壓抑整體手機出貨,蘋果估第4季營收年增7%至10%。",
+          "metric": "10%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "蘋果今年股價累漲32.30%,領先科技七巨頭,成AI概念股修正下的亮點。",
+          "metric": "32.30%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "Counterpoint稱蘋果第三季美國智慧機市占升至57%,為主要廠商中唯一未受出貨下滑影響。",
+          "metric": "57%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "蘋果成AI競賽最大贏家?今年股價飆32%稱霸科技七巨頭、美國iPhone市占率升至57%",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "蘋果今年股價累漲32.30%,領先科技七巨頭,成AI概念股修正下的亮點。",
+          "excerpt": "蘋果今年股價累漲32.30%,領先科技七巨頭,成AI概念股修正下的亮點。",
+          "url": "https://news.cnyes.com/news/id/6674420",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "記憶體成本高企壓抑整體手機出貨,蘋果估第4季營收年增7%至10%。",
+          "metric": "10%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "蘋果今年股價累漲32.30%,領先科技七巨頭,成AI概念股修正下的亮點。",
+          "metric": "32.30%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "Counterpoint稱蘋果第三季美國智慧機市占升至57%,為主要廠商中唯一未受出貨下滑影響。",
+          "metric": "57%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "蘋果成AI競賽最大贏家?今年股價飆32%稱霸科技七巨頭、美國iPhone市占率升至57%",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "蘋果今年股價累漲32.30%,領先科技七巨頭,成AI概念股修正下的亮點。",
+          "excerpt": "蘋果今年股價累漲32.30%,領先科技七巨頭,成AI概念股修正下的亮點。",
+          "url": "https://news.cnyes.com/news/id/6674420",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674420",
+          "headline": "蘋果成AI競賽最大贏家?今年股價飆32%稱霸科技七巨頭、美國iPhone市占率升至57%",
+          "lang": "zh"
+        }
+      ],
+      "rank": 9
+    },
+    {
+      "id": "se0387dc3",
+      "section": "business_tech",
+      "title": "AI震盪迎類股輪動 攻守並濟布局長多格局",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "■鄭育玲 美國期中選舉落幕,華府對科技監管與晶片出口管制的風向再牽動市場神經;在此敏感時刻,晶片龍頭輝達拋出執行長交棒的人事震撼,加上北美雲端巨頭動輒數百億美元的AI資本支出計畫引來華爾街嚴格檢視…………",
+      "source": "自由財經",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5657051",
+      "publishedAt": "2026-11-29T11:50:00+08:00",
+      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/11/29/phpOo6tkV.jpg",
+      "imageCredit": "自由財經",
+      "score": 82,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 33,
+        "data": 12,
+        "durability": 10
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "■鄭育玲 美國期中選舉落幕,華府對科技監管與晶片出口管制的風向再牽動市場神經;在此敏感時刻,晶片龍頭輝達拋出執行長交棒的人事震撼,加上北美雲端巨頭動輒數百億美元的AI資本支出計畫引來華爾街嚴格檢視…………",
+          "metric": "",
+          "confirmed_by": [
+            "自由財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "自由財經",
+          "headline": "AI震盪迎類股輪動 攻守並濟布局長多格局",
+          "angle": "先進技術與算力規格",
+          "focus": "■鄭育玲 美國期中選舉落幕,華府對科技監管與晶片出口管制的風向再牽動市場神經;在此敏感時刻,晶片龍頭輝達拋出執行長交棒的人事震撼,加上北美雲端巨頭動輒數百億美元的AI資本支出計畫引來華爾街嚴格檢視……………",
+          "excerpt": "■鄭育玲 美國期中選舉落幕,華府對科技監管與晶片出口管制的風向再牽動市場神經;在此敏感時刻,晶片龍頭輝達拋出執行長交棒的人事震撼,加上北美雲端巨頭動輒數百億美元的AI資本支出計畫引來華爾街嚴格檢視……………",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657051",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "■鄭育玲 美國期中選舉落幕,華府對科技監管與晶片出口管制的風向再牽動市場神經;在此敏感時刻,晶片龍頭輝達拋出執行長交棒的人事震撼,加上北美雲端巨頭動輒數百億美元的AI資本支出計畫引來華爾街嚴格檢視…………",
+          "metric": "",
+          "confirmed_by": [
+            "自由財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "自由財經",
+          "headline": "AI震盪迎類股輪動 攻守並濟布局長多格局",
+          "angle": "先進技術與算力規格",
+          "focus": "■鄭育玲 美國期中選舉落幕,華府對科技監管與晶片出口管制的風向再牽動市場神經;在此敏感時刻,晶片龍頭輝達拋出執行長交棒的人事震撼,加上北美雲端巨頭動輒數百億美元的AI資本支出計畫引來華爾街嚴格檢視……………",
+          "excerpt": "■鄭育玲 美國期中選舉落幕,華府對科技監管與晶片出口管制的風向再牽動市場神經;在此敏感時刻,晶片龍頭輝達拋出執行長交棒的人事震撼,加上北美雲端巨頭動輒數百億美元的AI資本支出計畫引來華爾街嚴格檢視……………",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657051",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5657051",
+          "headline": "AI震盪迎類股輪動 攻守並濟布局長多格局",
+          "lang": "zh"
+        }
+      ],
+      "rank": 10
     },
     {
       "id": "s39e8cb81",
@@ -4225,590 +4922,105 @@
           "lang": "zh"
         }
       ],
-      "rank": 6
-    },
-    {
-      "id": "s05cd5851",
-      "section": "business_tech",
-      "title": "瑞銀:陸 AI 晶片規模將暴衝 本土廠商明年市占率超過八成",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "瑞銀證券中國科技研究主管俞佳團隊最新報告顯示,2030年大陸國產AI加速器市場規模將逼近人民幣2兆元(約新台幣10兆元)。本土廠商在大陸AI加速器市場的合計市占率,預計2027年達83%、2028年升至88%。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5603/9908304",
-      "publishedAt": "2026-11-29T01:51:06+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/28/35563781.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=854&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 81,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 28,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "本土廠商在大陸AI加速器市場的合計市占率,預計2027年達83%、2028年升至88%。",
-          "metric": "83%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "瑞銀證券中國科技研究主管俞佳團隊最新報告顯示,2030年大陸國產AI加速器市場規模將逼近人民幣2兆元(約新台幣10兆元)。",
-          "metric": "10兆元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "瑞銀:陸 AI 晶片規模將暴衝 本土廠商明年市占率超過八成",
-          "angle": "先進技術與算力規格",
-          "focus": "瑞銀證券中國科技研究主管俞佳團隊最新報告顯示,2030年大陸國產AI加速器市場規模將逼近人民幣2兆元(約新台幣10兆元)。",
-          "excerpt": "瑞銀證券中國科技研究主管俞佳團隊最新報告顯示,2030年大陸國產AI加速器市場規模將逼近人民幣2兆元(約新台幣10兆元)。",
-          "url": "https://money.udn.com/money/story/5603/9908304",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "本土廠商在大陸AI加速器市場的合計市占率,預計2027年達83%、2028年升至88%。",
-          "metric": "83%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "瑞銀證券中國科技研究主管俞佳團隊最新報告顯示,2030年大陸國產AI加速器市場規模將逼近人民幣2兆元(約新台幣10兆元)。",
-          "metric": "10兆元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "瑞銀:陸 AI 晶片規模將暴衝 本土廠商明年市占率超過八成",
-          "angle": "先進技術與算力規格",
-          "focus": "瑞銀證券中國科技研究主管俞佳團隊最新報告顯示,2030年大陸國產AI加速器市場規模將逼近人民幣2兆元(約新台幣10兆元)。",
-          "excerpt": "瑞銀證券中國科技研究主管俞佳團隊最新報告顯示,2030年大陸國產AI加速器市場規模將逼近人民幣2兆元(約新台幣10兆元)。",
-          "url": "https://money.udn.com/money/story/5603/9908304",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5603/9908304",
-          "headline": "瑞銀:陸 AI 晶片規模將暴衝 本土廠商明年市占率超過八成",
-          "lang": "zh"
-        }
-      ],
-      "rank": 7
-    },
-    {
-      "id": "sbdfa179d",
-      "section": "business_tech",
-      "title": "股票賺錢卻總是抱到賠?76歲投資達人揭8大賣股原則:買股慢、賣股快",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "股價遇到整數大多是關卡,像10元、100元、125元、150元、200元、300元、400元、500元、1,000元⋯⋯,都算是。強勢股若漲到整數關卡、漲速變慢,就可以先砍掉。整數關卡若跌破也要趕快賣,好比你177元買到,股價跌破170元,到169元時就賣。100元的關卡對飆股「很殺」,所以漲到95元∼98元時,一定要記得先拔檔。光焱科技(7728)這檔股票震盪很大,所以要高賣低買才不容易賠錢。2025年12月26日,光焱科技收盤在450.5元,收在當天最高價,盤中最低406元,所以用買進成本403元往下10%,約363元,作為停損價是正確的。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/12040/9908517",
-      "publishedAt": "2026-11-29T01:01:44+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2025/08/20/2/32944974.png&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 81,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 28,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "供應鏈與整併"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "股價遇到整數大多是關卡,像10元、100元、125元、150元、200元、300元、400元、500元、1,000元⋯⋯,都算是。",
-          "metric": "1000元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "2025年12月26日,光焱科技收盤在450.5元,收在當天最高價,盤中最低406元,所以用買進成本403元往下10%,約363元,作為停損價是正確的。",
-          "metric": "450.5元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "100元的關卡對飆股「很殺」,所以漲到95元∼98元時,一定要記得先拔檔。",
-          "metric": "100元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "股票賺錢卻總是抱到賠?76歲投資達人揭8大賣股原則:買股慢、賣股快",
-          "angle": "市場定價與外資籌碼",
-          "focus": "股價遇到整數大多是關卡,像10元、100元、125元、150元、200元、300元、400元、500元、1,000元⋯⋯,都算是。",
-          "excerpt": "股價遇到整數大多是關卡,像10元、100元、125元、150元、200元、300元、400元、500元、1,000元⋯⋯,都算是。",
-          "url": "https://money.udn.com/money/story/12040/9908517",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "股價遇到整數大多是關卡,像10元、100元、125元、150元、200元、300元、400元、500元、1,000元⋯⋯,都算是。",
-          "metric": "1000元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "2025年12月26日,光焱科技收盤在450.5元,收在當天最高價,盤中最低406元,所以用買進成本403元往下10%,約363元,作為停損價是正確的。",
-          "metric": "450.5元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "100元的關卡對飆股「很殺」,所以漲到95元∼98元時,一定要記得先拔檔。",
-          "metric": "100元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "股票賺錢卻總是抱到賠?76歲投資達人揭8大賣股原則:買股慢、賣股快",
-          "angle": "市場定價與外資籌碼",
-          "focus": "股價遇到整數大多是關卡,像10元、100元、125元、150元、200元、300元、400元、500元、1,000元⋯⋯,都算是。",
-          "excerpt": "股價遇到整數大多是關卡,像10元、100元、125元、150元、200元、300元、400元、500元、1,000元⋯⋯,都算是。",
-          "url": "https://money.udn.com/money/story/12040/9908517",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/12040/9908517",
-          "headline": "股票賺錢卻總是抱到賠?76歲投資達人揭8大賣股原則:買股慢、賣股快",
-          "lang": "zh"
-        }
-      ],
-      "rank": 8
-    },
-    {
-      "id": "s240a5114",
-      "section": "business_tech",
-      "title": "醫療科技展12月3日登場 六主軸搶鏡 推動拓展全球市場",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "第十屆台灣醫療科技展將於12月3日一連四天登場,今年展會將聚焦疾病整合治療、國際創投、醫藥供應鏈韌性、醫療品質、國際商機及人才培育六大主軸,推動台灣醫療科技拓展全球市場,預計將集結650家機構、2,100個展位,迎接27國、65個海外代表團來台共襄盛舉。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5612/9908419",
-      "publishedAt": "2026-11-29T01:26:38+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/31/2/23598304.jpg&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 81,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
-        "data": 10,
-        "durability": 10
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "供應鏈與整併",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "第十屆台灣醫療科技展將於12月3日一連四天登場,今年展會將聚焦疾病整合治療、國際創投、醫藥供應鏈韌性、醫療品質、國際商機及人才培育六大主軸,推動台灣醫療科技拓展全球市場,預計將集結650家機構、2,100個展位,迎接27國、65個海外代表團來台共襄盛舉。",
-          "metric": "650家",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "醫療科技展12月3日登場 六主軸搶鏡 推動拓展全球市場",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "第十屆台灣醫療科技展將於12月3日一連四天登場,今年展會將聚焦疾病整合治療、國際創投、醫藥供應鏈韌性、醫療品質、國際商機及人才培育六大主軸,推動台灣醫療科技拓展全球市場,預計將集結650家機構、2,100個展位,迎接27國、65個海外代表團來台共襄盛舉。",
-          "excerpt": "第十屆台灣醫療科技展將於12月3日一連四天登場,今年展會將聚焦疾病整合治療、國際創投、醫藥供應鏈韌性、醫療品質、國際商機及人才培育六大主軸,推動台灣醫療科技拓展全球市場,預計將集結650家機構、2,100個展位,迎接27國、65個海外代表團來台共襄盛舉。",
-          "url": "https://money.udn.com/money/story/5612/9908419",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "第十屆台灣醫療科技展將於12月3日一連四天登場,今年展會將聚焦疾病整合治療、國際創投、醫藥供應鏈韌性、醫療品質、國際商機及人才培育六大主軸,推動台灣醫療科技拓展全球市場,預計將集結650家機構、2,100個展位,迎接27國、65個海外代表團來台共襄盛舉。",
-          "metric": "650家",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "醫療科技展12月3日登場 六主軸搶鏡 推動拓展全球市場",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "第十屆台灣醫療科技展將於12月3日一連四天登場,今年展會將聚焦疾病整合治療、國際創投、醫藥供應鏈韌性、醫療品質、國際商機及人才培育六大主軸,推動台灣醫療科技拓展全球市場,預計將集結650家機構、2,100個展位,迎接27國、65個海外代表團來台共襄盛舉。",
-          "excerpt": "第十屆台灣醫療科技展將於12月3日一連四天登場,今年展會將聚焦疾病整合治療、國際創投、醫藥供應鏈韌性、醫療品質、國際商機及人才培育六大主軸,推動台灣醫療科技拓展全球市場,預計將集結650家機構、2,100個展位,迎接27國、65個海外代表團來台共襄盛舉。",
-          "url": "https://money.udn.com/money/story/5612/9908419",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9908419",
-          "headline": "醫療科技展12月3日登場 六主軸搶鏡 推動拓展全球市場",
-          "lang": "zh"
-        }
-      ],
-      "rank": 9
-    },
-    {
-      "id": "sfab47ccb",
-      "section": "business_tech",
-      "title": "台積電第3季大手筆發出419億元員工分紅 年輕工程師年薪上看400萬元",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "台積電(2330)第3季員工分紅出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪則可望上看1,500萬元。根據台積電財報指出,第3季發出員工分紅超過419億元。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AC%AC3%E5%AD%A3%E5%A4%A7%E6%89%8B%E7%AD%86%E7%99%BC%E5%87%BA419%E5%84%84%E5%85%83%E5%93%A1%E5%B7%A5%E5%88%86%E7%B4%85-%E5%B9%B4%E8%BC%95%E5%B7%A5%E7%A8%8B%E5%B8%AB%E5%B9%B4%E8%96%AA%E4%B8%8A%E7%9C%8B400%E8%90%AC%E5%85%83-151529255.html",
-      "publishedAt": "2026-11-29T02:10:24+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/26/35554475.jpg&M=1&s=Y&x=0&y=0&sw=629&sh=419&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 80,
-      "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 24,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "財報與資本配置"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "台積電第3季員工分紅近期出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪上看1,500萬元。",
-          "metric": "1500萬",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電(2330)第3季員工分紅出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪則可望上看1,500萬元。",
-          "metric": "1500萬",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電員工分紅再掀討論,科技Podcast節目《科技工作講》臉書粉專昨(27)日指出,台積電單季分紅金額進一步提高,加上明年中還將一次發放相當於今年4季分紅的大筆獎金,換算全年等於領取8季分紅,碩士畢業工程師年薪估計可達400萬元。",
-          "metric": "400萬",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "台積電Q3分紅逾419億元 網友曝未滿30歲工程師年薪挑戰400萬",
-          "angle": "資本預算與財報配置",
-          "focus": "台積電第3季員工分紅近期出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪上看1,500萬元。",
-          "excerpt": "台積電第3季員工分紅近期出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪上看1,500萬元。",
-          "url": "https://money.udn.com/money/story/5612/9908438",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台積電第3季大手筆發出419億元員工分紅 年輕工程師年薪上看400萬元",
-          "angle": "資本預算與財報配置",
-          "focus": "台積電(2330)第3季員工分紅出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪則可望上看1,500萬元。",
-          "excerpt": "台積電(2330)第3季員工分紅出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪則可望上看1,500萬元。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AC%AC3%E5%AD%A3%E5%A4%A7%E6%89%8B%E7%AD%86%E7%99%BC%E5%87%BA419%E5%84%84%E5%85%83%E5%93%A1%E5%B7%A5%E5%88%86%E7%B4%85-%E5%B9%B4%E8%BC%95%E5%B7%A5%E7%A8%8B%E5%B8%AB%E5%B9%B4%E8%96%AA%E4%B8%8A%E7%9C%8B400%E8%90%AC%E5%85%83-151529255.html",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "台積電第3季員工分紅近期出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪上看1,500萬元。",
-          "metric": "1500萬",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電(2330)第3季員工分紅出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪則可望上看1,500萬元。",
-          "metric": "1500萬",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電員工分紅再掀討論,科技Podcast節目《科技工作講》臉書粉專昨(27)日指出,台積電單季分紅金額進一步提高,加上明年中還將一次發放相當於今年4季分紅的大筆獎金,換算全年等於領取8季分紅,碩士畢業工程師年薪估計可達400萬元。",
-          "metric": "400萬",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "台積電Q3分紅逾419億元 網友曝未滿30歲工程師年薪挑戰400萬",
-          "angle": "資本預算與財報配置",
-          "focus": "台積電第3季員工分紅近期出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪上看1,500萬元。",
-          "excerpt": "台積電第3季員工分紅近期出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪上看1,500萬元。",
-          "url": "https://money.udn.com/money/story/5612/9908438",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台積電第3季大手筆發出419億元員工分紅 年輕工程師年薪上看400萬元",
-          "angle": "資本預算與財報配置",
-          "focus": "台積電(2330)第3季員工分紅出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪則可望上看1,500萬元。",
-          "excerpt": "台積電(2330)第3季員工分紅出爐,根據網友分享,不到30歲的工程師員工分紅達5.4個月,年薪挑戰400萬,經理級員工年薪則可望上看1,500萬元。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AC%AC3%E5%AD%A3%E5%A4%A7%E6%89%8B%E7%AD%86%E7%99%BC%E5%87%BA419%E5%84%84%E5%85%83%E5%93%A1%E5%B7%A5%E5%88%86%E7%B4%85-%E5%B9%B4%E8%BC%95%E5%B7%A5%E7%A8%8B%E5%B8%AB%E5%B9%B4%E8%96%AA%E4%B8%8A%E7%9C%8B400%E8%90%AC%E5%85%83-151529255.html",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9908438",
-          "headline": "台積電Q3分紅逾419億元 網友曝未滿30歲工程師年薪挑戰400萬",
-          "lang": "zh"
-        },
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9907786",
-          "headline": "台積電第3季大手筆發出419億元員工分紅 年輕工程師年薪上看400萬元",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AC%AC3%E5%AD%A3%E5%A4%A7%E6%89%8B%E7%AD%86%E7%99%BC%E5%87%BA419%E5%84%84%E5%85%83%E5%93%A1%E5%B7%A5%E5%88%86%E7%B4%85-%E5%B9%B4%E8%BC%95%E5%B7%A5%E7%A8%8B%E5%B8%AB%E5%B9%B4%E8%96%AA%E4%B8%8A%E7%9C%8B400%E8%90%AC%E5%85%83-151529255.html",
-          "headline": "台積電第3季大手筆發出419億元員工分紅 年輕工程師年薪上看400萬元",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%88%86%E7%B4%85%E6%9C%89%E5%A4%9A%E7%8B%82-%E6%98%8E%E5%B9%B4%E5%82%B3%E5%8A%A0%E7%A2%BC-%E7%A2%A9%E5%A3%AB%E5%B7%A5%E7%A8%8B%E5%B8%AB%E5%B9%B4%E8%96%AA400%E8%90%AC-063300953.html",
-          "headline": "台積電分紅有多狂?明年傳加碼 碩士工程師年薪400萬",
-          "lang": "zh"
-        }
-      ],
-      "rank": 10
-    },
-    {
-      "id": "s61fa28f5",
-      "section": "business_tech",
-      "title": "半導體三千金30日開法說 精測、印能科技、弘塑聚焦三大看點",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "人工智慧(AI)晶片需求強勁,帶動高階測試介面及先進封裝設備廠營運大幅成長,半導體千金股精測、印能科技、弘塑將於30日同步參與櫃買市場業績發表會,三家公司第3季營收均改寫單季新高,法人看好,明年在客戶擴產、新品放量及產品組合優化三大動能挹注下,營運可望再攀高峰。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5612/9908415",
-      "publishedAt": "2026-11-29T01:29:14+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2025/07/01/2/32426522.jpg&s=Y&x=0&y=23&sw=1279&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 80,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 10,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "人工智慧(AI)晶片需求強勁,帶動高階測試介面及先進封裝設備廠營運大幅成長,半導體千金股精測、印能科技、弘塑將於30日同步參與櫃買市場業績發表會,三家公司第3季營收均改寫單季新高,法人看好,明年在客戶擴產、新品放量及產品組合優化三大動能挹注下,營運可望再攀高峰。",
-          "metric": "3季",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "半導體三千金30日開法說 精測、印能科技、弘塑聚焦三大看點",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "人工智慧(AI)晶片需求強勁,帶動高階測試介面及先進封裝設備廠營運大幅成長,半導體千金股精測、印能科技、弘塑將於30日同步參與櫃買市場業績發表會,三家公司第3季營收均改寫單季新高,法人看好,明年在客戶擴產、新品放量及產品組合優化三大動能挹注下,營運可望再攀高峰。",
-          "excerpt": "人工智慧(AI)晶片需求強勁,帶動高階測試介面及先進封裝設備廠營運大幅成長,半導體千金股精測、印能科技、弘塑將於30日同步參與櫃買市場業績發表會,三家公司第3季營收均改寫單季新高,法人看好,明年在客戶擴產、新品放量及產品組合優化三大動能挹注下,營運可望再攀高峰。",
-          "url": "https://money.udn.com/money/story/5612/9908415",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "人工智慧(AI)晶片需求強勁,帶動高階測試介面及先進封裝設備廠營運大幅成長,半導體千金股精測、印能科技、弘塑將於30日同步參與櫃買市場業績發表會,三家公司第3季營收均改寫單季新高,法人看好,明年在客戶擴產、新品放量及產品組合優化三大動能挹注下,營運可望再攀高峰。",
-          "metric": "3季",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "半導體三千金30日開法說 精測、印能科技、弘塑聚焦三大看點",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "人工智慧(AI)晶片需求強勁,帶動高階測試介面及先進封裝設備廠營運大幅成長,半導體千金股精測、印能科技、弘塑將於30日同步參與櫃買市場業績發表會,三家公司第3季營收均改寫單季新高,法人看好,明年在客戶擴產、新品放量及產品組合優化三大動能挹注下,營運可望再攀高峰。",
-          "excerpt": "人工智慧(AI)晶片需求強勁,帶動高階測試介面及先進封裝設備廠營運大幅成長,半導體千金股精測、印能科技、弘塑將於30日同步參與櫃買市場業績發表會,三家公司第3季營收均改寫單季新高,法人看好,明年在客戶擴產、新品放量及產品組合優化三大動能挹注下,營運可望再攀高峰。",
-          "url": "https://money.udn.com/money/story/5612/9908415",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9908415",
-          "headline": "半導體三千金30日開法說 精測、印能科技、弘塑聚焦三大看點",
-          "lang": "zh"
-        }
-      ],
       "rank": 11
     },
     {
-      "id": "sce468ea0",
+      "id": "s13f2c9be",
       "section": "business_tech",
-      "title": "國泰台灣科技龍頭 停看聽",
+      "title": "SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "國泰台灣科技龍頭(00881)周漲12.6%,黃仁勳回任輝達CEO帶動,科技股投資信心回升。後續追蹤先進製程擴產進度、雲端大廠資本支出能否帶動設備採購等,作為檢視依據。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5618/9907918",
-      "publishedAt": "2026-11-29T00:56:28+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/29/35563955.jpg&M=1&s=Y&x=0&y=0&sw=878&sh=352&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 80,
+      "summary": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6674241",
+      "publishedAt": "2026-11-29T08:30:08+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6674241/xl/b703cef99b12a350bebaf35f83ba8b3b.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 81,
       "scoreBreakdown": {
-        "resonance": 27,
+        "resonance": 30,
         "impact": 33,
         "data": 10,
-        "durability": 10
+        "durability": 8
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
+        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "國泰台灣科技龍頭(00881)周漲12.6%,黃仁勳回任輝達CEO帶動,科技股投資信心回升。",
-          "metric": "12.6%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "後續追蹤先進製程擴產進度、雲端大廠資本支出能否帶動設備採購等,作為檢視依據。",
+          "text": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
           "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "國泰台灣科技龍頭 停看聽",
+          "media": "鉅亨網 Anue",
+          "headline": "SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "國泰台灣科技龍頭(00881)周漲12.6%,黃仁勳回任輝達CEO帶動,科技股投資信心回升。",
-          "excerpt": "國泰台灣科技龍頭(00881)周漲12.6%,黃仁勳回任輝達CEO帶動,科技股投資信心回升。",
-          "url": "https://money.udn.com/money/story/5618/9907918",
+          "focus": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "excerpt": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "url": "https://news.cnyes.com/news/id/6674241",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠",
+          "angle": "先進技術與算力規格",
+          "focus": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "excerpt": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "url": "https://tw.stock.yahoo.com/news/spacex%E7%99%BE%E8%90%AC%E8%A1%9B%E6%98%9F%E8%A8%88%E7%95%AB%E7%8D%B2%E5%87%86%E9%BB%9E%E7%81%AB-%E5%8F%B0%E7%B3%BB%E7%B6%B2%E9%80%9A%E5%BB%A0%E5%95%9F%E7%A2%81-%E5%8F%8B%E8%A8%8A-%E8%80%80%E7%99%BB%E5%85%A8%E9%9D%A2%E5%8F%97%E6%83%A0-003008587.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "國泰台灣科技龍頭(00881)周漲12.6%,黃仁勳回任輝達CEO帶動,科技股投資信心回升。",
-          "metric": "12.6%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "後續追蹤先進製程擴產進度、雲端大廠資本支出能否帶動設備採購等,作為檢視依據。",
+          "text": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
           "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "國泰台灣科技龍頭 停看聽",
+          "media": "鉅亨網 Anue",
+          "headline": "SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "國泰台灣科技龍頭(00881)周漲12.6%,黃仁勳回任輝達CEO帶動,科技股投資信心回升。",
-          "excerpt": "國泰台灣科技龍頭(00881)周漲12.6%,黃仁勳回任輝達CEO帶動,科技股投資信心回升。",
-          "url": "https://money.udn.com/money/story/5618/9907918",
+          "focus": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "excerpt": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "url": "https://news.cnyes.com/news/id/6674241",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠",
+          "angle": "先進技術與算力規格",
+          "focus": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "excerpt": "FCC有條件核准SpaceX最多100萬顆衛星建太空資料中心,帶動全球低軌衛星產業建置與規格升級 啟碁切入Starlink供應鏈,友訊成地面接收站獨家交換器供應商,低軌衛星業務可望受惠 耀登推Ku頻段地面終端,兆赫未證實新單;台揚12月21日終止上市",
+          "url": "https://tw.stock.yahoo.com/news/spacex%E7%99%BE%E8%90%AC%E8%A1%9B%E6%98%9F%E8%A8%88%E7%95%AB%E7%8D%B2%E5%87%86%E9%BB%9E%E7%81%AB-%E5%8F%B0%E7%B3%BB%E7%B6%B2%E9%80%9A%E5%BB%A0%E5%95%9F%E7%A2%81-%E5%8F%8B%E8%A8%8A-%E8%80%80%E7%99%BB%E5%85%A8%E9%9D%A2%E5%8F%97%E6%83%A0-003008587.html",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5618/9907918",
-          "headline": "國泰台灣科技龍頭 停看聽",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6674241",
+          "headline": "SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/spacex%E7%99%BE%E8%90%AC%E8%A1%9B%E6%98%9F%E8%A8%88%E7%95%AB%E7%8D%B2%E5%87%86%E9%BB%9E%E7%81%AB-%E5%8F%B0%E7%B3%BB%E7%B6%B2%E9%80%9A%E5%BB%A0%E5%95%9F%E7%A2%81-%E5%8F%8B%E8%A8%8A-%E8%80%80%E7%99%BB%E5%85%A8%E9%9D%A2%E5%8F%97%E6%83%A0-003008587.html",
+          "headline": "SpaceX百萬衛星計畫獲准點火 台系網通廠啟碁、友訊、耀登全面受惠",
           "lang": "zh"
         }
       ],
@@ -4816,11 +5028,11 @@
     }
   ],
   "stats": {
-    "clusters": 259,
+    "clusters": 250,
     "passed": 12,
     "totalQualified": 48,
-    "below_threshold": 211,
-    "articlesAnalysed": 311
+    "below_threshold": 202,
+    "articlesAnalysed": 312
   },
   "sourcesStatus": [
     {
@@ -4829,7 +5041,7 @@
       "group": "business",
       "section": "產業與科技",
       "ok": true,
-      "count": 65,
+      "count": 71,
       "error": null
     },
     {
@@ -4838,7 +5050,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 75,
+      "count": 73,
       "error": null
     },
     {
@@ -4856,7 +5068,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 154,
+      "count": 143,
       "error": null
     },
     {
@@ -4865,7 +5077,7 @@
       "group": "business",
       "section": "產經與財經政策",
       "ok": true,
-      "count": 25,
+      "count": 27,
       "error": null
     },
     {
@@ -4874,7 +5086,7 @@
       "group": "business",
       "section": "財經政策與產業",
       "ok": true,
-      "count": 34,
+      "count": 39,
       "error": null
     },
     {
@@ -4883,7 +5095,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 14,
+      "count": 15,
       "error": null
     },
     {
@@ -4901,7 +5113,7 @@
       "group": "tech",
       "section": "科技與半導體供應鏈",
       "ok": true,
-      "count": 24,
+      "count": 23,
       "error": null
     },
     {
@@ -4937,7 +5149,7 @@
       "group": "deep",
       "section": "PNN 議題中心",
       "ok": true,
-      "count": 13,
+      "count": 17,
       "error": null
     }
   ]
