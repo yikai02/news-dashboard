@@ -30,9 +30,9 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 5.066,
-        "change": 0.012,
-        "changePct": 0.24,
+        "value": 5.072,
+        "change": 0.018,
+        "changePct": 0.36,
         "asOf": "2026-12-01",
         "history": [
           5.0,
@@ -49,7 +49,7 @@
           4.864,
           4.936,
           4.926,
-          5.066
+          5.072
         ],
         "source": "CNBC Market Data"
       },
@@ -94,9 +94,9 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 104.721,
-        "change": 0.0,
-        "changePct": 0.0,
+        "value": 104.751,
+        "change": 0.03,
+        "changePct": 0.03,
         "asOf": "2026-12-01",
         "history": [
           103.411,
@@ -113,7 +113,7 @@
           104.014,
           104.035,
           104.388,
-          104.721
+          104.751
         ],
         "source": "CNBC Market Data"
       },
@@ -126,9 +126,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 86.12,
-        "change": -0.29,
-        "changePct": -0.34,
+        "value": 86.54,
+        "change": 0.13,
+        "changePct": 0.15,
         "asOf": "2026-12-01",
         "history": [
           86.04,
@@ -145,7 +145,7 @@
           83.68,
           83.08,
           82.4,
-          86.12
+          86.54
         ],
         "source": "CNBC Market Data"
       },
@@ -220,9 +220,9 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 5.066,
-        "change": 0.012,
-        "changePct": 0.24,
+        "value": 5.072,
+        "change": 0.018,
+        "changePct": 0.36,
         "asOf": "2026-12-01",
         "history": [
           5.0,
@@ -239,7 +239,7 @@
           4.864,
           4.936,
           4.926,
-          5.066
+          5.072
         ],
         "source": "CNBC Market Data"
       },
@@ -284,9 +284,9 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 104.721,
-        "change": 0.0,
-        "changePct": 0.0,
+        "value": 104.751,
+        "change": 0.03,
+        "changePct": 0.03,
         "asOf": "2026-12-01",
         "history": [
           103.411,
@@ -303,7 +303,7 @@
           104.014,
           104.035,
           104.388,
-          104.721
+          104.751
         ],
         "source": "CNBC Market Data"
       },
@@ -316,9 +316,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 86.12,
-        "change": -0.29,
-        "changePct": -0.34,
+        "value": 86.54,
+        "change": 0.13,
+        "changePct": 0.15,
         "asOf": "2026-12-01",
         "history": [
           86.04,
@@ -335,7 +335,7 @@
           83.68,
           83.08,
           82.4,
-          86.12
+          86.54
         ],
         "source": "CNBC Market Data"
       },
@@ -410,12 +410,11 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 41540.04,
-        "change": 420.49,
-        "changePct": 1.02,
-        "asOf": "2026-12-01",
+        "value": 42117.64,
+        "change": 577.6,
+        "changePct": 1.39,
+        "asOf": "2026-12-02",
         "history": [
-          44257.15,
           43091.87,
           43675.12,
           41040.08,
@@ -429,7 +428,8 @@
           39151.81,
           39308.08,
           41119.55,
-          41540.04
+          41540.04,
+          42117.64
         ],
         "source": "TWSE / TPEx"
       },
@@ -442,12 +442,13 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 317.46,
-        "change": 14.37,
-        "changePct": 4.74,
-        "asOf": "2026-12-01",
+        "value": 323.23,
+        "change": 5.77,
+        "changePct": 1.82,
+        "asOf": "2026-12-02",
         "history": [
-          317.46
+          317.46,
+          323.23
         ],
         "source": "TWSE / TPEx"
       },
@@ -460,12 +461,11 @@
         "unit": "元",
         "digits": 2,
         "status": "ok",
-        "value": 97.9,
-        "change": 1.0,
-        "changePct": 1.03,
-        "asOf": "2026-12-01",
+        "value": 99.075,
+        "change": 1.175,
+        "changePct": 1.2,
+        "asOf": "2026-12-02",
         "history": [
-          103.2,
           100.95,
           102.5,
           96.45,
@@ -479,7 +479,8 @@
           92.85,
           92.4,
           96.9,
-          97.9
+          97.9,
+          99.075
         ],
         "source": "TWSE / TPEx"
       },
@@ -492,12 +493,11 @@
         "unit": "元",
         "digits": 2,
         "status": "ok",
-        "value": 220.3,
-        "change": 2.95,
-        "changePct": 1.36,
-        "asOf": "2026-12-01",
+        "value": 223.15,
+        "change": 2.85,
+        "changePct": 1.29,
+        "asOf": "2026-12-02",
         "history": [
-          236.6,
           231.95,
           235.05,
           220.85,
@@ -511,7 +511,8 @@
           208.75,
           208.0,
           217.35,
-          220.3
+          220.3,
+          223.15
         ],
         "source": "TWSE / TPEx"
       },
@@ -524,12 +525,11 @@
         "unit": "元",
         "digits": 0,
         "status": "ok",
-        "value": 2280.0,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-01",
+        "value": 2322.5,
+        "change": 42.5,
+        "changePct": 1.86,
+        "asOf": "2026-12-02",
         "history": [
-          2395.0,
           2340.0,
           2350.0,
           2215.0,
@@ -543,7 +543,8 @@
           2145.0,
           2180.0,
           2280.0,
-          2280.0
+          2280.0,
+          2322.5
         ],
         "source": "TWSE / TPEx"
       },
@@ -556,12 +557,11 @@
         "unit": "元",
         "digits": 2,
         "status": "ok",
-        "value": 94.8,
-        "change": 3.2,
-        "changePct": 3.49,
-        "asOf": "2026-12-01",
+        "value": 95.85,
+        "change": 1.05,
+        "changePct": 1.11,
+        "asOf": "2026-12-02",
         "history": [
-          104.0,
           101.0,
           101.5,
           95.2,
@@ -575,7 +575,8 @@
           88.8,
           87.5,
           91.6,
-          94.8
+          94.8,
+          95.85
         ],
         "source": "TWSE / TPEx"
       },
@@ -588,12 +589,11 @@
         "unit": "元",
         "digits": 0,
         "status": "ok",
-        "value": 4160.0,
-        "change": 165.0,
-        "changePct": 4.13,
-        "asOf": "2026-12-01",
+        "value": 4182.5,
+        "change": 22.5,
+        "changePct": 0.54,
+        "asOf": "2026-12-02",
         "history": [
-          3990.0,
           3850.0,
           4120.0,
           3795.0,
@@ -607,7 +607,8 @@
           3705.0,
           3680.0,
           3995.0,
-          4160.0
+          4160.0,
+          4182.5
         ],
         "source": "TWSE / TPEx"
       },
@@ -620,12 +621,11 @@
         "unit": "元",
         "digits": 2,
         "status": "ok",
-        "value": 226.5,
-        "change": -1.0,
-        "changePct": -0.44,
-        "asOf": "2026-12-01",
+        "value": 228.5,
+        "change": 2.0,
+        "changePct": 0.88,
+        "asOf": "2026-12-02",
         "history": [
-          242.0,
           240.0,
           241.0,
           218.5,
@@ -639,7 +639,8 @@
           216.5,
           219.0,
           227.5,
-          226.5
+          226.5,
+          228.5
         ],
         "source": "TWSE / TPEx"
       }
@@ -1184,12 +1185,11 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 41540.04,
-            "change": 420.49,
-            "changePct": 1.02,
-            "asOf": "2026-12-01",
+            "value": 42117.64,
+            "change": 577.6,
+            "changePct": 1.39,
+            "asOf": "2026-12-02",
             "history": [
-              44257.15,
               43091.87,
               43675.12,
               41040.08,
@@ -1203,7 +1203,8 @@
               39151.81,
               39308.08,
               41119.55,
-              41540.04
+              41540.04,
+              42117.64
             ],
             "source": "TWSE / TPEx"
           },
@@ -1216,12 +1217,13 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 317.46,
-            "change": 14.37,
-            "changePct": 4.74,
-            "asOf": "2026-12-01",
+            "value": 323.23,
+            "change": 5.77,
+            "changePct": 1.82,
+            "asOf": "2026-12-02",
             "history": [
-              317.46
+              317.46,
+              323.23
             ],
             "source": "TWSE / TPEx"
           }
@@ -1236,12 +1238,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 97.9,
-            "change": 1.0,
-            "changePct": 1.03,
-            "asOf": "2026-12-01",
+            "value": 99.075,
+            "change": 1.175,
+            "changePct": 1.2,
+            "asOf": "2026-12-02",
             "history": [
-              103.2,
               100.95,
               102.5,
               96.45,
@@ -1255,7 +1256,8 @@
               92.85,
               92.4,
               96.9,
-              97.9
+              97.9,
+              99.075
             ],
             "source": "TWSE / TPEx"
           },
@@ -1268,12 +1270,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 220.3,
-            "change": 2.95,
-            "changePct": 1.36,
-            "asOf": "2026-12-01",
+            "value": 223.15,
+            "change": 2.85,
+            "changePct": 1.29,
+            "asOf": "2026-12-02",
             "history": [
-              236.6,
               231.95,
               235.05,
               220.85,
@@ -1287,7 +1288,8 @@
               208.75,
               208.0,
               217.35,
-              220.3
+              220.3,
+              223.15
             ],
             "source": "TWSE / TPEx"
           },
@@ -1300,12 +1302,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2280.0,
-            "change": 0.0,
-            "changePct": 0.0,
-            "asOf": "2026-12-01",
+            "value": 2322.5,
+            "change": 42.5,
+            "changePct": 1.86,
+            "asOf": "2026-12-02",
             "history": [
-              2395.0,
               2340.0,
               2350.0,
               2215.0,
@@ -1319,7 +1320,8 @@
               2145.0,
               2180.0,
               2280.0,
-              2280.0
+              2280.0,
+              2322.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1332,12 +1334,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 94.8,
-            "change": 3.2,
-            "changePct": 3.49,
-            "asOf": "2026-12-01",
+            "value": 95.85,
+            "change": 1.05,
+            "changePct": 1.11,
+            "asOf": "2026-12-02",
             "history": [
-              104.0,
               101.0,
               101.5,
               95.2,
@@ -1351,7 +1352,8 @@
               88.8,
               87.5,
               91.6,
-              94.8
+              94.8,
+              95.85
             ],
             "source": "TWSE / TPEx"
           },
@@ -1364,12 +1366,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 4160.0,
-            "change": 165.0,
-            "changePct": 4.13,
-            "asOf": "2026-12-01",
+            "value": 4182.5,
+            "change": 22.5,
+            "changePct": 0.54,
+            "asOf": "2026-12-02",
             "history": [
-              3990.0,
               3850.0,
               4120.0,
               3795.0,
@@ -1383,7 +1384,8 @@
               3705.0,
               3680.0,
               3995.0,
-              4160.0
+              4160.0,
+              4182.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1396,12 +1398,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 226.5,
-            "change": -1.0,
-            "changePct": -0.44,
-            "asOf": "2026-12-01",
+            "value": 228.5,
+            "change": 2.0,
+            "changePct": 0.88,
+            "asOf": "2026-12-02",
             "history": [
-              242.0,
               240.0,
               241.0,
               218.5,
@@ -1415,7 +1416,8 @@
               216.5,
               219.0,
               227.5,
-              226.5
+              226.5,
+              228.5
             ],
             "source": "TWSE / TPEx"
           }
@@ -1430,12 +1432,11 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 41540.04,
-            "change": 420.49,
-            "changePct": 1.02,
-            "asOf": "2026-12-01",
+            "value": 42117.64,
+            "change": 577.6,
+            "changePct": 1.39,
+            "asOf": "2026-12-02",
             "history": [
-              44257.15,
               43091.87,
               43675.12,
               41040.08,
@@ -1449,7 +1450,8 @@
               39151.81,
               39308.08,
               41119.55,
-              41540.04
+              41540.04,
+              42117.64
             ],
             "source": "TWSE / TPEx"
           },
@@ -1462,12 +1464,13 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 317.46,
-            "change": 14.37,
-            "changePct": 4.74,
-            "asOf": "2026-12-01",
+            "value": 323.23,
+            "change": 5.77,
+            "changePct": 1.82,
+            "asOf": "2026-12-02",
             "history": [
-              317.46
+              317.46,
+              323.23
             ],
             "source": "TWSE / TPEx"
           },
@@ -1480,12 +1483,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 97.9,
-            "change": 1.0,
-            "changePct": 1.03,
-            "asOf": "2026-12-01",
+            "value": 99.075,
+            "change": 1.175,
+            "changePct": 1.2,
+            "asOf": "2026-12-02",
             "history": [
-              103.2,
               100.95,
               102.5,
               96.45,
@@ -1499,7 +1501,8 @@
               92.85,
               92.4,
               96.9,
-              97.9
+              97.9,
+              99.075
             ],
             "source": "TWSE / TPEx"
           },
@@ -1512,12 +1515,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 220.3,
-            "change": 2.95,
-            "changePct": 1.36,
-            "asOf": "2026-12-01",
+            "value": 223.15,
+            "change": 2.85,
+            "changePct": 1.29,
+            "asOf": "2026-12-02",
             "history": [
-              236.6,
               231.95,
               235.05,
               220.85,
@@ -1531,7 +1533,8 @@
               208.75,
               208.0,
               217.35,
-              220.3
+              220.3,
+              223.15
             ],
             "source": "TWSE / TPEx"
           },
@@ -1544,12 +1547,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2280.0,
-            "change": 0.0,
-            "changePct": 0.0,
-            "asOf": "2026-12-01",
+            "value": 2322.5,
+            "change": 42.5,
+            "changePct": 1.86,
+            "asOf": "2026-12-02",
             "history": [
-              2395.0,
               2340.0,
               2350.0,
               2215.0,
@@ -1563,7 +1565,8 @@
               2145.0,
               2180.0,
               2280.0,
-              2280.0
+              2280.0,
+              2322.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1576,12 +1579,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 94.8,
-            "change": 3.2,
-            "changePct": 3.49,
-            "asOf": "2026-12-01",
+            "value": 95.85,
+            "change": 1.05,
+            "changePct": 1.11,
+            "asOf": "2026-12-02",
             "history": [
-              104.0,
               101.0,
               101.5,
               95.2,
@@ -1595,7 +1597,8 @@
               88.8,
               87.5,
               91.6,
-              94.8
+              94.8,
+              95.85
             ],
             "source": "TWSE / TPEx"
           },
@@ -1608,12 +1611,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 4160.0,
-            "change": 165.0,
-            "changePct": 4.13,
-            "asOf": "2026-12-01",
+            "value": 4182.5,
+            "change": 22.5,
+            "changePct": 0.54,
+            "asOf": "2026-12-02",
             "history": [
-              3990.0,
               3850.0,
               4120.0,
               3795.0,
@@ -1627,7 +1629,8 @@
               3705.0,
               3680.0,
               3995.0,
-              4160.0
+              4160.0,
+              4182.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1640,12 +1643,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 226.5,
-            "change": -1.0,
-            "changePct": -0.44,
-            "asOf": "2026-12-01",
+            "value": 228.5,
+            "change": 2.0,
+            "changePct": 0.88,
+            "asOf": "2026-12-02",
             "history": [
-              242.0,
               240.0,
               241.0,
               218.5,
@@ -1659,7 +1661,8 @@
               216.5,
               219.0,
               227.5,
-              226.5
+              226.5,
+              228.5
             ],
             "source": "TWSE / TPEx"
           }
@@ -1678,9 +1681,9 @@
       "unit": "%",
       "digits": 2,
       "status": "ok",
-      "value": 5.066,
-      "change": 0.012,
-      "changePct": 0.24,
+      "value": 5.072,
+      "change": 0.018,
+      "changePct": 0.36,
       "asOf": "2026-12-01",
       "history": [
         5.0,
@@ -1697,7 +1700,7 @@
         4.864,
         4.936,
         4.926,
-        5.066
+        5.072
       ],
       "source": "CNBC Market Data"
     },
@@ -1742,9 +1745,9 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 104.721,
-      "change": 0.0,
-      "changePct": 0.0,
+      "value": 104.751,
+      "change": 0.03,
+      "changePct": 0.03,
       "asOf": "2026-12-01",
       "history": [
         103.411,
@@ -1761,7 +1764,7 @@
         104.014,
         104.035,
         104.388,
-        104.721
+        104.751
       ],
       "source": "CNBC Market Data"
     },
@@ -1774,9 +1777,9 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 86.12,
-      "change": -0.29,
-      "changePct": -0.34,
+      "value": 86.54,
+      "change": 0.13,
+      "changePct": 0.15,
       "asOf": "2026-12-01",
       "history": [
         86.04,
@@ -1793,7 +1796,7 @@
         83.68,
         83.08,
         82.4,
-        86.12
+        86.54
       ],
       "source": "CNBC Market Data"
     },
@@ -1868,12 +1871,11 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 41540.04,
-      "change": 420.49,
-      "changePct": 1.02,
-      "asOf": "2026-12-01",
+      "value": 42117.64,
+      "change": 577.6,
+      "changePct": 1.39,
+      "asOf": "2026-12-02",
       "history": [
-        44257.15,
         43091.87,
         43675.12,
         41040.08,
@@ -1887,7 +1889,8 @@
         39151.81,
         39308.08,
         41119.55,
-        41540.04
+        41540.04,
+        42117.64
       ],
       "source": "TWSE / TPEx"
     },
@@ -1900,12 +1903,13 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 317.46,
-      "change": 14.37,
-      "changePct": 4.74,
-      "asOf": "2026-12-01",
+      "value": 323.23,
+      "change": 5.77,
+      "changePct": 1.82,
+      "asOf": "2026-12-02",
       "history": [
-        317.46
+        317.46,
+        323.23
       ],
       "source": "TWSE / TPEx"
     },
@@ -1918,12 +1922,11 @@
       "unit": "元",
       "digits": 2,
       "status": "ok",
-      "value": 97.9,
-      "change": 1.0,
-      "changePct": 1.03,
-      "asOf": "2026-12-01",
+      "value": 99.075,
+      "change": 1.175,
+      "changePct": 1.2,
+      "asOf": "2026-12-02",
       "history": [
-        103.2,
         100.95,
         102.5,
         96.45,
@@ -1937,7 +1940,8 @@
         92.85,
         92.4,
         96.9,
-        97.9
+        97.9,
+        99.075
       ],
       "source": "TWSE / TPEx"
     },
@@ -1950,12 +1954,11 @@
       "unit": "元",
       "digits": 2,
       "status": "ok",
-      "value": 220.3,
-      "change": 2.95,
-      "changePct": 1.36,
-      "asOf": "2026-12-01",
+      "value": 223.15,
+      "change": 2.85,
+      "changePct": 1.29,
+      "asOf": "2026-12-02",
       "history": [
-        236.6,
         231.95,
         235.05,
         220.85,
@@ -1969,7 +1972,8 @@
         208.75,
         208.0,
         217.35,
-        220.3
+        220.3,
+        223.15
       ],
       "source": "TWSE / TPEx"
     },
@@ -1982,12 +1986,11 @@
       "unit": "元",
       "digits": 0,
       "status": "ok",
-      "value": 2280.0,
-      "change": 0.0,
-      "changePct": 0.0,
-      "asOf": "2026-12-01",
+      "value": 2322.5,
+      "change": 42.5,
+      "changePct": 1.86,
+      "asOf": "2026-12-02",
       "history": [
-        2395.0,
         2340.0,
         2350.0,
         2215.0,
@@ -2001,7 +2004,8 @@
         2145.0,
         2180.0,
         2280.0,
-        2280.0
+        2280.0,
+        2322.5
       ],
       "source": "TWSE / TPEx"
     },
@@ -2014,12 +2018,11 @@
       "unit": "元",
       "digits": 2,
       "status": "ok",
-      "value": 94.8,
-      "change": 3.2,
-      "changePct": 3.49,
-      "asOf": "2026-12-01",
+      "value": 95.85,
+      "change": 1.05,
+      "changePct": 1.11,
+      "asOf": "2026-12-02",
       "history": [
-        104.0,
         101.0,
         101.5,
         95.2,
@@ -2033,7 +2036,8 @@
         88.8,
         87.5,
         91.6,
-        94.8
+        94.8,
+        95.85
       ],
       "source": "TWSE / TPEx"
     },
@@ -2046,12 +2050,11 @@
       "unit": "元",
       "digits": 0,
       "status": "ok",
-      "value": 4160.0,
-      "change": 165.0,
-      "changePct": 4.13,
-      "asOf": "2026-12-01",
+      "value": 4182.5,
+      "change": 22.5,
+      "changePct": 0.54,
+      "asOf": "2026-12-02",
       "history": [
-        3990.0,
         3850.0,
         4120.0,
         3795.0,
@@ -2065,7 +2068,8 @@
         3705.0,
         3680.0,
         3995.0,
-        4160.0
+        4160.0,
+        4182.5
       ],
       "source": "TWSE / TPEx"
     },
@@ -2078,12 +2082,11 @@
       "unit": "元",
       "digits": 2,
       "status": "ok",
-      "value": 226.5,
-      "change": -1.0,
-      "changePct": -0.44,
-      "asOf": "2026-12-01",
+      "value": 228.5,
+      "change": 2.0,
+      "changePct": 0.88,
+      "asOf": "2026-12-02",
       "history": [
-        242.0,
         240.0,
         241.0,
         218.5,
@@ -2097,7 +2100,8 @@
         216.5,
         219.0,
         227.5,
-        226.5
+        226.5,
+        228.5
       ],
       "source": "TWSE / TPEx"
     }
@@ -2642,12 +2646,11 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 41540.04,
-          "change": 420.49,
-          "changePct": 1.02,
-          "asOf": "2026-12-01",
+          "value": 42117.64,
+          "change": 577.6,
+          "changePct": 1.39,
+          "asOf": "2026-12-02",
           "history": [
-            44257.15,
             43091.87,
             43675.12,
             41040.08,
@@ -2661,7 +2664,8 @@
             39151.81,
             39308.08,
             41119.55,
-            41540.04
+            41540.04,
+            42117.64
           ],
           "source": "TWSE / TPEx"
         },
@@ -2674,12 +2678,13 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 317.46,
-          "change": 14.37,
-          "changePct": 4.74,
-          "asOf": "2026-12-01",
+          "value": 323.23,
+          "change": 5.77,
+          "changePct": 1.82,
+          "asOf": "2026-12-02",
           "history": [
-            317.46
+            317.46,
+            323.23
           ],
           "source": "TWSE / TPEx"
         }
@@ -2694,12 +2699,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 97.9,
-          "change": 1.0,
-          "changePct": 1.03,
-          "asOf": "2026-12-01",
+          "value": 99.075,
+          "change": 1.175,
+          "changePct": 1.2,
+          "asOf": "2026-12-02",
           "history": [
-            103.2,
             100.95,
             102.5,
             96.45,
@@ -2713,7 +2717,8 @@
             92.85,
             92.4,
             96.9,
-            97.9
+            97.9,
+            99.075
           ],
           "source": "TWSE / TPEx"
         },
@@ -2726,12 +2731,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 220.3,
-          "change": 2.95,
-          "changePct": 1.36,
-          "asOf": "2026-12-01",
+          "value": 223.15,
+          "change": 2.85,
+          "changePct": 1.29,
+          "asOf": "2026-12-02",
           "history": [
-            236.6,
             231.95,
             235.05,
             220.85,
@@ -2745,7 +2749,8 @@
             208.75,
             208.0,
             217.35,
-            220.3
+            220.3,
+            223.15
           ],
           "source": "TWSE / TPEx"
         },
@@ -2758,12 +2763,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2280.0,
-          "change": 0.0,
-          "changePct": 0.0,
-          "asOf": "2026-12-01",
+          "value": 2322.5,
+          "change": 42.5,
+          "changePct": 1.86,
+          "asOf": "2026-12-02",
           "history": [
-            2395.0,
             2340.0,
             2350.0,
             2215.0,
@@ -2777,7 +2781,8 @@
             2145.0,
             2180.0,
             2280.0,
-            2280.0
+            2280.0,
+            2322.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -2790,12 +2795,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 94.8,
-          "change": 3.2,
-          "changePct": 3.49,
-          "asOf": "2026-12-01",
+          "value": 95.85,
+          "change": 1.05,
+          "changePct": 1.11,
+          "asOf": "2026-12-02",
           "history": [
-            104.0,
             101.0,
             101.5,
             95.2,
@@ -2809,7 +2813,8 @@
             88.8,
             87.5,
             91.6,
-            94.8
+            94.8,
+            95.85
           ],
           "source": "TWSE / TPEx"
         },
@@ -2822,12 +2827,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 4160.0,
-          "change": 165.0,
-          "changePct": 4.13,
-          "asOf": "2026-12-01",
+          "value": 4182.5,
+          "change": 22.5,
+          "changePct": 0.54,
+          "asOf": "2026-12-02",
           "history": [
-            3990.0,
             3850.0,
             4120.0,
             3795.0,
@@ -2841,7 +2845,8 @@
             3705.0,
             3680.0,
             3995.0,
-            4160.0
+            4160.0,
+            4182.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -2854,12 +2859,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 226.5,
-          "change": -1.0,
-          "changePct": -0.44,
-          "asOf": "2026-12-01",
+          "value": 228.5,
+          "change": 2.0,
+          "changePct": 0.88,
+          "asOf": "2026-12-02",
           "history": [
-            242.0,
             240.0,
             241.0,
             218.5,
@@ -2873,7 +2877,8 @@
             216.5,
             219.0,
             227.5,
-            226.5
+            226.5,
+            228.5
           ],
           "source": "TWSE / TPEx"
         }
@@ -2888,12 +2893,11 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 41540.04,
-          "change": 420.49,
-          "changePct": 1.02,
-          "asOf": "2026-12-01",
+          "value": 42117.64,
+          "change": 577.6,
+          "changePct": 1.39,
+          "asOf": "2026-12-02",
           "history": [
-            44257.15,
             43091.87,
             43675.12,
             41040.08,
@@ -2907,7 +2911,8 @@
             39151.81,
             39308.08,
             41119.55,
-            41540.04
+            41540.04,
+            42117.64
           ],
           "source": "TWSE / TPEx"
         },
@@ -2920,12 +2925,13 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 317.46,
-          "change": 14.37,
-          "changePct": 4.74,
-          "asOf": "2026-12-01",
+          "value": 323.23,
+          "change": 5.77,
+          "changePct": 1.82,
+          "asOf": "2026-12-02",
           "history": [
-            317.46
+            317.46,
+            323.23
           ],
           "source": "TWSE / TPEx"
         },
@@ -2938,12 +2944,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 97.9,
-          "change": 1.0,
-          "changePct": 1.03,
-          "asOf": "2026-12-01",
+          "value": 99.075,
+          "change": 1.175,
+          "changePct": 1.2,
+          "asOf": "2026-12-02",
           "history": [
-            103.2,
             100.95,
             102.5,
             96.45,
@@ -2957,7 +2962,8 @@
             92.85,
             92.4,
             96.9,
-            97.9
+            97.9,
+            99.075
           ],
           "source": "TWSE / TPEx"
         },
@@ -2970,12 +2976,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 220.3,
-          "change": 2.95,
-          "changePct": 1.36,
-          "asOf": "2026-12-01",
+          "value": 223.15,
+          "change": 2.85,
+          "changePct": 1.29,
+          "asOf": "2026-12-02",
           "history": [
-            236.6,
             231.95,
             235.05,
             220.85,
@@ -2989,7 +2994,8 @@
             208.75,
             208.0,
             217.35,
-            220.3
+            220.3,
+            223.15
           ],
           "source": "TWSE / TPEx"
         },
@@ -3002,12 +3008,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2280.0,
-          "change": 0.0,
-          "changePct": 0.0,
-          "asOf": "2026-12-01",
+          "value": 2322.5,
+          "change": 42.5,
+          "changePct": 1.86,
+          "asOf": "2026-12-02",
           "history": [
-            2395.0,
             2340.0,
             2350.0,
             2215.0,
@@ -3021,7 +3026,8 @@
             2145.0,
             2180.0,
             2280.0,
-            2280.0
+            2280.0,
+            2322.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -3034,12 +3040,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 94.8,
-          "change": 3.2,
-          "changePct": 3.49,
-          "asOf": "2026-12-01",
+          "value": 95.85,
+          "change": 1.05,
+          "changePct": 1.11,
+          "asOf": "2026-12-02",
           "history": [
-            104.0,
             101.0,
             101.5,
             95.2,
@@ -3053,7 +3058,8 @@
             88.8,
             87.5,
             91.6,
-            94.8
+            94.8,
+            95.85
           ],
           "source": "TWSE / TPEx"
         },
@@ -3066,12 +3072,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 4160.0,
-          "change": 165.0,
-          "changePct": 4.13,
-          "asOf": "2026-12-01",
+          "value": 4182.5,
+          "change": 22.5,
+          "changePct": 0.54,
+          "asOf": "2026-12-02",
           "history": [
-            3990.0,
             3850.0,
             4120.0,
             3795.0,
@@ -3085,7 +3090,8 @@
             3705.0,
             3680.0,
             3995.0,
-            4160.0
+            4160.0,
+            4182.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -3098,12 +3104,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 226.5,
-          "change": -1.0,
-          "changePct": -0.44,
-          "asOf": "2026-12-01",
+          "value": 228.5,
+          "change": 2.0,
+          "changePct": 0.88,
+          "asOf": "2026-12-02",
           "history": [
-            242.0,
             240.0,
             241.0,
             218.5,
@@ -3117,7 +3122,8 @@
             216.5,
             219.0,
             227.5,
-            226.5
+            226.5,
+            228.5
           ],
           "source": "TWSE / TPEx"
         }
@@ -3132,81 +3138,93 @@
     "podcastUrl": "https://podcasts.apple.com/tw/podcast/%E6%B8%B8%E5%BA%AD%E7%9A%93%E7%9A%84%E8%B2%A1%E7%B6%93%E7%9A%93%E8%A7%92/id1488295306",
     "status": "ok",
     "latest": {
-      "videoId": "acf1fFhWSkQ",
-      "title": "2026/12/1(二)美股止跌了!12月能解套嗎?老黃闖國會 AI能翻身?",
-      "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ",
-      "publishedAt": "2026-12-01 09:05",
-      "chapters": [
-        {
-          "time": "00:00",
-          "label": "市場總覽",
-          "seconds": 0,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=0s"
-        },
-        {
-          "time": "05:00",
-          "label": "年內波動",
-          "seconds": 300,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=300s"
-        },
-        {
-          "time": "07:10",
-          "label": "老黃聽證會",
-          "seconds": 430,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=430s"
-        },
-        {
-          "time": "09:10",
-          "label": "晶片出口管制",
-          "seconds": 550,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=550s"
-        },
-        {
-          "time": "13:40",
-          "label": "美中科技戰",
-          "seconds": 820,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=820s"
-        },
-        {
-          "time": "17:50",
-          "label": "融資循環",
-          "seconds": 1070,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1070s"
-        },
-        {
-          "time": "20:40",
-          "label": "現金流挑戰",
-          "seconds": 1240,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1240s"
-        },
-        {
-          "time": "22:30",
-          "label": "長鞭效應",
-          "seconds": 1350,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1350s"
-        },
-        {
-          "time": "25:50",
-          "label": "美股追蹤",
-          "seconds": 1550,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1550s"
-        },
-        {
-          "time": "29:30",
-          "label": "總結",
-          "seconds": 1770,
-          "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1770s"
-        }
-      ],
-      "outlineIntro": "本集《早晨財經速解讀》主要聚焦「美股止跌了!12月能解套嗎?」與「老黃闖國會 AI能翻身?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+      "videoId": "H41ltS9C5_0",
+      "title": "2026/12/2(三)巴菲特辭世 老黃新起點?股神落幕 AI盛世能否延續?",
+      "url": "https://www.youtube.com/watch?v=H41ltS9C5_0",
+      "publishedAt": "2026-12-02 09:06",
+      "chapters": [],
+      "outlineIntro": "本集《早晨財經速解讀》主要聚焦「巴菲特辭世 老黃新起點?」與「股神落幕 AI盛世能否延續?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
       "summaryPoints": [
-        "前半場｜全球總經與美股動向：市場總覽（00:00）、年內波動（05:00）、老黃聽證會（07:10），檢視美股指數基期與避險情緒變化。",
-        "中半場｜焦點事件與台股籌碼政策：晶片出口管制（09:10）、美中科技戰（13:40）、融資循環（17:50），拆解關鍵企業動態、法人籌碼與官方政策防線。",
-        "後半場｜延續推演與專題總結：現金流挑戰（20:40）、長鞭效應（22:30）、美股追蹤（25:50）、總結（29:30），歸納市場底部訊號與中長線操作紀律。",
-        "更新與播出時段：2026-12-01 09:05 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+        "節目聚焦：巴菲特辭世 老黃新起點?；股神落幕 AI盛世能否延續?",
+        "更新與播出時段：2026-12-02 09:06 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
       ]
     },
     "recent": [
+      {
+        "videoId": "acf1fFhWSkQ",
+        "title": "2026/12/1(二)美股止跌了!12月能解套嗎?老黃闖國會 AI能翻身?",
+        "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ",
+        "publishedAt": "2026-12-01 09:05",
+        "chapters": [
+          {
+            "time": "00:00",
+            "label": "市場總覽",
+            "seconds": 0,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=0s"
+          },
+          {
+            "time": "05:00",
+            "label": "年內波動",
+            "seconds": 300,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=300s"
+          },
+          {
+            "time": "07:10",
+            "label": "老黃聽證會",
+            "seconds": 430,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=430s"
+          },
+          {
+            "time": "09:10",
+            "label": "晶片出口管制",
+            "seconds": 550,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=550s"
+          },
+          {
+            "time": "13:40",
+            "label": "美中科技戰",
+            "seconds": 820,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=820s"
+          },
+          {
+            "time": "17:50",
+            "label": "融資循環",
+            "seconds": 1070,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1070s"
+          },
+          {
+            "time": "20:40",
+            "label": "現金流挑戰",
+            "seconds": 1240,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1240s"
+          },
+          {
+            "time": "22:30",
+            "label": "長鞭效應",
+            "seconds": 1350,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1350s"
+          },
+          {
+            "time": "25:50",
+            "label": "美股追蹤",
+            "seconds": 1550,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1550s"
+          },
+          {
+            "time": "29:30",
+            "label": "總結",
+            "seconds": 1770,
+            "url": "https://www.youtube.com/watch?v=acf1fFhWSkQ&t=1770s"
+          }
+        ],
+        "outlineIntro": "本集《早晨財經速解讀》主要聚焦「美股止跌了!12月能解套嗎?」與「老黃闖國會 AI能翻身?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+        "summaryPoints": [
+          "前半場｜全球總經與美股動向：市場總覽（00:00）、年內波動（05:00）、老黃聽證會（07:10），檢視美股指數基期與避險情緒變化。",
+          "中半場｜焦點事件與台股籌碼政策：晶片出口管制（09:10）、美中科技戰（13:40）、融資循環（17:50），拆解關鍵企業動態、法人籌碼與官方政策防線。",
+          "後半場｜延續推演與專題總結：現金流挑戰（20:40）、長鞭效應（22:30）、美股追蹤（25:50）、總結（29:30），歸納市場底部訊號與中長線操作紀律。",
+          "更新與播出時段：2026-12-01 09:05 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+        ]
+      },
       {
         "videoId": "YykbXSl_7A0",
         "title": "2026/11/30(一)台韓國家隊大護盤 誰能擋外資?恐慌退潮!低點已浮現?",
@@ -3379,81 +3397,6 @@
           "中半場｜焦點事件與台股籌碼政策：籌碼降溫（11:00）、選後慣性（13:00）、選後賣壓（15:00）、韓股領先（18:00），拆解關鍵企業動態、法人籌碼與官方政策防線。",
           "後半場｜延續推演與專題總結：華爾街看法（20:00）、多空各種頭（25:00）、本業支撐（29:00）、AI概念股致富地圖（31:30）、熬不倒最後（34:00），並延伸導讀《AI概念股致富地圖》與結論。",
           "更新與播出時段：2026-11-27 09:10 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
-        ]
-      },
-      {
-        "videoId": "7-V-NWQpF7I",
-        "title": "2026/11/26(四)急漲急跌!多空大屠殺?外資提款無底洞 國家隊能守住台股嗎?",
-        "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I",
-        "publishedAt": "2026-11-26 09:06",
-        "chapters": [
-          {
-            "time": "00:00",
-            "label": "市場總覽",
-            "seconds": 0,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=0s"
-          },
-          {
-            "time": "04:00",
-            "label": "債市和緩",
-            "seconds": 240,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=240s"
-          },
-          {
-            "time": "07:50",
-            "label": "台股追蹤",
-            "seconds": 470,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=470s"
-          },
-          {
-            "time": "10:30",
-            "label": "外資提款",
-            "seconds": 630,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=630s"
-          },
-          {
-            "time": "13:20",
-            "label": "官方護盤",
-            "seconds": 800,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=800s"
-          },
-          {
-            "time": "16:20",
-            "label": "市場籌碼",
-            "seconds": 980,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=980s"
-          },
-          {
-            "time": "21:00",
-            "label": "韓股賣壓",
-            "seconds": 1260,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=1260s"
-          },
-          {
-            "time": "23:45",
-            "label": "美股追蹤",
-            "seconds": 1425,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=1425s"
-          },
-          {
-            "time": "26:50",
-            "label": "信用市場",
-            "seconds": 1610,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=1610s"
-          },
-          {
-            "time": "29:45",
-            "label": "時代賭徒",
-            "seconds": 1785,
-            "url": "https://www.youtube.com/watch?v=7-V-NWQpF7I&t=1785s"
-          }
-        ],
-        "outlineIntro": "本集《早晨財經速解讀》主要聚焦「急漲急跌!多空大屠殺?」與「外資提款無底洞 國家隊能守住台股嗎?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
-        "summaryPoints": [
-          "前半場｜全球總經與美股動向：市場總覽（00:00）、債市和緩（04:00）、台股追蹤（07:50），檢視美股指數基期與避險情緒變化。",
-          "中半場｜焦點事件與台股籌碼政策：外資提款（10:30）、官方護盤（13:20）、市場籌碼（16:20），拆解關鍵企業動態、法人籌碼與官方政策防線。",
-          "後半場｜延續推演與專題總結：韓股賣壓（21:00）、美股追蹤（23:45）、信用市場（26:50）、時代賭徒（29:45），歸納市場底部訊號與中長線操作紀律。",
-          "更新與播出時段：2026-11-26 09:06 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
         ]
       }
     ]
