@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "siteName": "Kyle's News",
   "edition": {
-    "key": "morning",
-    "label": "晨報版 07:30",
-    "name": "晨報版",
-    "scheduledTime": "07:30"
+    "key": "evening",
+    "label": "晚報版 16:00",
+    "name": "晚報版",
+    "scheduledTime": "16:00"
   },
-  "generatedAt": "2026-12-03T12:31:11+08:00",
-  "updatedAt": "2026-12-03 12:31",
+  "generatedAt": "2026-12-03T16:00:29+08:00",
+  "updatedAt": "2026-12-03 16:00",
   "date": "2026-12-03",
   "weekday": "星期四",
   "dataMode": "live",
@@ -30,10 +30,10 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 5.087,
-        "change": 0.011,
-        "changePct": 0.22,
-        "asOf": "2026-12-02",
+        "value": 5.078,
+        "change": 0.002,
+        "changePct": 0.04,
+        "asOf": "2026-12-03",
         "history": [
           5.153,
           5.123,
@@ -49,7 +49,7 @@
           4.926,
           5.054,
           5.076,
-          5.087
+          5.078
         ],
         "source": "CNBC Market Data"
       },
@@ -63,8 +63,8 @@
         "digits": 2,
         "status": "ok",
         "value": 18.38,
-        "change": -0.88,
-        "changePct": -4.57,
+        "change": 0.0,
+        "changePct": 0.0,
         "asOf": "2026-12-02",
         "history": [
           18.7,
@@ -94,12 +94,11 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 105.061,
-        "change": 0.225,
+        "value": 105.057,
+        "change": 0.221,
         "changePct": 0.21,
-        "asOf": "2026-12-02",
+        "asOf": "2026-12-03",
         "history": [
-          103.549,
           103.485,
           103.863,
           103.895,
@@ -113,7 +112,8 @@
           104.035,
           104.388,
           104.721,
-          105.061
+          104.836,
+          105.057
         ],
         "source": "CNBC Market Data"
       },
@@ -126,10 +126,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 86.99,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-02",
+        "value": 86.82,
+        "change": -0.17,
+        "changePct": -0.2,
+        "asOf": "2026-12-03",
         "history": [
           86.53,
           88.74,
@@ -145,7 +145,7 @@
           83.08,
           82.4,
           86.41,
-          86.99
+          86.82
         ],
         "source": "CNBC Market Data"
       },
@@ -158,11 +158,12 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3689.7,
-        "change": 10.2,
-        "changePct": 0.28,
-        "asOf": "2026-12-02",
+        "value": 3685.6,
+        "change": 6.1,
+        "changePct": 0.17,
+        "asOf": "2026-12-03",
         "history": [
+          4000.5,
           3885.3,
           3886.3,
           3853.0,
@@ -176,8 +177,7 @@
           3639.6,
           3637.7,
           3600.4,
-          3651.9,
-          3689.7
+          3685.6
         ],
         "source": "CNBC Market Data"
       },
@@ -220,10 +220,10 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 5.087,
-        "change": 0.011,
-        "changePct": 0.22,
-        "asOf": "2026-12-02",
+        "value": 5.078,
+        "change": 0.002,
+        "changePct": 0.04,
+        "asOf": "2026-12-03",
         "history": [
           5.153,
           5.123,
@@ -239,7 +239,7 @@
           4.926,
           5.054,
           5.076,
-          5.087
+          5.078
         ],
         "source": "CNBC Market Data"
       },
@@ -253,8 +253,8 @@
         "digits": 2,
         "status": "ok",
         "value": 18.38,
-        "change": -0.88,
-        "changePct": -4.57,
+        "change": 0.0,
+        "changePct": 0.0,
         "asOf": "2026-12-02",
         "history": [
           18.7,
@@ -284,12 +284,11 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 105.061,
-        "change": 0.225,
+        "value": 105.057,
+        "change": 0.221,
         "changePct": 0.21,
-        "asOf": "2026-12-02",
+        "asOf": "2026-12-03",
         "history": [
-          103.549,
           103.485,
           103.863,
           103.895,
@@ -303,7 +302,8 @@
           104.035,
           104.388,
           104.721,
-          105.061
+          104.836,
+          105.057
         ],
         "source": "CNBC Market Data"
       },
@@ -316,10 +316,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 86.99,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-02",
+        "value": 86.82,
+        "change": -0.17,
+        "changePct": -0.2,
+        "asOf": "2026-12-03",
         "history": [
           86.53,
           88.74,
@@ -335,7 +335,7 @@
           83.08,
           82.4,
           86.41,
-          86.99
+          86.82
         ],
         "source": "CNBC Market Data"
       },
@@ -348,11 +348,12 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3689.7,
-        "change": 10.2,
-        "changePct": 0.28,
-        "asOf": "2026-12-02",
+        "value": 3685.6,
+        "change": 6.1,
+        "changePct": 0.17,
+        "asOf": "2026-12-03",
         "history": [
+          4000.5,
           3885.3,
           3886.3,
           3853.0,
@@ -366,8 +367,7 @@
           3639.6,
           3637.7,
           3600.4,
-          3651.9,
-          3689.7
+          3685.6
         ],
         "source": "CNBC Market Data"
       },
@@ -402,260 +402,248 @@
     ],
     "market_focus": [
       {
-        "id": "sp500",
-        "label": "S&P 500",
-        "symbol": "^GSPC",
+        "id": "twii",
+        "label": "加權指數",
+        "symbol": "^TWII",
         "group": "index",
-        "market": "us",
+        "market": "tw",
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 7401.26,
-        "change": -2.94,
-        "changePct": -0.04,
-        "asOf": "2026-12-02",
+        "value": 42043.09,
+        "change": 791.08,
+        "changePct": 1.92,
+        "asOf": "2026-12-03",
         "history": [
-          7619.38,
-          7592.4,
-          7561.67,
-          7416.59,
-          7340.53,
-          7323.63,
-          7175.83,
-          6910.39,
-          7237.17,
-          7201.09,
-          7182.78,
-          7297.49,
-          7344.73,
-          7404.2,
-          7401.26
+          43675.12,
+          41040.08,
+          40092.11,
+          40194.91,
+          38426.89,
+          36033.29,
+          36811.89,
+          40122.35,
+          38195.43,
+          39151.81,
+          39308.08,
+          41119.55,
+          41540.04,
+          41252.01,
+          42043.09
         ],
-        "source": "CNBC Market Data"
+        "source": "TWSE / TPEx"
       },
       {
-        "id": "nasdaq",
-        "label": "那斯達克指數",
-        "symbol": "^IXIC",
+        "id": "twoii",
+        "label": "櫃買指數",
+        "symbol": "^TWOII",
         "group": "index",
-        "market": "us",
+        "market": "tw",
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 24689.012,
-        "change": -111.034,
-        "changePct": -0.45,
-        "asOf": "2026-12-02",
+        "value": 324.92,
+        "change": 14.0,
+        "changePct": 4.5,
+        "asOf": "2026-12-03",
         "history": [
-          25466.189,
-          25366.093,
-          25136.273,
-          24509.758,
-          24328.383,
-          24429.885,
-          23879.199,
-          22617.733,
-          24089.558,
-          23733.535,
-          23585.802,
-          24129.5,
-          24479.208,
-          24800.047,
-          24689.012
+          317.46,
+          310.92,
+          324.92
         ],
-        "source": "CNBC Market Data"
+        "source": "TWSE / TPEx"
       },
       {
-        "id": "sox",
-        "label": "費城半導體指數",
-        "symbol": "^SOX",
-        "group": "index",
-        "market": "us",
-        "unit": "",
-        "digits": 2,
-        "status": "ok",
-        "value": 9626.797,
-        "change": -256.388,
-        "changePct": -2.59,
-        "asOf": "2026-12-02",
-        "history": [
-          10564.111,
-          10506.674,
-          10146.323,
-          9610.652,
-          9642.878,
-          9652.797,
-          9419.722,
-          8408.59,
-          9588.05,
-          8832.501,
-          8774.862,
-          9186.706,
-          9438.709,
-          9883.185,
-          9626.797
-        ],
-        "source": "CNBC Market Data"
-      },
-      {
-        "id": "dji",
-        "label": "道瓊工業指數",
-        "symbol": "^DJI",
-        "group": "index",
-        "market": "us",
-        "unit": "",
-        "digits": 2,
-        "status": "ok",
-        "value": 51257.32,
-        "change": 321.99,
-        "changePct": 0.63,
-        "asOf": "2026-12-02",
-        "history": [
-          52486.49,
-          52297.09,
-          52347.55,
-          51608.17,
-          50759.42,
-          50198.17,
-          49097.06,
-          48147.33,
-          49595.31,
-          50018.7,
-          50182.95,
-          50774.94,
-          50823.73,
-          50935.33,
-          51257.32
-        ],
-        "source": "CNBC Market Data"
-      },
-      {
-        "id": "tsm",
-        "label": "台積電 ADR",
-        "symbol": "TSM",
+        "id": "0050",
+        "label": "元大台灣50",
+        "symbol": "0050.TW",
         "group": "stock",
-        "market": "us",
-        "unit": "美元",
+        "market": "tw",
+        "unit": "元",
         "digits": 2,
         "status": "ok",
-        "value": 370.61,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-02",
+        "value": 99.2,
+        "change": 1.9,
+        "changePct": 1.95,
+        "asOf": "2026-12-03",
         "history": [
-          413.35,
-          405.49,
-          398.73,
-          373.45,
-          359.69,
-          362.62,
-          352.09,
-          318.71,
-          363.6,
-          349.2,
-          342.34,
-          353.34,
-          365.37,
-          378.32,
-          370.61
+          102.5,
+          96.45,
+          94.0,
+          94.1,
+          90.2,
+          84.45,
+          87.0,
+          95.7,
+          90.3,
+          92.85,
+          92.4,
+          96.9,
+          97.9,
+          97.3,
+          99.2
         ],
-        "source": "CNBC Market Data"
+        "source": "TWSE / TPEx"
       },
       {
-        "id": "nvda",
-        "label": "輝達 NVIDIA",
-        "symbol": "NVDA",
+        "id": "006208",
+        "label": "富邦台50",
+        "symbol": "006208.TW",
         "group": "stock",
-        "market": "us",
-        "unit": "美元",
+        "market": "tw",
+        "unit": "元",
         "digits": 2,
         "status": "ok",
-        "value": 151.72,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-02",
+        "value": 223.25,
+        "change": 3.75,
+        "changePct": 1.71,
+        "asOf": "2026-12-03",
         "history": [
-          173.73,
-          166.19,
-          162.85,
-          156.14,
-          155.46,
-          150.96,
-          145.98,
-          125.53,
-          165.05,
-          155.38,
-          149.3,
-          150.49,
-          152.55,
-          156.67,
-          151.72
+          235.05,
+          220.85,
+          211.9,
+          212.0,
+          202.65,
+          189.8,
+          195.55,
+          215.1,
+          203.15,
+          208.75,
+          208.0,
+          217.35,
+          220.3,
+          219.5,
+          223.25
         ],
-        "source": "CNBC Market Data"
+        "source": "TWSE / TPEx"
       },
       {
-        "id": "aapl",
-        "label": "蘋果 Apple",
-        "symbol": "AAPL",
+        "id": "2330",
+        "label": "台積電",
+        "symbol": "2330.TW",
         "group": "stock",
-        "market": "us",
-        "unit": "美元",
-        "digits": 2,
+        "market": "tw",
+        "unit": "元",
+        "digits": 0,
         "status": "ok",
-        "value": 350.95,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-02",
+        "value": 2315.0,
+        "change": 5.0,
+        "changePct": 0.22,
+        "asOf": "2026-12-03",
         "history": [
-          355.63,
-          354.88,
-          356.27,
-          352.78,
-          351.91,
-          352.45,
-          349.21,
-          342.56,
-          349.08,
-          354.07,
-          355.58,
-          358.54,
-          354.0,
-          351.19,
-          350.95
+          2350.0,
+          2215.0,
+          2170.0,
+          2175.0,
+          2100.0,
+          2000.0,
+          2030.0,
+          2230.0,
+          2150.0,
+          2145.0,
+          2180.0,
+          2280.0,
+          2280.0,
+          2310.0,
+          2315.0
         ],
-        "source": "CNBC Market Data"
+        "source": "TWSE / TPEx"
       },
       {
-        "id": "tsla",
-        "label": "特斯拉 Tesla",
-        "symbol": "TSLA",
+        "id": "2303",
+        "label": "聯電",
+        "symbol": "2303.TW",
         "group": "stock",
-        "market": "us",
-        "unit": "美元",
+        "market": "tw",
+        "unit": "元",
         "digits": 2,
         "status": "ok",
-        "value": 424.59,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-02",
+        "value": 94.7,
+        "change": 1.8,
+        "changePct": 1.94,
+        "asOf": "2026-12-03",
         "history": [
-          390.84,
-          397.45,
-          390.22,
-          379.74,
-          380.11,
-          383.72,
-          374.41,
-          345.82,
-          385.46,
-          384.68,
-          380.14,
-          400.0,
-          413.73,
-          424.46,
-          424.59
+          101.5,
+          95.2,
+          92.4,
+          93.0,
+          88.2,
+          80.3,
+          88.3,
+          97.1,
+          87.4,
+          88.8,
+          87.5,
+          91.6,
+          94.8,
+          92.9,
+          94.7
         ],
-        "source": "CNBC Market Data"
+        "source": "TWSE / TPEx"
+      },
+      {
+        "id": "2454",
+        "label": "聯發科",
+        "symbol": "2454.TW",
+        "group": "stock",
+        "market": "tw",
+        "unit": "元",
+        "digits": 0,
+        "status": "ok",
+        "value": 3995.0,
+        "change": 70.0,
+        "changePct": 1.78,
+        "asOf": "2026-12-03",
+        "history": [
+          4120.0,
+          3795.0,
+          3840.0,
+          3940.0,
+          3720.0,
+          3350.0,
+          3685.0,
+          4050.0,
+          3645.0,
+          3705.0,
+          3680.0,
+          3995.0,
+          4160.0,
+          3925.0,
+          3995.0
+        ],
+        "source": "TWSE / TPEx"
+      },
+      {
+        "id": "2317",
+        "label": "鴻海",
+        "symbol": "2317.TW",
+        "group": "stock",
+        "market": "tw",
+        "unit": "元",
+        "digits": 2,
+        "status": "ok",
+        "value": 228.0,
+        "change": 4.0,
+        "changePct": 1.79,
+        "asOf": "2026-12-03",
+        "history": [
+          241.0,
+          218.5,
+          219.0,
+          221.0,
+          220.5,
+          210.0,
+          206.0,
+          226.5,
+          206.5,
+          216.5,
+          219.0,
+          227.5,
+          226.5,
+          224.0,
+          228.0
+        ],
+        "source": "TWSE / TPEx"
       }
     ],
     "edition_markets": {
@@ -707,7 +695,7 @@
             "digits": 2,
             "status": "ok",
             "value": 24689.012,
-            "change": -111.034,
+            "change": -111.035,
             "changePct": -0.45,
             "asOf": "2026-12-02",
             "history": [
@@ -805,8 +793,8 @@
             "digits": 2,
             "status": "ok",
             "value": 370.61,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -7.71,
+            "changePct": -2.04,
             "asOf": "2026-12-02",
             "history": [
               413.35,
@@ -837,8 +825,8 @@
             "digits": 2,
             "status": "ok",
             "value": 151.72,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -4.7,
+            "changePct": -3.0,
             "asOf": "2026-12-02",
             "history": [
               173.73,
@@ -869,8 +857,8 @@
             "digits": 2,
             "status": "ok",
             "value": 350.95,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -0.24,
+            "changePct": -0.07,
             "asOf": "2026-12-02",
             "history": [
               355.63,
@@ -901,8 +889,8 @@
             "digits": 2,
             "status": "ok",
             "value": 424.59,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": 0.13,
+            "changePct": 0.03,
             "asOf": "2026-12-02",
             "history": [
               390.84,
@@ -967,7 +955,7 @@
             "digits": 2,
             "status": "ok",
             "value": 24689.012,
-            "change": -111.034,
+            "change": -111.035,
             "changePct": -0.45,
             "asOf": "2026-12-02",
             "history": [
@@ -1063,8 +1051,8 @@
             "digits": 2,
             "status": "ok",
             "value": 370.61,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -7.71,
+            "changePct": -2.04,
             "asOf": "2026-12-02",
             "history": [
               413.35,
@@ -1095,8 +1083,8 @@
             "digits": 2,
             "status": "ok",
             "value": 151.72,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -4.7,
+            "changePct": -3.0,
             "asOf": "2026-12-02",
             "history": [
               173.73,
@@ -1127,8 +1115,8 @@
             "digits": 2,
             "status": "ok",
             "value": 350.95,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -0.24,
+            "changePct": -0.07,
             "asOf": "2026-12-02",
             "history": [
               355.63,
@@ -1159,8 +1147,8 @@
             "digits": 2,
             "status": "ok",
             "value": 424.59,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": 0.13,
+            "changePct": 0.03,
             "asOf": "2026-12-02",
             "history": [
               390.84,
@@ -1198,9 +1186,9 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 42121.28,
-            "change": 869.27,
-            "changePct": 2.11,
+            "value": 42043.09,
+            "change": 791.08,
+            "changePct": 1.92,
             "asOf": "2026-12-03",
             "history": [
               43675.12,
@@ -1217,7 +1205,7 @@
               41119.55,
               41540.04,
               41252.01,
-              42121.28
+              42043.09
             ],
             "source": "TWSE / TPEx"
           },
@@ -1230,14 +1218,14 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 324.25,
-            "change": 13.33,
-            "changePct": 4.29,
+            "value": 324.92,
+            "change": 14.0,
+            "changePct": 4.5,
             "asOf": "2026-12-03",
             "history": [
               317.46,
               310.92,
-              324.25
+              324.92
             ],
             "source": "TWSE / TPEx"
           }
@@ -1252,9 +1240,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 99.225,
-            "change": 1.925,
-            "changePct": 1.98,
+            "value": 99.2,
+            "change": 1.9,
+            "changePct": 1.95,
             "asOf": "2026-12-03",
             "history": [
               102.5,
@@ -1271,7 +1259,7 @@
               96.9,
               97.9,
               97.3,
-              99.225
+              99.2
             ],
             "source": "TWSE / TPEx"
           },
@@ -1284,9 +1272,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 223.3,
-            "change": 3.8,
-            "changePct": 1.73,
+            "value": 223.25,
+            "change": 3.75,
+            "changePct": 1.71,
             "asOf": "2026-12-03",
             "history": [
               235.05,
@@ -1303,7 +1291,7 @@
               217.35,
               220.3,
               219.5,
-              223.3
+              223.25
             ],
             "source": "TWSE / TPEx"
           },
@@ -1316,9 +1304,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2322.5,
-            "change": 12.5,
-            "changePct": 0.54,
+            "value": 2315.0,
+            "change": 5.0,
+            "changePct": 0.22,
             "asOf": "2026-12-03",
             "history": [
               2350.0,
@@ -1335,7 +1323,7 @@
               2280.0,
               2280.0,
               2310.0,
-              2322.5
+              2315.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1348,9 +1336,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 94.75,
-            "change": 1.85,
-            "changePct": 1.99,
+            "value": 94.7,
+            "change": 1.8,
+            "changePct": 1.94,
             "asOf": "2026-12-03",
             "history": [
               101.5,
@@ -1367,7 +1355,7 @@
               91.6,
               94.8,
               92.9,
-              94.75
+              94.7
             ],
             "source": "TWSE / TPEx"
           },
@@ -1380,9 +1368,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 4007.5,
-            "change": 82.5,
-            "changePct": 2.1,
+            "value": 3995.0,
+            "change": 70.0,
+            "changePct": 1.78,
             "asOf": "2026-12-03",
             "history": [
               4120.0,
@@ -1399,7 +1387,7 @@
               3995.0,
               4160.0,
               3925.0,
-              4007.5
+              3995.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1412,9 +1400,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 228.75,
-            "change": 4.75,
-            "changePct": 2.12,
+            "value": 228.0,
+            "change": 4.0,
+            "changePct": 1.79,
             "asOf": "2026-12-03",
             "history": [
               241.0,
@@ -1431,7 +1419,7 @@
               227.5,
               226.5,
               224.0,
-              228.75
+              228.0
             ],
             "source": "TWSE / TPEx"
           }
@@ -1446,9 +1434,9 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 42121.28,
-            "change": 869.27,
-            "changePct": 2.11,
+            "value": 42043.09,
+            "change": 791.08,
+            "changePct": 1.92,
             "asOf": "2026-12-03",
             "history": [
               43675.12,
@@ -1465,7 +1453,7 @@
               41119.55,
               41540.04,
               41252.01,
-              42121.28
+              42043.09
             ],
             "source": "TWSE / TPEx"
           },
@@ -1478,14 +1466,14 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 324.25,
-            "change": 13.33,
-            "changePct": 4.29,
+            "value": 324.92,
+            "change": 14.0,
+            "changePct": 4.5,
             "asOf": "2026-12-03",
             "history": [
               317.46,
               310.92,
-              324.25
+              324.92
             ],
             "source": "TWSE / TPEx"
           },
@@ -1498,9 +1486,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 99.225,
-            "change": 1.925,
-            "changePct": 1.98,
+            "value": 99.2,
+            "change": 1.9,
+            "changePct": 1.95,
             "asOf": "2026-12-03",
             "history": [
               102.5,
@@ -1517,7 +1505,7 @@
               96.9,
               97.9,
               97.3,
-              99.225
+              99.2
             ],
             "source": "TWSE / TPEx"
           },
@@ -1530,9 +1518,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 223.3,
-            "change": 3.8,
-            "changePct": 1.73,
+            "value": 223.25,
+            "change": 3.75,
+            "changePct": 1.71,
             "asOf": "2026-12-03",
             "history": [
               235.05,
@@ -1549,7 +1537,7 @@
               217.35,
               220.3,
               219.5,
-              223.3
+              223.25
             ],
             "source": "TWSE / TPEx"
           },
@@ -1562,9 +1550,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2322.5,
-            "change": 12.5,
-            "changePct": 0.54,
+            "value": 2315.0,
+            "change": 5.0,
+            "changePct": 0.22,
             "asOf": "2026-12-03",
             "history": [
               2350.0,
@@ -1581,7 +1569,7 @@
               2280.0,
               2280.0,
               2310.0,
-              2322.5
+              2315.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1594,9 +1582,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 94.75,
-            "change": 1.85,
-            "changePct": 1.99,
+            "value": 94.7,
+            "change": 1.8,
+            "changePct": 1.94,
             "asOf": "2026-12-03",
             "history": [
               101.5,
@@ -1613,7 +1601,7 @@
               91.6,
               94.8,
               92.9,
-              94.75
+              94.7
             ],
             "source": "TWSE / TPEx"
           },
@@ -1626,9 +1614,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 4007.5,
-            "change": 82.5,
-            "changePct": 2.1,
+            "value": 3995.0,
+            "change": 70.0,
+            "changePct": 1.78,
             "asOf": "2026-12-03",
             "history": [
               4120.0,
@@ -1645,7 +1633,7 @@
               3995.0,
               4160.0,
               3925.0,
-              4007.5
+              3995.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1658,9 +1646,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 228.75,
-            "change": 4.75,
-            "changePct": 2.12,
+            "value": 228.0,
+            "change": 4.0,
+            "changePct": 1.79,
             "asOf": "2026-12-03",
             "history": [
               241.0,
@@ -1677,14 +1665,14 @@
               227.5,
               226.5,
               224.0,
-              228.75
+              228.0
             ],
             "source": "TWSE / TPEx"
           }
         ]
       }
     },
-    "activeEdition": "morning"
+    "activeEdition": "evening"
   },
   "macro_indicators": [
     {
@@ -1696,10 +1684,10 @@
       "unit": "%",
       "digits": 2,
       "status": "ok",
-      "value": 5.087,
-      "change": 0.011,
-      "changePct": 0.22,
-      "asOf": "2026-12-02",
+      "value": 5.078,
+      "change": 0.002,
+      "changePct": 0.04,
+      "asOf": "2026-12-03",
       "history": [
         5.153,
         5.123,
@@ -1715,7 +1703,7 @@
         4.926,
         5.054,
         5.076,
-        5.087
+        5.078
       ],
       "source": "CNBC Market Data"
     },
@@ -1729,8 +1717,8 @@
       "digits": 2,
       "status": "ok",
       "value": 18.38,
-      "change": -0.88,
-      "changePct": -4.57,
+      "change": 0.0,
+      "changePct": 0.0,
       "asOf": "2026-12-02",
       "history": [
         18.7,
@@ -1760,12 +1748,11 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 105.061,
-      "change": 0.225,
+      "value": 105.057,
+      "change": 0.221,
       "changePct": 0.21,
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "history": [
-        103.549,
         103.485,
         103.863,
         103.895,
@@ -1779,7 +1766,8 @@
         104.035,
         104.388,
         104.721,
-        105.061
+        104.836,
+        105.057
       ],
       "source": "CNBC Market Data"
     },
@@ -1792,10 +1780,10 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 86.99,
-      "change": 0.0,
-      "changePct": 0.0,
-      "asOf": "2026-12-02",
+      "value": 86.82,
+      "change": -0.17,
+      "changePct": -0.2,
+      "asOf": "2026-12-03",
       "history": [
         86.53,
         88.74,
@@ -1811,7 +1799,7 @@
         83.08,
         82.4,
         86.41,
-        86.99
+        86.82
       ],
       "source": "CNBC Market Data"
     },
@@ -1824,11 +1812,12 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 3689.7,
-      "change": 10.2,
-      "changePct": 0.28,
-      "asOf": "2026-12-02",
+      "value": 3685.6,
+      "change": 6.1,
+      "changePct": 0.17,
+      "asOf": "2026-12-03",
       "history": [
+        4000.5,
         3885.3,
         3886.3,
         3853.0,
@@ -1842,8 +1831,7 @@
         3639.6,
         3637.7,
         3600.4,
-        3651.9,
-        3689.7
+        3685.6
       ],
       "source": "CNBC Market Data"
     },
@@ -1878,260 +1866,248 @@
   ],
   "market_focus": [
     {
-      "id": "sp500",
-      "label": "S&P 500",
-      "symbol": "^GSPC",
+      "id": "twii",
+      "label": "加權指數",
+      "symbol": "^TWII",
       "group": "index",
-      "market": "us",
+      "market": "tw",
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 7401.26,
-      "change": -2.94,
-      "changePct": -0.04,
-      "asOf": "2026-12-02",
+      "value": 42043.09,
+      "change": 791.08,
+      "changePct": 1.92,
+      "asOf": "2026-12-03",
       "history": [
-        7619.38,
-        7592.4,
-        7561.67,
-        7416.59,
-        7340.53,
-        7323.63,
-        7175.83,
-        6910.39,
-        7237.17,
-        7201.09,
-        7182.78,
-        7297.49,
-        7344.73,
-        7404.2,
-        7401.26
+        43675.12,
+        41040.08,
+        40092.11,
+        40194.91,
+        38426.89,
+        36033.29,
+        36811.89,
+        40122.35,
+        38195.43,
+        39151.81,
+        39308.08,
+        41119.55,
+        41540.04,
+        41252.01,
+        42043.09
       ],
-      "source": "CNBC Market Data"
+      "source": "TWSE / TPEx"
     },
     {
-      "id": "nasdaq",
-      "label": "那斯達克指數",
-      "symbol": "^IXIC",
+      "id": "twoii",
+      "label": "櫃買指數",
+      "symbol": "^TWOII",
       "group": "index",
-      "market": "us",
+      "market": "tw",
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 24689.012,
-      "change": -111.034,
-      "changePct": -0.45,
-      "asOf": "2026-12-02",
+      "value": 324.92,
+      "change": 14.0,
+      "changePct": 4.5,
+      "asOf": "2026-12-03",
       "history": [
-        25466.189,
-        25366.093,
-        25136.273,
-        24509.758,
-        24328.383,
-        24429.885,
-        23879.199,
-        22617.733,
-        24089.558,
-        23733.535,
-        23585.802,
-        24129.5,
-        24479.208,
-        24800.047,
-        24689.012
+        317.46,
+        310.92,
+        324.92
       ],
-      "source": "CNBC Market Data"
+      "source": "TWSE / TPEx"
     },
     {
-      "id": "sox",
-      "label": "費城半導體指數",
-      "symbol": "^SOX",
-      "group": "index",
-      "market": "us",
-      "unit": "",
-      "digits": 2,
-      "status": "ok",
-      "value": 9626.797,
-      "change": -256.388,
-      "changePct": -2.59,
-      "asOf": "2026-12-02",
-      "history": [
-        10564.111,
-        10506.674,
-        10146.323,
-        9610.652,
-        9642.878,
-        9652.797,
-        9419.722,
-        8408.59,
-        9588.05,
-        8832.501,
-        8774.862,
-        9186.706,
-        9438.709,
-        9883.185,
-        9626.797
-      ],
-      "source": "CNBC Market Data"
-    },
-    {
-      "id": "dji",
-      "label": "道瓊工業指數",
-      "symbol": "^DJI",
-      "group": "index",
-      "market": "us",
-      "unit": "",
-      "digits": 2,
-      "status": "ok",
-      "value": 51257.32,
-      "change": 321.99,
-      "changePct": 0.63,
-      "asOf": "2026-12-02",
-      "history": [
-        52486.49,
-        52297.09,
-        52347.55,
-        51608.17,
-        50759.42,
-        50198.17,
-        49097.06,
-        48147.33,
-        49595.31,
-        50018.7,
-        50182.95,
-        50774.94,
-        50823.73,
-        50935.33,
-        51257.32
-      ],
-      "source": "CNBC Market Data"
-    },
-    {
-      "id": "tsm",
-      "label": "台積電 ADR",
-      "symbol": "TSM",
+      "id": "0050",
+      "label": "元大台灣50",
+      "symbol": "0050.TW",
       "group": "stock",
-      "market": "us",
-      "unit": "美元",
+      "market": "tw",
+      "unit": "元",
       "digits": 2,
       "status": "ok",
-      "value": 370.61,
-      "change": 0.0,
-      "changePct": 0.0,
-      "asOf": "2026-12-02",
+      "value": 99.2,
+      "change": 1.9,
+      "changePct": 1.95,
+      "asOf": "2026-12-03",
       "history": [
-        413.35,
-        405.49,
-        398.73,
-        373.45,
-        359.69,
-        362.62,
-        352.09,
-        318.71,
-        363.6,
-        349.2,
-        342.34,
-        353.34,
-        365.37,
-        378.32,
-        370.61
+        102.5,
+        96.45,
+        94.0,
+        94.1,
+        90.2,
+        84.45,
+        87.0,
+        95.7,
+        90.3,
+        92.85,
+        92.4,
+        96.9,
+        97.9,
+        97.3,
+        99.2
       ],
-      "source": "CNBC Market Data"
+      "source": "TWSE / TPEx"
     },
     {
-      "id": "nvda",
-      "label": "輝達 NVIDIA",
-      "symbol": "NVDA",
+      "id": "006208",
+      "label": "富邦台50",
+      "symbol": "006208.TW",
       "group": "stock",
-      "market": "us",
-      "unit": "美元",
+      "market": "tw",
+      "unit": "元",
       "digits": 2,
       "status": "ok",
-      "value": 151.72,
-      "change": 0.0,
-      "changePct": 0.0,
-      "asOf": "2026-12-02",
+      "value": 223.25,
+      "change": 3.75,
+      "changePct": 1.71,
+      "asOf": "2026-12-03",
       "history": [
-        173.73,
-        166.19,
-        162.85,
-        156.14,
-        155.46,
-        150.96,
-        145.98,
-        125.53,
-        165.05,
-        155.38,
-        149.3,
-        150.49,
-        152.55,
-        156.67,
-        151.72
+        235.05,
+        220.85,
+        211.9,
+        212.0,
+        202.65,
+        189.8,
+        195.55,
+        215.1,
+        203.15,
+        208.75,
+        208.0,
+        217.35,
+        220.3,
+        219.5,
+        223.25
       ],
-      "source": "CNBC Market Data"
+      "source": "TWSE / TPEx"
     },
     {
-      "id": "aapl",
-      "label": "蘋果 Apple",
-      "symbol": "AAPL",
+      "id": "2330",
+      "label": "台積電",
+      "symbol": "2330.TW",
       "group": "stock",
-      "market": "us",
-      "unit": "美元",
-      "digits": 2,
+      "market": "tw",
+      "unit": "元",
+      "digits": 0,
       "status": "ok",
-      "value": 350.95,
-      "change": 0.0,
-      "changePct": 0.0,
-      "asOf": "2026-12-02",
+      "value": 2315.0,
+      "change": 5.0,
+      "changePct": 0.22,
+      "asOf": "2026-12-03",
       "history": [
-        355.63,
-        354.88,
-        356.27,
-        352.78,
-        351.91,
-        352.45,
-        349.21,
-        342.56,
-        349.08,
-        354.07,
-        355.58,
-        358.54,
-        354.0,
-        351.19,
-        350.95
+        2350.0,
+        2215.0,
+        2170.0,
+        2175.0,
+        2100.0,
+        2000.0,
+        2030.0,
+        2230.0,
+        2150.0,
+        2145.0,
+        2180.0,
+        2280.0,
+        2280.0,
+        2310.0,
+        2315.0
       ],
-      "source": "CNBC Market Data"
+      "source": "TWSE / TPEx"
     },
     {
-      "id": "tsla",
-      "label": "特斯拉 Tesla",
-      "symbol": "TSLA",
+      "id": "2303",
+      "label": "聯電",
+      "symbol": "2303.TW",
       "group": "stock",
-      "market": "us",
-      "unit": "美元",
+      "market": "tw",
+      "unit": "元",
       "digits": 2,
       "status": "ok",
-      "value": 424.59,
-      "change": 0.0,
-      "changePct": 0.0,
-      "asOf": "2026-12-02",
+      "value": 94.7,
+      "change": 1.8,
+      "changePct": 1.94,
+      "asOf": "2026-12-03",
       "history": [
-        390.84,
-        397.45,
-        390.22,
-        379.74,
-        380.11,
-        383.72,
-        374.41,
-        345.82,
-        385.46,
-        384.68,
-        380.14,
-        400.0,
-        413.73,
-        424.46,
-        424.59
+        101.5,
+        95.2,
+        92.4,
+        93.0,
+        88.2,
+        80.3,
+        88.3,
+        97.1,
+        87.4,
+        88.8,
+        87.5,
+        91.6,
+        94.8,
+        92.9,
+        94.7
       ],
-      "source": "CNBC Market Data"
+      "source": "TWSE / TPEx"
+    },
+    {
+      "id": "2454",
+      "label": "聯發科",
+      "symbol": "2454.TW",
+      "group": "stock",
+      "market": "tw",
+      "unit": "元",
+      "digits": 0,
+      "status": "ok",
+      "value": 3995.0,
+      "change": 70.0,
+      "changePct": 1.78,
+      "asOf": "2026-12-03",
+      "history": [
+        4120.0,
+        3795.0,
+        3840.0,
+        3940.0,
+        3720.0,
+        3350.0,
+        3685.0,
+        4050.0,
+        3645.0,
+        3705.0,
+        3680.0,
+        3995.0,
+        4160.0,
+        3925.0,
+        3995.0
+      ],
+      "source": "TWSE / TPEx"
+    },
+    {
+      "id": "2317",
+      "label": "鴻海",
+      "symbol": "2317.TW",
+      "group": "stock",
+      "market": "tw",
+      "unit": "元",
+      "digits": 2,
+      "status": "ok",
+      "value": 228.0,
+      "change": 4.0,
+      "changePct": 1.79,
+      "asOf": "2026-12-03",
+      "history": [
+        241.0,
+        218.5,
+        219.0,
+        221.0,
+        220.5,
+        210.0,
+        206.0,
+        226.5,
+        206.5,
+        216.5,
+        219.0,
+        227.5,
+        226.5,
+        224.0,
+        228.0
+      ],
+      "source": "TWSE / TPEx"
     }
   ],
   "edition_markets": {
@@ -2183,7 +2159,7 @@
           "digits": 2,
           "status": "ok",
           "value": 24689.012,
-          "change": -111.034,
+          "change": -111.035,
           "changePct": -0.45,
           "asOf": "2026-12-02",
           "history": [
@@ -2281,8 +2257,8 @@
           "digits": 2,
           "status": "ok",
           "value": 370.61,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -7.71,
+          "changePct": -2.04,
           "asOf": "2026-12-02",
           "history": [
             413.35,
@@ -2313,8 +2289,8 @@
           "digits": 2,
           "status": "ok",
           "value": 151.72,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -4.7,
+          "changePct": -3.0,
           "asOf": "2026-12-02",
           "history": [
             173.73,
@@ -2345,8 +2321,8 @@
           "digits": 2,
           "status": "ok",
           "value": 350.95,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -0.24,
+          "changePct": -0.07,
           "asOf": "2026-12-02",
           "history": [
             355.63,
@@ -2377,8 +2353,8 @@
           "digits": 2,
           "status": "ok",
           "value": 424.59,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": 0.13,
+          "changePct": 0.03,
           "asOf": "2026-12-02",
           "history": [
             390.84,
@@ -2443,7 +2419,7 @@
           "digits": 2,
           "status": "ok",
           "value": 24689.012,
-          "change": -111.034,
+          "change": -111.035,
           "changePct": -0.45,
           "asOf": "2026-12-02",
           "history": [
@@ -2539,8 +2515,8 @@
           "digits": 2,
           "status": "ok",
           "value": 370.61,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -7.71,
+          "changePct": -2.04,
           "asOf": "2026-12-02",
           "history": [
             413.35,
@@ -2571,8 +2547,8 @@
           "digits": 2,
           "status": "ok",
           "value": 151.72,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -4.7,
+          "changePct": -3.0,
           "asOf": "2026-12-02",
           "history": [
             173.73,
@@ -2603,8 +2579,8 @@
           "digits": 2,
           "status": "ok",
           "value": 350.95,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -0.24,
+          "changePct": -0.07,
           "asOf": "2026-12-02",
           "history": [
             355.63,
@@ -2635,8 +2611,8 @@
           "digits": 2,
           "status": "ok",
           "value": 424.59,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": 0.13,
+          "changePct": 0.03,
           "asOf": "2026-12-02",
           "history": [
             390.84,
@@ -2674,9 +2650,9 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 42121.28,
-          "change": 869.27,
-          "changePct": 2.11,
+          "value": 42043.09,
+          "change": 791.08,
+          "changePct": 1.92,
           "asOf": "2026-12-03",
           "history": [
             43675.12,
@@ -2693,7 +2669,7 @@
             41119.55,
             41540.04,
             41252.01,
-            42121.28
+            42043.09
           ],
           "source": "TWSE / TPEx"
         },
@@ -2706,14 +2682,14 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 324.25,
-          "change": 13.33,
-          "changePct": 4.29,
+          "value": 324.92,
+          "change": 14.0,
+          "changePct": 4.5,
           "asOf": "2026-12-03",
           "history": [
             317.46,
             310.92,
-            324.25
+            324.92
           ],
           "source": "TWSE / TPEx"
         }
@@ -2728,9 +2704,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 99.225,
-          "change": 1.925,
-          "changePct": 1.98,
+          "value": 99.2,
+          "change": 1.9,
+          "changePct": 1.95,
           "asOf": "2026-12-03",
           "history": [
             102.5,
@@ -2747,7 +2723,7 @@
             96.9,
             97.9,
             97.3,
-            99.225
+            99.2
           ],
           "source": "TWSE / TPEx"
         },
@@ -2760,9 +2736,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 223.3,
-          "change": 3.8,
-          "changePct": 1.73,
+          "value": 223.25,
+          "change": 3.75,
+          "changePct": 1.71,
           "asOf": "2026-12-03",
           "history": [
             235.05,
@@ -2779,7 +2755,7 @@
             217.35,
             220.3,
             219.5,
-            223.3
+            223.25
           ],
           "source": "TWSE / TPEx"
         },
@@ -2792,9 +2768,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2322.5,
-          "change": 12.5,
-          "changePct": 0.54,
+          "value": 2315.0,
+          "change": 5.0,
+          "changePct": 0.22,
           "asOf": "2026-12-03",
           "history": [
             2350.0,
@@ -2811,7 +2787,7 @@
             2280.0,
             2280.0,
             2310.0,
-            2322.5
+            2315.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -2824,9 +2800,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 94.75,
-          "change": 1.85,
-          "changePct": 1.99,
+          "value": 94.7,
+          "change": 1.8,
+          "changePct": 1.94,
           "asOf": "2026-12-03",
           "history": [
             101.5,
@@ -2843,7 +2819,7 @@
             91.6,
             94.8,
             92.9,
-            94.75
+            94.7
           ],
           "source": "TWSE / TPEx"
         },
@@ -2856,9 +2832,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 4007.5,
-          "change": 82.5,
-          "changePct": 2.1,
+          "value": 3995.0,
+          "change": 70.0,
+          "changePct": 1.78,
           "asOf": "2026-12-03",
           "history": [
             4120.0,
@@ -2875,7 +2851,7 @@
             3995.0,
             4160.0,
             3925.0,
-            4007.5
+            3995.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -2888,9 +2864,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 228.75,
-          "change": 4.75,
-          "changePct": 2.12,
+          "value": 228.0,
+          "change": 4.0,
+          "changePct": 1.79,
           "asOf": "2026-12-03",
           "history": [
             241.0,
@@ -2907,7 +2883,7 @@
             227.5,
             226.5,
             224.0,
-            228.75
+            228.0
           ],
           "source": "TWSE / TPEx"
         }
@@ -2922,9 +2898,9 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 42121.28,
-          "change": 869.27,
-          "changePct": 2.11,
+          "value": 42043.09,
+          "change": 791.08,
+          "changePct": 1.92,
           "asOf": "2026-12-03",
           "history": [
             43675.12,
@@ -2941,7 +2917,7 @@
             41119.55,
             41540.04,
             41252.01,
-            42121.28
+            42043.09
           ],
           "source": "TWSE / TPEx"
         },
@@ -2954,14 +2930,14 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 324.25,
-          "change": 13.33,
-          "changePct": 4.29,
+          "value": 324.92,
+          "change": 14.0,
+          "changePct": 4.5,
           "asOf": "2026-12-03",
           "history": [
             317.46,
             310.92,
-            324.25
+            324.92
           ],
           "source": "TWSE / TPEx"
         },
@@ -2974,9 +2950,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 99.225,
-          "change": 1.925,
-          "changePct": 1.98,
+          "value": 99.2,
+          "change": 1.9,
+          "changePct": 1.95,
           "asOf": "2026-12-03",
           "history": [
             102.5,
@@ -2993,7 +2969,7 @@
             96.9,
             97.9,
             97.3,
-            99.225
+            99.2
           ],
           "source": "TWSE / TPEx"
         },
@@ -3006,9 +2982,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 223.3,
-          "change": 3.8,
-          "changePct": 1.73,
+          "value": 223.25,
+          "change": 3.75,
+          "changePct": 1.71,
           "asOf": "2026-12-03",
           "history": [
             235.05,
@@ -3025,7 +3001,7 @@
             217.35,
             220.3,
             219.5,
-            223.3
+            223.25
           ],
           "source": "TWSE / TPEx"
         },
@@ -3038,9 +3014,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2322.5,
-          "change": 12.5,
-          "changePct": 0.54,
+          "value": 2315.0,
+          "change": 5.0,
+          "changePct": 0.22,
           "asOf": "2026-12-03",
           "history": [
             2350.0,
@@ -3057,7 +3033,7 @@
             2280.0,
             2280.0,
             2310.0,
-            2322.5
+            2315.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -3070,9 +3046,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 94.75,
-          "change": 1.85,
-          "changePct": 1.99,
+          "value": 94.7,
+          "change": 1.8,
+          "changePct": 1.94,
           "asOf": "2026-12-03",
           "history": [
             101.5,
@@ -3089,7 +3065,7 @@
             91.6,
             94.8,
             92.9,
-            94.75
+            94.7
           ],
           "source": "TWSE / TPEx"
         },
@@ -3102,9 +3078,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 4007.5,
-          "change": 82.5,
-          "changePct": 2.1,
+          "value": 3995.0,
+          "change": 70.0,
+          "changePct": 1.78,
           "asOf": "2026-12-03",
           "history": [
             4120.0,
@@ -3121,7 +3097,7 @@
             3995.0,
             4160.0,
             3925.0,
-            4007.5
+            3995.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -3134,9 +3110,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 228.75,
-          "change": 4.75,
-          "changePct": 2.12,
+          "value": 228.0,
+          "change": 4.0,
+          "changePct": 1.79,
           "asOf": "2026-12-03",
           "history": [
             241.0,
@@ -3153,7 +3129,7 @@
             227.5,
             226.5,
             224.0,
-            228.75
+            228.0
           ],
           "source": "TWSE / TPEx"
         }
@@ -3495,339 +3471,31 @@
     ]
   },
   "leadIds": [
-    "sf460c877",
-    "se38d4aca"
+    "sa0fd5237",
+    "sd8053348"
   ],
   "stories": [
     {
-      "id": "sf460c877",
+      "id": "sa0fd5237",
       "section": "business_tech",
-      "title": "〈台股開盤〉台積電休息 PCB及被動元件出手相挺 開低後翻紅漲逾200點",
+      "title": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。 </p> <p>電子權值股今天漲跌互現,台積電(2330-TW)以2300元開低,約跌0.43%,聯發科(2454-TW)漲逾1%,鴻海(2317-TW)小漲表態。另外,台達電(2308-TW)漲勢凌厲,大漲逾半根停板,日月光(3711-TW)漲逾1%,廣達(2382-TW)、聯電(2303-TW)也都小漲。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6678935",
-      "publishedAt": "2026-12-03T09:35:38+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6678935/xl/f9aedf58c3b96e8a79bf1acf3086857f.jpg",
+      "summary": "輝達(Nvidia)對中業務再掀國安爭議。美國眾議院議員指控,輝達收購邁倫科技(Mellanox)時,曾與中共達成秘密協議,承諾不將關鍵技術移回美國;加上黃仁勳與法務長證詞出現多處矛盾,引發美方對晶片出口管制及國家安全的高度疑慮。今天,美國聯邦眾議院美中戰略競爭特別委員會與外交事務委員會,對輝達法務長泰德(Tim Teter)進行逐字記錄的訪談。眾議院美中戰略競爭特別委員會主席穆勒納爾(John Moolenaar)隨後發表聲明如下:「泰德今天的證詞,存在許多與黃仁勳昨天證詞相同的缺失,包括對中國針對美國科技進行間諜活動的情況,表現出令人震驚的無知。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.stock.yahoo.com/news/%E8%AD%B0%E5%93%A1%E7%88%86%E8%BC%9D%E9%81%94%E4%BD%B5%E9%82%81%E5%80%AB%E7%A7%91%E6%8A%80%E8%88%87%E4%B8%AD%E5%85%B1%E7%A7%98%E5%AF%86%E5%8D%94%E8%AD%B0-%E6%89%BF%E8%AB%BE%E4%B8%8D%E5%B0%87%E9%97%9C%E9%8D%B5%E6%8A%80%E8%A1%93%E7%A7%BB%E7%BE%8E-045036706.html",
+      "publishedAt": "2026-12-03T15:00:38+08:00",
+      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
       "imageCredit": "鉅亨網 Anue",
-      "score": 95,
+      "score": 96,
       "scoreBreakdown": {
         "resonance": 35,
-        "impact": 34,
+        "impact": 35,
         "data": 20,
         "durability": 6
       },
-      "mediaCount": 3,
+      "mediaCount": 4,
       "impactCategories": [
-        "技術與算力突破",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "美股四大指數僅道瓊指數收紅,道瓊指數上漲321.99點或0.63%,收51257.32點;那斯達克指數下跌111.03點或0.45%,收24689.01點;S&P 500指數下跌2.94點或0.04%,收7401.26點;費城半導體指數下跌256.39點或2.59%,收9626.8點。",
-          "metric": "24689.01點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "metric": "41212.15點",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股費半重挫,台股今(3)日早盤漲57.4點、至41309.41點,櫃買漲0.27%,台積電跌15元。",
-          "metric": "41309.41點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "〈台股開盤〉台積電休息 PCB及被動元件出手相挺 開低後翻紅漲逾200點",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "excerpt": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "url": "https://news.cnyes.com/news/id/6678935",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "〈台股開盤〉台積電休息 PCB及被動元件出手相挺 開低後翻紅漲逾200點",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "excerpt": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BC%91%E6%81%AF-pcb%E5%8F%8A%E8%A2%AB%E5%8B%95%E5%85%83%E4%BB%B6%E5%87%BA%E6%89%8B%E7%9B%B8%E6%8C%BA-%E9%96%8B%E4%BD%8E%E5%BE%8C%E7%BF%BB%E7%B4%85%E6%BC%B2%E9%80%BE200%E9%BB%9E-013538532.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "台股早盤震盪漲逾200點 台積電走低",
-          "angle": "產業動態與市場焦點",
-          "focus": "美股主要指數漲跌互見,道瓊工業指數上漲321.99點,費城半導體指數下挫256.39點。",
-          "excerpt": "美股主要指數漲跌互見,道瓊工業指數上漲321.99點,費城半導體指數下挫256.39點。",
-          "url": "https://www.cna.com.tw/news/afe/202612030033.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "美股四大指數僅道瓊指數收紅,道瓊指數上漲321.99點或0.63%,收51257.32點;那斯達克指數下跌111.03點或0.45%,收24689.01點;S&P 500指數下跌2.94點或0.04%,收7401.26點;費城半導體指數下跌256.39點或2.59%,收9626.8點。",
-          "metric": "24689.01點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "metric": "41212.15點",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股費半重挫,台股今(3)日早盤漲57.4點、至41309.41點,櫃買漲0.27%,台積電跌15元。",
-          "metric": "41309.41點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "〈台股開盤〉台積電休息 PCB及被動元件出手相挺 開低後翻紅漲逾200點",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "excerpt": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "url": "https://news.cnyes.com/news/id/6678935",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "〈台股開盤〉台積電休息 PCB及被動元件出手相挺 開低後翻紅漲逾200點",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "excerpt": "輝達(Nvda-US)晶片轉運中國受矚,拖累輝達昨(2)日跌逾3%,台積電ADR(TSM-US)同步下挫逾2%,台股今(3)日早盤因台積電下跌,大盤以41212.15點開低,不過在其他電子權值股、PCB及被動元件力挺下,翻紅漲逾200點,早盤最高漲至41620.86點,預估成交量6900億元。",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BC%91%E6%81%AF-pcb%E5%8F%8A%E8%A2%AB%E5%8B%95%E5%85%83%E4%BB%B6%E5%87%BA%E6%89%8B%E7%9B%B8%E6%8C%BA-%E9%96%8B%E4%BD%8E%E5%BE%8C%E7%BF%BB%E7%B4%85%E6%BC%B2%E9%80%BE200%E9%BB%9E-013538532.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "台股早盤震盪漲逾200點 台積電走低",
-          "angle": "產業動態與市場焦點",
-          "focus": "美股主要指數漲跌互見,道瓊工業指數上漲321.99點,費城半導體指數下挫256.39點。",
-          "excerpt": "美股主要指數漲跌互見,道瓊工業指數上漲321.99點,費城半導體指數下挫256.39點。",
-          "url": "https://www.cna.com.tw/news/afe/202612030033.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6678935",
-          "headline": "〈台股開盤〉台積電休息 PCB及被動元件出手相挺 開低後翻紅漲逾200點",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BC%91%E6%81%AF-pcb%E5%8F%8A%E8%A2%AB%E5%8B%95%E5%85%83%E4%BB%B6%E5%87%BA%E6%89%8B%E7%9B%B8%E6%8C%BA-%E9%96%8B%E4%BD%8E%E5%BE%8C%E7%BF%BB%E7%B4%85%E6%BC%B2%E9%80%BE200%E9%BB%9E-013538532.html",
-          "headline": "〈台股開盤〉台積電休息 PCB及被動元件出手相挺 開低後翻紅漲逾200點",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612030033.aspx",
-          "headline": "台股早盤震盪漲逾200點 台積電走低",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%97%A9%E7%9B%A4%E9%9C%87%E7%9B%AA%E6%BC%B2%E9%80%BE200%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B5%B0%E4%BD%8E-012321170.html",
-          "headline": "台股早盤震盪漲逾200點 台積電走低",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%96%8B%E4%BD%8E%E8%B5%B0%E4%BD%8E-%E6%97%A9%E7%9B%A4-%E5%BA%A6%E8%B7%8C%E9%80%BE200%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%96%8B%E7%9B%A4%E8%B7%8C10%E5%85%83-011643947.html",
-          "headline": "台股開低走低!早盤一度跌逾200點 台積電開盤跌10元",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C15%E5%85%83-%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4%E6%BC%B2%E8%BF%91%E7%99%BE%E9%BB%9E-%E6%95%A3%E7%86%B1-%E9%9B%BB%E5%AD%90%E9%9B%B6%E7%B5%84%E4%BB%B6%E7%AA%81%E5%9C%8D-011400843.html",
-          "headline": "台股開盤/台積電跌15元!台股開盤漲近百點 散熱、電子零組件突圍",
-          "lang": "zh"
-        }
-      ],
-      "rank": 1
-    },
-    {
-      "id": "se38d4aca",
-      "section": "business_tech",
-      "title": "免驚循環融資泡沫?凱基:2027將迎來AI變現「黃金交叉年」",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。 預估台股2027-2028年盈餘可再成長20%,有望挑戰成長5連霸。 明年第三季起AI變現成長將超越AI資本支出,電力、散熱、資料傳輸族群受惠。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6679055",
-      "publishedAt": "2026-12-03T11:19:52+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6679055/xl/ced149be4c0255beabf5b3547629a095.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 93,
-      "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 33,
-        "data": 20,
-        "durability": 10
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "財報與資本配置",
-        "技術與算力突破",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "預估台股2027-2028年盈餘可再成長20%,有望挑戰成長5連霸。",
-          "metric": "20%",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "metric": "14倍",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "明年第三季起AI變現成長將超越AI資本支出,電力、散熱、資料傳輸族群受惠。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "免驚循環融資泡沫?凱基:2027將迎來AI變現「黃金交叉年」",
-          "angle": "資本預算與財報配置",
-          "focus": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "excerpt": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "url": "https://news.cnyes.com/news/id/6679055",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "免驚循環融資泡沫?凱基:2027將迎來AI變現「黃金交叉年」",
-          "angle": "資本預算與財報配置",
-          "focus": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "excerpt": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "url": "https://tw.stock.yahoo.com/news/%E5%85%8D%E9%A9%9A%E5%BE%AA%E7%92%B0%E8%9E%8D%E8%B3%87%E6%B3%A1%E6%B2%AB-%E5%87%B1%E5%9F%BA-2027%E5%B0%87%E8%BF%8E%E4%BE%86ai%E8%AE%8A%E7%8F%BE-%E9%BB%83%E9%87%91%E4%BA%A4%E5%8F%89%E5%B9%B4-031952161.html",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "預估台股2027-2028年盈餘可再成長20%,有望挑戰成長5連霸。",
-          "metric": "20%",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "metric": "14倍",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "明年第三季起AI變現成長將超越AI資本支出,電力、散熱、資料傳輸族群受惠。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "免驚循環融資泡沫?凱基:2027將迎來AI變現「黃金交叉年」",
-          "angle": "資本預算與財報配置",
-          "focus": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "excerpt": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "url": "https://news.cnyes.com/news/id/6679055",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "免驚循環融資泡沫?凱基:2027將迎來AI變現「黃金交叉年」",
-          "angle": "資本預算與財報配置",
-          "focus": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "excerpt": "凱基證稱台股本益比已低於長期平均,2027年PE約13-14倍,評價面具吸引力。",
-          "url": "https://tw.stock.yahoo.com/news/%E5%85%8D%E9%A9%9A%E5%BE%AA%E7%92%B0%E8%9E%8D%E8%B3%87%E6%B3%A1%E6%B2%AB-%E5%87%B1%E5%9F%BA-2027%E5%B0%87%E8%BF%8E%E4%BE%86ai%E8%AE%8A%E7%8F%BE-%E9%BB%83%E9%87%91%E4%BA%A4%E5%8F%89%E5%B9%B4-031952161.html",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6679055",
-          "headline": "免驚循環融資泡沫?凱基:2027將迎來AI變現「黃金交叉年」",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%85%8D%E9%A9%9A%E5%BE%AA%E7%92%B0%E8%9E%8D%E8%B3%87%E6%B3%A1%E6%B2%AB-%E5%87%B1%E5%9F%BA-2027%E5%B0%87%E8%BF%8E%E4%BE%86ai%E8%AE%8A%E7%8F%BE-%E9%BB%83%E9%87%91%E4%BA%A4%E5%8F%89%E5%B9%B4-031952161.html",
-          "headline": "免驚循環融資泡沫?凱基:2027將迎來AI變現「黃金交叉年」",
-          "lang": "zh"
-        }
-      ],
-      "rank": 2
-    },
-    {
-      "id": "s4719019a",
-      "section": "business_tech",
-      "title": "〈正文法說〉AI重點筆記2026/12/2",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "<p>一、 2026 年營運表現與轉型進度</p> <p>財務與營運拐點:</p> <p>營收與獲利回溫:</p> <p>累計今年前三季營收較去年同期仍微幅衰退,但單季呈現穩步走揚態勢(第一季營收約 31 億元、第二季約 36 億元、第三季達約 48 億元)。毛利率由 10% 多提升至第三季的 13% 多,且第三季單季淨利已順利由虧轉盈,顯示過去兩年汰換低毛利代工與家用 CPE 業務的轉型陣痛期已於上半年落底,營運重回成長軌道。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6678344",
-      "publishedAt": "2026-12-03T10:30:33+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6678344/xl/24ac20d1db735e53914fd98576fe866c.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 92,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 20,
-        "durability": 10
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
         "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
@@ -3835,22 +3503,22 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "一、 2026 年營運表現與轉型進度 財務與營運拐點: 營收與獲利回溫: 累計今年前三季營收較去年同期仍微幅衰退,但單季呈現穩步走揚態勢(第一季營收約 31 億元、第二季約 36 億元、第三季達約 48 億元)。",
-          "metric": "31億元",
+          "text": "這筆70億美元的交易,讓輝達取得可連接大量處理器的高速網通技術。",
+          "metric": "70億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "市場展望與 AI 光通訊趨勢: 高速光模組龐大商機: 預估 2027 年全球 800G、1.6T 與 3.2T 高速 AI 資料中心光通訊模組總需求量達 1.5 億支,單支價格介於 500 至 2,000 美元;至 2030 年,800G 以上高階光模組年需求量將超過 2 億支,目前全球產能處於供不應求狀態。",
-          "metric": "2000美元",
+          "text": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "毛利率由 10% 多提升至第三季的 13% 多,且第三季單季淨利已順利由虧轉盈,顯示過去兩年汰換低毛利代工與家用 CPE 業務的轉型陣痛期已於上半年落底,營運重回成長軌道。",
-          "metric": "10%",
+          "text": "穆勒納所說的技術移轉限制,未見於當年公開的核准文件。",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3859,33 +3527,51 @@
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈正文法說〉AI重點筆記2026/12/2",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "一、 2026 年營運表現與轉型進度 財務與營運拐點: 營收與獲利回溫: 累計今年前三季營收較去年同期仍微幅衰退,但單季呈現穩步走揚態勢(第一季營收約 31 億元、第二季約 36 億元、第三季達約 48 億元)。",
-          "excerpt": "一、 2026 年營運表現與轉型進度 財務與營運拐點: 營收與獲利回溫: 累計今年前三季營收較去年同期仍微幅衰退,但單季呈現穩步走揚態勢(第一季營收約 31 億元、第二季約 36 億元、第三季達約 48 億元)。",
-          "url": "https://news.cnyes.com/news/id/6678344",
+          "headline": "快訊/美議員稱輝達為獲中國批准收購Mellanox曾承諾關鍵技術不移往美國",
+          "angle": "政策法規與公共治理",
+          "focus": "2026年12月03日(優分析/產業資料中心報導)⸺ 美國眾院中國問題特別委員會主席穆勒納表示,輝達(Nvda-US)2020年為取得中國批准收購以色列網通公司Mellanox,曾同意不把部分關鍵技術移往美國。",
+          "excerpt": "2026年12月03日(優分析/產業資料中心報導)⸺ 美國眾院中國問題特別委員會主席穆勒納表示,輝達(Nvda-US)2020年為取得中國批准收購以色列網通公司Mellanox,曾同意不把部分關鍵技術移往美國。",
+          "url": "https://news.cnyes.com/news/id/6679254",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+          "angle": "先進技術與算力規格",
+          "focus": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "excerpt": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%AD%B0%E5%93%A1%E7%88%86%E8%BC%9D%E9%81%94%E4%BD%B5%E9%82%81%E5%80%AB%E7%A7%91%E6%8A%80%E8%88%87%E4%B8%AD%E5%85%B1%E7%A7%98%E5%AF%86%E5%8D%94%E8%AD%B0-%E6%89%BF%E8%AB%BE%E4%B8%8D%E5%B0%87%E9%97%9C%E9%8D%B5%E6%8A%80%E8%A1%93%E7%A7%BB%E7%BE%8E-045036706.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+          "angle": "先進技術與算力規格",
+          "focus": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "excerpt": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "url": "https://www.cna.com.tw/news/aopl/202612030112.aspx",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "一、 2026 年營運表現與轉型進度 財務與營運拐點: 營收與獲利回溫: 累計今年前三季營收較去年同期仍微幅衰退,但單季呈現穩步走揚態勢(第一季營收約 31 億元、第二季約 36 億元、第三季達約 48 億元)。",
-          "metric": "31億元",
+          "text": "這筆70億美元的交易,讓輝達取得可連接大量處理器的高速網通技術。",
+          "metric": "70億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "市場展望與 AI 光通訊趨勢: 高速光模組龐大商機: 預估 2027 年全球 800G、1.6T 與 3.2T 高速 AI 資料中心光通訊模組總需求量達 1.5 億支,單支價格介於 500 至 2,000 美元;至 2030 年,800G 以上高階光模組年需求量將超過 2 億支,目前全球產能處於供不應求狀態。",
-          "metric": "2000美元",
+          "text": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "毛利率由 10% 多提升至第三季的 13% 多,且第三季單季淨利已順利由虧轉盈,顯示過去兩年汰換低毛利代工與家用 CPE 業務的轉型陣痛期已於上半年落底,營運重回成長軌道。",
-          "metric": "10%",
+          "text": "穆勒納所說的技術移轉限制,未見於當年公開的核准文件。",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3894,11 +3580,29 @@
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈正文法說〉AI重點筆記2026/12/2",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "一、 2026 年營運表現與轉型進度 財務與營運拐點: 營收與獲利回溫: 累計今年前三季營收較去年同期仍微幅衰退,但單季呈現穩步走揚態勢(第一季營收約 31 億元、第二季約 36 億元、第三季達約 48 億元)。",
-          "excerpt": "一、 2026 年營運表現與轉型進度 財務與營運拐點: 營收與獲利回溫: 累計今年前三季營收較去年同期仍微幅衰退,但單季呈現穩步走揚態勢(第一季營收約 31 億元、第二季約 36 億元、第三季達約 48 億元)。",
-          "url": "https://news.cnyes.com/news/id/6678344",
+          "headline": "快訊/美議員稱輝達為獲中國批准收購Mellanox曾承諾關鍵技術不移往美國",
+          "angle": "政策法規與公共治理",
+          "focus": "2026年12月03日(優分析/產業資料中心報導)⸺ 美國眾院中國問題特別委員會主席穆勒納表示,輝達(Nvda-US)2020年為取得中國批准收購以色列網通公司Mellanox,曾同意不把部分關鍵技術移往美國。",
+          "excerpt": "2026年12月03日(優分析/產業資料中心報導)⸺ 美國眾院中國問題特別委員會主席穆勒納表示,輝達(Nvda-US)2020年為取得中國批准收購以色列網通公司Mellanox,曾同意不把部分關鍵技術移往美國。",
+          "url": "https://news.cnyes.com/news/id/6679254",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+          "angle": "先進技術與算力規格",
+          "focus": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "excerpt": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%AD%B0%E5%93%A1%E7%88%86%E8%BC%9D%E9%81%94%E4%BD%B5%E9%82%81%E5%80%AB%E7%A7%91%E6%8A%80%E8%88%87%E4%B8%AD%E5%85%B1%E7%A7%98%E5%AF%86%E5%8D%94%E8%AD%B0-%E6%89%BF%E8%AB%BE%E4%B8%8D%E5%B0%87%E9%97%9C%E9%8D%B5%E6%8A%80%E8%A1%93%E7%A7%BB%E7%BE%8E-045036706.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+          "angle": "先進技術與算力規格",
+          "focus": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "excerpt": "輝達(Nvidia)對中業務再掀國安爭議。",
+          "url": "https://www.cna.com.tw/news/aopl/202612030112.aspx",
           "lang": "zh"
         }
       ],
@@ -3906,25 +3610,150 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6678344",
-          "headline": "〈正文法說〉AI重點筆記2026/12/2",
+          "url": "https://news.cnyes.com/news/id/6679254",
+          "headline": "快訊/美議員稱輝達為獲中國批准收購Mellanox曾承諾關鍵技術不移往美國",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E8%AD%B0%E5%93%A1%E7%88%86%E8%BC%9D%E9%81%94%E4%BD%B5%E9%82%81%E5%80%AB%E7%A7%91%E6%8A%80%E8%88%87%E4%B8%AD%E5%85%B1%E7%A7%98%E5%AF%86%E5%8D%94%E8%AD%B0-%E6%89%BF%E8%AB%BE%E4%B8%8D%E5%B0%87%E9%97%9C%E9%8D%B5%E6%8A%80%E8%A1%93%E7%A7%BB%E7%BE%8E-045036706.html",
+          "headline": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/aopl/202612030112.aspx",
+          "headline": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%AD%B0%E5%93%A1%E7%88%86%E8%BC%9D%E9%81%94%E4%BD%B5%E9%82%81%E5%80%AB%E7%A7%91%E6%8A%80%E8%88%87%E4%B8%AD%E5%85%B1%E7%A7%98%E5%AF%86%E5%8D%94%E8%AD%B0-%E6%89%BF%E8%AB%BE%E4%B8%8D%E5%B0%87%E9%97%9C%E9%8D%B5%E6%8A%80%E8%A1%93%E7%A7%BB%E7%BE%8E-042012961.html",
+          "headline": "議員爆輝達併邁倫科技與中共秘密協議 承諾不將關鍵技術移美",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "url": "https://finance.technews.tw/2026/12/03/councilor-nvidia-secret-agreement-ccp-mellanox-no-tech-transfer-us/",
+          "headline": "議員爆輝達併邁倫科技與中共祕密協議,承諾不將關鍵技術移美",
           "lang": "zh"
         }
       ],
-      "rank": 3
+      "rank": 1
     },
     {
-      "id": "s26be25de",
+      "id": "sd8053348",
       "section": "business_tech",
-      "title": "富邦金控CDP氣候變遷評比連三年獲最高A級肯定",
+      "title": "〈券商投資展望〉統一證罕釋保守態度 不排除明年台股「站不上」5萬點",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>全球最具影響力的環境評比機構之一CDP(Carbon Disclosure Project)公布2026年評比結果,富邦金控於氣候變遷問卷不僅已連續七年維持領導等級、近三年更獲得最高評級A的肯定,顯示富邦金控在氣候治理與行動持續與國際接軌,位居全球氣候領導企業之列。</p> <p>CDP透過獨立且嚴謹的評分機制,評估企業在策略規劃、治理架構、風險與機會管理、目標設定及執行成果等面向之表現。富邦金控持續於氣候變遷問卷獲最高等級A級評分,展現公司長期推動氣候管理的成果。</p> <p>富邦金控董事長蔡明興表示,富邦金控以四大策略「低碳、數位、激勵及影響」為核心,積極推動自身營運減碳與永續金融。",
+      "summary": "統一證2027年投資展望會看明年AI革命「轉骨期」,估台股企業獲利成長25%至29%,指數上看54,000點 但若企業獲利下修10%,指數區間落在33,000至48,000點,展望態度較過往保守 明年上半年恐受資金緊縮、政策未明與庫存調整影響",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6679040",
-      "publishedAt": "2026-12-03T10:52:34+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6679040/xl/54e8fa55db685e029423aa6f507b3aa2.jpg",
+      "url": "https://news.cnyes.com/news/id/6679246",
+      "publishedAt": "2026-12-03T14:56:39+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6679246/xl/4da788035905bf12888d691879a53cd4.jpg",
       "imageCredit": "鉅亨網 Anue",
+      "score": 92,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 34,
+        "data": 20,
+        "durability": 8
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "統一證券(2855)今天在台北喜來登大飯店舉行「2027年投資展望會」,旗下統一投顧預估2027年台股企業獲利可成長25%至29%,樂觀版指數可達3萬7000至5萬4000點,但考量政策與市場雜音,若採保守假設,也就是企業獲利下修10%,以本益比15倍至22倍評價推算,台股指數區間將會落在3萬3000至4萬8000點。",
+          "metric": "4000點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "〈券商投資展望〉統一證罕釋保守態度 不排除明年台股「站不上」5萬點",
+          "angle": "資本預算與財報配置",
+          "focus": "統一證2027年投資展望會看明年AI革命「轉骨期」,估台股企業獲利成長25%至29%,指數上看54,000點 但若企業獲利下修10%,指數區間落在33,000至48,000點,展望態度較過往保守 明年上半年恐受資金緊縮、政策未明與庫存調整影響",
+          "excerpt": "統一證2027年投資展望會看明年AI革命「轉骨期」,估台股企業獲利成長25%至29%,指數上看54,000點 但若企業獲利下修10%,指數區間落在33,000至48,000點,展望態度較過往保守 明年上半年恐受資金緊縮、政策未明與庫存調整影響",
+          "url": "https://news.cnyes.com/news/id/6679246",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "統一證估2027台股區間33000至54000點 投資展望曝選股方向",
+          "angle": "政策法規與公共治理",
+          "focus": "統一證券(2855)今天在台北喜來登大飯店舉行「2027年投資展望會」,旗下統一投顧預估2027年台股企業獲利可成長25%至29%,樂觀版指數可達3萬7000至5萬4000點,但考量政策與市場雜音,若採保守假設,也就是企業獲利下修10%,以本益比15倍至22倍評價推算…",
+          "excerpt": "統一證券(2855)今天在台北喜來登大飯店舉行「2027年投資展望會」,旗下統一投顧預估2027年台股企業獲利可成長25%至29%,樂觀版指數可達3萬7000至5萬4000點,但考量政策與市場雜音,若採保守假設,也就是企業獲利下修10%,以本益比15倍至22倍評價推算…",
+          "url": "https://tw.news.yahoo.com/%E7%B5%B1-%E8%AD%89%E4%BC%B02027%E5%8F%B0%E8%82%A1%E5%8D%80%E9%96%9333000%E8%87%B354000%E9%BB%9E-%E6%8A%95%E8%B3%87%E5%B1%95%E6%9C%9B%E6%9B%9D%E9%81%B8%E8%82%A1%E6%96%B9%E5%90%91-064830154.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "統一證券(2855)今天在台北喜來登大飯店舉行「2027年投資展望會」,旗下統一投顧預估2027年台股企業獲利可成長25%至29%,樂觀版指數可達3萬7000至5萬4000點,但考量政策與市場雜音,若採保守假設,也就是企業獲利下修10%,以本益比15倍至22倍評價推算,台股指數區間將會落在3萬3000至4萬8000點。",
+          "metric": "4000點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "〈券商投資展望〉統一證罕釋保守態度 不排除明年台股「站不上」5萬點",
+          "angle": "資本預算與財報配置",
+          "focus": "統一證2027年投資展望會看明年AI革命「轉骨期」,估台股企業獲利成長25%至29%,指數上看54,000點 但若企業獲利下修10%,指數區間落在33,000至48,000點,展望態度較過往保守 明年上半年恐受資金緊縮、政策未明與庫存調整影響",
+          "excerpt": "統一證2027年投資展望會看明年AI革命「轉骨期」,估台股企業獲利成長25%至29%,指數上看54,000點 但若企業獲利下修10%,指數區間落在33,000至48,000點,展望態度較過往保守 明年上半年恐受資金緊縮、政策未明與庫存調整影響",
+          "url": "https://news.cnyes.com/news/id/6679246",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "統一證估2027台股區間33000至54000點 投資展望曝選股方向",
+          "angle": "政策法規與公共治理",
+          "focus": "統一證券(2855)今天在台北喜來登大飯店舉行「2027年投資展望會」,旗下統一投顧預估2027年台股企業獲利可成長25%至29%,樂觀版指數可達3萬7000至5萬4000點,但考量政策與市場雜音,若採保守假設,也就是企業獲利下修10%,以本益比15倍至22倍評價推算…",
+          "excerpt": "統一證券(2855)今天在台北喜來登大飯店舉行「2027年投資展望會」,旗下統一投顧預估2027年台股企業獲利可成長25%至29%,樂觀版指數可達3萬7000至5萬4000點,但考量政策與市場雜音,若採保守假設,也就是企業獲利下修10%,以本益比15倍至22倍評價推算…",
+          "url": "https://tw.news.yahoo.com/%E7%B5%B1-%E8%AD%89%E4%BC%B02027%E5%8F%B0%E8%82%A1%E5%8D%80%E9%96%9333000%E8%87%B354000%E9%BB%9E-%E6%8A%95%E8%B3%87%E5%B1%95%E6%9C%9B%E6%9B%9D%E9%81%B8%E8%82%A1%E6%96%B9%E5%90%91-064830154.html",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6679246",
+          "headline": "〈券商投資展望〉統一證罕釋保守態度 不排除明年台股「站不上」5萬點",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%B5%B1-%E8%AD%89%E4%BC%B02027%E5%8F%B0%E8%82%A1%E5%8D%80%E9%96%9333000%E8%87%B354000%E9%BB%9E-%E6%8A%95%E8%B3%87%E5%B1%95%E6%9C%9B%E6%9B%9D%E9%81%B8%E8%82%A1%E6%96%B9%E5%90%91-064830154.html",
+          "headline": "統一證估2027台股區間33000至54000點 投資展望曝選股方向",
+          "lang": "zh"
+        }
+      ],
+      "rank": 2
+    },
+    {
+      "id": "sb261f176",
+      "section": "business_tech",
+      "title": "投資級債基金單周失血51億 今年來仍吸金近4,000億美元",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "美國經濟展現韌性,但通膨壓力仍高,加上科技股劇烈震盪與貿易政策不確定性升高,使近期債市持續在利率政策與避險需求間拉鋸。根據美銀、EPFR統計,截至2026年11月24日止近一周,投資級債基金淨流出51.1億美元,流出幅度較前周明顯擴大;新興市場債基金亦淨流出6.5億美元,但流出幅度較前周收斂;非投資級債則由前周淨流出轉為小幅淨流入0.6億美元。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5618/9918065",
+      "publishedAt": "2026-12-03T14:54:05+08:00",
+      "imageUrl": null,
+      "imageCredit": null,
       "score": 92,
       "scoreBreakdown": {
         "resonance": 27,
@@ -3934,6 +3763,99 @@
       },
       "mediaCount": 1,
       "impactCategories": [
+        "利率與法規政策",
+        "供應鏈與整併",
+        "公共治理與結構轉型"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "根據美銀、EPFR統計,截至2026年11月24日止近一周,投資級債基金淨流出51.1億美元,流出幅度較前周明顯擴大;新興市場債基金亦淨流出6.5億美元,但流出幅度較前周收斂;非投資級債則由前周淨流出轉為小幅淨流入0.6億美元。",
+          "metric": "51.1億美元",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "美國經濟展現韌性,但通膨壓力仍高,加上科技股劇烈震盪與貿易政策不確定性升高,使近期債市持續在利率政策與避險需求間拉鋸。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "投資級債基金單周失血51億 今年來仍吸金近4,000億美元",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國經濟展現韌性,但通膨壓力仍高,加上科技股劇烈震盪與貿易政策不確定性升高,使近期債市持續在利率政策與避險需求間拉鋸。",
+          "excerpt": "美國經濟展現韌性,但通膨壓力仍高,加上科技股劇烈震盪與貿易政策不確定性升高,使近期債市持續在利率政策與避險需求間拉鋸。",
+          "url": "https://money.udn.com/money/story/5618/9918065",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "根據美銀、EPFR統計,截至2026年11月24日止近一周,投資級債基金淨流出51.1億美元,流出幅度較前周明顯擴大;新興市場債基金亦淨流出6.5億美元,但流出幅度較前周收斂;非投資級債則由前周淨流出轉為小幅淨流入0.6億美元。",
+          "metric": "51.1億美元",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "美國經濟展現韌性,但通膨壓力仍高,加上科技股劇烈震盪與貿易政策不確定性升高,使近期債市持續在利率政策與避險需求間拉鋸。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "投資級債基金單周失血51億 今年來仍吸金近4,000億美元",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國經濟展現韌性,但通膨壓力仍高,加上科技股劇烈震盪與貿易政策不確定性升高,使近期債市持續在利率政策與避險需求間拉鋸。",
+          "excerpt": "美國經濟展現韌性,但通膨壓力仍高,加上科技股劇烈震盪與貿易政策不確定性升高,使近期債市持續在利率政策與避險需求間拉鋸。",
+          "url": "https://money.udn.com/money/story/5618/9918065",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5618/9918065",
+          "headline": "投資級債基金單周失血51億 今年來仍吸金近4,000億美元",
+          "lang": "zh"
+        }
+      ],
+      "rank": 3
+    },
+    {
+      "id": "s4005f706",
+      "section": "business_tech",
+      "title": "佳世達醫療營收瞄準500億元!董座陳其宏嗅藥局整併商機 喊話挺進全台前兩大",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "佳世達(2352)集團醫療事業持續擴大版圖,董事長陳其宏今(3)日出席台灣醫療科技展時表示,集團醫療事業營收已突破300億元,今年前9月營收年增逾一成,但他坦言,「我還不滿意,還不夠快」,內部設定的目標比目前實際表現更高,明年將持續追求雙位數成長,並力拚逐年加速,未來更要朝500億元、千億元營收規模邁進。此外,看好國內藥局產業整併商機,陳其宏預期,未來藥局將如同便利商店般走向「大者恆大」,透露集團相關併購布局「隨時都在進行」,旗下藥局將以躋身全台前兩大為目標。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.stock.yahoo.com/news/%E4%BD%B3%E4%B8%96%E9%81%94%E9%86%AB%E7%99%82%E7%87%9F%E6%94%B6%E7%9E%84%E6%BA%96500%E5%84%84%E5%85%83%EF%BC%81%E8%91%A3%E5%BA%A7%E9%99%B3%E5%85%B6%E5%AE%8F%E5%97%85%E8%97%A5%E5%B1%80%E6%95%B4%E4%BD%B5%E5%95%86%E6%A9%9F-%E5%96%8A%E8%A9%B1%E6%8C%BA%E9%80%B2%E5%85%A8%E5%8F%B0%E5%89%8D%E5%85%A9%E5%A4%A7-075959424.html",
+      "publishedAt": "2026-12-03T15:59:45+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/eae86c1fdf1869ed297643353fa8534298a290e260c82f065072e5f3ef53ba8e/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fs-184205373_9906.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 91,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 35,
+        "data": 18,
+        "durability": 8
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
         "供應鏈與整併",
         "技術與算力突破",
         "公共治理與結構轉型"
@@ -3941,79 +3863,103 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "在自身營運減碳上,富邦金控2025年營運範疇(範疇一、二)排放量較2020年基準年減38.2%,達成率181.4%,且自2022年加入RE100倡議,承諾自2040年起全面使用再生能源,截至2025年,再生能源使用占用電總量已達20.1%。",
-          "metric": "181.4%",
+          "text": "佳世達(2352)集團醫療事業持續擴大版圖,董事長陳其宏今(3)日出席台灣醫療科技展時表示,集團醫療事業營收已突破300億元,今年前9月營收年增逾一成,但他坦言,「我還不滿意,還不夠快」,內部設定的目標比目前實際表現更高,明年將持續追求雙位數成長,並力拚逐年加速,未來更要朝500億元、千億元營收規模邁進。",
+          "metric": "300億元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "於永續金融方面,富邦金控2025年綠色金融實績數已突破新台幣2.7兆元,同時進一步將2030年綠色金融目標提高至3.2兆元,並提出更積極的脫碳時程,目標於2030年底前全面退出燃料煤相關產業、2040年底前全面退出非典型油氣產業之投資與承保業務(若已提出與巴黎協定目標一致之減碳轉型計畫等條件者除外)。",
-          "metric": "2.7兆元",
+          "text": "佳世達集團醫療大艦隊今日集結 17 家企業參與台灣醫療科技展,董事長陳其宏表示,台灣連鎖藥局正加速走向如超商般的「大者恆大」整併淘汰賽,並透過規模經濟、共同採購與導入 AI 降低營運成本,看好明年 AIoT(物聯網)、基礎設施及跨足寵物洗腎與醫美等醫療器材領域的強勁成長動能。",
+          "metric": "17家",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "TechNews 科技新報"
           ]
         },
         {
-          "text": "富邦金控持續於氣候變遷問卷獲最高等級A級評分,展現公司長期推動氣候管理的成果。",
+          "text": "此外,看好國內藥局產業整併商機,陳其宏預期,未來藥局將如同便利商店般走向「大者恆大」,透露集團相關併購布局「隨時都在進行」,旗下藥局將以躋身全台前兩大為目標。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "富邦金控CDP氣候變遷評比連三年獲最高A級肯定",
-          "angle": "先進技術與算力規格",
-          "focus": "全球最具影響力的環境評比機構之一CDP(Carbon Disclosure Project)公布2026年評比結果,富邦金控於氣候變遷問卷不僅已連續七年維持領導等級、近三年更獲得最高評級A的肯定,顯示富邦金控在氣候治理與行動持續與國際接軌,位居全球氣候領導企業之列。",
-          "excerpt": "全球最具影響力的環境評比機構之一CDP(Carbon Disclosure Project)公布2026年評比結果,富邦金控於氣候變遷問卷不僅已連續七年維持領導等級、近三年更獲得最高評級A的肯定,顯示富邦金控在氣候治理與行動持續與國際接軌,位居全球氣候領導企業之列。",
-          "url": "https://news.cnyes.com/news/id/6679040",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "佳世達醫療營收瞄準500億元!董座陳其宏嗅藥局整併商機 喊話挺進全台前兩大",
+          "angle": "資本預算與財報配置",
+          "focus": "佳世達(2352)集團醫療事業持續擴大版圖,董事長陳其宏今(3)日出席台灣醫療科技展時表示,集團醫療事業營收已突破300億元,今年前9月營收年增逾一成,但他坦言,「我還不滿意,還不夠快」,內部設定的目標比目前實際表現更高,明年將持續追求雙位數成長,並力拚逐年加速…",
+          "excerpt": "佳世達(2352)集團醫療事業持續擴大版圖,董事長陳其宏今(3)日出席台灣醫療科技展時表示,集團醫療事業營收已突破300億元,今年前9月營收年增逾一成,但他坦言,「我還不滿意,還不夠快」,內部設定的目標比目前實際表現更高,明年將持續追求雙位數成長,並力拚逐年加速…",
+          "url": "https://tw.stock.yahoo.com/news/%E4%BD%B3%E4%B8%96%E9%81%94%E9%86%AB%E7%99%82%E7%87%9F%E6%94%B6%E7%9E%84%E6%BA%96500%E5%84%84%E5%85%83%EF%BC%81%E8%91%A3%E5%BA%A7%E9%99%B3%E5%85%B6%E5%AE%8F%E5%97%85%E8%97%A5%E5%B1%80%E6%95%B4%E4%BD%B5%E5%95%86%E6%A9%9F-%E5%96%8A%E8%A9%B1%E6%8C%BA%E9%80%B2%E5%85%A8%E5%8F%B0%E5%89%8D%E5%85%A9%E5%A4%A7-075959424.html",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "headline": "佳世達醫療科技展秀三大 AI 科技!董座陳其宏曝藥局邁向「超商化」整併",
+          "angle": "產業動態與市場焦點",
+          "focus": "佳世達集團醫療大艦隊今日集結 17 家企業參與台灣醫療科技展,董事長陳其宏表示,台灣連鎖藥局正加速走向如超商般的「大者恆大」整併淘汰賽,並透過規模經濟、共同採購與導入 AI 降低營運成本,看好明年 AIoT(物聯網)、基礎設施及跨足寵物洗腎與醫美等醫療器材領域的強勁成長動能。",
+          "excerpt": "佳世達集團醫療大艦隊今日集結 17 家企業參與台灣醫療科技展,董事長陳其宏表示,台灣連鎖藥局正加速走向如超商般的「大者恆大」整併淘汰賽,並透過規模經濟、共同採購與導入 AI 降低營運成本,看好明年 AIoT(物聯網)、基礎設施及跨足寵物洗腎與醫美等醫療器材領域的強勁成長動能。",
+          "url": "https://finance.technews.tw/2026/12/03/pharmacies/",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "在自身營運減碳上,富邦金控2025年營運範疇(範疇一、二)排放量較2020年基準年減38.2%,達成率181.4%,且自2022年加入RE100倡議,承諾自2040年起全面使用再生能源,截至2025年,再生能源使用占用電總量已達20.1%。",
-          "metric": "181.4%",
+          "text": "佳世達(2352)集團醫療事業持續擴大版圖,董事長陳其宏今(3)日出席台灣醫療科技展時表示,集團醫療事業營收已突破300億元,今年前9月營收年增逾一成,但他坦言,「我還不滿意,還不夠快」,內部設定的目標比目前實際表現更高,明年將持續追求雙位數成長,並力拚逐年加速,未來更要朝500億元、千億元營收規模邁進。",
+          "metric": "300億元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "於永續金融方面,富邦金控2025年綠色金融實績數已突破新台幣2.7兆元,同時進一步將2030年綠色金融目標提高至3.2兆元,並提出更積極的脫碳時程,目標於2030年底前全面退出燃料煤相關產業、2040年底前全面退出非典型油氣產業之投資與承保業務(若已提出與巴黎協定目標一致之減碳轉型計畫等條件者除外)。",
-          "metric": "2.7兆元",
+          "text": "佳世達集團醫療大艦隊今日集結 17 家企業參與台灣醫療科技展,董事長陳其宏表示,台灣連鎖藥局正加速走向如超商般的「大者恆大」整併淘汰賽,並透過規模經濟、共同採購與導入 AI 降低營運成本,看好明年 AIoT(物聯網)、基礎設施及跨足寵物洗腎與醫美等醫療器材領域的強勁成長動能。",
+          "metric": "17家",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "TechNews 科技新報"
           ]
         },
         {
-          "text": "富邦金控持續於氣候變遷問卷獲最高等級A級評分,展現公司長期推動氣候管理的成果。",
+          "text": "此外,看好國內藥局產業整併商機,陳其宏預期,未來藥局將如同便利商店般走向「大者恆大」,透露集團相關併購布局「隨時都在進行」,旗下藥局將以躋身全台前兩大為目標。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "富邦金控CDP氣候變遷評比連三年獲最高A級肯定",
-          "angle": "先進技術與算力規格",
-          "focus": "全球最具影響力的環境評比機構之一CDP(Carbon Disclosure Project)公布2026年評比結果,富邦金控於氣候變遷問卷不僅已連續七年維持領導等級、近三年更獲得最高評級A的肯定,顯示富邦金控在氣候治理與行動持續與國際接軌,位居全球氣候領導企業之列。",
-          "excerpt": "全球最具影響力的環境評比機構之一CDP(Carbon Disclosure Project)公布2026年評比結果,富邦金控於氣候變遷問卷不僅已連續七年維持領導等級、近三年更獲得最高評級A的肯定,顯示富邦金控在氣候治理與行動持續與國際接軌,位居全球氣候領導企業之列。",
-          "url": "https://news.cnyes.com/news/id/6679040",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "佳世達醫療營收瞄準500億元!董座陳其宏嗅藥局整併商機 喊話挺進全台前兩大",
+          "angle": "資本預算與財報配置",
+          "focus": "佳世達(2352)集團醫療事業持續擴大版圖,董事長陳其宏今(3)日出席台灣醫療科技展時表示,集團醫療事業營收已突破300億元,今年前9月營收年增逾一成,但他坦言,「我還不滿意,還不夠快」,內部設定的目標比目前實際表現更高,明年將持續追求雙位數成長,並力拚逐年加速…",
+          "excerpt": "佳世達(2352)集團醫療事業持續擴大版圖,董事長陳其宏今(3)日出席台灣醫療科技展時表示,集團醫療事業營收已突破300億元,今年前9月營收年增逾一成,但他坦言,「我還不滿意,還不夠快」,內部設定的目標比目前實際表現更高,明年將持續追求雙位數成長,並力拚逐年加速…",
+          "url": "https://tw.stock.yahoo.com/news/%E4%BD%B3%E4%B8%96%E9%81%94%E9%86%AB%E7%99%82%E7%87%9F%E6%94%B6%E7%9E%84%E6%BA%96500%E5%84%84%E5%85%83%EF%BC%81%E8%91%A3%E5%BA%A7%E9%99%B3%E5%85%B6%E5%AE%8F%E5%97%85%E8%97%A5%E5%B1%80%E6%95%B4%E4%BD%B5%E5%95%86%E6%A9%9F-%E5%96%8A%E8%A9%B1%E6%8C%BA%E9%80%B2%E5%85%A8%E5%8F%B0%E5%89%8D%E5%85%A9%E5%A4%A7-075959424.html",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "headline": "佳世達醫療科技展秀三大 AI 科技!董座陳其宏曝藥局邁向「超商化」整併",
+          "angle": "產業動態與市場焦點",
+          "focus": "佳世達集團醫療大艦隊今日集結 17 家企業參與台灣醫療科技展,董事長陳其宏表示,台灣連鎖藥局正加速走向如超商般的「大者恆大」整併淘汰賽,並透過規模經濟、共同採購與導入 AI 降低營運成本,看好明年 AIoT(物聯網)、基礎設施及跨足寵物洗腎與醫美等醫療器材領域的強勁成長動能。",
+          "excerpt": "佳世達集團醫療大艦隊今日集結 17 家企業參與台灣醫療科技展,董事長陳其宏表示,台灣連鎖藥局正加速走向如超商般的「大者恆大」整併淘汰賽,並透過規模經濟、共同採購與導入 AI 降低營運成本,看好明年 AIoT(物聯網)、基礎設施及跨足寵物洗腎與醫美等醫療器材領域的強勁成長動能。",
+          "url": "https://finance.technews.tw/2026/12/03/pharmacies/",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6679040",
-          "headline": "富邦金控CDP氣候變遷評比連三年獲最高A級肯定",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E4%BD%B3%E4%B8%96%E9%81%94%E9%86%AB%E7%99%82%E7%87%9F%E6%94%B6%E7%9E%84%E6%BA%96500%E5%84%84%E5%85%83%EF%BC%81%E8%91%A3%E5%BA%A7%E9%99%B3%E5%85%B6%E5%AE%8F%E5%97%85%E8%97%A5%E5%B1%80%E6%95%B4%E4%BD%B5%E5%95%86%E6%A9%9F-%E5%96%8A%E8%A9%B1%E6%8C%BA%E9%80%B2%E5%85%A8%E5%8F%B0%E5%89%8D%E5%85%A9%E5%A4%A7-075959424.html",
+          "headline": "佳世達醫療營收瞄準500億元!董座陳其宏嗅藥局整併商機 喊話挺進全台前兩大",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "url": "https://finance.technews.tw/2026/12/03/pharmacies/",
+          "headline": "佳世達醫療科技展秀三大 AI 科技!董座陳其宏曝藥局邁向「超商化」整併",
           "lang": "zh"
         }
       ],
@@ -4121,6 +4067,285 @@
       "rank": 5
     },
     {
+      "id": "sa5215f65",
+      "section": "business_tech",
+      "title": "日本Rapidus 2奈米AI晶片量產時程延後一年",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "Rapidus調整2奈米量產藍圖,AI資料中心用先進晶片大規模量產延至2028財年或更晚。 車用與工業設備標準版產品維持2027財年內量產,標準版PDK預計2027年初先行釋出。 Rapidus稱分階段量產為代工常見做法,惟仍面臨技術瓶頸與台積電2奈米量產壓力。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6679157",
+      "publishedAt": "2026-12-03T15:30:18+08:00",
+      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 90,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 34,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "Rapidus稱分階段量產為代工常見做法,惟仍面臨技術瓶頸與台積電2奈米量產壓力。",
+          "metric": "2奈米",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "Rapidus調整2奈米量產藍圖,AI資料中心用先進晶片大規模量產延至2028財年或更晚。",
+          "metric": "2奈米",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "2026年12月03日(優分析/產業資料中心報導)⸺ 日本晶圓代工廠Rapidus今(3)日表示,北海道廠的2奈米晶片將改採分批量產。",
+          "metric": "2奈米",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "Rapidus 出師不利?2奈米量產分階段延後實現",
+          "angle": "先進技術與算力規格",
+          "focus": "日本《日經新聞》揭露,日本國家隊 Rapidus 因技術瓶頸與客戶規格追加,將 2 奈米量產計畫拆分為兩階段:標準款維持 2027 會計年度下半年(2027 年 10 月~2028 年 3 月)量產……",
+          "excerpt": "日本《日經新聞》揭露,日本國家隊 Rapidus 因技術瓶頸與客戶規格追加,將 2 奈米量產計畫拆分為兩階段:標準款維持 2027 會計年度下半年(2027 年 10 月~2028 年 3 月)量產……",
+          "url": "https://money.udn.com/money/story/5612/9917696",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "Rapidus分批量產2奈米AI客戶規格提高,部分晶片延至2028年4月後",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年12月03日(優分析/產業資料中心報導)⸺ 日本晶圓代工廠Rapidus今(3)日表示,北海道廠的2奈米晶片將改採分批量產。",
+          "excerpt": "2026年12月03日(優分析/產業資料中心報導)⸺ 日本晶圓代工廠Rapidus今(3)日表示,北海道廠的2奈米晶片將改採分批量產。",
+          "url": "https://news.cnyes.com/news/id/6679264",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "Rapidus稱分階段量產為代工常見做法,惟仍面臨技術瓶頸與台積電2奈米量產壓力。",
+          "metric": "2奈米",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "Rapidus調整2奈米量產藍圖,AI資料中心用先進晶片大規模量產延至2028財年或更晚。",
+          "metric": "2奈米",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "2026年12月03日(優分析/產業資料中心報導)⸺ 日本晶圓代工廠Rapidus今(3)日表示,北海道廠的2奈米晶片將改採分批量產。",
+          "metric": "2奈米",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "Rapidus 出師不利?2奈米量產分階段延後實現",
+          "angle": "先進技術與算力規格",
+          "focus": "日本《日經新聞》揭露,日本國家隊 Rapidus 因技術瓶頸與客戶規格追加,將 2 奈米量產計畫拆分為兩階段:標準款維持 2027 會計年度下半年(2027 年 10 月~2028 年 3 月)量產……",
+          "excerpt": "日本《日經新聞》揭露,日本國家隊 Rapidus 因技術瓶頸與客戶規格追加,將 2 奈米量產計畫拆分為兩階段:標準款維持 2027 會計年度下半年(2027 年 10 月~2028 年 3 月)量產……",
+          "url": "https://money.udn.com/money/story/5612/9917696",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "Rapidus分批量產2奈米AI客戶規格提高,部分晶片延至2028年4月後",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年12月03日(優分析/產業資料中心報導)⸺ 日本晶圓代工廠Rapidus今(3)日表示,北海道廠的2奈米晶片將改採分批量產。",
+          "excerpt": "2026年12月03日(優分析/產業資料中心報導)⸺ 日本晶圓代工廠Rapidus今(3)日表示,北海道廠的2奈米晶片將改採分批量產。",
+          "url": "https://news.cnyes.com/news/id/6679264",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9917696",
+          "headline": "Rapidus 出師不利?2奈米量產分階段延後實現",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6679264",
+          "headline": "Rapidus分批量產2奈米AI客戶規格提高,部分晶片延至2028年4月後",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6679157",
+          "headline": "日本Rapidus 2奈米AI晶片量產時程延後一年",
+          "lang": "zh"
+        }
+      ],
+      "rank": 6
+    },
+    {
+      "id": "s325470c7",
+      "section": "deep",
+      "title": "駭客稱取得敏感資料勒索近5億 鴻海:已完成安全防護及修補",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "資安事件頻傳,近期駭客組織White Armor在暗網宣稱,已經取得鴻海科技集團55GB敏感資料,並開價價值1500萬美元贖金,折合新台幣4.95億元,對此議題,鴻海發重訊表示,已經完成受侵害伺服器的安全防護,以及相關資安漏洞修補,對公司財務及業務並無影響。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/838434",
+      "publishedAt": "2026-12-03T15:06:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/24a74a04c43903ee2488d36d796b7684ee81eecd80d0f09994e29233758c4163/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fnextapple_com_761%2Ffa27b44f6d7d11bf97a73cc43b4fd37f",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 90,
+      "scoreBreakdown": {
+        "resonance": 32,
+        "impact": 28,
+        "data": 20,
+        "durability": 10
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "國際資安媒體報導,駭客組織White Armor聲稱取得鴻海超過3萬份檔案、共約55GB資料,並開出1500萬美元(約新台幣4.9億元)贖金,揚言若未獲付款,將於12月19日公開資料。",
+          "metric": "1500萬",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "資安事件頻傳,近期駭客組織White Armor在暗網宣稱,已經取得鴻海科技集團55GB敏感資料,並開價價值1500萬美元贖金,折合新台幣4.95億元,對此議題,鴻海發重訊表示,已經完成受侵害伺服器的安全防護,以及相關資安漏洞修補,對公司財務及業務並無影響。",
+          "metric": "4.95億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "鴻海(2317)驚傳遭勒索軟體組織攻擊!",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "鴻海遭駭客勒索近5億!股價今陷平盤 55GB資料恐外流",
+          "angle": "市場定價與外資籌碼",
+          "focus": "鴻海(2317)驚傳遭勒索軟體組織攻擊!",
+          "excerpt": "鴻海(2317)驚傳遭勒索軟體組織攻擊!",
+          "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E9%81%AD%E9%A7%AD%E5%AE%A2%E5%8B%92%E7%B4%A2%E8%BF%915%E5%84%84-%E8%82%A1%E5%83%B9%E4%BB%8A%E9%99%B7%E5%B9%B3%E7%9B%A4-55gb%E8%B3%87%E6%96%99%E6%81%90%E5%A4%96%E6%B5%81-070600364.html",
+          "lang": "zh"
+        },
+        {
+          "media": "公視新聞網",
+          "headline": "駭客稱取得敏感資料勒索近5億 鴻海:已完成安全防護及修補",
+          "angle": "先進技術與算力規格",
+          "focus": "資安事件頻傳,近期駭客組織White Armor在暗網宣稱,已經取得鴻海科技集團55GB敏感資料,並開價價值1500萬美元贖金,折合新台幣4.95億元,對此議題,鴻海發重訊表示,已經完成受侵害伺服器的安全防護,以及相關資安漏洞修補,對公司財務及業務並無影響。",
+          "excerpt": "資安事件頻傳,近期駭客組織White Armor在暗網宣稱,已經取得鴻海科技集團55GB敏感資料,並開價價值1500萬美元贖金,折合新台幣4.95億元,對此議題,鴻海發重訊表示,已經完成受侵害伺服器的安全防護,以及相關資安漏洞修補,對公司財務及業務並無影響。",
+          "url": "https://news.pts.org.tw/article/838434",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "國際資安媒體報導,駭客組織White Armor聲稱取得鴻海超過3萬份檔案、共約55GB資料,並開出1500萬美元(約新台幣4.9億元)贖金,揚言若未獲付款,將於12月19日公開資料。",
+          "metric": "1500萬",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "資安事件頻傳,近期駭客組織White Armor在暗網宣稱,已經取得鴻海科技集團55GB敏感資料,並開價價值1500萬美元贖金,折合新台幣4.95億元,對此議題,鴻海發重訊表示,已經完成受侵害伺服器的安全防護,以及相關資安漏洞修補,對公司財務及業務並無影響。",
+          "metric": "4.95億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "鴻海(2317)驚傳遭勒索軟體組織攻擊!",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "鴻海遭駭客勒索近5億!股價今陷平盤 55GB資料恐外流",
+          "angle": "市場定價與外資籌碼",
+          "focus": "鴻海(2317)驚傳遭勒索軟體組織攻擊!",
+          "excerpt": "鴻海(2317)驚傳遭勒索軟體組織攻擊!",
+          "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E9%81%AD%E9%A7%AD%E5%AE%A2%E5%8B%92%E7%B4%A2%E8%BF%915%E5%84%84-%E8%82%A1%E5%83%B9%E4%BB%8A%E9%99%B7%E5%B9%B3%E7%9B%A4-55gb%E8%B3%87%E6%96%99%E6%81%90%E5%A4%96%E6%B5%81-070600364.html",
+          "lang": "zh"
+        },
+        {
+          "media": "公視新聞網",
+          "headline": "駭客稱取得敏感資料勒索近5億 鴻海:已完成安全防護及修補",
+          "angle": "先進技術與算力規格",
+          "focus": "資安事件頻傳,近期駭客組織White Armor在暗網宣稱,已經取得鴻海科技集團55GB敏感資料,並開價價值1500萬美元贖金,折合新台幣4.95億元,對此議題,鴻海發重訊表示,已經完成受侵害伺服器的安全防護,以及相關資安漏洞修補,對公司財務及業務並無影響。",
+          "excerpt": "資安事件頻傳,近期駭客組織White Armor在暗網宣稱,已經取得鴻海科技集團55GB敏感資料,並開價價值1500萬美元贖金,折合新台幣4.95億元,對此議題,鴻海發重訊表示,已經完成受侵害伺服器的安全防護,以及相關資安漏洞修補,對公司財務及業務並無影響。",
+          "url": "https://news.pts.org.tw/article/838434",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E9%81%AD%E9%A7%AD%E5%AE%A2%E5%8B%92%E7%B4%A2%E8%BF%915%E5%84%84-%E8%82%A1%E5%83%B9%E4%BB%8A%E9%99%B7%E5%B9%B3%E7%9B%A4-55gb%E8%B3%87%E6%96%99%E6%81%90%E5%A4%96%E6%B5%81-070600364.html",
+          "headline": "鴻海遭駭客勒索近5億!股價今陷平盤 55GB資料恐外流",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E9%A7%AD%E5%AE%A2%E7%A8%B1%E5%8F%96%E5%BE%97%E6%95%8F%E6%84%9F%E8%B3%87%E6%96%99%E5%8B%92%E7%B4%A2%E8%BF%915%E5%84%84-%E9%B4%BB%E6%B5%B7-%E5%B7%B2%E5%AE%8C%E6%88%90%E5%AE%89%E5%85%A8%E9%98%B2%E8%AD%B7%E5%8F%8A%E4%BF%AE%E8%A3%9C-055212450.html",
+          "headline": "駭客稱取得敏感資料勒索近5億 鴻海:已完成安全防護及修補",
+          "lang": "zh"
+        },
+        {
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/838434",
+          "headline": "駭客稱取得敏感資料勒索近5億 鴻海:已完成安全防護及修補",
+          "lang": "zh"
+        }
+      ],
+      "rank": 7
+    },
+    {
       "id": "s10f4068a",
       "section": "business_tech",
       "title": "〈焦點股〉雙鴻GPU及客製化晶片雙引擎齊發力 漲停打開拚站回月線",
@@ -4224,7 +4449,7 @@
           "lang": "zh"
         }
       ],
-      "rank": 6
+      "rank": 8
     },
     {
       "id": "s5fdfd7e0",
@@ -4330,7 +4555,7 @@
           "lang": "zh"
         }
       ],
-      "rank": 7
+      "rank": 9
     },
     {
       "id": "s2a821485",
@@ -4436,239 +4661,36 @@
           "lang": "zh"
         }
       ],
-      "rank": 8
-    },
-    {
-      "id": "s0a5b6fed",
-      "section": "business_tech",
-      "title": "墨西哥力拚美國降汽車、鋼鋁關稅!再要求豁免未來新關稅 12月中旬有望簽協議",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "墨西哥與美國協商關稅減讓,盼降汽車、鋼鐵及鋁材第232條高額關稅,並爭取未來第301條新增關稅豁免。 墨西哥駐美大使拉澤里稱,雙方有機會在12月中旬達成臨時貿易協議,G20峰會期間不排除簽署。 美國對墨汽車課25%關稅、鋼鋁自2025年6月起升至50%;墨西哥若獲讓步,有助降低出口成本與供應鏈壓力。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6678783",
-      "publishedAt": "2026-12-03T06:00:05+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6678783/xl/4576b78ce62cd503fc1e805c19590bb4.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
-        "data": 18,
-        "durability": 10
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "利率與法規政策",
-        "供應鏈與整併"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "美國對墨汽車課25%關稅、鋼鋁自2025年6月起升至50%;墨西哥若獲讓步,有助降低出口成本與供應鏈壓力。",
-          "metric": "25%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "墨西哥駐美大使拉澤里稱,雙方有機會在12月中旬達成臨時貿易協議,G20峰會期間不排除簽署。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "墨西哥與美國協商關稅減讓,盼降汽車、鋼鐵及鋁材第232條高額關稅,並爭取未來第301條新增關稅豁免。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "墨西哥力拚美國降汽車、鋼鋁關稅!再要求豁免未來新關稅 12月中旬有望簽協議",
-          "angle": "利率匯率與總經政策",
-          "focus": "墨西哥與美國協商關稅減讓,盼降汽車、鋼鐵及鋁材第232條高額關稅,並爭取未來第301條新增關稅豁免。",
-          "excerpt": "墨西哥與美國協商關稅減讓,盼降汽車、鋼鐵及鋁材第232條高額關稅,並爭取未來第301條新增關稅豁免。",
-          "url": "https://news.cnyes.com/news/id/6678783",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "美國對墨汽車課25%關稅、鋼鋁自2025年6月起升至50%;墨西哥若獲讓步,有助降低出口成本與供應鏈壓力。",
-          "metric": "25%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "墨西哥駐美大使拉澤里稱,雙方有機會在12月中旬達成臨時貿易協議,G20峰會期間不排除簽署。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "墨西哥與美國協商關稅減讓,盼降汽車、鋼鐵及鋁材第232條高額關稅,並爭取未來第301條新增關稅豁免。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "墨西哥力拚美國降汽車、鋼鋁關稅!再要求豁免未來新關稅 12月中旬有望簽協議",
-          "angle": "利率匯率與總經政策",
-          "focus": "墨西哥與美國協商關稅減讓,盼降汽車、鋼鐵及鋁材第232條高額關稅,並爭取未來第301條新增關稅豁免。",
-          "excerpt": "墨西哥與美國協商關稅減讓,盼降汽車、鋼鐵及鋁材第232條高額關稅,並爭取未來第301條新增關稅豁免。",
-          "url": "https://news.cnyes.com/news/id/6678783",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6678783",
-          "headline": "墨西哥力拚美國降汽車、鋼鋁關稅!再要求豁免未來新關稅 12月中旬有望簽協議",
-          "lang": "zh"
-        }
-      ],
-      "rank": 9
-    },
-    {
-      "id": "s4115dd45",
-      "section": "business_tech",
-      "title": "投資信心回溫有戲?市值型 ETF 掌握明年獲利契機",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "台股自11月23日盤中低點35,442點反彈,昨(2)日盤中一度衝上42,655點,大漲逾7,200點。理財專家指出,隨市場投資信心回溫,投資焦點也將轉向2027年企業獲利及產業成長展望,可透過市值型ETF分批布局,掌握大型權值企業的成長契機。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5618/9916610",
-      "publishedAt": "2026-12-03T01:14:47+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/03/35576760.png&M=1&s=Y&x=0&y=0&sw=886&sh=823&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
-        "data": 20,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "台股自11月23日盤中低點35,442點反彈,昨(2)日盤中一度衝上42,655點,大漲逾7,200點。",
-          "metric": "35442點",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "理財專家指出,隨市場投資信心回溫,投資焦點也將轉向2027年企業獲利及產業成長展望,可透過市值型ETF分批布局,掌握大型權值企業的成長契機。",
-          "metric": "2027年",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "投資信心回溫有戲?市值型 ETF 掌握明年獲利契機",
-          "angle": "資本預算與財報配置",
-          "focus": "台股自11月23日盤中低點35,442點反彈,昨(2)日盤中一度衝上42,655點,大漲逾7,200點。",
-          "excerpt": "台股自11月23日盤中低點35,442點反彈,昨(2)日盤中一度衝上42,655點,大漲逾7,200點。",
-          "url": "https://money.udn.com/money/story/5618/9916610",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "台股自11月23日盤中低點35,442點反彈,昨(2)日盤中一度衝上42,655點,大漲逾7,200點。",
-          "metric": "35442點",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "理財專家指出,隨市場投資信心回溫,投資焦點也將轉向2027年企業獲利及產業成長展望,可透過市值型ETF分批布局,掌握大型權值企業的成長契機。",
-          "metric": "2027年",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "投資信心回溫有戲?市值型 ETF 掌握明年獲利契機",
-          "angle": "資本預算與財報配置",
-          "focus": "台股自11月23日盤中低點35,442點反彈,昨(2)日盤中一度衝上42,655點,大漲逾7,200點。",
-          "excerpt": "台股自11月23日盤中低點35,442點反彈,昨(2)日盤中一度衝上42,655點,大漲逾7,200點。",
-          "url": "https://money.udn.com/money/story/5618/9916610",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5618/9916610",
-          "headline": "投資信心回溫有戲?市值型 ETF 掌握明年獲利契機",
-          "lang": "zh"
-        }
-      ],
       "rank": 10
     },
     {
-      "id": "s7c7343ca",
+      "id": "sbfe86d84",
       "section": "deep",
-      "title": "11月全球均溫加2.05°C 科學家指升溫速度遠超預期",
+      "title": "阿帕契模擬器預算超支挪用 顧立雄認行政疏失、未違預算法",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "全球暖化正以超乎預期的速度惡化,歐洲哥白尼氣候變化服務最新公布的數據顯示,今(2026)年11月的全球平均氣溫,較工業化前高出了2.05°C以上,不僅打破歷史紀錄,更提前7至8年達到了氣候模型原本預測的升溫門檻。面對這項驚人數據,科學家紛紛以「令人震驚」、「匪夷所思」來形容,並指出這是長期氣候變遷加上強烈聖嬰現象所導致的結果。",
+      "summary": "立法院外交及國防委員會上午繼續審查116年國防總預算,今(3)日聚焦空軍預算,對於我方向美採購4架MQ-9B無人機,空軍表示,已接收2架次,進度超前;至於國民黨立委馬文君批評陸軍阿帕契直升機飛行訓練模擬器維持案,只獲得立院同意14萬元,陸軍卻支付美方8675萬元,超支挪用達586倍,國防部長顧立雄坦承有行政疏失,會檢討跟處分。",
       "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/838401",
-      "publishedAt": "2026-12-03T09:41:47+08:00",
-      "imageUrl": "https://news-data.pts.org.tw/media/303684/conversions/XBSBnnMZ4CZ4MNVOJp1y6mF8iH5cbyPvuyTC7KM2-og_jpg.jpg",
+      "url": "https://news.pts.org.tw/article/838431",
+      "publishedAt": "2026-12-03T15:00:40+08:00",
+      "imageUrl": "https://news-data.pts.org.tw/media/303694/conversions/DBRs7CCLTVjrVU6ILOGqEU1Wvi099zFR6AY0eQ2H-og_jpg.jpg",
       "imageCredit": "公視新聞網",
-      "score": 83,
+      "score": 88,
       "scoreBreakdown": {
         "resonance": 30,
         "impact": 28,
-        "data": 15,
+        "data": 20,
         "durability": 10
       },
       "mediaCount": 1,
       "impactCategories": [
-        "公共治理與結構轉型"
+        "利率與法規政策"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "全球暖化正以超乎預期的速度惡化,歐洲哥白尼氣候變化服務最新公布的數據顯示,今(2026)年11月的全球平均氣溫,較工業化前高出了2.05°C以上,不僅打破歷史紀錄,更提前7至8年達到了氣候模型原本預測的升溫門檻。",
-          "metric": "8年",
-          "confirmed_by": [
-            "公視新聞網"
-          ]
-        },
-        {
-          "text": "面對這項驚人數據,科學家紛紛以「令人震驚」、「匪夷所思」來形容,並指出這是長期氣候變遷加上強烈聖嬰現象所導致的結果。",
-          "metric": "",
+          "text": "立法院外交及國防委員會上午繼續審查116年國防總預算,今(3)日聚焦空軍預算,對於我方向美採購4架MQ-9B無人機,空軍表示,已接收2架次,進度超前;至於國民黨立委馬文君批評陸軍阿帕契直升機飛行訓練模擬器維持案,只獲得立院同意14萬元,陸軍卻支付美方8675萬元,超支挪用達586倍,國防部長顧立雄坦承有行政疏失,會檢討跟處分。",
+          "metric": "8675萬",
           "confirmed_by": [
             "公視新聞網"
           ]
@@ -4677,26 +4699,19 @@
       "media_perspectives": [
         {
           "media": "公視新聞網",
-          "headline": "11月全球均溫加2.05°C 科學家指升溫速度遠超預期",
-          "angle": "產業動態與市場焦點",
-          "focus": "全球暖化正以超乎預期的速度惡化,歐洲哥白尼氣候變化服務最新公布的數據顯示,今(2026)年11月的全球平均氣溫,較工業化前高出了2.05°C以上,不僅打破歷史紀錄,更提前7至8年達到了氣候模型原本預測的升溫門檻。",
-          "excerpt": "全球暖化正以超乎預期的速度惡化,歐洲哥白尼氣候變化服務最新公布的數據顯示,今(2026)年11月的全球平均氣溫,較工業化前高出了2.05°C以上,不僅打破歷史紀錄,更提前7至8年達到了氣候模型原本預測的升溫門檻。",
-          "url": "https://news.pts.org.tw/article/838401",
+          "headline": "阿帕契模擬器預算超支挪用 顧立雄認行政疏失、未違預算法",
+          "angle": "政策法規與公共治理",
+          "focus": "立法院外交及國防委員會上午繼續審查116年國防總預算,今(3)日聚焦空軍預算,對於我方向美採購4架MQ-9B無人機,空軍表示,已接收2架次,進度超前;至於國民黨立委馬文君批評陸軍阿帕契直升機飛行訓練模擬器維持案,只獲得立院同意14萬元,陸軍卻支付美方8675萬元,超支挪用達586倍…",
+          "excerpt": "立法院外交及國防委員會上午繼續審查116年國防總預算,今(3)日聚焦空軍預算,對於我方向美採購4架MQ-9B無人機,空軍表示,已接收2架次,進度超前;至於國民黨立委馬文君批評陸軍阿帕契直升機飛行訓練模擬器維持案,只獲得立院同意14萬元,陸軍卻支付美方8675萬元,超支挪用達586倍…",
+          "url": "https://news.pts.org.tw/article/838431",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "全球暖化正以超乎預期的速度惡化,歐洲哥白尼氣候變化服務最新公布的數據顯示,今(2026)年11月的全球平均氣溫,較工業化前高出了2.05°C以上,不僅打破歷史紀錄,更提前7至8年達到了氣候模型原本預測的升溫門檻。",
-          "metric": "8年",
-          "confirmed_by": [
-            "公視新聞網"
-          ]
-        },
-        {
-          "text": "面對這項驚人數據,科學家紛紛以「令人震驚」、「匪夷所思」來形容,並指出這是長期氣候變遷加上強烈聖嬰現象所導致的結果。",
-          "metric": "",
+          "text": "立法院外交及國防委員會上午繼續審查116年國防總預算,今(3)日聚焦空軍預算,對於我方向美採購4架MQ-9B無人機,空軍表示,已接收2架次,進度超前;至於國民黨立委馬文君批評陸軍阿帕契直升機飛行訓練模擬器維持案,只獲得立院同意14萬元,陸軍卻支付美方8675萬元,超支挪用達586倍,國防部長顧立雄坦承有行政疏失,會檢討跟處分。",
+          "metric": "8675萬",
           "confirmed_by": [
             "公視新聞網"
           ]
@@ -4705,11 +4720,11 @@
       "mediaPerspectives": [
         {
           "media": "公視新聞網",
-          "headline": "11月全球均溫加2.05°C 科學家指升溫速度遠超預期",
-          "angle": "產業動態與市場焦點",
-          "focus": "全球暖化正以超乎預期的速度惡化,歐洲哥白尼氣候變化服務最新公布的數據顯示,今(2026)年11月的全球平均氣溫,較工業化前高出了2.05°C以上,不僅打破歷史紀錄,更提前7至8年達到了氣候模型原本預測的升溫門檻。",
-          "excerpt": "全球暖化正以超乎預期的速度惡化,歐洲哥白尼氣候變化服務最新公布的數據顯示,今(2026)年11月的全球平均氣溫,較工業化前高出了2.05°C以上,不僅打破歷史紀錄,更提前7至8年達到了氣候模型原本預測的升溫門檻。",
-          "url": "https://news.pts.org.tw/article/838401",
+          "headline": "阿帕契模擬器預算超支挪用 顧立雄認行政疏失、未違預算法",
+          "angle": "政策法規與公共治理",
+          "focus": "立法院外交及國防委員會上午繼續審查116年國防總預算,今(3)日聚焦空軍預算,對於我方向美採購4架MQ-9B無人機,空軍表示,已接收2架次,進度超前;至於國民黨立委馬文君批評陸軍阿帕契直升機飛行訓練模擬器維持案,只獲得立院同意14萬元,陸軍卻支付美方8675萬元,超支挪用達586倍…",
+          "excerpt": "立法院外交及國防委員會上午繼續審查116年國防總預算,今(3)日聚焦空軍預算,對於我方向美採購4架MQ-9B無人機,空軍表示,已接收2架次,進度超前;至於國民黨立委馬文君批評陸軍阿帕契直升機飛行訓練模擬器維持案,只獲得立院同意14萬元,陸軍卻支付美方8675萬元,超支挪用達586倍…",
+          "url": "https://news.pts.org.tw/article/838431",
           "lang": "zh"
         }
       ],
@@ -4717,86 +4732,85 @@
       "sources": [
         {
           "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/838401",
-          "headline": "11月全球均溫加2.05°C 科學家指升溫速度遠超預期",
+          "url": "https://news.pts.org.tw/article/838431",
+          "headline": "阿帕契模擬器預算超支挪用 顧立雄認行政疏失、未違預算法",
           "lang": "zh"
         }
       ],
       "rank": 11
     },
     {
-      "id": "s00820f10",
+      "id": "s02bdec45",
       "section": "business_tech",
-      "title": "王世堅:台股市值已經100兆、國安基金該擴大 主權基金300億美元還差不多",
+      "title": "主權基金初期資本額 300 億 國發會擬成立專責機構",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "立委王世堅說「我個人認為國安基金要去大幅的增加。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E7%8E%8B%E4%B8%96%E5%A0%85-%E5%8F%B0%E8%82%A1%E5%B8%82%E5%80%BC%E5%B7%B2%E7%B6%93100%E5%85%86-%E5%9C%8B%E5%AE%89%E5%9F%BA%E9%87%91%E8%A9%B2%E6%93%B4%E5%A4%A7-%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91300%E5%84%84%E7%BE%8E%E5%85%83%E9%82%84%E5%B7%AE%E4%B8%8D%E5%A4%9A-032525020.html",
-      "publishedAt": "2026-12-03T11:25:25+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/4b1b05c241cc0c58c2a9bb04c212488bcd30f8b265adc85623435bbd2a2ba219/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fcmmedia.com.tw%2F8cc02f65e42ac1eb2900bea4019f5293.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 82,
+      "summary": "國發會主委葉俊顯昨透露,主權基金專法草案有望於年底前完成,首筆資金可能來自央行委外代操資金,初期資本額暫為300億元等。",
+      "source": "自由財經",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5661897",
+      "publishedAt": "2026-12-03T15:12:16+08:00",
+      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/12/03/5661897_1.jpg",
+      "imageCredit": "自由財經",
+      "score": 81,
       "scoreBreakdown": {
         "resonance": 27,
-        "impact": 35,
+        "impact": 34,
         "data": 14,
         "durability": 6
       },
       "mediaCount": 1,
       "impactCategories": [
-        "財報與資本配置",
         "利率與法規政策",
         "公共治理與結構轉型"
       ],
       "isStrategicTopic": true,
       "core_facts": [
         {
-          "text": "立委王世堅說「我個人認為國安基金要去大幅的增加。",
-          "metric": "",
+          "text": "國發會主委葉俊顯昨透露,主權基金專法草案有望於年底前完成,首筆資金可能來自央行委外代操資金,初期資本額暫為300億元等。",
+          "metric": "300億元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "自由財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "王世堅:台股市值已經100兆、國安基金該擴大 主權基金300億美元還差不多",
-          "angle": "市場定價與外資籌碼",
-          "focus": "立委王世堅說「我個人認為國安基金要去大幅的增加。",
-          "excerpt": "立委王世堅說「我個人認為國安基金要去大幅的增加。",
-          "url": "https://tw.news.yahoo.com/%E7%8E%8B%E4%B8%96%E5%A0%85-%E5%8F%B0%E8%82%A1%E5%B8%82%E5%80%BC%E5%B7%B2%E7%B6%93100%E5%85%86-%E5%9C%8B%E5%AE%89%E5%9F%BA%E9%87%91%E8%A9%B2%E6%93%B4%E5%A4%A7-%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91300%E5%84%84%E7%BE%8E%E5%85%83%E9%82%84%E5%B7%AE%E4%B8%8D%E5%A4%9A-032525020.html",
+          "media": "自由財經",
+          "headline": "主權基金初期資本額 300 億 國發會擬成立專責機構",
+          "angle": "利率匯率與總經政策",
+          "focus": "國發會主委葉俊顯昨透露,主權基金專法草案有望於年底前完成,首筆資金可能來自央行委外代操資金,初期資本額暫為300億元等。",
+          "excerpt": "國發會主委葉俊顯昨透露,主權基金專法草案有望於年底前完成,首筆資金可能來自央行委外代操資金,初期資本額暫為300億元等。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5661897",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "立委王世堅說「我個人認為國安基金要去大幅的增加。",
-          "metric": "",
+          "text": "國發會主委葉俊顯昨透露,主權基金專法草案有望於年底前完成,首筆資金可能來自央行委外代操資金,初期資本額暫為300億元等。",
+          "metric": "300億元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "自由財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "王世堅:台股市值已經100兆、國安基金該擴大 主權基金300億美元還差不多",
-          "angle": "市場定價與外資籌碼",
-          "focus": "立委王世堅說「我個人認為國安基金要去大幅的增加。",
-          "excerpt": "立委王世堅說「我個人認為國安基金要去大幅的增加。",
-          "url": "https://tw.news.yahoo.com/%E7%8E%8B%E4%B8%96%E5%A0%85-%E5%8F%B0%E8%82%A1%E5%B8%82%E5%80%BC%E5%B7%B2%E7%B6%93100%E5%85%86-%E5%9C%8B%E5%AE%89%E5%9F%BA%E9%87%91%E8%A9%B2%E6%93%B4%E5%A4%A7-%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91300%E5%84%84%E7%BE%8E%E5%85%83%E9%82%84%E5%B7%AE%E4%B8%8D%E5%A4%9A-032525020.html",
+          "media": "自由財經",
+          "headline": "主權基金初期資本額 300 億 國發會擬成立專責機構",
+          "angle": "利率匯率與總經政策",
+          "focus": "國發會主委葉俊顯昨透露,主權基金專法草案有望於年底前完成,首筆資金可能來自央行委外代操資金,初期資本額暫為300億元等。",
+          "excerpt": "國發會主委葉俊顯昨透露,主權基金專法草案有望於年底前完成,首筆資金可能來自央行委外代操資金,初期資本額暫為300億元等。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5661897",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%8E%8B%E4%B8%96%E5%A0%85-%E5%8F%B0%E8%82%A1%E5%B8%82%E5%80%BC%E5%B7%B2%E7%B6%93100%E5%85%86-%E5%9C%8B%E5%AE%89%E5%9F%BA%E9%87%91%E8%A9%B2%E6%93%B4%E5%A4%A7-%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91300%E5%84%84%E7%BE%8E%E5%85%83%E9%82%84%E5%B7%AE%E4%B8%8D%E5%A4%9A-032525020.html",
-          "headline": "王世堅:台股市值已經100兆、國安基金該擴大 主權基金300億美元還差不多",
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5661897",
+          "headline": "主權基金初期資本額 300 億 國發會擬成立專責機構",
           "lang": "zh"
         }
       ],
@@ -4804,11 +4818,11 @@
     }
   ],
   "stats": {
-    "clusters": 403,
+    "clusters": 402,
     "passed": 12,
-    "totalQualified": 49,
-    "below_threshold": 354,
-    "articlesAnalysed": 492
+    "totalQualified": 70,
+    "below_threshold": 332,
+    "articlesAnalysed": 493
   },
   "sourcesStatus": [
     {
@@ -4826,7 +4840,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 88,
+      "count": 90,
       "error": null
     },
     {
@@ -4844,7 +4858,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 190,
+      "count": 168,
       "error": null
     },
     {
@@ -4853,7 +4867,7 @@
       "group": "business",
       "section": "產經與財經政策",
       "ok": true,
-      "count": 37,
+      "count": 39,
       "error": null
     },
     {
@@ -4862,7 +4876,7 @@
       "group": "business",
       "section": "財經政策與產業",
       "ok": true,
-      "count": 39,
+      "count": 38,
       "error": null
     },
     {
@@ -4925,7 +4939,7 @@
       "group": "deep",
       "section": "PNN 議題中心",
       "ok": true,
-      "count": 21,
+      "count": 24,
       "error": null
     }
   ]
