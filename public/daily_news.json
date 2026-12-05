@@ -7,8 +7,8 @@
     "name": "晨報版",
     "scheduledTime": "07:30"
   },
-  "generatedAt": "2026-12-05T09:15:13+08:00",
-  "updatedAt": "2026-12-05 09:15",
+  "generatedAt": "2026-12-05T12:31:07+08:00",
+  "updatedAt": "2026-12-05 12:31",
   "date": "2026-12-05",
   "weekday": "星期六",
   "dataMode": "live",
@@ -35,7 +35,6 @@
         "changePct": -1.18,
         "asOf": "2026-12-04",
         "history": [
-          5.123,
           5.103,
           5.066,
           5.052,
@@ -49,6 +48,7 @@
           5.054,
           5.076,
           5.076,
+          5.022,
           5.016
         ],
         "source": "CNBC Market Data"
@@ -225,7 +225,6 @@
         "changePct": -1.18,
         "asOf": "2026-12-04",
         "history": [
-          5.123,
           5.103,
           5.066,
           5.052,
@@ -239,6 +238,7 @@
           5.054,
           5.076,
           5.076,
+          5.022,
           5.016
         ],
         "source": "CNBC Market Data"
@@ -1703,7 +1703,6 @@
       "changePct": -1.18,
       "asOf": "2026-12-04",
       "history": [
-        5.123,
         5.103,
         5.066,
         5.052,
@@ -1717,6 +1716,7 @@
         5.054,
         5.076,
         5.076,
+        5.022,
         5.016
       ],
       "source": "CNBC Market Data"
@@ -3511,145 +3511,139 @@
     ]
   },
   "leadIds": [
-    "se51d5a4a",
-    "sf872e5c9"
+    "s844b1948",
+    "s7cb702c3"
   ],
   "stories": [
     {
-      "id": "se51d5a4a",
+      "id": "s844b1948",
       "section": "business_tech",
       "title": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "美國總統川普今天出席台積電亞利桑那州廠第5期工程動土典禮,這是承諾投資額達2650億美元計畫的一環。這項投資已經成為華府推動先進晶片製造回流美國的試金石。",
+      "summary": "美國總統川普今天出席台積電亞利桑那州廠第5期工程動土典禮,這是承諾投資額達2650億美元計畫的一環。這項投資已經成為華府推動先進晶片製造回流美國的試金石。路透社報導,台積電董事長暨總裁魏哲家表示,這項擴建計畫將創造4萬個營建工作機會,並在台積電內部增加1萬8000個直接就業機會。出席儀式的包括超微(AMD)執行長蘇姿丰、蘋果(Apple)前執行長庫克(Tim Cook)、博通(Broadcom)執行長陳福陽(Hock Tan)及高通(Qualcomm)執行長艾蒙(Cristiano Amon)。輝達(Nvidia)執行長黃仁勳未出席這場活動。魏哲家說,黃仁勳「今天沒有到場,但他派了輝達團隊前來」。",
       "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E7%BE%8E%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E5%9B%9E%E6%B5%81%E9%97%9C%E9%8D%B5%E8%A8%88%E7%95%AB-200456268.html",
-      "publishedAt": "2026-12-05T08:54:48+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/58d60794d491721edc80644cb602d53c9075204b90fd3652cf0d55e0849cca60/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fnews_ttv_com_tw_433%2F13b6f0735829d60ae11fde5e1cc7f807.jpg_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 99,
+      "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E7%BE%8E%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E5%9B%9E%E6%B5%81%E9%97%9C%E9%8D%B5%E8%A8%88%E7%95%AB-011712992.html",
+      "publishedAt": "2026-12-05T11:50:22+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/05/35584102.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=675&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 100,
       "scoreBreakdown": {
         "resonance": 35,
-        "impact": 34,
+        "impact": 35,
         "data": 20,
         "durability": 10
       },
       "mediaCount": 6,
       "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "當時我承諾在原先的650億美元之外再追加1千億美元,使得總額達到1650億美元」。",
-          "metric": "1650億美元",
+          "text": "公司今年7月在法說會宣布再加碼1,000億美元,累計規模達2,650億美元,涵蓋先進製程與封裝設施。",
+          "metric": "1000億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "路透社報導,台積電董事長暨總裁魏哲家表示,這項擴建計畫將創造4萬個營建工作機會,並在台積電內部增加1萬8000個直接就業機會。",
+          "metric": "1萬",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "台積電亞利桑那第五座晶圓廠動土,宣布再投資1000億美元,美國總投資擴至2650億美元。",
-          "metric": "1000億美元",
+          "text": "鳳凰城園區規劃合計12座晶圓製造及先進封裝設施,另設研發中心。",
+          "metric": "12座",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "董事長魏哲家承諾在美打造「最先進的生態系」,對於川普宣稱,台積電在美總投資額將達「3650億美元」,台積電隨後表示,對美投資總金額仍是2650億美元。",
-          "metric": "2650億美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue",
-            "中央社 CNA",
-            "自由財經"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "經濟日報",
-          "headline": "川普出席台積電亞利桑那州擴廠動土 金色鏟子帶上空軍一號",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下………",
-          "excerpt": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下………",
-          "url": "https://money.udn.com/money/story/5599/9921567",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "川普出席台積電亞利桑那州擴廠動土 金色鏟子帶上空軍一號",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下,代表正式動工。",
-          "excerpt": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下,代表正式動工。",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%87%91%E8%89%B2%E9%8F%9F%E5%AD%90%E5%B8%B6%E4%B8%8A%E7%A9%BA%E8%BB%8D-%E8%99%9F-004537802.html",
+          "headline": "影/台積電美國亞利桑那州新廠目前規模有多大?最新官方空拍來了",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "台積電(2330)於美國當地時間4日舉行美國亞利桑納州Fab21 P5新廠舉行象徵性動土典禮,宣布啟動興建第五座先進半導體製造晶圓廠與南方擴建廠區。",
+          "excerpt": "台積電(2330)於美國當地時間4日舉行美國亞利桑納州Fab21 P5新廠舉行象徵性動土典禮,宣布啟動興建第五座先進半導體製造晶圓廠與南方擴建廠區。",
+          "url": "https://money.udn.com/money/story/5612/9921702",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
-          "headline": "台積電再加碼千億美元!魏哲家:亞利桑那總投資擴至2650億美元",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電亞利桑那第五座晶圓廠動土,宣布再投資1000億美元,美國總投資擴至2650億美元。",
-          "excerpt": "台積電亞利桑那第五座晶圓廠動土,宣布再投資1000億美元,美國總投資擴至2650億美元。",
-          "url": "https://news.cnyes.com/news/id/6681263",
+          "headline": "台積電澄清對美投資仍為2,650億美元亞利桑那州第五期動土",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年12月05日(優分析/產業資料中心報導)⸺ 台積電(2330-TW)美國亞利桑那州鳳凰城園區第五期工程4日動土。",
+          "excerpt": "2026年12月05日(優分析/產業資料中心報導)⸺ 台積電(2330-TW)美國亞利桑那州鳳凰城園區第五期工程4日動土。",
+          "url": "https://news.cnyes.com/news/id/6681373",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
+          "angle": "政策法規與公共治理",
+          "focus": "美國總統川普今天出席台積電亞利桑那州廠第5期工程動土典禮,這是承諾投資額達2650億美元計畫的一環。",
+          "excerpt": "美國總統川普今天出席台積電亞利桑那州廠第5期工程動土典禮,這是承諾投資額達2650億美元計畫的一環。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E7%BE%8E%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E5%9B%9E%E6%B5%81%E9%97%9C%E9%8D%B5%E8%A8%88%E7%95%AB-011712992.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "當時我承諾在原先的650億美元之外再追加1千億美元,使得總額達到1650億美元」。",
-          "metric": "1650億美元",
+          "text": "公司今年7月在法說會宣布再加碼1,000億美元,累計規模達2,650億美元,涵蓋先進製程與封裝設施。",
+          "metric": "1000億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "路透社報導,台積電董事長暨總裁魏哲家表示,這項擴建計畫將創造4萬個營建工作機會,並在台積電內部增加1萬8000個直接就業機會。",
+          "metric": "1萬",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "台積電亞利桑那第五座晶圓廠動土,宣布再投資1000億美元,美國總投資擴至2650億美元。",
-          "metric": "1000億美元",
+          "text": "鳳凰城園區規劃合計12座晶圓製造及先進封裝設施,另設研發中心。",
+          "metric": "12座",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "董事長魏哲家承諾在美打造「最先進的生態系」,對於川普宣稱,台積電在美總投資額將達「3650億美元」,台積電隨後表示,對美投資總金額仍是2650億美元。",
-          "metric": "2650億美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue",
-            "中央社 CNA",
-            "自由財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "川普出席台積電亞利桑那州擴廠動土 金色鏟子帶上空軍一號",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下………",
-          "excerpt": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下………",
-          "url": "https://money.udn.com/money/story/5599/9921567",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "川普出席台積電亞利桑那州擴廠動土 金色鏟子帶上空軍一號",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下,代表正式動工。",
-          "excerpt": "美國總統川普今天前往亞利桑那州鳳凰城,出席台積電擴廠動土典禮,與台積電董事長暨總裁魏哲家等人一同在指定位置挖土三下,代表正式動工。",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%87%91%E8%89%B2%E9%8F%9F%E5%AD%90%E5%B8%B6%E4%B8%8A%E7%A9%BA%E8%BB%8D-%E8%99%9F-004537802.html",
+          "headline": "影/台積電美國亞利桑那州新廠目前規模有多大?最新官方空拍來了",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "台積電(2330)於美國當地時間4日舉行美國亞利桑納州Fab21 P5新廠舉行象徵性動土典禮,宣布啟動興建第五座先進半導體製造晶圓廠與南方擴建廠區。",
+          "excerpt": "台積電(2330)於美國當地時間4日舉行美國亞利桑納州Fab21 P5新廠舉行象徵性動土典禮,宣布啟動興建第五座先進半導體製造晶圓廠與南方擴建廠區。",
+          "url": "https://money.udn.com/money/story/5612/9921702",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
-          "headline": "台積電再加碼千億美元!魏哲家:亞利桑那總投資擴至2650億美元",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電亞利桑那第五座晶圓廠動土,宣布再投資1000億美元,美國總投資擴至2650億美元。",
-          "excerpt": "台積電亞利桑那第五座晶圓廠動土,宣布再投資1000億美元,美國總投資擴至2650億美元。",
-          "url": "https://news.cnyes.com/news/id/6681263",
+          "headline": "台積電澄清對美投資仍為2,650億美元亞利桑那州第五期動土",
+          "angle": "先進技術與算力規格",
+          "focus": "2026年12月05日(優分析/產業資料中心報導)⸺ 台積電(2330-TW)美國亞利桑那州鳳凰城園區第五期工程4日動土。",
+          "excerpt": "2026年12月05日(優分析/產業資料中心報導)⸺ 台積電(2330-TW)美國亞利桑那州鳳凰城園區第五期工程4日動土。",
+          "url": "https://news.cnyes.com/news/id/6681373",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
+          "angle": "政策法規與公共治理",
+          "focus": "美國總統川普今天出席台積電亞利桑那州廠第5期工程動土典禮,這是承諾投資額達2650億美元計畫的一環。",
+          "excerpt": "美國總統川普今天出席台積電亞利桑那州廠第5期工程動土典禮,這是承諾投資額達2650億美元計畫的一環。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E7%BE%8E%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E5%9B%9E%E6%B5%81%E9%97%9C%E9%8D%B5%E8%A8%88%E7%95%AB-011712992.html",
           "lang": "zh"
         }
       ],
@@ -3657,7 +3651,43 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9921567",
+          "url": "https://money.udn.com/money/story/5612/9921702",
+          "headline": "影/台積電美國亞利桑那州新廠目前規模有多大?最新官方空拍來了",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681373",
+          "headline": "台積電澄清對美投資仍為2,650億美元亞利桑那州第五期動土",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E7%BE%8E%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E5%9B%9E%E6%B5%81%E9%97%9C%E9%8D%B5%E8%A8%88%E7%95%AB-011712992.html",
+          "headline": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E5%B0%87%E8%B5%B4%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%BB%A0%E6%9C%83%E9%AD%8F%E5%93%B2%E5%AE%B6-%E7%A8%B1%E6%B2%92%E7%9C%8B%E5%88%B0%E9%BB%83%E4%BB%81%E5%8B%B3%E9%81%95%E6%B3%95%E8%B7%A1%E8%B1%A1-011500564.html",
+          "headline": "川普將赴台積電亞利桑那廠會魏哲家 稱沒看到黃仁勳違法跡象",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E7%AC%AC%E4%BA%94%E5%BB%A0%E5%8B%95%E5%9C%9F-%E5%B7%9D%E6%99%AE-%E7%BE%8E%E5%9C%8B%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E8%A6%81%E9%87%8D%E6%96%B0%E6%8B%BF%E5%9B%9E%E4%B8%BB%E5%B0%8E%E6%AC%8A-010400798.html",
+          "headline": "台積電亞利桑那第五廠動土 川普:美國晶片製造要重新拿回主導權",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E7%AC%AC%E4%BA%94%E5%BA%A7%E6%99%B6%E5%9C%93%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%AD%8F%E5%93%B2%E5%AE%B6-%E7%BE%8E%E5%9C%8B%E5%8F%B2%E4%B8%8A%E8%A6%8F%E6%A8%A1%E6%9C%80%E5%A4%A7%E7%9A%84%E5%A4%96%E5%9C%8B%E7%9B%B4%E6%8E%A5%E6%8A%95%E8%B3%87%E6%A1%88-005114837.html",
+          "headline": "台積電亞利桑那第五座晶圓廠動土 魏哲家:美國史上規模最大的外國直接投資案",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/aopl/202612050022.aspx",
           "headline": "川普出席台積電亞利桑那州擴廠動土 金色鏟子帶上空軍一號",
           "lang": "zh"
         },
@@ -3665,18 +3695,6 @@
           "media": "工商時報 / Yahoo 財經",
           "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%87%91%E8%89%B2%E9%8F%9F%E5%AD%90%E5%B8%B6%E4%B8%8A%E7%A9%BA%E8%BB%8D-%E8%99%9F-004537802.html",
           "headline": "川普出席台積電亞利桑那州擴廠動土 金色鏟子帶上空軍一號",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0%E7%AC%AC5%E6%9C%9F%E5%8B%95%E5%9C%9F-%E9%BB%83%E4%BB%81%E5%8B%B3%E7%BC%BA%E5%B8%AD%E7%94%B1%E8%BC%9D%E9%81%94%E5%9C%98%E9%9A%8A%E4%BB%A3%E8%A1%A8-002747674.html",
-          "headline": "川普出席台積電美國廠第5期動土 黃仁勳缺席由輝達團隊代表",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%AD%8F%E5%93%B2%E5%AE%B6%E6%89%BF%E8%AB%BE%E6%89%93%E9%80%A0%E6%9C%80%E5%85%88%E9%80%B2%E7%94%9F%E6%85%8B%E7%B3%BB-%E5%B7%9D%E6%99%AE%E6%84%9B%E4%B8%8D%E9%87%8B%E6%89%8B%E5%B8%B6%E8%B5%B0-%E9%87%91%E9%8F%9F%E5%AD%90-235618514.html",
-          "headline": "台積電擴廠動土!魏哲家承諾打造最先進生態系 川普愛不釋手帶走「金鏟子」",
           "lang": "zh"
         },
         {
@@ -3686,69 +3704,9 @@
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E8%B5%B4tsmc%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%BB%A0%E5%8B%95%E5%9C%9F%E5%84%80%E5%BC%8F-%E9%BB%83%E4%BB%81%E5%8B%B3%E7%BC%BA%E5%B8%AD-231309017.html",
-          "headline": "川普赴TSMC亞利桑那廠動土儀式!黃仁勳缺席",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E7%BC%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E6%93%B4%E5%BB%BA%E5%85%B8%E7%A6%AE%E4%BB%8D%E7%99%BC%E8%81%B2-%E5%96%8Aai%E6%98%AF%E7%BE%8E%E5%9C%8B%E5%86%8D%E5%B7%A5%E6%A5%AD%E5%8C%96%E8%89%AF%E6%A9%9F-%E5%88%87%E6%89%8D%E5%89%9B%E9%96%8B%E5%A7%8B-230400480.html",
-          "headline": "黃仁勳缺席台積電亞利桑那擴建典禮仍發聲 喊AI是美國再工業化良機:一切才剛開始",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%93%B4%E5%BB%A0%E5%85%B8%E7%A6%AE%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8B%95%E5%9C%9F-%E9%AD%8F%E5%93%B2%E5%AE%B6-%E5%9C%A8%E7%BE%8E%E7%B8%BD%E6%8A%95%E8%B3%872650%E5%84%84%E7%BE%8E%E5%85%83-225136712.html",
-          "headline": "台積電擴廠典禮川普出席動土 魏哲家:在美總投資2650億美元",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E6%B3%95%E6%96%B0%E7%A4%BE-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%AD%8F%E5%93%B2%E5%AE%B6%E5%AE%A3%E5%B8%83%E5%8A%A0%E7%A2%BC%E6%8A%95%E8%B3%87-222800258.html",
-          "headline": "法新社:台積電亞利桑那州擴廠動土 魏哲家宣布加碼投資",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6681263",
-          "headline": "台積電再加碼千億美元!魏哲家:亞利桑那總投資擴至2650億美元",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%86%8D%E5%8A%A0%E7%A2%BC%E5%8D%83%E5%84%84%E7%BE%8E%E5%85%83-%E9%AD%8F%E5%93%B2%E5%AE%B6-%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E7%B8%BD%E6%8A%95%E8%B3%87%E6%93%B4%E8%87%B33650%E5%84%84%E7%BE%8E%E5%85%83-222223381.html",
-          "headline": "台積電再加碼千億美元!魏哲家:亞利桑那總投資擴至2650億美元",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612050010.aspx",
-          "headline": "川普出席台積電擴廠典禮 魏哲家承諾在美打造最先進生態系[影]",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%93%B4%E5%BB%A0%E5%85%B8%E7%A6%AE-%E9%AD%8F%E5%93%B2%E5%AE%B6%E6%89%BF%E8%AB%BE%E5%9C%A8%E7%BE%8E%E6%89%93%E9%80%A0%E6%9C%80%E5%85%88%E9%80%B2%E7%94%9F%E6%85%8B%E7%B3%BB-214306326.html",
-          "headline": "川普出席台積電擴廠典禮 魏哲家承諾在美打造最先進生態系",
-          "lang": "zh"
-        },
-        {
           "media": "鉅亨網 Anue",
           "url": "https://news.cnyes.com/news/id/6681103",
           "headline": "台積電亞利桑那擴廠動土 魏哲家笑喊「沒晶圓可分了」 蘇姿丰一上台就要貨",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%AD%8F%E5%93%B2%E5%AE%B6%E7%AC%91%E5%96%8A-%E6%B2%92%E6%99%B6%E5%9C%93%E5%8F%AF%E5%88%86%E4%BA%86-%E8%98%87%E5%A7%BF%E4%B8%B0-%E4%B8%8A%E5%8F%B0%E5%B0%B1%E8%A6%81%E8%B2%A8-202351265.html",
-          "headline": "台積電亞利桑那擴廠動土 魏哲家笑喊「沒晶圓可分了」 蘇姿丰一上台就要貨",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%87%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BA%9E%E5%88%A9%E6%A1%91%E9%82%A3%E5%B7%9E%E6%93%B4%E5%BB%A0%E5%8B%95%E5%9C%9F-%E7%BE%8E%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E5%9B%9E%E6%B5%81%E9%97%9C%E9%8D%B5%E8%A8%88%E7%95%AB-200456268.html",
-          "headline": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
           "lang": "zh"
         },
         {
@@ -3758,15 +3716,9 @@
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612040321.aspx",
-          "headline": "川普將赴台積電亞利桑那廠會魏哲家 稱沒看到黃仁勳違法跡象",
-          "lang": "zh"
-        },
-        {
           "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663578",
-          "headline": "傳說中生小孩的「神器」台積電有 川普超愛帶上空軍一號",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663741",
+          "headline": "台積電亞利桑那州廠區空拍直擊!2650億美元打造美國半導體製造重鎮",
           "lang": "zh"
         },
         {
@@ -3774,83 +3726,64 @@
           "url": "https://finance.technews.tw/2026/12/05/tsmc-breaks-ground-on-new-arizona-plant/",
           "headline": "台積電亞利桑那州新廠動土,川普對魏哲家稱讚指全球權力與資源重返美國",
           "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663555",
-          "headline": "川普出席台積電擴廠典禮 魏哲家承諾在美打造最先進生態系",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663551",
-          "headline": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663465",
-          "headline": "川普參與台積電亞利桑那新廠動土典禮 傳黃仁勳將缺席",
-          "lang": "zh"
         }
       ],
       "rank": 1
     },
     {
-      "id": "sf872e5c9",
+      "id": "s7cb702c3",
       "section": "business_tech",
-      "title": "川普盛讚台積電擴張計畫稱追加1000億美元 台積電:對美投資仍為2650億美元",
+      "title": "川普稱追加1000億美元 台積電:對美投資仍為2650億美元",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "美國總統川普4日親自出席台積電亞利桑那州廠第5期工程動土典禮,並在演說中盛讚台積電擴張計畫,聲稱台積電將對美投資承諾提高至3650億美元。台積電稍後澄清,「目前宣布在美投資總額是2650億美元」。",
+      "summary": "美國總統川普在台積電亞利桑那州廠第5期工程動土典禮中表示,台積電將對美投資承諾提高至3650億美元。台積電稍後澄清,「目前宣布在美投資總額是2650億美元」。台積電公關於川普致詞後透過WhatsApp回覆中央社,台積電「目前宣布在美投資總額是2650億美元」。台積電今天舉行亞利桑那州廠擴建慶祝典禮暨第5期工程動土典禮。川普致詞時說:「我們宣布在鳳凰城(Phoenix)這裡啟動占地900英畝的南廠區(SouthCampus),讓台積電在亞利桑那州的總投資達到驚人的,嗯,現在是3650億美元。",
       "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E7%9B%9B%E8%AE%9A%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%93%B4%E5%BC%B5%E8%A8%88%E7%95%AB%E7%A8%B1%E8%BF%BD%E5%8A%A01000%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%EF%BC%9A%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E4%BB%8D%E7%82%BA2650%E5%84%84%E7%BE%8E%E5%85%83-005526025.html",
-      "publishedAt": "2026-12-05T08:55:26+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6681257/xl/172a7d39818d7db665f3511a780ffbcf.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 98,
+      "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E7%A8%B1%E8%BF%BD%E5%8A%A01000%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E4%BB%8D%E7%82%BA2650%E5%84%84%E7%BE%8E%E5%85%83-011817917.html",
+      "publishedAt": "2026-12-05T10:22:07+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/05/35584039.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=914&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 97,
       "scoreBreakdown": {
         "resonance": 35,
-        "impact": 35,
+        "impact": 34,
         "data": 20,
         "durability": 8
       },
       "mediaCount": 5,
       "impactCategories": [
-        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
+          "text": "台積電為 Tsmc Arizona 的擴廠慶祝活動揭開序幕,董事長魏哲家宣布,將再加碼投資美國1000億美元,約新台幣3.3兆元,使台積電在美國的總投資總額為2650億美元,約新台幣8.75兆元。",
+          "metric": "1000億美元",
+          "confirmed_by": [
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經",
+            "自由財經"
+          ]
+        },
+        {
           "text": "魏哲家談加碼投資的金額時,川普順勢喊價到3650億美元,甚至說不如湊整數到4000億美元。",
           "metric": "3650億美元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue",
+            "經濟日報",
             "中央社 CNA",
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經",
             "自由財經"
           ]
         },
         {
-          "text": "台積電稍後澄清,「目前宣布在美投資總額是2650億美元」。",
+          "text": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,美國總統川普也親自到場,更在致詞稱台積電將對美投資總額提高至驚人的「3650億美元」;不過,台積電公關部門在川普演說後隨即向媒體澄清,「目前宣布在美投資總額是2650億美元」,並未再度追加。",
           "metric": "2650億美元",
           "confirmed_by": [
             "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue",
             "中央社 CNA",
-            "自由財經"
-          ]
-        },
-        {
-          "text": "美國總統川普在台積電亞利桑那州廠第5期工程動土典禮中表示,台積電將對美投資承諾提高至3650億美元。",
-          "metric": "3650億美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue",
-            "中央社 CNA",
+            "工商時報 / Yahoo 財經",
             "自由財經"
           ]
         }
@@ -3858,62 +3791,62 @@
       "media_perspectives": [
         {
           "media": "經濟日報",
-          "headline": "台積電美國投資仍為2650億美元 川普喊價3650億",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
           "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普首次到訪台積電美國廠,與台積電董事長魏哲家互動,出現一段插曲。",
-          "excerpt": "美國總統川普首次到訪台積電美國廠,與台積電董事長魏哲家互動,出現一段插曲。",
-          "url": "https://money.udn.com/money/story/5599/9921550",
+          "focus": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "excerpt": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "url": "https://money.udn.com/money/story/5612/9921675",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "excerpt": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "url": "https://www.cna.com.tw/news/aopl/202612050037.aspx",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "川普盛讚台積電擴張計畫稱追加1000億美元 台積電:對美投資仍為2650億美元",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普4日親自出席台積電亞利桑那州廠第5期工程動土典禮,並在演說中盛讚台積電擴張計畫,聲稱台積電將對美投資承諾提高至3650億美元。",
-          "excerpt": "美國總統川普4日親自出席台積電亞利桑那州廠第5期工程動土典禮,並在演說中盛讚台積電擴張計畫,聲稱台積電將對美投資承諾提高至3650億美元。",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E7%9B%9B%E8%AE%9A%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%93%B4%E5%BC%B5%E8%A8%88%E7%95%AB%E7%A8%B1%E8%BF%BD%E5%8A%A01000%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%EF%BC%9A%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E4%BB%8D%E7%82%BA2650%E5%84%84%E7%BE%8E%E5%85%83-005526025.html",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "川普喊台積在美投資增至3650億美元!台積電急澄清:仍是2650億",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
           "angle": "先進技術與算力規格",
-          "focus": "川普稱台積電亞利桑那投資增至3650億美元;台積電事後確認總額仍為2650億美元 鳳凰城第五座晶圓廠Fab 5動土,川普稱將生產1.4奈米晶片 蘋果稱為首位客戶,料今年為產品生產逾1億顆晶片;川普估創11.1萬職缺",
-          "excerpt": "川普稱台積電亞利桑那投資增至3650億美元;台積電事後確認總額仍為2650億美元 鳳凰城第五座晶圓廠Fab 5動土,川普稱將生產1.4奈米晶片 蘋果稱為首位客戶,料今年為產品生產逾1億顆晶片;川普估創11.1萬職缺",
-          "url": "https://news.cnyes.com/news/id/6681257",
+          "focus": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "excerpt": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E9%A6%96%E8%A8%AA%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0-%E8%AE%9A%E7%BE%8E%E5%9C%8B%E5%8F%B2%E4%B8%8A%E8%A6%8F%E6%A8%A1%E6%9C%80%E5%A4%A7%E5%B7%A5%E6%A5%AD%E6%8A%95%E8%B3%87%E6%A1%88-021510595.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
+          "text": "台積電為 Tsmc Arizona 的擴廠慶祝活動揭開序幕,董事長魏哲家宣布,將再加碼投資美國1000億美元,約新台幣3.3兆元,使台積電在美國的總投資總額為2650億美元,約新台幣8.75兆元。",
+          "metric": "1000億美元",
+          "confirmed_by": [
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經",
+            "自由財經"
+          ]
+        },
+        {
           "text": "魏哲家談加碼投資的金額時,川普順勢喊價到3650億美元,甚至說不如湊整數到4000億美元。",
           "metric": "3650億美元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue",
+            "經濟日報",
             "中央社 CNA",
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經",
             "自由財經"
           ]
         },
         {
-          "text": "台積電稍後澄清,「目前宣布在美投資總額是2650億美元」。",
+          "text": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,美國總統川普也親自到場,更在致詞稱台積電將對美投資總額提高至驚人的「3650億美元」;不過,台積電公關部門在川普演說後隨即向媒體澄清,「目前宣布在美投資總額是2650億美元」,並未再度追加。",
           "metric": "2650億美元",
           "confirmed_by": [
             "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue",
             "中央社 CNA",
-            "自由財經"
-          ]
-        },
-        {
-          "text": "美國總統川普在台積電亞利桑那州廠第5期工程動土典禮中表示,台積電將對美投資承諾提高至3650億美元。",
-          "metric": "3650億美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
             "鉅亨網 Anue",
-            "中央社 CNA",
+            "工商時報 / Yahoo 財經",
             "自由財經"
           ]
         }
@@ -3921,29 +3854,29 @@
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "台積電美國投資仍為2650億美元 川普喊價3650億",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
           "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普首次到訪台積電美國廠,與台積電董事長魏哲家互動,出現一段插曲。",
-          "excerpt": "美國總統川普首次到訪台積電美國廠,與台積電董事長魏哲家互動,出現一段插曲。",
-          "url": "https://money.udn.com/money/story/5599/9921550",
+          "focus": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "excerpt": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "url": "https://money.udn.com/money/story/5612/9921675",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "excerpt": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "url": "https://www.cna.com.tw/news/aopl/202612050037.aspx",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "川普盛讚台積電擴張計畫稱追加1000億美元 台積電:對美投資仍為2650億美元",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國總統川普4日親自出席台積電亞利桑那州廠第5期工程動土典禮,並在演說中盛讚台積電擴張計畫,聲稱台積電將對美投資承諾提高至3650億美元。",
-          "excerpt": "美國總統川普4日親自出席台積電亞利桑那州廠第5期工程動土典禮,並在演說中盛讚台積電擴張計畫,聲稱台積電將對美投資承諾提高至3650億美元。",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E7%9B%9B%E8%AE%9A%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%93%B4%E5%BC%B5%E8%A8%88%E7%95%AB%E7%A8%B1%E8%BF%BD%E5%8A%A01000%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%EF%BC%9A%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E4%BB%8D%E7%82%BA2650%E5%84%84%E7%BE%8E%E5%85%83-005526025.html",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "川普喊台積在美投資增至3650億美元!台積電急澄清:仍是2650億",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
           "angle": "先進技術與算力規格",
-          "focus": "川普稱台積電亞利桑那投資增至3650億美元;台積電事後確認總額仍為2650億美元 鳳凰城第五座晶圓廠Fab 5動土,川普稱將生產1.4奈米晶片 蘋果稱為首位客戶,料今年為產品生產逾1億顆晶片;川普估創11.1萬職缺",
-          "excerpt": "川普稱台積電亞利桑那投資增至3650億美元;台積電事後確認總額仍為2650億美元 鳳凰城第五座晶圓廠Fab 5動土,川普稱將生產1.4奈米晶片 蘋果稱為首位客戶,料今年為產品生產逾1億顆晶片;川普估創11.1萬職缺",
-          "url": "https://news.cnyes.com/news/id/6681257",
+          "focus": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "excerpt": "美國總統川普今天首次到訪台積電美國廠,稱讚台積電2650億美元的投資是「美國史上規模最大的工業投資案」。",
+          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E9%A6%96%E8%A8%AA%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0-%E8%AE%9A%E7%BE%8E%E5%9C%8B%E5%8F%B2%E4%B8%8A%E8%A6%8F%E6%A8%A1%E6%9C%80%E5%A4%A7%E5%B7%A5%E6%A5%AD%E6%8A%95%E8%B3%87%E6%A1%88-021510595.html",
           "lang": "zh"
         }
       ],
@@ -3951,8 +3884,44 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9921550",
-          "headline": "台積電美國投資仍為2650億美元 川普喊價3650億",
+          "url": "https://money.udn.com/money/story/5612/9921675",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
+          "lang": "zh"
+        },
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5599/9921653",
+          "headline": "川普兩度喊台積電投資3,650億美元 公司澄清:未加碼",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/aopl/202612050037.aspx",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E9%A6%96%E8%A8%AA%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0-%E8%AE%9A%E7%BE%8E%E5%9C%8B%E5%8F%B2%E4%B8%8A%E8%A6%8F%E6%A8%A1%E6%9C%80%E5%A4%A7%E5%B7%A5%E6%A5%AD%E6%8A%95%E8%B3%87%E6%A1%88-021510595.html",
+          "headline": "川普首訪台積電美國廠 讚美國史上規模最大工業投資案",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E6%BC%94%E8%AA%AA%E5%B9%AB%E8%BF%BD%E5%8A%A0%E5%8D%83%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E7%B6%AD%E6%8C%812650%E5%84%84%E7%BE%8E%E5%85%83-%E6%9C%AA%E5%86%8D%E5%8A%A0%E7%A2%BC-014813545.html",
+          "headline": "川普演說幫追加千億美元!台積電:對美投資維持2650億美元「未再加碼」",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E7%A8%B1%E8%BF%BD%E5%8A%A01000%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E4%BB%8D%E7%82%BA2650%E5%84%84%E7%BE%8E%E5%85%83-011817917.html",
+          "headline": "川普稱追加1000億美元 台積電:對美投資仍為2650億美元",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%86%8D%E7%A0%B83%E5%85%86%E5%85%83%E6%8A%95%E8%B3%87%E7%BE%8E%E5%9C%8B%EF%BC%81-%E7%B8%BD%E8%A6%8F%E6%A8%A1%E8%A1%9D%E7%A0%B48%E5%85%86%E5%85%83-010322526.html",
+          "headline": "台積電再砸3兆元投資美國! 總規模衝破8兆元",
           "lang": "zh"
         },
         {
@@ -3964,6 +3933,12 @@
         {
           "media": "鉅亨網 Anue",
           "url": "https://news.cnyes.com/news/id/6681257",
+          "headline": "川普喊台積在美投資增至3650億美元!台積電急澄清:仍是2650億",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E5%96%8A%E5%8F%B0%E7%A9%8D%E5%9C%A8%E7%BE%8E%E6%8A%95%E8%B3%87%E5%A2%9E%E8%87%B33650%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%80%A5%E6%BE%84%E6%B8%85-%E4%BB%8D%E6%98%AF2650%E5%84%84-004250592.html",
           "headline": "川普喊台積在美投資增至3650億美元!台積電急澄清:仍是2650億",
           "lang": "zh"
         },
@@ -3980,33 +3955,15 @@
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%AE%A3%E7%A8%B1%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E6%89%BF%E8%AB%BE-%E8%BF%BD%E5%8A%A01%E5%8D%83%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BE%84%E6%B8%85%E7%9B%AE%E5%89%8D%E7%B8%BD%E9%A1%8D%E4%BB%8D%E7%82%BA2650%E5%84%84-234202349.html",
-          "headline": "川普宣稱對美投資承諾「追加1千億美元」 台積電澄清目前總額仍為2650億",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%96%8A%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%9C%A8%E7%BE%8E%E6%8A%95%E8%B3%87%E5%A2%9E%E8%87%B33650%E5%84%84-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%80%A5%E6%BE%84%E6%B8%85-%E9%AD%8F%E5%93%B2%E5%AE%B6%E6%9B%9D%E7%94%A2%E8%83%BD%E4%BB%8D%E4%BE%9B%E4%B8%8D%E6%87%89%E6%B1%82-233604735.html",
-          "headline": "川普喊台積電在美投資增至3650億!台積電急澄清 魏哲家曝產能仍供不應求",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E9%A6%96%E8%A8%AA%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%9C%8B%E5%BB%A0%E5%96%8A-%E5%86%8D%E5%A2%9E1000%E5%84%84%E7%BE%8E%E5%85%83%E6%8A%95%E8%B3%87-%E7%AC%AC%E4%BA%94%E5%BB%A0%E7%94%9F%E7%94%A21-4%E5%A5%88%E7%B1%B3-224900779.html",
-          "headline": "川普首訪台積電美國廠喊:再增1000億美元投資 第五廠生產1.4奈米",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E7%A8%B1%E8%BF%BD%E5%8A%A01000%E5%84%84%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%B0%8D%E7%BE%8E%E6%8A%95%E8%B3%87%E4%BB%8D%E7%82%BA2650%E5%84%84%E7%BE%8E%E5%85%83-213604258.html",
-          "headline": "川普稱追加1000億美元 台積電:對美投資仍為2650億美元",
-          "lang": "zh"
-        },
-        {
           "media": "中央社 CNA",
           "url": "https://www.cna.com.tw/news/aopl/202612050009.aspx",
           "headline": "川普稱追加1000億美元 台積電:對美投資仍為2650億美元",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663645",
+          "headline": "台積電美國第五座晶圓廠動土!魏哲家:累計投資上看2650億美元",
           "lang": "zh"
         },
         {
@@ -4019,198 +3976,17 @@
       "rank": 2
     },
     {
-      "id": "sc5b59bf9",
+      "id": "sa58f8a5b",
       "section": "business_tech",
-      "title": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
+      "title": "美股展望/費半重挫6.4% 輝達吐光復職行情 下周博通財報考驗AI信心",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶,包括蘋果前任執行長,以及超微、博通、高通現任執行長都一同站台。他們不約而同向魏哲家喊話,「我們要更多晶圓」。",
-      "source": "中央社 CNA",
-      "url": "https://www.cna.com.tw/news/aopl/202612050012.aspx",
-      "publishedAt": "2026-12-05T07:51:00+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/24/35549287.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=854&sl=W&fw=1050&exp=3600",
+      "summary": "美國股市周五重挫,OpenAI營收成長不如預期,加上黃仁勳國會證詞未能化解疑慮、輝達延後申報季報,再度打擊AI股信心。下周聯準會(Fed)決策、博通(Broadcom)財報及通膨數據接連公布,將考驗AI獲利能否支撐股價,以及市場能否承受進一步升息。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/123398/9921896",
+      "publishedAt": "2026-12-05T12:07:57+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/05/35584377.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
       "imageCredit": "經濟日報",
-      "score": 97,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 34,
-        "data": 20,
-        "durability": 8
-      },
-      "mediaCount": 4,
-      "impactCategories": [
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "台積電(2330)於美國時間4日舉行亞利桑那州鳳凰城Fab21 P5動土典禮,董事長魏哲家在演講致詞中表示,現在產能仍供不應求,加上美國客戶需求,台積電鳳凰城廠區已經是全美國最大的投資計劃,預計累計投資金額將上看2,650億美元,後續將持續擴充產能,滿足AI時代能需求。",
-          "metric": "2650億美元",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "他們不約而同向魏哲家喊話,「我們要更多晶圓」。",
-          "metric": "",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "台積電(2330)美國亞利桑那州第五座晶圓廠動土典禮今(5)日凌晨登場,意外成為科技巨頭爭取晶圓產能的場合。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶…",
-          "excerpt": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶…",
-          "url": "https://money.udn.com/money/story/5599/9921488",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台積電動土典禮變產能爭奪戰!蘇姿丰、陳福陽當面討晶圓 庫克喊蘋果是最大客戶",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電(2330)美國亞利桑那州第五座晶圓廠動土典禮今(5)日凌晨登場,意外成為科技巨頭爭取晶圓產能的場合。",
-          "excerpt": "台積電(2330)美國亞利桑那州第五座晶圓廠動土典禮今(5)日凌晨登場,意外成為科技巨頭爭取晶圓產能的場合。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8B%95%E5%9C%9F%E5%85%B8%E7%A6%AE%E8%AE%8A%E7%94%A2%E8%83%BD%E7%88%AD%E5%A5%AA%E6%88%B0-%E8%98%87%E5%A7%BF%E4%B8%B0-%E9%99%B3%E7%A6%8F%E9%99%BD%E7%95%B6%E9%9D%A2%E8%A8%8E%E6%99%B6%E5%9C%93-%E5%BA%AB%E5%85%8B%E5%96%8A%E8%98%8B%E6%9E%9C%E6%98%AF%E6%9C%80%E5%A4%A7%E5%AE%A2%E6%88%B6-235100942.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
-          "angle": "先進技術與算力規格",
-          "focus": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶,包括蘋果前任執行長,以及超微、博通、高通現任執行長都一同站台。",
-          "excerpt": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶,包括蘋果前任執行長,以及超微、博通、高通現任執行長都一同站台。",
-          "url": "https://www.cna.com.tw/news/aopl/202612050012.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "台積電(2330)於美國時間4日舉行亞利桑那州鳳凰城Fab21 P5動土典禮,董事長魏哲家在演講致詞中表示,現在產能仍供不應求,加上美國客戶需求,台積電鳳凰城廠區已經是全美國最大的投資計劃,預計累計投資金額將上看2,650億美元,後續將持續擴充產能,滿足AI時代能需求。",
-          "metric": "2650億美元",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "他們不約而同向魏哲家喊話,「我們要更多晶圓」。",
-          "metric": "",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "台積電(2330)美國亞利桑那州第五座晶圓廠動土典禮今(5)日凌晨登場,意外成為科技巨頭爭取晶圓產能的場合。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶…",
-          "excerpt": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶…",
-          "url": "https://money.udn.com/money/story/5599/9921488",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台積電動土典禮變產能爭奪戰!蘇姿丰、陳福陽當面討晶圓 庫克喊蘋果是最大客戶",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電(2330)美國亞利桑那州第五座晶圓廠動土典禮今(5)日凌晨登場,意外成為科技巨頭爭取晶圓產能的場合。",
-          "excerpt": "台積電(2330)美國亞利桑那州第五座晶圓廠動土典禮今(5)日凌晨登場,意外成為科技巨頭爭取晶圓產能的場合。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8B%95%E5%9C%9F%E5%85%B8%E7%A6%AE%E8%AE%8A%E7%94%A2%E8%83%BD%E7%88%AD%E5%A5%AA%E6%88%B0-%E8%98%87%E5%A7%BF%E4%B8%B0-%E9%99%B3%E7%A6%8F%E9%99%BD%E7%95%B6%E9%9D%A2%E8%A8%8E%E6%99%B6%E5%9C%93-%E5%BA%AB%E5%85%8B%E5%96%8A%E8%98%8B%E6%9E%9C%E6%98%AF%E6%9C%80%E5%A4%A7%E5%AE%A2%E6%88%B6-235100942.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
-          "angle": "先進技術與算力規格",
-          "focus": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶,包括蘋果前任執行長,以及超微、博通、高通現任執行長都一同站台。",
-          "excerpt": "台積電今天舉行亞利桑那州廠擴建動土典禮,橫跨不同晶片應用領域的重量級客戶,包括蘋果前任執行長,以及超微、博通、高通現任執行長都一同站台。",
-          "url": "https://www.cna.com.tw/news/aopl/202612050012.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9921488",
-          "headline": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
-          "lang": "zh"
-        },
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9921403",
-          "headline": "台積電鳳凰城 P5 動土典禮 魏哲家:AI 需求帶動、產能供不應求",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8B%95%E5%9C%9F%E5%85%B8%E7%A6%AE%E8%AE%8A%E7%94%A2%E8%83%BD%E7%88%AD%E5%A5%AA%E6%88%B0-%E8%98%87%E5%A7%BF%E4%B8%B0-%E9%99%B3%E7%A6%8F%E9%99%BD%E7%95%B6%E9%9D%A2%E8%A8%8E%E6%99%B6%E5%9C%93-%E5%BA%AB%E5%85%8B%E5%96%8A%E8%98%8B%E6%9E%9C%E6%98%AF%E6%9C%80%E5%A4%A7%E5%AE%A2%E6%88%B6-235100942.html",
-          "headline": "台積電動土典禮變產能爭奪戰!蘇姿丰、陳福陽當面討晶圓 庫克喊蘋果是最大客戶",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612050012.aspx",
-          "headline": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E6%93%B4%E5%BB%BA%E5%8B%95%E5%9C%9F%E5%85%B8%E7%A6%AE-%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E5%90%8C%E5%8F%B0%E5%90%91%E9%AD%8F%E5%93%B2%E5%AE%B6%E7%88%AD%E5%8F%96%E7%94%A2%E8%83%BD-224512223.html",
-          "headline": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6681038",
-          "headline": "黃仁勳缺席台積電美廠動土!魏哲家:他派輝達團隊來了",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E7%BC%BA%E5%B8%AD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%8B%95%E5%9C%9F-%E9%AD%8F%E5%93%B2%E5%AE%B6-%E4%BB%96%E6%B4%BE%E8%BC%9D%E9%81%94%E5%9C%98%E9%9A%8A%E4%BE%86%E4%BA%86-201053296.html",
-          "headline": "黃仁勳缺席台積電美廠動土!魏哲家:他派輝達團隊來了",
-          "lang": "zh"
-        }
-      ],
-      "rank": 3
-    },
-    {
-      "id": "s6c0e638c",
-      "section": "business_tech",
-      "title": "輝達延後向美證管會提季度財報 股價重挫近8%",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。消息傳出後,輝達股價收盤重挫近8%。",
-      "source": "中央社 CNA",
-      "url": "https://www.cna.com.tw/news/aopl/202612050021.aspx",
-      "publishedAt": "2026-12-05T09:06:47+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
-      "imageCredit": "中央社 CNA",
       "score": 96,
       "scoreBreakdown": {
         "resonance": 35,
@@ -4218,7 +3994,161 @@
         "data": 20,
         "durability": 6
       },
-      "mediaCount": 5,
+      "mediaCount": 3,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "道瓊工業指數下跌396點或0.77%,收50,761點;標普500指數下跌109點或1.47%,收7,297點;那斯達克下跌586點,收24,187點。",
+          "metric": "24187點",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "費城半導體指數重挫6.4%,那斯達克綜合指數下跌2.37%,為三大指數中跌幅最深。",
+          "metric": "2.37%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "資安公司SentinelOne(S-US)第3季營收優於預期,並上修全年營收展望,股價大漲20%;Claude開發商Anthropic(ANT-US)預定本月納入那斯達克100指數,收漲4.1%。",
+          "metric": "4.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "美股展望/費半重挫6.4% 輝達吐光復職行情 下周博通財報考驗AI信心",
+          "angle": "資本預算與財報配置",
+          "focus": "美國股市周五重挫,OpenAI營收成長不如預期,加上黃仁勳國會證詞未能化解疑慮、輝達延後申報季報,再度打擊AI股信心。",
+          "excerpt": "美國股市周五重挫,OpenAI營收成長不如預期,加上黃仁勳國會證詞未能化解疑慮、輝達延後申報季報,再度打擊AI股信心。",
+          "url": "https://money.udn.com/money/story/123398/9921896",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達延交季報重挫7.8%!美股四大指數全收黑、費半崩6.4% 台指期夜盤逆勢翻紅16點",
+          "angle": "資本預算與財報配置",
+          "focus": "美股周五(4日)四大指數全面收黑,輝達(Nvidia)盤中傳出延後提交季度財務報告的消息……",
+          "excerpt": "美股周五(4日)四大指數全面收黑,輝達(Nvidia)盤中傳出延後提交季度財務報告的消息……",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BB%B6%E4%BA%A4%E5%AD%A3%E5%A0%B1%E9%87%8D%E6%8C%AB7-8-%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E6%94%B6%E9%BB%91-%E8%B2%BB%E5%8D%8A%E5%B4%A96-4-022400365.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "美股收盤/輝達跌7.8%、費半重挫6.4%那斯達克跌2.37%,道瓊跌396點",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年12月05日(優分析/產業資料中心報導)⸺ 美股12月4日收黑。",
+          "excerpt": "2026年12月05日(優分析/產業資料中心報導)⸺ 美股12月4日收黑。",
+          "url": "https://news.cnyes.com/news/id/6681285",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "多家媒體（鉅亨網 Anue、工商時報 / Yahoo 財經）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "coreFacts": [
+        {
+          "text": "道瓊工業指數下跌396點或0.77%,收50,761點;標普500指數下跌109點或1.47%,收7,297點;那斯達克下跌586點,收24,187點。",
+          "metric": "24187點",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "費城半導體指數重挫6.4%,那斯達克綜合指數下跌2.37%,為三大指數中跌幅最深。",
+          "metric": "2.37%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "資安公司SentinelOne(S-US)第3季營收優於預期,並上修全年營收展望,股價大漲20%;Claude開發商Anthropic(ANT-US)預定本月納入那斯達克100指數,收漲4.1%。",
+          "metric": "4.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "美股展望/費半重挫6.4% 輝達吐光復職行情 下周博通財報考驗AI信心",
+          "angle": "資本預算與財報配置",
+          "focus": "美國股市周五重挫,OpenAI營收成長不如預期,加上黃仁勳國會證詞未能化解疑慮、輝達延後申報季報,再度打擊AI股信心。",
+          "excerpt": "美國股市周五重挫,OpenAI營收成長不如預期,加上黃仁勳國會證詞未能化解疑慮、輝達延後申報季報,再度打擊AI股信心。",
+          "url": "https://money.udn.com/money/story/123398/9921896",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達延交季報重挫7.8%!美股四大指數全收黑、費半崩6.4% 台指期夜盤逆勢翻紅16點",
+          "angle": "資本預算與財報配置",
+          "focus": "美股周五(4日)四大指數全面收黑,輝達(Nvidia)盤中傳出延後提交季度財務報告的消息……",
+          "excerpt": "美股周五(4日)四大指數全面收黑,輝達(Nvidia)盤中傳出延後提交季度財務報告的消息……",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BB%B6%E4%BA%A4%E5%AD%A3%E5%A0%B1%E9%87%8D%E6%8C%AB7-8-%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E6%94%B6%E9%BB%91-%E8%B2%BB%E5%8D%8A%E5%B4%A96-4-022400365.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "美股收盤/輝達跌7.8%、費半重挫6.4%那斯達克跌2.37%,道瓊跌396點",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年12月05日(優分析/產業資料中心報導)⸺ 美股12月4日收黑。",
+          "excerpt": "2026年12月05日(優分析/產業資料中心報導)⸺ 美股12月4日收黑。",
+          "url": "https://news.cnyes.com/news/id/6681285",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "多家媒體（鉅亨網 Anue、工商時報 / Yahoo 財經）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/123398/9921896",
+          "headline": "美股展望/費半重挫6.4% 輝達吐光復職行情 下周博通財報考驗AI信心",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BB%B6%E4%BA%A4%E5%AD%A3%E5%A0%B1%E9%87%8D%E6%8C%AB7-8-%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E6%94%B6%E9%BB%91-%E8%B2%BB%E5%8D%8A%E5%B4%A96-4-022400365.html",
+          "headline": "輝達延交季報重挫7.8%!美股四大指數全收黑、費半崩6.4% 台指期夜盤逆勢翻紅16點",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681285",
+          "headline": "美股收盤/輝達跌7.8%、費半重挫6.4%那斯達克跌2.37%,道瓊跌396點",
+          "lang": "zh"
+        }
+      ],
+      "rank": 3
+    },
+    {
+      "id": "sb6755361",
+      "section": "business_tech",
+      "title": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。 市場憂其營收追不上支出、今年恐燒掉450億美元現金,2027年IPO計畫也可能更複雜。 AI概念股全面承壓;輝達延後提交10-Q並揭露內控重大缺失,收跌7.81%,盤後再跌3.73%。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6681029",
+      "publishedAt": "2026-12-05T10:14:00+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6681029/xl/5f5d4f2df77f85ce3cb9c52bb7a92b01.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 95,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 35,
+        "data": 20,
+        "durability": 10
+      },
+      "mediaCount": 2,
       "impactCategories": [
         "財報與資本配置",
         "利率與法規政策",
@@ -4228,171 +4158,141 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "標普五百跌落54點,開在7,351點,跌幅為0.73%。",
-          "metric": "0.73%",
+          "text": "Anthropic上市說明書顯示,9月底年化營收約710億美元,10月底再升至810億美元,單月增加約100億美元;OpenAI財務長Sarah Friar先前證實,9月底年化營收接近500億美元。",
+          "metric": "100億美元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "納史達克大跌393點,開在24,379點,跌幅高達1.59%,今天開盤表現最差。",
-          "metric": "24379點",
+          "text": "消息傳出後,持有OpenAI股份的軟銀集團(9984-JP)從早盤大漲15.1%,反轉至午後一度下跌10.3%,終場收跌7%。",
+          "metric": "10.3%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "道瓊工業指數滑落13點,開在51,143點,變動不大。",
-          "metric": "51143點",
+          "text": "根據Tradeweb,甲骨文2031年到期的美元債殖利率升至8.47%,2036年期升至8.91%,2050年期升至8.73%,三檔都創新高。",
+          "metric": "8.47%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "media": "鉅亨網 Anue",
+          "headline": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
           "angle": "資本預算與財報配置",
-          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事………",
-          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事………",
-          "url": "https://money.udn.com/money/story/123398/9921566",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "url": "https://www.cna.com.tw/news/aopl/202612050021.aspx",
+          "focus": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "excerpt": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "url": "https://news.cnyes.com/news/id/6681029",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
-          "angle": "先進技術與算力規格",
-          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-004335960.html",
+          "headline": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
+          "angle": "資本預算與財報配置",
+          "focus": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "excerpt": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "url": "https://tw.stock.yahoo.com/news/openai%E7%87%9F%E6%94%B6%E8%B8%A9%E7%85%9E%E8%BB%8A-%E8%BC%9D%E9%81%94%E5%85%A7%E6%8E%A7%E7%88%86%E9%9B%B7-ai%E6%A6%82%E5%BF%B5%E8%82%A1%E6%8E%80%E6%8B%8B%E5%94%AE%E6%BD%AE-021400911.html",
           "lang": "zh"
         }
       ],
-      "unverified_notice": "多家媒體（中央社 CNA、工商時報 / Yahoo 財經、自由財經）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "unverified_notice": "鉅亨網 Anue報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
       "coreFacts": [
         {
-          "text": "標普五百跌落54點,開在7,351點,跌幅為0.73%。",
-          "metric": "0.73%",
+          "text": "Anthropic上市說明書顯示,9月底年化營收約710億美元,10月底再升至810億美元,單月增加約100億美元;OpenAI財務長Sarah Friar先前證實,9月底年化營收接近500億美元。",
+          "metric": "100億美元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "納史達克大跌393點,開在24,379點,跌幅高達1.59%,今天開盤表現最差。",
-          "metric": "24379點",
+          "text": "消息傳出後,持有OpenAI股份的軟銀集團(9984-JP)從早盤大漲15.1%,反轉至午後一度下跌10.3%,終場收跌7%。",
+          "metric": "10.3%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "道瓊工業指數滑落13點,開在51,143點,變動不大。",
-          "metric": "51143點",
+          "text": "根據Tradeweb,甲骨文2031年到期的美元債殖利率升至8.47%,2036年期升至8.91%,2050年期升至8.73%,三檔都創新高。",
+          "metric": "8.47%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "media": "鉅亨網 Anue",
+          "headline": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
           "angle": "資本預算與財報配置",
-          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事………",
-          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事………",
-          "url": "https://money.udn.com/money/story/123398/9921566",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "url": "https://www.cna.com.tw/news/aopl/202612050021.aspx",
+          "focus": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "excerpt": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "url": "https://news.cnyes.com/news/id/6681029",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
-          "angle": "先進技術與算力規格",
-          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-004335960.html",
+          "headline": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
+          "angle": "資本預算與財報配置",
+          "focus": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "excerpt": "OpenAI 截至11月底年化營收約500億美元,較內部第四季目標低近20%。",
+          "url": "https://tw.stock.yahoo.com/news/openai%E7%87%9F%E6%94%B6%E8%B8%A9%E7%85%9E%E8%BB%8A-%E8%BC%9D%E9%81%94%E5%85%A7%E6%8E%A7%E7%88%86%E9%9B%B7-ai%E6%A6%82%E5%BF%B5%E8%82%A1%E6%8E%80%E6%8B%8B%E5%94%AE%E6%BD%AE-021400911.html",
           "lang": "zh"
         }
       ],
-      "unverifiedNotice": "多家媒體（中央社 CNA、工商時報 / Yahoo 財經、自由財經）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "unverifiedNotice": "鉅亨網 Anue報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
       "sources": [
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/123398/9921566",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612050021.aspx",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681029",
+          "headline": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-004335960.html",
-          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "url": "https://tw.stock.yahoo.com/news/openai%E7%87%9F%E6%94%B6%E8%B8%A9%E7%85%9E%E8%BB%8A-%E8%BC%9D%E9%81%94%E5%85%A7%E6%8E%A7%E7%88%86%E9%9B%B7-ai%E6%A6%82%E5%BF%B5%E8%82%A1%E6%8E%80%E6%8B%8B%E5%94%AE%E6%BD%AE-021400911.html",
+          "headline": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E6%8F%90%E4%BA%A4%E8%B2%A1%E5%A0%B1-%E9%BB%83%E4%BB%81%E5%8B%B3%E9%81%AD%E8%91%A3%E4%BA%8B%E6%9C%83%E8%AA%BF%E6%9F%A5-%E5%8F%B0%E7%81%A3%E7%94%A2%E5%93%81%E5%87%BA%E8%B2%A8%E4%B9%9F%E9%9C%80%E9%87%8D%E6%96%B0%E8%A9%95%E4%BC%B0-002324348.html",
-          "headline": "輝達延後提交財報!黃仁勳遭董事會調查 台灣產品出貨也需重新評估",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681273",
+          "headline": "OpenAI營收踩煞車引爆科技股賣壓!美銀示警:現在還不是閉眼抄底時刻",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB8-%E7%BE%8E%E8%82%A1%E5%85%A8%E9%9D%A2%E4%B8%8B%E8%B7%8C-231242015.html",
-          "headline": "輝達股價重挫8% 美股全面下跌",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6680990",
+          "headline": "OpenAI營收不如預期甲骨文違約保障成本創高,2036年債殖利率逼近9%",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%8F%AF%E8%83%BD%E5%BB%B6%E5%BE%8C%E6%8F%90%E4%BA%A4%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E9%96%8B%E7%9B%A4%E9%87%8D%E6%8C%AB%E9%80%BE7-145152662.html",
-          "headline": "輝達可能延後提交季度財報 開盤重挫逾7%",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6680448",
+          "headline": "OpenAI年化營收竟停在500億美元、低於內部預期Anthropic升至810億美元,軟銀收跌7%",
           "lang": "zh"
         },
         {
-          "media": "TechNews 科技新報",
-          "url": "https://finance.technews.tw/2026/12/05/nvidia-ceo-huang-sec/",
-          "headline": "董事會調查黃仁勳及出口管制違規疑雲,輝達延後發布季度財報",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663559",
-          "headline": "美股收盤》美股全收黑輝達重挫近8% 台積電ADR跌4.69%",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6680412",
+          "headline": "OpenAI年化營收停在500億美元、低於內部預期Anthropic升至810億美元,軟銀收跌7%",
           "lang": "zh"
         }
       ],
       "rank": 4
     },
     {
-      "id": "s4f88dde4",
+      "id": "s1783fc7a",
       "section": "business_tech",
-      "title": "OpenAI傳營收不如預期甲骨文債券殖利率逼近9%,台廠出貨展望蒙塵",
+      "title": "傳OpenAI成長不如預期!美股4大指數收黑 費半重挫6.4%、那指跌586點",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6681015/o/a3b5b6855e71280c2aa35c9ae04e92c0.jpg\" alt=\"Reuters/TPG\" /><p>2026年12月05日(優分析/產業資料中心報導)⸺ 甲骨文Oracle(Orcl-US)是OpenAI的主要算力供應商之一,也是台灣AI伺服器供應鏈的重要客戶。OpenAI承諾自2027年起,約五年內向甲骨文採購約3,000億美元的雲端算力。OpenAI公布的合作涵蓋美國Stargate計畫最多4.5 GW的新增資料中心容量,雙方並未公布逐年付款金額。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6681015",
+      "summary": "受輝達恐延後財報申報與OpenAI營收落後目標等利空衝擊,加上美國聯準會即將召開利率會議預期升息,科技與半導體族群全面遭到拋售。美股四大指數全數收黑,其中費城半導體指數重挫達6.40%,那斯達克指數也大跌超過2%,拖累整體市場表現,投資人情緒轉趨保守。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E5%82%B3openai%E6%88%90%E9%95%B7%E4%B8%8D%E5%A6%82%E9%A0%90%E6%9C%9F-%E7%BE%8E%E8%82%A14%E5%A4%A7%E6%8C%87%E6%95%B8%E6%94%B6%E9%BB%91-%E8%B2%BB%E5%8D%8A%E9%87%8D%E6%8C%AB6-4-%E9%82%A3%E6%8C%87%E8%B7%8C586%E9%BB%9E-220300453.html",
       "publishedAt": "2026-12-05T06:03:00+08:00",
       "imageUrl": "https://s.yimg.com/lo/mysterio/api/284cb16f6dbadf39ecbb78c067be8bff2fd6bdf6716bd41e0fee98419a4b39d9/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fca%2Fsetn.com.tw%2F5b3cc82b0c98997d1789d7593c4e44c5.jpg",
       "imageCredit": "工商時報 / Yahoo 財經",
@@ -4413,13 +4313,6 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "根據Tradeweb,甲骨文2031年到期的美元債殖利率升至8.47%,2036年期升至8.91%,2050年期升至8.73%,三檔都創新高。",
-          "metric": "8.47%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
           "text": "甲骨文季報顯示,截至8月底,公司尚未起租的租賃承諾達2,880億美元,幾乎全與資料中心有關,租期約15至19年。",
           "metric": "2880億美元",
           "confirmed_by": [
@@ -4431,6 +4324,13 @@
           "metric": "6.40%",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "OpenAI營收傳出低於預期後,甲骨文2036年到期美元債殖利率升至8.91%。",
+          "metric": "8.91%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
           ]
         }
       ],
@@ -4457,13 +4357,6 @@
       "unverified_notice": "鉅亨網 Anue報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
       "coreFacts": [
         {
-          "text": "根據Tradeweb,甲骨文2031年到期的美元債殖利率升至8.47%,2036年期升至8.91%,2050年期升至8.73%,三檔都創新高。",
-          "metric": "8.47%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
           "text": "甲骨文季報顯示,截至8月底,公司尚未起租的租賃承諾達2,880億美元,幾乎全與資料中心有關,租期約15至19年。",
           "metric": "2880億美元",
           "confirmed_by": [
@@ -4475,6 +4368,13 @@
           "metric": "6.40%",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "OpenAI營收傳出低於預期後,甲骨文2036年到期美元債殖利率升至8.91%。",
+          "metric": "8.91%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
           ]
         }
       ],
@@ -4511,28 +4411,197 @@
           "url": "https://news.cnyes.com/news/id/6681015",
           "headline": "OpenAI傳營收不如預期甲骨文債券殖利率逼近9%,台廠出貨展望蒙塵",
           "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6680990",
-          "headline": "OpenAI營收不如預期甲骨文違約保障成本創高,2036年債殖利率逼近9%",
-          "lang": "zh"
         }
       ],
       "rank": 5
     },
     {
-      "id": "scafece18",
+      "id": "s2755b844",
       "section": "business_tech",
-      "title": "輝達20年來首度延後提交季報 股價週五盤中重挫逾7%",
+      "title": "輝達延後向美證管會提季度財報 股價重挫近8%",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "圖/本報資料庫商傳媒|方承業/綜合外電報導全球人工智慧(AI)晶片龍頭輝達(Nvidia)傳出將延後向美國主管機關提交季報,為這家科技巨頭約二十年來首度出現申報延誤。受此監管疑慮衝擊,輝達美股週五盤中大跌超過7%,市值單日蒸發約2,810億美元。 根據外媒《Yahoo Finance》報導,輝達預計錯過週五向美國證管會(SEC)提交10-Q季度財務報告的法定截止期限。報導指出,本次申報延誤主要源於內部正在研議,是否需在報告中針對執行長黃仁勳面臨的調查增列相關風險揭露。目前美國證管會正針對輝達的會計處理方式展開調查,釐清過去的資訊揭露是否存在誤導投資人的情況。",
+      "summary": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
       "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%9420%E5%B9%B4%E4%BE%86%E9%A6%96%E5%BA%A6%E5%BB%B6%E5%BE%8C%E6%8F%90%E4%BA%A4%E5%AD%A3%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%80%B1%E4%BA%94%E7%9B%A4%E4%B8%AD%E9%87%8D%E6%8C%AB%E9%80%BE7-233016863.html",
-      "publishedAt": "2026-12-05T07:30:16+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/91f1f1e2f14936ab2918d612fe9709ba75d24f9be636cef199e56b78a9d4d499/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fsunmedia_664%2F3bb0efa3609153640283002b44902a58.jpg_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
+      "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-013038616.html",
+      "publishedAt": "2026-12-05T09:30:38+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261205/2000x1333_wmky_69811543721356_202611160062000001.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 93,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 34,
+        "data": 18,
+        "durability": 6
+      },
+      "mediaCount": 4,
+      "impactCategories": [
+        "財報與資本配置",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "消息傳出後,輝達股價收盤重挫近8%。",
+          "metric": "8%",
+          "confirmed_by": [
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經",
+            "自由財經"
+          ]
+        },
+        {
+          "text": "此消息曝光後再度引發投資人對AI科技類股的疑慮,美國全面收挫。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美國媒體週五(12/4)報導,在輝達(Nvidia)執行長黃仁勳捲入醜聞風波後,公司計劃延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "angle": "資本預算與財報配置",
+          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-013038616.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "angle": "市場定價與外資籌碼",
+          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "url": "https://www.cna.com.tw/news/aopl/202612050021.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "headline": "董事會調查黃仁勳及出口管制違規疑雲,輝達延後發布季度財報",
+          "angle": "深度調查與結構剖析",
+          "focus": "輝達週五(4 日)表示,由於董事會正在調查執行長黃仁勳及潛在出口管制違規問題,公司將無法在美國證券交易委員會( […]",
+          "excerpt": "輝達週五(4 日)表示,由於董事會正在調查執行長黃仁勳及潛在出口管制違規問題,公司將無法在美國證券交易委員會( […]",
+          "url": "https://finance.technews.tw/2026/12/05/nvidia-ceo-huang-sec/",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "多家媒體（中央社 CNA、工商時報 / Yahoo 財經、自由財經）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "coreFacts": [
+        {
+          "text": "消息傳出後,輝達股價收盤重挫近8%。",
+          "metric": "8%",
+          "confirmed_by": [
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經",
+            "自由財經"
+          ]
+        },
+        {
+          "text": "此消息曝光後再度引發投資人對AI科技類股的疑慮,美國全面收挫。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美國媒體週五(12/4)報導,在輝達(Nvidia)執行長黃仁勳捲入醜聞風波後,公司計劃延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "angle": "資本預算與財報配置",
+          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-013038616.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "angle": "市場定價與外資籌碼",
+          "focus": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "excerpt": "美國晶片巨擘輝達今天表示,由於董事會持續調查執行長黃仁勳及公司可能違反出口管制規定情事,將延後向美國證券管理委員會(SEC)提交季度財務報告。",
+          "url": "https://www.cna.com.tw/news/aopl/202612050021.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "headline": "董事會調查黃仁勳及出口管制違規疑雲,輝達延後發布季度財報",
+          "angle": "深度調查與結構剖析",
+          "focus": "輝達週五(4 日)表示,由於董事會正在調查執行長黃仁勳及潛在出口管制違規問題,公司將無法在美國證券交易委員會( […]",
+          "excerpt": "輝達週五(4 日)表示,由於董事會正在調查執行長黃仁勳及潛在出口管制違規問題,公司將無法在美國證券交易委員會( […]",
+          "url": "https://finance.technews.tw/2026/12/05/nvidia-ceo-huang-sec/",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "多家媒體（中央社 CNA、工商時報 / Yahoo 財經、自由財經）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-013038616.html",
+          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/aopl/202612050021.aspx",
+          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%BB%B6%E5%BE%8C%E5%90%91%E7%BE%8E%E8%AD%89%E7%AE%A1%E6%9C%83%E6%8F%90%E5%AD%A3%E5%BA%A6%E8%B2%A1%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB%E8%BF%918-004335960.html",
+          "headline": "輝達延後向美證管會提季度財報 股價重挫近8%",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9%E9%87%8D%E6%8C%AB8-%E7%BE%8E%E8%82%A1%E5%85%A8%E9%9D%A2%E4%B8%8B%E8%B7%8C-231242015.html",
+          "headline": "輝達股價重挫8% 美股全面下跌",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "url": "https://finance.technews.tw/2026/12/05/nvidia-ceo-huang-sec/",
+          "headline": "董事會調查黃仁勳及出口管制違規疑雲,輝達延後發布季度財報",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5663559",
+          "headline": "美股收盤》美股全收黑輝達重挫近8% 台積電ADR跌4.69%",
+          "lang": "zh"
+        }
+      ],
+      "rank": 6
+    },
+    {
+      "id": "s4b4902d5",
+      "section": "business_tech",
+      "title": "馬斯克揭特斯拉長期營收藍圖!Optimus占比上看80%、汽車業務僅剩5%",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。 特斯拉稱Cybercab已量產、FSD V15已推送,目標12月獲歐中准入,個人銷售延至2027年。 成立特別委員會評估與SpaceX深度合作及潛在合併,上海超級工廠去留未提。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6681418",
+      "publishedAt": "2026-12-05T11:40:04+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6681418/xl/b309d487202b2145ca7788df4b313ac4.jpg",
+      "imageCredit": "鉅亨網 Anue",
       "score": 93,
       "scoreBreakdown": {
         "resonance": 30,
@@ -4543,131 +4612,271 @@
       "mediaCount": 2,
       "impactCategories": [
         "財報與資本配置",
-        "利率與法規政策",
-        "技術與算力突破"
+        "技術與算力突破",
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "受此監管疑慮衝擊,輝達美股週五盤中大跌超過7%,市值單日蒸發約2,810億美元。",
-          "metric": "2810億美元",
+          "text": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "metric": "15%",
           "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "在此之前,黃仁勳剛於週四出席美國參議院一場超過三小時的聽證會接受質詢。",
+          "text": "成立特別委員會評估與SpaceX深度合作及潛在合併,上海超級工廠去留未提。",
           "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "目前美國證管會正針對輝達的會計處理方式展開調查,釐清過去的資訊揭露是否存在誤導投資人的情況。",
-          "metric": "",
+          "text": "特斯拉稱Cybercab已量產、FSD V15已推送,目標12月獲歐中准入,個人銷售延至2027年。",
+          "metric": "2027年",
           "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達20年來首度延後提交季報 股價週五盤中重挫逾7%",
+          "media": "鉅亨網 Anue",
+          "headline": "馬斯克揭特斯拉長期營收藍圖!Optimus占比上看80%、汽車業務僅剩5%",
           "angle": "資本預算與財報配置",
-          "focus": "圖/本報資料庫商傳媒|方承業/綜合外電報導全球人工智慧(AI)晶片龍頭輝達(Nvidia)傳出將延後向美國主管機關提交季報,為這家科技巨頭約二十年來首度出現申報延誤。",
-          "excerpt": "圖/本報資料庫商傳媒|方承業/綜合外電報導全球人工智慧(AI)晶片龍頭輝達(Nvidia)傳出將延後向美國主管機關提交季報,為這家科技巨頭約二十年來首度出現申報延誤。",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%9420%E5%B9%B4%E4%BE%86%E9%A6%96%E5%BA%A6%E5%BB%B6%E5%BE%8C%E6%8F%90%E4%BA%A4%E5%AD%A3%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%80%B1%E4%BA%94%E7%9B%A4%E4%B8%AD%E9%87%8D%E6%8C%AB%E9%80%BE7-233016863.html",
+          "focus": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "excerpt": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "url": "https://news.cnyes.com/news/id/6681418",
           "lang": "zh"
         },
         {
-          "media": "自由財經",
-          "headline": "AI類股全倒!輝達延後提交財報文件早盤重摔9% 台積電ADR跌5%",
-          "angle": "資本預算與財報配置",
-          "focus": "〔編譯魏國金/台北報導〕在網路媒體《Semafor》披露,輝達預料將延後提交其季度財報文件(10-Q)後,人工智慧(AI)類股承壓,費城半導體4日早盤暴跌6.8%、輝達重挫逾9%,台積電ADR跌近5%",
-          "excerpt": "〔編譯魏國金/台北報導〕在網路媒體《Semafor》披露,輝達預料將延後提交其季度財報文件(10-Q)後,人工智慧(AI)類股承壓,費城半導體4日早盤暴跌6.8%、輝達重挫逾9%,台積電ADR跌近5%",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663535",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "馬斯克揭特斯拉長期營收藍圖!Optimus占比上看80%、汽車業務僅剩5%",
+          "angle": "政策法規與公共治理",
+          "focus": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "excerpt": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "url": "https://tw.stock.yahoo.com/news/%E9%A6%AC%E6%96%AF%E5%85%8B%E6%8F%AD%E7%89%B9%E6%96%AF%E6%8B%89%E9%95%B7%E6%9C%9F%E7%87%9F%E6%94%B6%E8%97%8D%E5%9C%96-optimus%E5%8D%A0%E6%AF%94%E4%B8%8A%E7%9C%8B80-%E6%B1%BD%E8%BB%8A%E6%A5%AD%E5%8B%99%E5%83%85%E5%89%A95-034004849.html",
           "lang": "zh"
         }
       ],
-      "unverified_notice": "工商時報 / Yahoo 財經報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "受此監管疑慮衝擊,輝達美股週五盤中大跌超過7%,市值單日蒸發約2,810億美元。",
-          "metric": "2810億美元",
+          "text": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "metric": "15%",
           "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "在此之前,黃仁勳剛於週四出席美國參議院一場超過三小時的聽證會接受質詢。",
+          "text": "成立特別委員會評估與SpaceX深度合作及潛在合併,上海超級工廠去留未提。",
           "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "目前美國證管會正針對輝達的會計處理方式展開調查,釐清過去的資訊揭露是否存在誤導投資人的情況。",
-          "metric": "",
+          "text": "特斯拉稱Cybercab已量產、FSD V15已推送,目標12月獲歐中准入,個人銷售延至2027年。",
+          "metric": "2027年",
           "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達20年來首度延後提交季報 股價週五盤中重挫逾7%",
+          "media": "鉅亨網 Anue",
+          "headline": "馬斯克揭特斯拉長期營收藍圖!Optimus占比上看80%、汽車業務僅剩5%",
           "angle": "資本預算與財報配置",
-          "focus": "圖/本報資料庫商傳媒|方承業/綜合外電報導全球人工智慧(AI)晶片龍頭輝達(Nvidia)傳出將延後向美國主管機關提交季報,為這家科技巨頭約二十年來首度出現申報延誤。",
-          "excerpt": "圖/本報資料庫商傳媒|方承業/綜合外電報導全球人工智慧(AI)晶片龍頭輝達(Nvidia)傳出將延後向美國主管機關提交季報,為這家科技巨頭約二十年來首度出現申報延誤。",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%9420%E5%B9%B4%E4%BE%86%E9%A6%96%E5%BA%A6%E5%BB%B6%E5%BE%8C%E6%8F%90%E4%BA%A4%E5%AD%A3%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%80%B1%E4%BA%94%E7%9B%A4%E4%B8%AD%E9%87%8D%E6%8C%AB%E9%80%BE7-233016863.html",
+          "focus": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "excerpt": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "url": "https://news.cnyes.com/news/id/6681418",
           "lang": "zh"
         },
         {
-          "media": "自由財經",
-          "headline": "AI類股全倒!輝達延後提交財報文件早盤重摔9% 台積電ADR跌5%",
-          "angle": "資本預算與財報配置",
-          "focus": "〔編譯魏國金/台北報導〕在網路媒體《Semafor》披露,輝達預料將延後提交其季度財報文件(10-Q)後,人工智慧(AI)類股承壓,費城半導體4日早盤暴跌6.8%、輝達重挫逾9%,台積電ADR跌近5%",
-          "excerpt": "〔編譯魏國金/台北報導〕在網路媒體《Semafor》披露,輝達預料將延後提交其季度財報文件(10-Q)後,人工智慧(AI)類股承壓,費城半導體4日早盤暴跌6.8%、輝達重挫逾9%,台積電ADR跌近5%",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663535",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "馬斯克揭特斯拉長期營收藍圖!Optimus占比上看80%、汽車業務僅剩5%",
+          "angle": "政策法規與公共治理",
+          "focus": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "excerpt": "馬斯克稱,Optimus長期可占營收80%,Cybercab 15%,汽車與能源僅5%,顯示重心轉向AI與機器人。",
+          "url": "https://tw.stock.yahoo.com/news/%E9%A6%AC%E6%96%AF%E5%85%8B%E6%8F%AD%E7%89%B9%E6%96%AF%E6%8B%89%E9%95%B7%E6%9C%9F%E7%87%9F%E6%94%B6%E8%97%8D%E5%9C%96-optimus%E5%8D%A0%E6%AF%94%E4%B8%8A%E7%9C%8B80-%E6%B1%BD%E8%BB%8A%E6%A5%AD%E5%8B%99%E5%83%85%E5%89%A95-034004849.html",
           "lang": "zh"
         }
       ],
-      "unverifiedNotice": "工商時報 / Yahoo 財經報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "unverifiedNotice": "",
       "sources": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%9420%E5%B9%B4%E4%BE%86%E9%A6%96%E5%BA%A6%E5%BB%B6%E5%BE%8C%E6%8F%90%E4%BA%A4%E5%AD%A3%E5%A0%B1-%E8%82%A1%E5%83%B9%E9%80%B1%E4%BA%94%E7%9B%A4%E4%B8%AD%E9%87%8D%E6%8C%AB%E9%80%BE7-233016863.html",
-          "headline": "輝達20年來首度延後提交季報 股價週五盤中重挫逾7%",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681418",
+          "headline": "馬斯克揭特斯拉長期營收藍圖!Optimus占比上看80%、汽車業務僅剩5%",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%82%B3%E5%BB%B6%E5%BE%8C%E6%8F%90%E4%BA%A410-q%E5%AD%A3%E5%A0%B1-%E7%BE%8E%E8%82%A1%E4%B8%BB%E8%A6%81%E6%8C%87%E6%95%B8%E6%94%B6%E9%BB%91-220744208.html",
-          "headline": "輝達傳延後提交10-Q季報!美股主要指數收黑",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%82%B3%E5%BB%B6%E4%BA%A4%E5%AD%A3%E5%A0%B1-%E7%BE%8E%E8%82%A1%E8%B2%BB%E5%8D%8A%E9%87%8D%E6%8C%AB%E9%80%BE6-151431625.html",
-          "headline": "輝達傳延交季報!美股費半重挫逾6%",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E6%97%A9%E7%9B%A41%E7%B4%853%E9%BB%91-%E8%B2%BB%E5%8D%8A%E5%B4%A95-9-%E8%BC%9D%E9%81%94%E9%87%8D%E6%8C%AB%E9%80%BE7-meta%E9%80%86%E5%8B%A2%E4%B8%8A%E6%BC%B2-145000133.html",
-          "headline": "美股四大指數早盤1紅3黑「費半崩5.9%」!輝達重挫逾7%、META逆勢上漲 台積電ADR跌4%",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5663535",
-          "headline": "AI類股全倒!輝達延後提交財報文件早盤重摔9% 台積電ADR跌5%",
+          "url": "https://tw.stock.yahoo.com/news/%E9%A6%AC%E6%96%AF%E5%85%8B%E6%8F%AD%E7%89%B9%E6%96%AF%E6%8B%89%E9%95%B7%E6%9C%9F%E7%87%9F%E6%94%B6%E8%97%8D%E5%9C%96-optimus%E5%8D%A0%E6%AF%94%E4%B8%8A%E7%9C%8B80-%E6%B1%BD%E8%BB%8A%E6%A5%AD%E5%8B%99%E5%83%85%E5%89%A95-034004849.html",
+          "headline": "馬斯克揭特斯拉長期營收藍圖!Optimus占比上看80%、汽車業務僅剩5%",
           "lang": "zh"
         }
       ],
-      "rank": 6
+      "rank": 7
+    },
+    {
+      "id": "saa61c4e0",
+      "section": "business_tech",
+      "title": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9921804",
+      "publishedAt": "2026-12-05T11:13:12+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/webphotos/WebOg/600/20261205/1998x1049_132853080166.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 92,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 35,
+        "data": 12,
+        "durability": 10
+      },
+      "mediaCount": 3,
+      "impactCategories": [
+        "利率與法規政策",
+        "供應鏈與整併",
+        "公共治理與結構轉型"
+      ],
+      "isStrategicTopic": true,
+      "core_facts": [
+        {
+          "text": "時隔1年多,國發會主委葉俊顯近日透露,主權基金草案有望於今年底前完成,將設立專責機構、資本額為新台幣300億元;至於資金來源,初步規劃由央行委外代操部位挹注。",
+          "metric": "300億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "不過外界質疑主權基金規模過小,葉俊顯強調,300億元為資本額,實際額度「會再長大」,可能由財政部發行特別公債等方式擴充規模;依照國際研究,1塊錢可發揮50元左右的資金效益。",
+          "metric": "300億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "excerpt": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "url": "https://money.udn.com/money/story/5612/9921804",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "angle": "利率匯率與總經政策",
+          "focus": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "excerpt": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "url": "https://tw.stock.yahoo.com/news/%E6%90%B6%E7%A8%80%E5%9C%9F%E8%83%BD%E6%BA%90-%E4%BD%B5%E6%B5%B7%E5%A4%96%E9%80%9A%E8%B7%AF-%E5%8F%B0%E7%81%A3%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91%E6%93%8D%E7%9B%A4%E6%88%B0%E7%95%A5%E8%88%87%E6%8C%91%E6%88%B0-%E6%AC%A1%E7%9C%8B-030910649.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "angle": "政策法規與公共治理",
+          "focus": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "excerpt": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "url": "https://www.cna.com.tw/news/afe/202612050067.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "時隔1年多,國發會主委葉俊顯近日透露,主權基金草案有望於今年底前完成,將設立專責機構、資本額為新台幣300億元;至於資金來源,初步規劃由央行委外代操部位挹注。",
+          "metric": "300億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "不過外界質疑主權基金規模過小,葉俊顯強調,300億元為資本額,實際額度「會再長大」,可能由財政部發行特別公債等方式擴充規模;依照國際研究,1塊錢可發揮50元左右的資金效益。",
+          "metric": "300億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "excerpt": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "url": "https://money.udn.com/money/story/5612/9921804",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "angle": "利率匯率與總經政策",
+          "focus": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "excerpt": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "url": "https://tw.stock.yahoo.com/news/%E6%90%B6%E7%A8%80%E5%9C%9F%E8%83%BD%E6%BA%90-%E4%BD%B5%E6%B5%B7%E5%A4%96%E9%80%9A%E8%B7%AF-%E5%8F%B0%E7%81%A3%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91%E6%93%8D%E7%9B%A4%E6%88%B0%E7%95%A5%E8%88%87%E6%8C%91%E6%88%B0-%E6%AC%A1%E7%9C%8B-030910649.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "angle": "政策法規與公共治理",
+          "focus": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "excerpt": "全球供應鏈重組,各國競相布局關鍵戰略產業之際,台灣主權基金草案預計年底出爐。",
+          "url": "https://www.cna.com.tw/news/afe/202612050067.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9921804",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E6%90%B6%E7%A8%80%E5%9C%9F%E8%83%BD%E6%BA%90-%E4%BD%B5%E6%B5%B7%E5%A4%96%E9%80%9A%E8%B7%AF-%E5%8F%B0%E7%81%A3%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91%E6%93%8D%E7%9B%A4%E6%88%B0%E7%95%A5%E8%88%87%E6%8C%91%E6%88%B0-%E6%AC%A1%E7%9C%8B-030910649.html",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/afe/202612050067.aspx",
+          "headline": "搶稀土能源、併海外通路 台灣主權基金操盤戰略與挑戰一次看",
+          "lang": "zh"
+        }
+      ],
+      "rank": 8
     },
     {
       "id": "sf10c96cb",
@@ -4774,636 +4983,305 @@
           "lang": "zh"
         }
       ],
-      "rank": 7
+      "rank": 9
     },
     {
-      "id": "s25136b7d",
+      "id": "seb3385c5",
       "section": "business_tech",
-      "title": "〈美股盤後〉非農意外爆冷 輝達下殺近8% 台積電ADR跌超4% 費半崩逾6%",
+      "title": "〈熱門股〉外資連11買!大銀微系統單周飆漲逾35% 法人看旺Q4表現",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "輝達傳延後提交10-Q,OpenAI第4季營收不如內部目標,AI投資回報疑慮重燃,費半重挫6.40%。 美國11月非農就業減少6,000人,失業率降至4.0%;交易員仍預期Fed下週三升息1碼,機率逾94%。 美股全面收黑,道瓊跌396.08點、那指跌2.37%;台積電ADR跌4.69%。",
+      "summary": "<p>精密定位系統大廠大銀微系統(4576-TW)受惠半導體先進封裝、AI 與矽光子需求暢旺,營運與股價同步轉強。大銀 4 日股價收在 237 元,單日爆出 1.2 萬張大量,單周累計漲幅達 35.63%。法人看好,隨高階定位平台(Stage)出貨放量,大銀第4季營收可望較第3季持續創高,明年續拚雙位數成長。</p> <p>在基本面與題材面雙重加持下,三大法人近期全面站在買方。統計至4日止,外資已連11買、累計買超4,523張;自營商連七買、累計買超305張;投信亦連四買、累計買超472張,成為推升股價單周大漲逾三成的重要動能。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6681027",
-      "publishedAt": "2026-12-05T07:26:00+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/4cd4defedd10b4e5064be6ebe3ce543976fb0393521809609fdf9136c5516ebc/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fsetn.com.tw%2F7dad09b03a269d8435fe0748fb1ef398.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 91,
-      "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 35,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "財報與資本配置",
-        "利率與法規政策",
-        "供應鏈與整併"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "費城半導體族群遭遇猛烈賣壓,AMD大跌8.01%,博通下跌7.82%;輝達下跌7.81%,高通下跌4.18%。",
-          "metric": "4.18%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "輝達暴跌逾8%,台積電ADR重挫4.85%,費城半導體指數狂瀉超過6.5%。",
-          "metric": "4.85%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股全面收黑,道瓊跌396.08點、那指跌2.37%;台積電ADR跌4.69%。",
-          "metric": "396.08點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股盤前/輝達挫近8%費半崩6.4%!台積電盤後下跌12元 台股週一拼止跌",
-          "angle": "產業動態與市場焦點",
-          "focus": "美股四大指數全面收黑,輝達重挫7.81%、費半崩跌6.4%,台指期夜盤逆勢漲16點,台股週一開盤力拼止跌。",
-          "excerpt": "美股四大指數全面收黑,輝達重挫7.81%、費半崩跌6.4%,台指期夜盤逆勢漲16點,台股週一開盤力拼止跌。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%89%8D-%E8%BC%9D%E9%81%94%E6%8C%AB%E8%BF%918-%E8%B2%BB%E5%8D%8A%E5%B4%A96-4-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%9B%A4%E5%BE%8C%E4%B8%8B%E8%B7%8C12%E5%85%83-232600867.html",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "〈美股盤後〉非農意外爆冷 輝達下殺近8% 台積電ADR跌超4% 費半崩逾6%",
-          "angle": "資本預算與財報配置",
-          "focus": "輝達傳延後提交10-Q,OpenAI第4季營收不如內部目標,AI投資回報疑慮重燃,費半重挫6.40%。",
-          "excerpt": "輝達傳延後提交10-Q,OpenAI第4季營收不如內部目標,AI投資回報疑慮重燃,費半重挫6.40%。",
-          "url": "https://news.cnyes.com/news/id/6681027",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "工商時報 / Yahoo 財經報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
-      "coreFacts": [
-        {
-          "text": "費城半導體族群遭遇猛烈賣壓,AMD大跌8.01%,博通下跌7.82%;輝達下跌7.81%,高通下跌4.18%。",
-          "metric": "4.18%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "輝達暴跌逾8%,台積電ADR重挫4.85%,費城半導體指數狂瀉超過6.5%。",
-          "metric": "4.85%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股全面收黑,道瓊跌396.08點、那指跌2.37%;台積電ADR跌4.69%。",
-          "metric": "396.08點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股盤前/輝達挫近8%費半崩6.4%!台積電盤後下跌12元 台股週一拼止跌",
-          "angle": "產業動態與市場焦點",
-          "focus": "美股四大指數全面收黑,輝達重挫7.81%、費半崩跌6.4%,台指期夜盤逆勢漲16點,台股週一開盤力拼止跌。",
-          "excerpt": "美股四大指數全面收黑,輝達重挫7.81%、費半崩跌6.4%,台指期夜盤逆勢漲16點,台股週一開盤力拼止跌。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%89%8D-%E8%BC%9D%E9%81%94%E6%8C%AB%E8%BF%918-%E8%B2%BB%E5%8D%8A%E5%B4%A96-4-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%9B%A4%E5%BE%8C%E4%B8%8B%E8%B7%8C12%E5%85%83-232600867.html",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "〈美股盤後〉非農意外爆冷 輝達下殺近8% 台積電ADR跌超4% 費半崩逾6%",
-          "angle": "資本預算與財報配置",
-          "focus": "輝達傳延後提交10-Q,OpenAI第4季營收不如內部目標,AI投資回報疑慮重燃,費半重挫6.40%。",
-          "excerpt": "輝達傳延後提交10-Q,OpenAI第4季營收不如內部目標,AI投資回報疑慮重燃,費半重挫6.40%。",
-          "url": "https://news.cnyes.com/news/id/6681027",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "工商時報 / Yahoo 財經報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
-      "sources": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%89%8D-%E8%BC%9D%E9%81%94%E6%8C%AB%E8%BF%918-%E8%B2%BB%E5%8D%8A%E5%B4%A96-4-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%9B%A4%E5%BE%8C%E4%B8%8B%E8%B7%8C12%E5%85%83-232600867.html",
-          "headline": "台股盤前/輝達挫近8%費半崩6.4%!台積電盤後下跌12元 台股週一拼止跌",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/ai%E6%8A%95%E8%B3%87%E5%9B%9E%E5%A0%B1%E7%96%91%E6%85%AE%E5%86%8D%E8%B5%B7-%E7%BE%8E%E8%82%A1%E4%B8%BB%E6%8C%87%E5%85%A8%E8%B7%8C-%E8%BC%9D%E9%81%94%E9%87%8D%E6%8C%AB7-81-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C4-230356809.html",
-          "headline": "AI投資回報疑慮再起!美股主指全跌 輝達重挫7.81%、台積電ADR跌4.69%",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6681027",
-          "headline": "〈美股盤後〉非農意外爆冷 輝達下殺近8% 台積電ADR跌超4% 費半崩逾6%",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-%E9%9D%9E%E8%BE%B2%E6%84%8F%E5%A4%96%E7%88%86%E5%86%B7-%E8%BC%9D%E9%81%94%E4%B8%8B%E6%AE%BA%E8%BF%918-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C%E8%B6%854-%E8%B2%BB%E5%8D%8A%E5%B4%A9%E9%80%BE6-221448068.html",
-          "headline": "〈美股盤後〉非農意外爆冷 輝達下殺近8% 台積電ADR跌超4% 費半崩逾6%",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E7%9B%A4%E4%B8%AD%E8%B7%B3%E6%B0%B4-%E8%BC%9D%E9%81%94%E6%9A%B4%E8%B7%8C%E9%80%BE8-%E8%B2%BB%E5%8D%8A%E9%87%8D%E6%8C%AB6-57-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C4-163300237.html",
-          "headline": "美股盤中跳水!輝達暴跌逾8%、費半重挫6.57% 台積電ADR跌4.85%",
-          "lang": "zh"
-        }
-      ],
-      "rank": 8
-    },
-    {
-      "id": "see0da55a",
-      "section": "business_tech",
-      "title": "飆股幕後》資安需求強 華經本週大漲21%",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "記者歐宇祥/特稿 近期軟體與資服族群成為買盤焦點,尤其系統整合與資訊服務廠商華經(2468)交投極為熱絡,且已10個營業日當沖比重達7至8成,導致近日股價波動加劇。從第四季起,華經股價上漲65%,本週則漲21.7%,昨股價開盤即跳空漲停,來到83.2元,創一年半來新高價。",
-      "source": "自由財經",
-      "url": "https://ec.ltn.com.tw/article/paper/1781061",
-      "publishedAt": "2026-12-05T05:30:00+08:00",
-      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/12/05/59.jpg",
-      "imageCredit": "自由財經",
-      "score": 90,
+      "url": "https://news.cnyes.com/news/id/6680160",
+      "publishedAt": "2026-12-05T09:20:03+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6680160/xl/14882ab69efb08655015c9c213105148.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 92,
       "scoreBreakdown": {
         "resonance": 27,
         "impact": 35,
         "data": 20,
-        "durability": 8
+        "durability": 10
       },
       "mediaCount": 1,
       "impactCategories": [
         "財報與資本配置",
+        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "從第四季起,華經股價上漲65%,本週則漲21.7%,昨股價開盤即跳空漲停,來到83.2元,創一年半來新高價。",
-          "metric": "21.7%",
+          "text": "大銀微系統10月合併營收4.1億元,月減3.96%,年增68.75%;累計前10月合併營收35.08億元,年增59.29%,已超越2022年全年高點的32.28億元,今年營收改寫歷史新高無虞。",
+          "metric": "32.28億元",
           "confirmed_by": [
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "記者卓怡君/特稿 PCB廠敬鵬(2355)從汽車板轉進AI(人工智慧)、航太、低軌衛星等領域,公司積極調整泰國與中國常熟廠設備、擴增產能,並擴增泰國新廠,第三季AI基礎建設、航太及ADAS智慧駕駛相關產品營收占比已拉高到26%。",
-          "metric": "26%",
+          "text": "大銀受惠高客製化、軟硬體整合的高階Stage產品營收占比提升至58%,第3季合併營收達12.18億元,單季毛利率衝上42.4%,稅後純益2.57億元,每股純益(每股純益)2.14元;累計前3季每股純益達4.06元。",
+          "metric": "12.18億元",
           "confirmed_by": [
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "記者歐宇祥/特稿 近期軟體與資服族群成為買盤焦點,尤其系統整合與資訊服務廠商華經(2468)交投極為熱絡,且已10個營業日當沖比重達7至8成,導致近日股價波動加劇。",
-          "metric": "",
+          "text": "大銀 4 日股價收在 237 元,單日爆出 1.2 萬張大量,單周累計漲幅達 35.63%。",
+          "metric": "35.63%",
           "confirmed_by": [
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "自由財經",
-          "headline": "飆股幕後》資安需求強 華經本週大漲21%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "記者歐宇祥/特稿 近期軟體與資服族群成為買盤焦點,尤其系統整合與資訊服務廠商華經(2468)交投極為熱絡,且已10個營業日當沖比重達7至8成,導致近日股價波動加劇。",
-          "excerpt": "記者歐宇祥/特稿 近期軟體與資服族群成為買盤焦點,尤其系統整合與資訊服務廠商華經(2468)交投極為熱絡,且已10個營業日當沖比重達7至8成,導致近日股價波動加劇。",
-          "url": "https://ec.ltn.com.tw/article/paper/1781061",
+          "media": "鉅亨網 Anue",
+          "headline": "〈熱門股〉外資連11買!大銀微系統單周飆漲逾35% 法人看旺Q4表現",
+          "angle": "資本預算與財報配置",
+          "focus": "精密定位系統大廠大銀微系統(4576-TW)受惠半導體先進封裝、AI 與矽光子需求暢旺,營運與股價同步轉強。",
+          "excerpt": "精密定位系統大廠大銀微系統(4576-TW)受惠半導體先進封裝、AI 與矽光子需求暢旺,營運與股價同步轉強。",
+          "url": "https://news.cnyes.com/news/id/6680160",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "從第四季起,華經股價上漲65%,本週則漲21.7%,昨股價開盤即跳空漲停,來到83.2元,創一年半來新高價。",
-          "metric": "21.7%",
+          "text": "大銀微系統10月合併營收4.1億元,月減3.96%,年增68.75%;累計前10月合併營收35.08億元,年增59.29%,已超越2022年全年高點的32.28億元,今年營收改寫歷史新高無虞。",
+          "metric": "32.28億元",
           "confirmed_by": [
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "記者卓怡君/特稿 PCB廠敬鵬(2355)從汽車板轉進AI(人工智慧)、航太、低軌衛星等領域,公司積極調整泰國與中國常熟廠設備、擴增產能,並擴增泰國新廠,第三季AI基礎建設、航太及ADAS智慧駕駛相關產品營收占比已拉高到26%。",
-          "metric": "26%",
+          "text": "大銀受惠高客製化、軟硬體整合的高階Stage產品營收占比提升至58%,第3季合併營收達12.18億元,單季毛利率衝上42.4%,稅後純益2.57億元,每股純益(每股純益)2.14元;累計前3季每股純益達4.06元。",
+          "metric": "12.18億元",
           "confirmed_by": [
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "記者歐宇祥/特稿 近期軟體與資服族群成為買盤焦點,尤其系統整合與資訊服務廠商華經(2468)交投極為熱絡,且已10個營業日當沖比重達7至8成,導致近日股價波動加劇。",
-          "metric": "",
+          "text": "大銀 4 日股價收在 237 元,單日爆出 1.2 萬張大量,單周累計漲幅達 35.63%。",
+          "metric": "35.63%",
           "confirmed_by": [
-            "自由財經"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "自由財經",
-          "headline": "飆股幕後》資安需求強 華經本週大漲21%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "記者歐宇祥/特稿 近期軟體與資服族群成為買盤焦點,尤其系統整合與資訊服務廠商華經(2468)交投極為熱絡,且已10個營業日當沖比重達7至8成,導致近日股價波動加劇。",
-          "excerpt": "記者歐宇祥/特稿 近期軟體與資服族群成為買盤焦點,尤其系統整合與資訊服務廠商華經(2468)交投極為熱絡,且已10個營業日當沖比重達7至8成,導致近日股價波動加劇。",
-          "url": "https://ec.ltn.com.tw/article/paper/1781061",
+          "media": "鉅亨網 Anue",
+          "headline": "〈熱門股〉外資連11買!大銀微系統單周飆漲逾35% 法人看旺Q4表現",
+          "angle": "資本預算與財報配置",
+          "focus": "精密定位系統大廠大銀微系統(4576-TW)受惠半導體先進封裝、AI 與矽光子需求暢旺,營運與股價同步轉強。",
+          "excerpt": "精密定位系統大廠大銀微系統(4576-TW)受惠半導體先進封裝、AI 與矽光子需求暢旺,營運與股價同步轉強。",
+          "url": "https://news.cnyes.com/news/id/6680160",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/paper/1781061",
-          "headline": "飆股幕後》資安需求強 華經本週大漲21%",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/paper/1781060",
-          "headline": "飆股幕後》轉型有成 敬鵬近月大漲49%",
-          "lang": "zh"
-        }
-      ],
-      "rank": 9
-    },
-    {
-      "id": "sb7803993",
-      "section": "business_tech",
-      "title": "台積電美廠動土變「搶產能」現場!蘇姿丰、陳福陽齊喊「要更多晶圓」",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "台積電亞利桑那州第五座晶圓廠動土,蘋果、超微、博通、高通到場爭產能 魏哲家稱已無更多晶圓可分;蘇姿丰、陳福陽、庫克、艾蒙紛紛要求更多供應 台積電宣布再加碼美國投資1000億美元至2650億美元,涵蓋12座晶圓與封裝設施",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6681251",
-      "publishedAt": "2026-12-05T08:34:56+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/10/23/35449596.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 28,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 3,
-      "impactCategories": [
-        "供應鏈與整併"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,相隔4年,美國科技巨頭再度齊聚現場,蘋果執行董事長庫克(Tim Cook)、AMD執行長蘇姿丰等橫跨不同應用領域的重量級客戶親自站台,更在台上向台積電董事長暨總裁魏哲家喊話「我們需要更多晶圓!",
-          "metric": "4年",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電(2330)舉行美國亞利桑納州Fab21 P5新廠動土典禮,蘋果董事會執行董事長庫克、超微執行長蘇姿丰、博通執行長陳福陽及高通執行長Cristiano Amon上台致詞祝賀時,異口同聲皆希望台積電能提供更多產能。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "台積電鳳凰城 P5 新廠動土 蘋果、超微、博通大咖齊喊要更多產能",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電(2330)舉行美國亞利桑納州Fab21 P5新廠動土典禮,蘋果董事會執行董事長庫克、超微執行長蘇姿丰、博通執行長陳福陽及高通執行長Cristiano Amon上台致詞祝賀時,異口同聲皆希望台積電能提供更多產能。",
-          "excerpt": "台積電(2330)舉行美國亞利桑納州Fab21 P5新廠動土典禮,蘋果董事會執行董事長庫克、超微執行長蘇姿丰、博通執行長陳福陽及高通執行長Cristiano Amon上台致詞祝賀時,異口同聲皆希望台積電能提供更多產能。",
-          "url": "https://money.udn.com/money/story/5612/9921408",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "為台積電美廠動土站台!科技巨頭齊喊「要更多晶圓」 魏哲家笑回:已沒貨可分",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,相隔4年,美國科技巨頭再度齊聚現場,蘋果執行董事長庫克(Tim Cook)、AMD執行長蘇姿丰等橫跨不同應用領域的重量級客戶親自站台,更在台上向台積電董事長暨總裁魏哲家喊話「我們需要更多晶圓!",
-          "excerpt": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,相隔4年,美國科技巨頭再度齊聚現場,蘋果執行董事長庫克(Tim Cook)、AMD執行長蘇姿丰等橫跨不同應用領域的重量級客戶親自站台,更在台上向台積電董事長暨總裁魏哲家喊話「我們需要更多晶圓!",
-          "url": "https://tw.stock.yahoo.com/news/%E7%82%BA%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%8B%95%E5%9C%9F%E7%AB%99%E5%8F%B0-%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%BD%8A%E5%96%8A-%E8%A6%81%E6%9B%B4%E5%A4%9A%E6%99%B6%E5%9C%93-%E9%AD%8F%E5%93%B2%E5%AE%B6%E7%AC%91%E5%9B%9E-%E5%B7%B2%E6%B2%92%E8%B2%A8%E5%8F%AF%E5%88%86-003456396.html",
-          "lang": "zh"
-        },
-        {
           "media": "鉅亨網 Anue",
-          "headline": "台積電美廠動土變「搶產能」現場!蘇姿丰、陳福陽齊喊「要更多晶圓」",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電亞利桑那州第五座晶圓廠動土,蘋果、超微、博通、高通到場爭產能 魏哲家稱已無更多晶圓可分;蘇姿丰、陳福陽、庫克、艾蒙紛紛要求更多供應 台積電宣布再加碼美國投資1000億美元至2650億美元,涵蓋12座晶圓與封裝設施",
-          "excerpt": "台積電亞利桑那州第五座晶圓廠動土,蘋果、超微、博通、高通到場爭產能 魏哲家稱已無更多晶圓可分;蘇姿丰、陳福陽、庫克、艾蒙紛紛要求更多供應 台積電宣布再加碼美國投資1000億美元至2650億美元,涵蓋12座晶圓與封裝設施",
-          "url": "https://news.cnyes.com/news/id/6681251",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,相隔4年,美國科技巨頭再度齊聚現場,蘋果執行董事長庫克(Tim Cook)、AMD執行長蘇姿丰等橫跨不同應用領域的重量級客戶親自站台,更在台上向台積電董事長暨總裁魏哲家喊話「我們需要更多晶圓!",
-          "metric": "4年",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電(2330)舉行美國亞利桑納州Fab21 P5新廠動土典禮,蘋果董事會執行董事長庫克、超微執行長蘇姿丰、博通執行長陳福陽及高通執行長Cristiano Amon上台致詞祝賀時,異口同聲皆希望台積電能提供更多產能。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "台積電鳳凰城 P5 新廠動土 蘋果、超微、博通大咖齊喊要更多產能",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電(2330)舉行美國亞利桑納州Fab21 P5新廠動土典禮,蘋果董事會執行董事長庫克、超微執行長蘇姿丰、博通執行長陳福陽及高通執行長Cristiano Amon上台致詞祝賀時,異口同聲皆希望台積電能提供更多產能。",
-          "excerpt": "台積電(2330)舉行美國亞利桑納州Fab21 P5新廠動土典禮,蘋果董事會執行董事長庫克、超微執行長蘇姿丰、博通執行長陳福陽及高通執行長Cristiano Amon上台致詞祝賀時,異口同聲皆希望台積電能提供更多產能。",
-          "url": "https://money.udn.com/money/story/5612/9921408",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "為台積電美廠動土站台!科技巨頭齊喊「要更多晶圓」 魏哲家笑回:已沒貨可分",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,相隔4年,美國科技巨頭再度齊聚現場,蘋果執行董事長庫克(Tim Cook)、AMD執行長蘇姿丰等橫跨不同應用領域的重量級客戶親自站台,更在台上向台積電董事長暨總裁魏哲家喊話「我們需要更多晶圓!",
-          "excerpt": "台積電亞利桑那州廠今(5)日舉行擴建動土典禮,相隔4年,美國科技巨頭再度齊聚現場,蘋果執行董事長庫克(Tim Cook)、AMD執行長蘇姿丰等橫跨不同應用領域的重量級客戶親自站台,更在台上向台積電董事長暨總裁魏哲家喊話「我們需要更多晶圓!",
-          "url": "https://tw.stock.yahoo.com/news/%E7%82%BA%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%8B%95%E5%9C%9F%E7%AB%99%E5%8F%B0-%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%BD%8A%E5%96%8A-%E8%A6%81%E6%9B%B4%E5%A4%9A%E6%99%B6%E5%9C%93-%E9%AD%8F%E5%93%B2%E5%AE%B6%E7%AC%91%E5%9B%9E-%E5%B7%B2%E6%B2%92%E8%B2%A8%E5%8F%AF%E5%88%86-003456396.html",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "台積電美廠動土變「搶產能」現場!蘇姿丰、陳福陽齊喊「要更多晶圓」",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "台積電亞利桑那州第五座晶圓廠動土,蘋果、超微、博通、高通到場爭產能 魏哲家稱已無更多晶圓可分;蘇姿丰、陳福陽、庫克、艾蒙紛紛要求更多供應 台積電宣布再加碼美國投資1000億美元至2650億美元,涵蓋12座晶圓與封裝設施",
-          "excerpt": "台積電亞利桑那州第五座晶圓廠動土,蘋果、超微、博通、高通到場爭產能 魏哲家稱已無更多晶圓可分;蘇姿丰、陳福陽、庫克、艾蒙紛紛要求更多供應 台積電宣布再加碼美國投資1000億美元至2650億美元,涵蓋12座晶圓與封裝設施",
-          "url": "https://news.cnyes.com/news/id/6681251",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9921408",
-          "headline": "台積電鳳凰城 P5 新廠動土 蘋果、超微、博通大咖齊喊要更多產能",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%82%BA%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%8B%95%E5%9C%9F%E7%AB%99%E5%8F%B0-%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%BD%8A%E5%96%8A-%E8%A6%81%E6%9B%B4%E5%A4%9A%E6%99%B6%E5%9C%93-%E9%AD%8F%E5%93%B2%E5%AE%B6%E7%AC%91%E5%9B%9E-%E5%B7%B2%E6%B2%92%E8%B2%A8%E5%8F%AF%E5%88%86-003456396.html",
-          "headline": "為台積電美廠動土站台!科技巨頭齊喊「要更多晶圓」 魏哲家笑回:已沒貨可分",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6681251",
-          "headline": "台積電美廠動土變「搶產能」現場!蘇姿丰、陳福陽齊喊「要更多晶圓」",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%8B%95%E5%9C%9F%E8%AE%8A-%E6%90%B6%E7%94%A2%E8%83%BD-%E7%8F%BE%E5%A0%B4-%E8%98%87%E5%A7%BF%E4%B8%B0-%E9%99%B3%E7%A6%8F%E9%99%BD%E9%BD%8A%E5%96%8A-001048650.html",
-          "headline": "台積電美廠動土變「搶產能」現場!蘇姿丰、陳福陽齊喊「要更多晶圓」",
+          "url": "https://news.cnyes.com/news/id/6680160",
+          "headline": "〈熱門股〉外資連11買!大銀微系統單周飆漲逾35% 法人看旺Q4表現",
           "lang": "zh"
         }
       ],
       "rank": 10
     },
     {
-      "id": "sc3b42629",
-      "section": "business_tech",
-      "title": "股王信驊11月營收突破21億、連13個月創新高 明年出貨看增",
+      "id": "s75162fe9",
+      "section": "deep",
+      "title": "助中小微企業數位與淨零轉型 政府每年將挹注250億",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "股王信驊昨(4)日公布11月營收21.07億元,連13個月創新高,月增3.8%,年增1.5倍。信驊表示,伺服器晶片業績成長是推升11月營收創高的主要動能。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5612/9921214",
-      "publishedAt": "2026-12-05T02:19:00+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/05/06/34922968.jpg&M=1&s=Y&x=0&y=0&sw=1278&sh=852&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
+      "summary": "總統賴清德昨(4)日晚出席「台灣連鎖加盟促進協會」的會員大會,肯定連鎖品牌創造龐大就業機會,串聯完整產業生態系。賴總統強調,政府高度重視中小微企業發展,除了現有預算,加上今(2026)年520提出的千億成長基金,預計從明(2027)年起,每年將挹注約250億元,協助企業數位與淨零轉型;同時期盼協會持續帶領產業夥伴深耕台灣、拓展國際市場,讓世界看見更多台灣品牌。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/838735",
+      "publishedAt": "2026-12-05T11:26:22+08:00",
+      "imageUrl": "https://news-data.pts.org.tw/media/303923/conversions/Ylthrvi55xo1Mhxy85XNNFPTvXpwGGr0zYTt9i09-og_jpg.jpg",
+      "imageCredit": "公視新聞網",
       "score": 89,
       "scoreBreakdown": {
         "resonance": 30,
-        "impact": 35,
-        "data": 20,
-        "durability": 4
+        "impact": 34,
+        "data": 15,
+        "durability": 10
       },
-      "mediaCount": 2,
+      "mediaCount": 1,
       "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破"
+        "利率與法規政策",
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "DRAM大廠華邦電公布11月(含新唐科技等子公司)合併營收,受惠於記憶體市況升溫及客製化記憶體、快閃記憶體出貨強勁,營收金額達新台幣305.20億元,月增3.95%、年增253.67%,首度跨越300億元大關,並續創單月歷史新高。",
-          "metric": "305.20億元",
+          "text": "賴總統強調,政府高度重視中小微企業發展,除了現有預算,加上今(2026)年520提出的千億成長基金,預計從明(2027)年起,每年將挹注約250億元,協助企業數位與淨零轉型;同時期盼協會持續帶領產業夥伴深耕台灣、拓展國際市場,讓世界看見更多台灣品牌。",
+          "metric": "250億元",
           "confirmed_by": [
-            "TechNews 科技新報"
+            "公視新聞網"
           ]
         },
         {
-          "text": "股王信驊昨(4)日公布11月營收21.07億元,連13個月創新高,月增3.8%,年增1.5倍。",
-          "metric": "21.07億元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "信驊表示,伺服器晶片業績成長是推升11月營收創高的主要動能。",
+          "text": "總統賴清德昨(4)日晚出席「台灣連鎖加盟促進協會」的會員大會,肯定連鎖品牌創造龐大就業機會,串聯完整產業生態系。",
           "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "股王信驊11月營收突破21億、連13個月創新高 明年出貨看增",
-          "angle": "資本預算與財報配置",
-          "focus": "股王信驊昨(4)日公布11月營收21.07億元,連13個月創新高,月增3.8%,年增1.5倍。",
-          "excerpt": "股王信驊昨(4)日公布11月營收21.07億元,連13個月創新高,月增3.8%,年增1.5倍。",
-          "url": "https://money.udn.com/money/story/5612/9921214",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "headline": "華邦電 11 月營收突破 300 億元大關創新高,前 11 個月年增超過 200%",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "DRAM大廠華邦電公布11月(含新唐科技等子公司)合併營收,受惠於記憶體市況升溫及客製化記憶體、快閃記憶體出貨強勁,營收金額達新台幣305.20億元,月增3.95%、年增253.67%,首度跨越300億元大關,並續創單月歷史新高。",
-          "excerpt": "DRAM大廠華邦電公布11月(含新唐科技等子公司)合併營收,受惠於記憶體市況升溫及客製化記憶體、快閃記憶體出貨強勁,營收金額達新台幣305.20億元,月增3.95%、年增253.67%,首度跨越300億元大關,並續創單月歷史新高。",
-          "url": "https://finance.technews.tw/2026/12/04/winbonds-november-revenue-surpasses-nt30-billion-mark-hitting-a-new-high/",
+          "media": "公視新聞網",
+          "headline": "助中小微企業數位與淨零轉型 政府每年將挹注250億",
+          "angle": "產業動態與市場焦點",
+          "focus": "總統賴清德昨(4)日晚出席「台灣連鎖加盟促進協會」的會員大會,肯定連鎖品牌創造龐大就業機會,串聯完整產業生態系。",
+          "excerpt": "總統賴清德昨(4)日晚出席「台灣連鎖加盟促進協會」的會員大會,肯定連鎖品牌創造龐大就業機會,串聯完整產業生態系。",
+          "url": "https://news.pts.org.tw/article/838735",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "DRAM大廠華邦電公布11月(含新唐科技等子公司)合併營收,受惠於記憶體市況升溫及客製化記憶體、快閃記憶體出貨強勁,營收金額達新台幣305.20億元,月增3.95%、年增253.67%,首度跨越300億元大關,並續創單月歷史新高。",
-          "metric": "305.20億元",
+          "text": "賴總統強調,政府高度重視中小微企業發展,除了現有預算,加上今(2026)年520提出的千億成長基金,預計從明(2027)年起,每年將挹注約250億元,協助企業數位與淨零轉型;同時期盼協會持續帶領產業夥伴深耕台灣、拓展國際市場,讓世界看見更多台灣品牌。",
+          "metric": "250億元",
           "confirmed_by": [
-            "TechNews 科技新報"
+            "公視新聞網"
           ]
         },
         {
-          "text": "股王信驊昨(4)日公布11月營收21.07億元,連13個月創新高,月增3.8%,年增1.5倍。",
-          "metric": "21.07億元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "信驊表示,伺服器晶片業績成長是推升11月營收創高的主要動能。",
+          "text": "總統賴清德昨(4)日晚出席「台灣連鎖加盟促進協會」的會員大會,肯定連鎖品牌創造龐大就業機會,串聯完整產業生態系。",
           "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "股王信驊11月營收突破21億、連13個月創新高 明年出貨看增",
-          "angle": "資本預算與財報配置",
-          "focus": "股王信驊昨(4)日公布11月營收21.07億元,連13個月創新高,月增3.8%,年增1.5倍。",
-          "excerpt": "股王信驊昨(4)日公布11月營收21.07億元,連13個月創新高,月增3.8%,年增1.5倍。",
-          "url": "https://money.udn.com/money/story/5612/9921214",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "headline": "華邦電 11 月營收突破 300 億元大關創新高,前 11 個月年增超過 200%",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "DRAM大廠華邦電公布11月(含新唐科技等子公司)合併營收,受惠於記憶體市況升溫及客製化記憶體、快閃記憶體出貨強勁,營收金額達新台幣305.20億元,月增3.95%、年增253.67%,首度跨越300億元大關,並續創單月歷史新高。",
-          "excerpt": "DRAM大廠華邦電公布11月(含新唐科技等子公司)合併營收,受惠於記憶體市況升溫及客製化記憶體、快閃記憶體出貨強勁,營收金額達新台幣305.20億元,月增3.95%、年增253.67%,首度跨越300億元大關,並續創單月歷史新高。",
-          "url": "https://finance.technews.tw/2026/12/04/winbonds-november-revenue-surpasses-nt30-billion-mark-hitting-a-new-high/",
+          "media": "公視新聞網",
+          "headline": "助中小微企業數位與淨零轉型 政府每年將挹注250億",
+          "angle": "產業動態與市場焦點",
+          "focus": "總統賴清德昨(4)日晚出席「台灣連鎖加盟促進協會」的會員大會,肯定連鎖品牌創造龐大就業機會,串聯完整產業生態系。",
+          "excerpt": "總統賴清德昨(4)日晚出席「台灣連鎖加盟促進協會」的會員大會,肯定連鎖品牌創造龐大就業機會,串聯完整產業生態系。",
+          "url": "https://news.pts.org.tw/article/838735",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9921214",
-          "headline": "股王信驊11月營收突破21億、連13個月創新高 明年出貨看增",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "url": "https://finance.technews.tw/2026/12/04/winbonds-november-revenue-surpasses-nt30-billion-mark-hitting-a-new-high/",
-          "headline": "華邦電 11 月營收突破 300 億元大關創新高,前 11 個月年增超過 200%",
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/838735",
+          "headline": "助中小微企業數位與淨零轉型 政府每年將挹注250億",
           "lang": "zh"
         }
       ],
       "rank": 11
     },
     {
-      "id": "s26d30ca6",
-      "section": "business_tech",
-      "title": "台灣健康網路平台 銀彈上膛 獲緯創、台達電等助陣",
+      "id": "s15a68f3a",
+      "section": "deep",
+      "title": "伊拉克宗教法典上路逾一年 童婚風險引憂慮",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "政府催生成立的「台灣健康網路平台」宣布,完成4億元增資,獲得緯創、台達電、可成、義隆電及瑞昱等五大科技業者及國發基金等原始股東加碼投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5612/9921298",
-      "publishedAt": "2026-12-05T02:26:50+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/04/35583520.jpg&M=1&s=Y&x=0&y=0&sw=1279&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 81,
+      "summary": "伊拉克去(2025)年修法,允許家庭選擇依循宗教法,處理婚姻、離婚、子女監護和繼承等事務,其中什葉派家庭可適用賈法里法典。不過新法實施後,女性權益備受衝擊,童婚風險也引發關注。年僅15歲少女準備嫁給網友,甚至有13歲女孩已經訂婚,離婚婦女更可能因此失去子女監護權,甚至被迫帶著孩子逃往庫德斯坦地區。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/838725",
+      "publishedAt": "2026-12-05T11:25:48+08:00",
+      "imageUrl": "https://news-data.pts.org.tw/media/303924/conversions/FGOMbVqOaOBHyLN1Vsjl1kfgTCc3Cqpx61Hqksun-og_jpg.jpg",
+      "imageCredit": "公視新聞網",
+      "score": 83,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 30,
-        "data": 14,
+        "resonance": 30,
+        "impact": 28,
+        "data": 15,
         "durability": 10
       },
       "mediaCount": 1,
       "impactCategories": [
-        "利率與法規政策",
-        "供應鏈與整併"
+        "利率與法規政策"
       ],
-      "isStrategicTopic": true,
+      "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "政府催生成立的「台灣健康網路平台」宣布,完成4億元增資,獲得緯創、台達電、可成、義隆電及瑞昱等五大科技業者及國發基金等原始股東加碼投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "metric": "4億元",
+          "text": "不過新法實施後,女性權益備受衝擊,童婚風險也引發關注。",
+          "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         },
         {
-          "text": "政府催生成立的「台灣健康網路平台」公司加速產業布局,宣布完成4億元增資,引進緯創(3231)、台達電(2308)、可成(2474)、義隆電(2458)及瑞昱(2379)等五大科技業者及國發基金投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "metric": "4億元",
+          "text": "伊拉克去(2025)年修法,允許家庭選擇依循宗教法,處理婚姻、離婚、子女監護和繼承等事務,其中什葉派家庭可適用賈法里法典。",
+          "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "年僅15歲少女準備嫁給網友,甚至有13歲女孩已經訂婚,離婚婦女更可能因此失去子女監護權,甚至被迫帶著孩子逃往庫德斯坦地區。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "台灣健康網路平台 銀彈上膛 獲緯創、台達電等助陣",
+          "media": "公視新聞網",
+          "headline": "伊拉克宗教法典上路逾一年 童婚風險引憂慮",
           "angle": "產業動態與市場焦點",
-          "focus": "政府催生成立的「台灣健康網路平台」宣布,完成4億元增資,獲得緯創、台達電、可成、義隆電及瑞昱等五大科技業者及國發基金等原始股東加碼投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "excerpt": "政府催生成立的「台灣健康網路平台」宣布,完成4億元增資,獲得緯創、台達電、可成、義隆電及瑞昱等五大科技業者及國發基金等原始股東加碼投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "url": "https://money.udn.com/money/story/5612/9921298",
+          "focus": "伊拉克去(2025)年修法,允許家庭選擇依循宗教法,處理婚姻、離婚、子女監護和繼承等事務,其中什葉派家庭可適用賈法里法典。",
+          "excerpt": "伊拉克去(2025)年修法,允許家庭選擇依循宗教法,處理婚姻、離婚、子女監護和繼承等事務,其中什葉派家庭可適用賈法里法典。",
+          "url": "https://news.pts.org.tw/article/838725",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "政府催生成立的「台灣健康網路平台」宣布,完成4億元增資,獲得緯創、台達電、可成、義隆電及瑞昱等五大科技業者及國發基金等原始股東加碼投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "metric": "4億元",
+          "text": "不過新法實施後,女性權益備受衝擊,童婚風險也引發關注。",
+          "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         },
         {
-          "text": "政府催生成立的「台灣健康網路平台」公司加速產業布局,宣布完成4億元增資,引進緯創(3231)、台達電(2308)、可成(2474)、義隆電(2458)及瑞昱(2379)等五大科技業者及國發基金投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "metric": "4億元",
+          "text": "伊拉克去(2025)年修法,允許家庭選擇依循宗教法,處理婚姻、離婚、子女監護和繼承等事務,其中什葉派家庭可適用賈法里法典。",
+          "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "年僅15歲少女準備嫁給網友,甚至有13歲女孩已經訂婚,離婚婦女更可能因此失去子女監護權,甚至被迫帶著孩子逃往庫德斯坦地區。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "台灣健康網路平台 銀彈上膛 獲緯創、台達電等助陣",
+          "media": "公視新聞網",
+          "headline": "伊拉克宗教法典上路逾一年 童婚風險引憂慮",
           "angle": "產業動態與市場焦點",
-          "focus": "政府催生成立的「台灣健康網路平台」宣布,完成4億元增資,獲得緯創、台達電、可成、義隆電及瑞昱等五大科技業者及國發基金等原始股東加碼投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "excerpt": "政府催生成立的「台灣健康網路平台」宣布,完成4億元增資,獲得緯創、台達電、可成、義隆電及瑞昱等五大科技業者及國發基金等原始股東加碼投資,並與台新新光金控簽署合作備忘錄(MOU),探索健康服務商機。",
-          "url": "https://money.udn.com/money/story/5612/9921298",
+          "focus": "伊拉克去(2025)年修法,允許家庭選擇依循宗教法,處理婚姻、離婚、子女監護和繼承等事務,其中什葉派家庭可適用賈法里法典。",
+          "excerpt": "伊拉克去(2025)年修法,允許家庭選擇依循宗教法,處理婚姻、離婚、子女監護和繼承等事務,其中什葉派家庭可適用賈法里法典。",
+          "url": "https://news.pts.org.tw/article/838725",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9921298",
-          "headline": "台灣健康網路平台 銀彈上膛 獲緯創、台達電等助陣",
-          "lang": "zh"
-        },
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9921255",
-          "headline": "台灣健康網路平台完成4億增資 與台新新光金簽 MOU 探索健康服務商機",
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/838725",
+          "headline": "伊拉克宗教法典上路逾一年 童婚風險引憂慮",
           "lang": "zh"
         }
       ],
@@ -5411,11 +5289,11 @@
     }
   ],
   "stats": {
-    "clusters": 311,
+    "clusters": 330,
     "passed": 12,
-    "totalQualified": 63,
-    "below_threshold": 248,
-    "articlesAnalysed": 451
+    "totalQualified": 80,
+    "below_threshold": 250,
+    "articlesAnalysed": 464
   },
   "sourcesStatus": [
     {
@@ -5424,7 +5302,7 @@
       "group": "business",
       "section": "產業與科技",
       "ok": true,
-      "count": 68,
+      "count": 69,
       "error": null
     },
     {
@@ -5433,7 +5311,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 94,
+      "count": 92,
       "error": null
     },
     {
@@ -5451,7 +5329,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 190,
+      "count": 184,
       "error": null
     },
     {
@@ -5460,7 +5338,7 @@
       "group": "business",
       "section": "產經與財經政策",
       "ok": true,
-      "count": 35,
+      "count": 39,
       "error": null
     },
     {
@@ -5478,7 +5356,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 55,
+      "count": 56,
       "error": null
     },
     {
@@ -5487,7 +5365,7 @@
       "group": "business",
       "section": "Finance & Markets",
       "ok": true,
-      "count": 23,
+      "count": 20,
       "error": null
     },
     {
@@ -5532,7 +5410,7 @@
       "group": "deep",
       "section": "PNN 議題中心",
       "ok": true,
-      "count": 22,
+      "count": 23,
       "error": null
     }
   ]
