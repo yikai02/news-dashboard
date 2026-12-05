@@ -99,7 +99,6 @@
         "changePct": -0.09,
         "asOf": "2026-12-04",
         "history": [
-          103.863,
           103.895,
           103.807,
           103.84,
@@ -113,6 +112,7 @@
           104.721,
           104.836,
           105.039,
+          104.898,
           104.945
         ],
         "source": "CNBC Market Data"
@@ -289,7 +289,6 @@
         "changePct": -0.09,
         "asOf": "2026-12-04",
         "history": [
-          103.863,
           103.895,
           103.807,
           103.84,
@@ -303,6 +302,7 @@
           104.721,
           104.836,
           105.039,
+          104.898,
           104.945
         ],
         "source": "CNBC Market Data"
@@ -410,11 +410,12 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 40963.77,
-        "change": 0.31,
-        "changePct": 0.0,
-        "asOf": "2026-12-05",
+        "value": 40963.46,
+        "change": -1079.63,
+        "changePct": -2.57,
+        "asOf": "2026-12-04",
         "history": [
+          41040.08,
           40092.11,
           40194.91,
           38426.89,
@@ -428,10 +429,9 @@
           41540.04,
           41252.01,
           42043.09,
-          40963.46,
-          40963.77
+          40963.46
         ],
-        "source": "TWSE / TPEx"
+        "source": "CNBC Market Data"
       },
       {
         "id": "twoii",
@@ -442,18 +442,17 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 317.89,
-        "change": -0.01,
-        "changePct": 0.0,
-        "asOf": "2026-12-05",
+        "value": 317.9,
+        "change": -7.02,
+        "changePct": -2.16,
+        "asOf": "2026-12-04",
         "history": [
           317.46,
           310.92,
           324.92,
-          317.9,
-          317.89
+          317.9
         ],
-        "source": "TWSE / TPEx"
+        "source": "TPEx OpenAPI"
       },
       {
         "id": "0050",
@@ -1188,11 +1187,12 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 40963.77,
-            "change": 0.31,
-            "changePct": 0.0,
-            "asOf": "2026-12-05",
+            "value": 40963.46,
+            "change": -1079.63,
+            "changePct": -2.57,
+            "asOf": "2026-12-04",
             "history": [
+              41040.08,
               40092.11,
               40194.91,
               38426.89,
@@ -1206,10 +1206,9 @@
               41540.04,
               41252.01,
               42043.09,
-              40963.46,
-              40963.77
+              40963.46
             ],
-            "source": "TWSE / TPEx"
+            "source": "CNBC Market Data"
           },
           {
             "id": "twoii",
@@ -1220,18 +1219,17 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 317.89,
-            "change": -0.01,
-            "changePct": 0.0,
-            "asOf": "2026-12-05",
+            "value": 317.9,
+            "change": -7.02,
+            "changePct": -2.16,
+            "asOf": "2026-12-04",
             "history": [
               317.46,
               310.92,
               324.92,
-              317.9,
-              317.89
+              317.9
             ],
-            "source": "TWSE / TPEx"
+            "source": "TPEx OpenAPI"
           }
         ],
         "stocks": [
@@ -1438,11 +1436,12 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 40963.77,
-            "change": 0.31,
-            "changePct": 0.0,
-            "asOf": "2026-12-05",
+            "value": 40963.46,
+            "change": -1079.63,
+            "changePct": -2.57,
+            "asOf": "2026-12-04",
             "history": [
+              41040.08,
               40092.11,
               40194.91,
               38426.89,
@@ -1456,10 +1455,9 @@
               41540.04,
               41252.01,
               42043.09,
-              40963.46,
-              40963.77
+              40963.46
             ],
-            "source": "TWSE / TPEx"
+            "source": "CNBC Market Data"
           },
           {
             "id": "twoii",
@@ -1470,18 +1468,17 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 317.89,
-            "change": -0.01,
-            "changePct": 0.0,
-            "asOf": "2026-12-05",
+            "value": 317.9,
+            "change": -7.02,
+            "changePct": -2.16,
+            "asOf": "2026-12-04",
             "history": [
               317.46,
               310.92,
               324.92,
-              317.9,
-              317.89
+              317.9
             ],
-            "source": "TWSE / TPEx"
+            "source": "TPEx OpenAPI"
           },
           {
             "id": "0050",
@@ -1759,7 +1756,6 @@
       "changePct": -0.09,
       "asOf": "2026-12-04",
       "history": [
-        103.863,
         103.895,
         103.807,
         103.84,
@@ -1773,6 +1769,7 @@
         104.721,
         104.836,
         105.039,
+        104.898,
         104.945
       ],
       "source": "CNBC Market Data"
@@ -1880,11 +1877,12 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 40963.77,
-      "change": 0.31,
-      "changePct": 0.0,
-      "asOf": "2026-12-05",
+      "value": 40963.46,
+      "change": -1079.63,
+      "changePct": -2.57,
+      "asOf": "2026-12-04",
       "history": [
+        41040.08,
         40092.11,
         40194.91,
         38426.89,
@@ -1898,10 +1896,9 @@
         41540.04,
         41252.01,
         42043.09,
-        40963.46,
-        40963.77
+        40963.46
       ],
-      "source": "TWSE / TPEx"
+      "source": "CNBC Market Data"
     },
     {
       "id": "twoii",
@@ -1912,18 +1909,17 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 317.89,
-      "change": -0.01,
-      "changePct": 0.0,
-      "asOf": "2026-12-05",
+      "value": 317.9,
+      "change": -7.02,
+      "changePct": -2.16,
+      "asOf": "2026-12-04",
       "history": [
         317.46,
         310.92,
         324.92,
-        317.9,
-        317.89
+        317.9
       ],
-      "source": "TWSE / TPEx"
+      "source": "TPEx OpenAPI"
     },
     {
       "id": "0050",
@@ -2658,11 +2654,12 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 40963.77,
-          "change": 0.31,
-          "changePct": 0.0,
-          "asOf": "2026-12-05",
+          "value": 40963.46,
+          "change": -1079.63,
+          "changePct": -2.57,
+          "asOf": "2026-12-04",
           "history": [
+            41040.08,
             40092.11,
             40194.91,
             38426.89,
@@ -2676,10 +2673,9 @@
             41540.04,
             41252.01,
             42043.09,
-            40963.46,
-            40963.77
+            40963.46
           ],
-          "source": "TWSE / TPEx"
+          "source": "CNBC Market Data"
         },
         {
           "id": "twoii",
@@ -2690,18 +2686,17 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 317.89,
-          "change": -0.01,
-          "changePct": 0.0,
-          "asOf": "2026-12-05",
+          "value": 317.9,
+          "change": -7.02,
+          "changePct": -2.16,
+          "asOf": "2026-12-04",
           "history": [
             317.46,
             310.92,
             324.92,
-            317.9,
-            317.89
+            317.9
           ],
-          "source": "TWSE / TPEx"
+          "source": "TPEx OpenAPI"
         }
       ],
       "stocks": [
@@ -2908,11 +2903,12 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 40963.77,
-          "change": 0.31,
-          "changePct": 0.0,
-          "asOf": "2026-12-05",
+          "value": 40963.46,
+          "change": -1079.63,
+          "changePct": -2.57,
+          "asOf": "2026-12-04",
           "history": [
+            41040.08,
             40092.11,
             40194.91,
             38426.89,
@@ -2926,10 +2922,9 @@
             41540.04,
             41252.01,
             42043.09,
-            40963.46,
-            40963.77
+            40963.46
           ],
-          "source": "TWSE / TPEx"
+          "source": "CNBC Market Data"
         },
         {
           "id": "twoii",
@@ -2940,18 +2935,17 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 317.89,
-          "change": -0.01,
-          "changePct": 0.0,
-          "asOf": "2026-12-05",
+          "value": 317.9,
+          "change": -7.02,
+          "changePct": -2.16,
+          "asOf": "2026-12-04",
           "history": [
             317.46,
             310.92,
             324.92,
-            317.9,
-            317.89
+            317.9
           ],
-          "source": "TWSE / TPEx"
+          "source": "TPEx OpenAPI"
         },
         {
           "id": "0050",
