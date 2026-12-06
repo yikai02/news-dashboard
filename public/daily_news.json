@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "siteName": "Kyle's News",
   "edition": {
-    "key": "evening",
-    "label": "晚報版 16:00",
-    "name": "晚報版",
-    "scheduledTime": "16:00"
+    "key": "morning",
+    "label": "晨報版 07:30",
+    "name": "晨報版",
+    "scheduledTime": "07:30"
   },
-  "generatedAt": "2026-12-06T21:31:03+08:00",
-  "updatedAt": "2026-12-06 21:31",
-  "date": "2026-12-06",
-  "weekday": "星期日",
+  "generatedAt": "2026-12-07T07:30:15+08:00",
+  "updatedAt": "2026-12-07 07:30",
+  "date": "2026-12-07",
+  "weekday": "星期一",
   "dataMode": "live",
   "threshold": 80,
   "scoreWeights": {
@@ -31,9 +31,9 @@
         "digits": 2,
         "status": "ok",
         "value": 5.016,
-        "change": -0.06,
-        "changePct": -1.18,
-        "asOf": "2026-12-04",
+        "change": -0.006,
+        "changePct": -0.12,
+        "asOf": "2026-12-06",
         "history": [
           5.103,
           5.066,
@@ -94,10 +94,10 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 104.945,
-        "change": -0.094,
-        "changePct": -0.09,
-        "asOf": "2026-12-04",
+        "value": 104.987,
+        "change": 0.089,
+        "changePct": 0.08,
+        "asOf": "2026-12-06",
         "history": [
           103.895,
           103.807,
@@ -113,7 +113,7 @@
           104.836,
           105.039,
           104.898,
-          104.945
+          104.987
         ],
         "source": "CNBC Market Data"
       },
@@ -126,10 +126,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 83.07,
-        "change": -1.29,
-        "changePct": -1.53,
-        "asOf": "2026-12-05",
+        "value": 83.04,
+        "change": -0.11,
+        "changePct": -0.13,
+        "asOf": "2026-12-06",
         "history": [
           85.72,
           86.01,
@@ -145,7 +145,7 @@
           86.99,
           84.36,
           83.15,
-          83.07
+          83.04
         ],
         "source": "CNBC Market Data"
       },
@@ -158,10 +158,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3820.1,
-        "change": 49.2,
-        "changePct": 1.3,
-        "asOf": "2026-12-05",
+        "value": 3832.8,
+        "change": 49.5,
+        "changePct": 1.31,
+        "asOf": "2026-12-06",
         "history": [
           3853.0,
           3864.2,
@@ -177,7 +177,7 @@
           3651.9,
           3770.9,
           3783.3,
-          3820.1
+          3832.8
         ],
         "source": "CNBC Market Data"
       },
@@ -221,9 +221,9 @@
         "digits": 2,
         "status": "ok",
         "value": 5.016,
-        "change": -0.06,
-        "changePct": -1.18,
-        "asOf": "2026-12-04",
+        "change": -0.006,
+        "changePct": -0.12,
+        "asOf": "2026-12-06",
         "history": [
           5.103,
           5.066,
@@ -284,10 +284,10 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 104.945,
-        "change": -0.094,
-        "changePct": -0.09,
-        "asOf": "2026-12-04",
+        "value": 104.987,
+        "change": 0.089,
+        "changePct": 0.08,
+        "asOf": "2026-12-06",
         "history": [
           103.895,
           103.807,
@@ -303,7 +303,7 @@
           104.836,
           105.039,
           104.898,
-          104.945
+          104.987
         ],
         "source": "CNBC Market Data"
       },
@@ -316,10 +316,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 83.07,
-        "change": -1.29,
-        "changePct": -1.53,
-        "asOf": "2026-12-05",
+        "value": 83.04,
+        "change": -0.11,
+        "changePct": -0.13,
+        "asOf": "2026-12-06",
         "history": [
           85.72,
           86.01,
@@ -335,7 +335,7 @@
           86.99,
           84.36,
           83.15,
-          83.07
+          83.04
         ],
         "source": "CNBC Market Data"
       },
@@ -348,10 +348,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3820.1,
-        "change": 49.2,
-        "changePct": 1.3,
-        "asOf": "2026-12-05",
+        "value": 3832.8,
+        "change": 49.5,
+        "changePct": 1.31,
+        "asOf": "2026-12-06",
         "history": [
           3853.0,
           3864.2,
@@ -367,7 +367,7 @@
           3651.9,
           3770.9,
           3783.3,
-          3820.1
+          3832.8
         ],
         "source": "CNBC Market Data"
       },
@@ -402,249 +402,260 @@
     ],
     "market_focus": [
       {
-        "id": "twii",
-        "label": "加權指數",
-        "symbol": "^TWII",
+        "id": "sp500",
+        "label": "S&P 500",
+        "symbol": "^GSPC",
         "group": "index",
-        "market": "tw",
+        "market": "us",
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 40963.46,
-        "change": -1079.63,
-        "changePct": -2.57,
+        "value": 7297.07,
+        "change": -108.91,
+        "changePct": -1.47,
         "asOf": "2026-12-04",
         "history": [
-          41040.08,
-          40092.11,
-          40194.91,
-          38426.89,
-          36033.29,
-          36811.89,
-          40122.35,
-          38195.43,
-          39151.81,
-          39308.08,
-          41119.55,
-          41540.04,
-          41252.01,
-          42043.09,
-          40963.46
+          7561.67,
+          7416.59,
+          7340.53,
+          7323.63,
+          7175.83,
+          6910.39,
+          7237.17,
+          7201.09,
+          7182.78,
+          7297.49,
+          7344.73,
+          7404.2,
+          7401.26,
+          7405.98,
+          7297.07
         ],
-        "source": "TWSE / TPEx"
+        "source": "CNBC Market Data"
       },
       {
-        "id": "twoii",
-        "label": "櫃買指數",
-        "symbol": "^TWOII",
+        "id": "nasdaq",
+        "label": "那斯達克指數",
+        "symbol": "^IXIC",
         "group": "index",
-        "market": "tw",
+        "market": "us",
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 317.9,
-        "change": -7.02,
-        "changePct": -2.16,
+        "value": 24186.779,
+        "change": -586.24,
+        "changePct": -2.37,
         "asOf": "2026-12-04",
         "history": [
-          317.46,
-          310.92,
-          324.92,
-          317.9
+          25136.273,
+          24509.758,
+          24328.383,
+          24429.885,
+          23879.199,
+          22617.733,
+          24089.558,
+          23733.535,
+          23585.802,
+          24129.5,
+          24479.208,
+          24800.047,
+          24689.012,
+          24773.019,
+          24186.779
         ],
-        "source": "TWSE / TPEx"
+        "source": "CNBC Market Data"
       },
       {
-        "id": "0050",
-        "label": "元大台灣50",
-        "symbol": "0050.TW",
-        "group": "stock",
-        "market": "tw",
-        "unit": "元",
+        "id": "sox",
+        "label": "費城半導體指數",
+        "symbol": "^SOX",
+        "group": "index",
+        "market": "us",
+        "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 96.4,
-        "change": -2.8,
-        "changePct": -2.82,
+        "value": 9362.482,
+        "change": -639.812,
+        "changePct": -6.4,
         "asOf": "2026-12-04",
         "history": [
-          96.45,
-          94.0,
-          94.1,
-          90.2,
-          84.45,
-          87.0,
-          95.7,
-          90.3,
-          92.85,
-          92.4,
-          96.9,
-          97.9,
-          97.3,
-          99.2,
-          96.4
+          10146.323,
+          9610.652,
+          9642.878,
+          9652.797,
+          9419.722,
+          8408.59,
+          9588.05,
+          8832.501,
+          8774.862,
+          9186.706,
+          9438.709,
+          9883.185,
+          9626.797,
+          10002.294,
+          9362.482
         ],
-        "source": "TWSE / TPEx"
+        "source": "CNBC Market Data"
       },
       {
-        "id": "006208",
-        "label": "富邦台50",
-        "symbol": "006208.TW",
-        "group": "stock",
-        "market": "tw",
-        "unit": "元",
+        "id": "dji",
+        "label": "道瓊工業指數",
+        "symbol": "^DJI",
+        "group": "index",
+        "market": "us",
+        "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 217.3,
-        "change": -5.95,
-        "changePct": -2.67,
+        "value": 50760.79,
+        "change": -396.08,
+        "changePct": -0.77,
         "asOf": "2026-12-04",
         "history": [
-          220.85,
-          211.9,
-          212.0,
-          202.65,
-          189.8,
-          195.55,
-          215.1,
-          203.15,
-          208.75,
-          208.0,
-          217.35,
-          220.3,
-          219.5,
-          223.25,
-          217.3
+          52347.55,
+          51608.17,
+          50759.42,
+          50198.17,
+          49097.06,
+          48147.33,
+          49595.31,
+          50018.7,
+          50182.95,
+          50774.94,
+          50823.73,
+          50935.33,
+          51257.32,
+          51156.87,
+          50760.79
         ],
-        "source": "TWSE / TPEx"
+        "source": "CNBC Market Data"
       },
       {
-        "id": "2330",
-        "label": "台積電",
-        "symbol": "2330.TW",
+        "id": "tsm",
+        "label": "台積電 ADR",
+        "symbol": "TSM",
         "group": "stock",
-        "market": "tw",
-        "unit": "元",
-        "digits": 0,
-        "status": "ok",
-        "value": 2260.0,
-        "change": -55.0,
-        "changePct": -2.38,
-        "asOf": "2026-12-04",
-        "history": [
-          2215.0,
-          2170.0,
-          2175.0,
-          2100.0,
-          2000.0,
-          2030.0,
-          2230.0,
-          2150.0,
-          2145.0,
-          2180.0,
-          2280.0,
-          2280.0,
-          2310.0,
-          2315.0,
-          2260.0
-        ],
-        "source": "TWSE / TPEx"
-      },
-      {
-        "id": "2303",
-        "label": "聯電",
-        "symbol": "2303.TW",
-        "group": "stock",
-        "market": "tw",
-        "unit": "元",
+        "market": "us",
+        "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 91.5,
-        "change": -3.2,
-        "changePct": -3.38,
+        "value": 358.41,
+        "change": -17.64,
+        "changePct": -4.69,
         "asOf": "2026-12-04",
         "history": [
-          95.2,
-          92.4,
-          93.0,
-          88.2,
-          80.3,
-          88.3,
-          97.1,
-          87.4,
-          88.8,
-          87.5,
-          91.6,
-          94.8,
-          92.9,
-          94.7,
-          91.5
+          398.73,
+          373.45,
+          359.69,
+          362.62,
+          352.09,
+          318.71,
+          363.6,
+          349.2,
+          342.34,
+          353.34,
+          365.37,
+          378.32,
+          370.61,
+          376.05,
+          358.41
         ],
-        "source": "TWSE / TPEx"
+        "source": "CNBC Market Data"
       },
       {
-        "id": "2454",
-        "label": "聯發科",
-        "symbol": "2454.TW",
+        "id": "nvda",
+        "label": "輝達 NVIDIA",
+        "symbol": "NVDA",
         "group": "stock",
-        "market": "tw",
-        "unit": "元",
-        "digits": 0,
-        "status": "ok",
-        "value": 3850.0,
-        "change": -145.0,
-        "changePct": -3.63,
-        "asOf": "2026-12-04",
-        "history": [
-          3795.0,
-          3840.0,
-          3940.0,
-          3720.0,
-          3350.0,
-          3685.0,
-          4050.0,
-          3645.0,
-          3705.0,
-          3680.0,
-          3995.0,
-          4160.0,
-          3925.0,
-          3995.0,
-          3850.0
-        ],
-        "source": "TWSE / TPEx"
-      },
-      {
-        "id": "2317",
-        "label": "鴻海",
-        "symbol": "2317.TW",
-        "group": "stock",
-        "market": "tw",
-        "unit": "元",
+        "market": "us",
+        "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 223.0,
-        "change": -5.0,
-        "changePct": -2.19,
+        "value": 138.81,
+        "change": -11.76,
+        "changePct": -7.81,
         "asOf": "2026-12-04",
         "history": [
-          218.5,
-          219.0,
-          221.0,
-          220.5,
-          210.0,
-          206.0,
-          226.5,
-          206.5,
-          216.5,
-          219.0,
-          227.5,
-          226.5,
-          224.0,
-          228.0,
-          223.0
+          162.85,
+          156.14,
+          155.46,
+          150.96,
+          145.98,
+          125.53,
+          165.05,
+          155.38,
+          149.3,
+          150.49,
+          152.55,
+          156.67,
+          151.72,
+          150.57,
+          138.81
         ],
-        "source": "TWSE / TPEx"
+        "source": "CNBC Market Data"
+      },
+      {
+        "id": "aapl",
+        "label": "蘋果 Apple",
+        "symbol": "AAPL",
+        "group": "stock",
+        "market": "us",
+        "unit": "美元",
+        "digits": 2,
+        "status": "ok",
+        "value": 345.87,
+        "change": -0.98,
+        "changePct": -0.28,
+        "asOf": "2026-12-04",
+        "history": [
+          356.27,
+          352.78,
+          351.91,
+          352.45,
+          349.21,
+          342.56,
+          349.08,
+          354.07,
+          355.58,
+          358.54,
+          354.0,
+          351.19,
+          350.95,
+          346.85,
+          345.87
+        ],
+        "source": "CNBC Market Data"
+      },
+      {
+        "id": "tsla",
+        "label": "特斯拉 Tesla",
+        "symbol": "TSLA",
+        "group": "stock",
+        "market": "us",
+        "unit": "美元",
+        "digits": 2,
+        "status": "ok",
+        "value": 410.65,
+        "change": -14.11,
+        "changePct": -3.32,
+        "asOf": "2026-12-04",
+        "history": [
+          390.22,
+          379.74,
+          380.11,
+          383.72,
+          374.41,
+          345.82,
+          385.46,
+          384.68,
+          380.14,
+          400.0,
+          413.73,
+          424.46,
+          424.59,
+          424.76,
+          410.65
+        ],
+        "source": "CNBC Market Data"
       }
     ],
     "edition_markets": {
@@ -1675,7 +1686,7 @@
         ]
       }
     },
-    "activeEdition": "evening"
+    "activeEdition": "morning"
   },
   "macro_indicators": [
     {
@@ -1688,9 +1699,9 @@
       "digits": 2,
       "status": "ok",
       "value": 5.016,
-      "change": -0.06,
-      "changePct": -1.18,
-      "asOf": "2026-12-04",
+      "change": -0.006,
+      "changePct": -0.12,
+      "asOf": "2026-12-06",
       "history": [
         5.103,
         5.066,
@@ -1751,10 +1762,10 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 104.945,
-      "change": -0.094,
-      "changePct": -0.09,
-      "asOf": "2026-12-04",
+      "value": 104.987,
+      "change": 0.089,
+      "changePct": 0.08,
+      "asOf": "2026-12-06",
       "history": [
         103.895,
         103.807,
@@ -1770,7 +1781,7 @@
         104.836,
         105.039,
         104.898,
-        104.945
+        104.987
       ],
       "source": "CNBC Market Data"
     },
@@ -1783,10 +1794,10 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 83.07,
-      "change": -1.29,
-      "changePct": -1.53,
-      "asOf": "2026-12-05",
+      "value": 83.04,
+      "change": -0.11,
+      "changePct": -0.13,
+      "asOf": "2026-12-06",
       "history": [
         85.72,
         86.01,
@@ -1802,7 +1813,7 @@
         86.99,
         84.36,
         83.15,
-        83.07
+        83.04
       ],
       "source": "CNBC Market Data"
     },
@@ -1815,10 +1826,10 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 3820.1,
-      "change": 49.2,
-      "changePct": 1.3,
-      "asOf": "2026-12-05",
+      "value": 3832.8,
+      "change": 49.5,
+      "changePct": 1.31,
+      "asOf": "2026-12-06",
       "history": [
         3853.0,
         3864.2,
@@ -1834,7 +1845,7 @@
         3651.9,
         3770.9,
         3783.3,
-        3820.1
+        3832.8
       ],
       "source": "CNBC Market Data"
     },
@@ -1869,249 +1880,260 @@
   ],
   "market_focus": [
     {
-      "id": "twii",
-      "label": "加權指數",
-      "symbol": "^TWII",
+      "id": "sp500",
+      "label": "S&P 500",
+      "symbol": "^GSPC",
       "group": "index",
-      "market": "tw",
+      "market": "us",
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 40963.46,
-      "change": -1079.63,
-      "changePct": -2.57,
+      "value": 7297.07,
+      "change": -108.91,
+      "changePct": -1.47,
       "asOf": "2026-12-04",
       "history": [
-        41040.08,
-        40092.11,
-        40194.91,
-        38426.89,
-        36033.29,
-        36811.89,
-        40122.35,
-        38195.43,
-        39151.81,
-        39308.08,
-        41119.55,
-        41540.04,
-        41252.01,
-        42043.09,
-        40963.46
+        7561.67,
+        7416.59,
+        7340.53,
+        7323.63,
+        7175.83,
+        6910.39,
+        7237.17,
+        7201.09,
+        7182.78,
+        7297.49,
+        7344.73,
+        7404.2,
+        7401.26,
+        7405.98,
+        7297.07
       ],
-      "source": "TWSE / TPEx"
+      "source": "CNBC Market Data"
     },
     {
-      "id": "twoii",
-      "label": "櫃買指數",
-      "symbol": "^TWOII",
+      "id": "nasdaq",
+      "label": "那斯達克指數",
+      "symbol": "^IXIC",
       "group": "index",
-      "market": "tw",
+      "market": "us",
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 317.9,
-      "change": -7.02,
-      "changePct": -2.16,
+      "value": 24186.779,
+      "change": -586.24,
+      "changePct": -2.37,
       "asOf": "2026-12-04",
       "history": [
-        317.46,
-        310.92,
-        324.92,
-        317.9
+        25136.273,
+        24509.758,
+        24328.383,
+        24429.885,
+        23879.199,
+        22617.733,
+        24089.558,
+        23733.535,
+        23585.802,
+        24129.5,
+        24479.208,
+        24800.047,
+        24689.012,
+        24773.019,
+        24186.779
       ],
-      "source": "TWSE / TPEx"
+      "source": "CNBC Market Data"
     },
     {
-      "id": "0050",
-      "label": "元大台灣50",
-      "symbol": "0050.TW",
-      "group": "stock",
-      "market": "tw",
-      "unit": "元",
+      "id": "sox",
+      "label": "費城半導體指數",
+      "symbol": "^SOX",
+      "group": "index",
+      "market": "us",
+      "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 96.4,
-      "change": -2.8,
-      "changePct": -2.82,
+      "value": 9362.482,
+      "change": -639.812,
+      "changePct": -6.4,
       "asOf": "2026-12-04",
       "history": [
-        96.45,
-        94.0,
-        94.1,
-        90.2,
-        84.45,
-        87.0,
-        95.7,
-        90.3,
-        92.85,
-        92.4,
-        96.9,
-        97.9,
-        97.3,
-        99.2,
-        96.4
+        10146.323,
+        9610.652,
+        9642.878,
+        9652.797,
+        9419.722,
+        8408.59,
+        9588.05,
+        8832.501,
+        8774.862,
+        9186.706,
+        9438.709,
+        9883.185,
+        9626.797,
+        10002.294,
+        9362.482
       ],
-      "source": "TWSE / TPEx"
+      "source": "CNBC Market Data"
     },
     {
-      "id": "006208",
-      "label": "富邦台50",
-      "symbol": "006208.TW",
-      "group": "stock",
-      "market": "tw",
-      "unit": "元",
+      "id": "dji",
+      "label": "道瓊工業指數",
+      "symbol": "^DJI",
+      "group": "index",
+      "market": "us",
+      "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 217.3,
-      "change": -5.95,
-      "changePct": -2.67,
+      "value": 50760.79,
+      "change": -396.08,
+      "changePct": -0.77,
       "asOf": "2026-12-04",
       "history": [
-        220.85,
-        211.9,
-        212.0,
-        202.65,
-        189.8,
-        195.55,
-        215.1,
-        203.15,
-        208.75,
-        208.0,
-        217.35,
-        220.3,
-        219.5,
-        223.25,
-        217.3
+        52347.55,
+        51608.17,
+        50759.42,
+        50198.17,
+        49097.06,
+        48147.33,
+        49595.31,
+        50018.7,
+        50182.95,
+        50774.94,
+        50823.73,
+        50935.33,
+        51257.32,
+        51156.87,
+        50760.79
       ],
-      "source": "TWSE / TPEx"
+      "source": "CNBC Market Data"
     },
     {
-      "id": "2330",
-      "label": "台積電",
-      "symbol": "2330.TW",
+      "id": "tsm",
+      "label": "台積電 ADR",
+      "symbol": "TSM",
       "group": "stock",
-      "market": "tw",
-      "unit": "元",
-      "digits": 0,
-      "status": "ok",
-      "value": 2260.0,
-      "change": -55.0,
-      "changePct": -2.38,
-      "asOf": "2026-12-04",
-      "history": [
-        2215.0,
-        2170.0,
-        2175.0,
-        2100.0,
-        2000.0,
-        2030.0,
-        2230.0,
-        2150.0,
-        2145.0,
-        2180.0,
-        2280.0,
-        2280.0,
-        2310.0,
-        2315.0,
-        2260.0
-      ],
-      "source": "TWSE / TPEx"
-    },
-    {
-      "id": "2303",
-      "label": "聯電",
-      "symbol": "2303.TW",
-      "group": "stock",
-      "market": "tw",
-      "unit": "元",
+      "market": "us",
+      "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 91.5,
-      "change": -3.2,
-      "changePct": -3.38,
+      "value": 358.41,
+      "change": -17.64,
+      "changePct": -4.69,
       "asOf": "2026-12-04",
       "history": [
-        95.2,
-        92.4,
-        93.0,
-        88.2,
-        80.3,
-        88.3,
-        97.1,
-        87.4,
-        88.8,
-        87.5,
-        91.6,
-        94.8,
-        92.9,
-        94.7,
-        91.5
+        398.73,
+        373.45,
+        359.69,
+        362.62,
+        352.09,
+        318.71,
+        363.6,
+        349.2,
+        342.34,
+        353.34,
+        365.37,
+        378.32,
+        370.61,
+        376.05,
+        358.41
       ],
-      "source": "TWSE / TPEx"
+      "source": "CNBC Market Data"
     },
     {
-      "id": "2454",
-      "label": "聯發科",
-      "symbol": "2454.TW",
+      "id": "nvda",
+      "label": "輝達 NVIDIA",
+      "symbol": "NVDA",
       "group": "stock",
-      "market": "tw",
-      "unit": "元",
-      "digits": 0,
-      "status": "ok",
-      "value": 3850.0,
-      "change": -145.0,
-      "changePct": -3.63,
-      "asOf": "2026-12-04",
-      "history": [
-        3795.0,
-        3840.0,
-        3940.0,
-        3720.0,
-        3350.0,
-        3685.0,
-        4050.0,
-        3645.0,
-        3705.0,
-        3680.0,
-        3995.0,
-        4160.0,
-        3925.0,
-        3995.0,
-        3850.0
-      ],
-      "source": "TWSE / TPEx"
-    },
-    {
-      "id": "2317",
-      "label": "鴻海",
-      "symbol": "2317.TW",
-      "group": "stock",
-      "market": "tw",
-      "unit": "元",
+      "market": "us",
+      "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 223.0,
-      "change": -5.0,
-      "changePct": -2.19,
+      "value": 138.81,
+      "change": -11.76,
+      "changePct": -7.81,
       "asOf": "2026-12-04",
       "history": [
-        218.5,
-        219.0,
-        221.0,
-        220.5,
-        210.0,
-        206.0,
-        226.5,
-        206.5,
-        216.5,
-        219.0,
-        227.5,
-        226.5,
-        224.0,
-        228.0,
-        223.0
+        162.85,
+        156.14,
+        155.46,
+        150.96,
+        145.98,
+        125.53,
+        165.05,
+        155.38,
+        149.3,
+        150.49,
+        152.55,
+        156.67,
+        151.72,
+        150.57,
+        138.81
       ],
-      "source": "TWSE / TPEx"
+      "source": "CNBC Market Data"
+    },
+    {
+      "id": "aapl",
+      "label": "蘋果 Apple",
+      "symbol": "AAPL",
+      "group": "stock",
+      "market": "us",
+      "unit": "美元",
+      "digits": 2,
+      "status": "ok",
+      "value": 345.87,
+      "change": -0.98,
+      "changePct": -0.28,
+      "asOf": "2026-12-04",
+      "history": [
+        356.27,
+        352.78,
+        351.91,
+        352.45,
+        349.21,
+        342.56,
+        349.08,
+        354.07,
+        355.58,
+        358.54,
+        354.0,
+        351.19,
+        350.95,
+        346.85,
+        345.87
+      ],
+      "source": "CNBC Market Data"
+    },
+    {
+      "id": "tsla",
+      "label": "特斯拉 Tesla",
+      "symbol": "TSLA",
+      "group": "stock",
+      "market": "us",
+      "unit": "美元",
+      "digits": 2,
+      "status": "ok",
+      "value": 410.65,
+      "change": -14.11,
+      "changePct": -3.32,
+      "asOf": "2026-12-04",
+      "history": [
+        390.22,
+        379.74,
+        380.11,
+        383.72,
+        374.41,
+        345.82,
+        385.46,
+        384.68,
+        380.14,
+        400.0,
+        413.73,
+        424.46,
+        424.59,
+        424.76,
+        410.65
+      ],
+      "source": "CNBC Market Data"
     }
   ],
   "edition_markets": {
@@ -3489,149 +3511,149 @@
     ]
   },
   "leadIds": [
-    "s995cf6ee",
-    "s4524a063"
+    "s9e57c14f",
+    "s6466d59d"
   ],
   "stories": [
     {
-      "id": "s995cf6ee",
+      "id": "s9e57c14f",
       "section": "business_tech",
-      "title": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
+      "title": "美股23小時交易新制上路 台灣布局美股ETF更方便",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5612/9923041",
-      "publishedAt": "2026-12-06T12:46:46+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/89bb502817c36d7c7ad6fd5298fe3e20be7920ff0ff3431dc5c3fc8ad8c24364/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fmirrormedia.mg%2Fe4f0bb0407847456439a1f9ad06f90e3.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 98,
+      "summary": "全球金融市場迎來重大交易制度變革。美股即將邁入「23小時交易」新時代,業界所稱的「23/5交易」制度,預計於美東時間12月6日晚間9點、台灣時間今(7)日上午10點啟動,意味著美股交易將更趨近全天候運作,不僅有助降低全球投資人參與美股的時區限制,也讓台灣投資人在白天交易美股ETF時,有更多即時價格資訊可供參考。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E6%96%B0%E5%88%B6%E4%B8%8A%E8%B7%AF-%E5%8F%B0%E7%81%A3%E5%B8%83%E5%B1%80%E7%BE%8E%E8%82%A1etf%E6%9B%B4%E6%96%B9%E4%BE%BF-213858054.html",
+      "publishedAt": "2026-12-07T05:38:58+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/11/10/35501364.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 95,
       "scoreBreakdown": {
         "resonance": 35,
-        "impact": 35,
+        "impact": 30,
         "data": 20,
-        "durability": 8
+        "durability": 10
       },
-      "mediaCount": 4,
+      "mediaCount": 3,
       "impactCategories": [
-        "財報與資本配置",
-        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "metric": "40963.46點",
+          "text": "周二至周五上午9點到10點休市一小時,美國假期另依交易所公告。",
+          "metric": "10點",
           "confirmed_by": [
             "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "輝達上週五股價重挫7.81%,盤後跌勢未歇,台積電ADR也大跌4.69%,台股明(7日)恐面臨補跌壓力,4萬點保衛戰再度開打。",
-          "metric": "4.69%",
-          "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "不過輝達延遲提交完整的10-Q季報,且將加強審查從台灣出口的AI伺服器,加上聯準會本週可能升息,法人預估,台股本週恐面臨苦戰,恐再回測4萬點支撐。",
-          "metric": "4萬",
+          "text": "那斯達克與紐約證交所旗下電子交易所NYSE Arca,將於美東時間12月6日周日晚間9點開啟夜盤,相當於台灣12月7日周一上午10點。",
+          "metric": "10點",
           "confirmed_by": [
             "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "中央社 CNA",
-            "自由財經"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美股即將邁入「23小時交易」新時代,業界所稱的「23/5交易」制度,預計於美東時間12月6日晚間9點、台灣時間今(7)日上午10點啟動,意味著美股交易將更趨近全天候運作,不僅有助降低全球投資人參與美股的時區限制,也讓台灣投資人在白天交易美股ETF時,有更多即時價格資訊可供參考。",
+          "metric": "10點",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "經濟日報",
-          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
-          "angle": "資本預算與財報配置",
-          "focus": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "excerpt": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "url": "https://money.udn.com/money/story/5612/9923041",
+          "headline": "美股23小時交易新制上路 台灣布局美股 ETF 更方便",
+          "angle": "產業動態與市場焦點",
+          "focus": "全球金融市場迎來重大交易制度變革。",
+          "excerpt": "全球金融市場迎來重大交易制度變革。",
+          "url": "https://money.udn.com/money/story/5618/9923764",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達20年首見季報遲交!台股明恐掀4萬點保衛戰 3大變數牽動盤勢",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "黃仁勳風暴尚未落幕,輝達又爆出財務報告內控重大缺失,延遲提交季度財報,為2006年以來首見,更重新檢視台灣部分受管制產品出貨是否符合美國法規。",
-          "excerpt": "黃仁勳風暴尚未落幕,輝達又爆出財務報告內控重大缺失,延遲提交季度財報,為2006年以來首見,更重新檢視台灣部分受管制產品出貨是否符合美國法規。",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%9420%E5%B9%B4%E9%A6%96%E8%A6%8B%E5%AD%A3%E5%A0%B1%E9%81%B2%E4%BA%A4-%E5%8F%B0%E8%82%A1%E6%98%8E%E6%81%90%E6%8E%804%E8%90%AC%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0-3%E5%A4%A7%E8%AE%8A%E6%95%B8%E7%89%BD%E5%8B%95%E7%9B%A4%E5%8B%A2-034700518.html",
+          "headline": "美股23小時交易新制上路 台灣布局美股ETF更方便",
+          "angle": "產業動態與市場焦點",
+          "focus": "全球金融市場迎來重大交易制度變革。",
+          "excerpt": "全球金融市場迎來重大交易制度變革。",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E6%96%B0%E5%88%B6%E4%B8%8A%E8%B7%AF-%E5%8F%B0%E7%81%A3%E5%B8%83%E5%B1%80%E7%BE%8E%E8%82%A1etf%E6%9B%B4%E6%96%B9%E4%BE%BF-213858054.html",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
-          "angle": "利率匯率與總經政策",
-          "focus": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "excerpt": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "url": "https://www.cna.com.tw/news/afe/202612060045.aspx",
+          "media": "鉅亨網 Anue",
+          "headline": "整理包/美股23小時交易即將上路台灣周一上午10點開夜盤,交易時段、開戶一次看",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年12月06日(優分析/產業資料中心報導)⸺ 台灣投資人交易美股,即將不用再等到晚上。",
+          "excerpt": "2026年12月06日(優分析/產業資料中心報導)⸺ 台灣投資人交易美股,即將不用再等到晚上。",
+          "url": "https://news.cnyes.com/news/id/6682122",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "metric": "40963.46點",
+          "text": "周二至周五上午9點到10點休市一小時,美國假期另依交易所公告。",
+          "metric": "10點",
           "confirmed_by": [
             "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "輝達上週五股價重挫7.81%,盤後跌勢未歇,台積電ADR也大跌4.69%,台股明(7日)恐面臨補跌壓力,4萬點保衛戰再度開打。",
-          "metric": "4.69%",
-          "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "不過輝達延遲提交完整的10-Q季報,且將加強審查從台灣出口的AI伺服器,加上聯準會本週可能升息,法人預估,台股本週恐面臨苦戰,恐再回測4萬點支撐。",
-          "metric": "4萬",
+          "text": "那斯達克與紐約證交所旗下電子交易所NYSE Arca,將於美東時間12月6日周日晚間9點開啟夜盤,相當於台灣12月7日周一上午10點。",
+          "metric": "10點",
           "confirmed_by": [
             "經濟日報",
-            "工商時報 / Yahoo 財經",
-            "中央社 CNA",
-            "自由財經"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "美股即將邁入「23小時交易」新時代,業界所稱的「23/5交易」制度,預計於美東時間12月6日晚間9點、台灣時間今(7)日上午10點啟動,意味著美股交易將更趨近全天候運作,不僅有助降低全球投資人參與美股的時區限制,也讓台灣投資人在白天交易美股ETF時,有更多即時價格資訊可供參考。",
+          "metric": "10點",
+          "confirmed_by": [
+            "經濟日報",
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
-          "angle": "資本預算與財報配置",
-          "focus": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "excerpt": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "url": "https://money.udn.com/money/story/5612/9923041",
+          "headline": "美股23小時交易新制上路 台灣布局美股 ETF 更方便",
+          "angle": "產業動態與市場焦點",
+          "focus": "全球金融市場迎來重大交易制度變革。",
+          "excerpt": "全球金融市場迎來重大交易制度變革。",
+          "url": "https://money.udn.com/money/story/5618/9923764",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達20年首見季報遲交!台股明恐掀4萬點保衛戰 3大變數牽動盤勢",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "黃仁勳風暴尚未落幕,輝達又爆出財務報告內控重大缺失,延遲提交季度財報,為2006年以來首見,更重新檢視台灣部分受管制產品出貨是否符合美國法規。",
-          "excerpt": "黃仁勳風暴尚未落幕,輝達又爆出財務報告內控重大缺失,延遲提交季度財報,為2006年以來首見,更重新檢視台灣部分受管制產品出貨是否符合美國法規。",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%9420%E5%B9%B4%E9%A6%96%E8%A6%8B%E5%AD%A3%E5%A0%B1%E9%81%B2%E4%BA%A4-%E5%8F%B0%E8%82%A1%E6%98%8E%E6%81%90%E6%8E%804%E8%90%AC%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0-3%E5%A4%A7%E8%AE%8A%E6%95%B8%E7%89%BD%E5%8B%95%E7%9B%A4%E5%8B%A2-034700518.html",
+          "headline": "美股23小時交易新制上路 台灣布局美股ETF更方便",
+          "angle": "產業動態與市場焦點",
+          "focus": "全球金融市場迎來重大交易制度變革。",
+          "excerpt": "全球金融市場迎來重大交易制度變革。",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E6%96%B0%E5%88%B6%E4%B8%8A%E8%B7%AF-%E5%8F%B0%E7%81%A3%E5%B8%83%E5%B1%80%E7%BE%8E%E8%82%A1etf%E6%9B%B4%E6%96%B9%E4%BE%BF-213858054.html",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
-          "angle": "利率匯率與總經政策",
-          "focus": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "excerpt": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
-          "url": "https://www.cna.com.tw/news/afe/202612060045.aspx",
+          "media": "鉅亨網 Anue",
+          "headline": "整理包/美股23小時交易即將上路台灣周一上午10點開夜盤,交易時段、開戶一次看",
+          "angle": "市場定價與外資籌碼",
+          "focus": "2026年12月06日(優分析/產業資料中心報導)⸺ 台灣投資人交易美股,即將不用再等到晚上。",
+          "excerpt": "2026年12月06日(優分析/產業資料中心報導)⸺ 台灣投資人交易美股,即將不用再等到晚上。",
+          "url": "https://news.cnyes.com/news/id/6682122",
           "lang": "zh"
         }
       ],
@@ -3639,54 +3661,66 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9923041",
-          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
+          "url": "https://money.udn.com/money/story/5618/9923764",
+          "headline": "美股23小時交易新制上路 台灣布局美股 ETF 更方便",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%9420%E5%B9%B4%E9%A6%96%E8%A6%8B%E5%AD%A3%E5%A0%B1%E9%81%B2%E4%BA%A4-%E5%8F%B0%E8%82%A1%E6%98%8E%E6%81%90%E6%8E%804%E8%90%AC%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0-3%E5%A4%A7%E8%AE%8A%E6%95%B8%E7%89%BD%E5%8B%95%E7%9B%A4%E5%8B%A2-034700518.html",
-          "headline": "輝達20年首見季報遲交!台股明恐掀4萬點保衛戰 3大變數牽動盤勢",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612060045.aspx",
-          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E6%96%B0%E5%88%B6%E4%B8%8A%E8%B7%AF-%E5%8F%B0%E7%81%A3%E5%B8%83%E5%B1%80%E7%BE%8E%E8%82%A1etf%E6%9B%B4%E6%96%B9%E4%BE%BF-213858054.html",
+          "headline": "美股23小時交易新制上路 台灣布局美股ETF更方便",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%BB%B6%E9%81%B2%E5%AD%A3%E5%A0%B1%E5%8F%8A%E5%8D%87%E6%81%AF%E9%A0%90%E6%9C%9F-%E6%B3%95%E4%BA%BA-%E5%8F%B0%E8%82%A1%E6%81%90%E5%9B%9E%E6%B8%AC4%E8%90%AC%E9%BB%9E-034503480.html",
-          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E4%B8%8A%E8%B7%AF-%E5%B0%88%E5%AE%B6%E6%95%99%E6%88%B0-%E5%A4%9C%E7%9B%A4%E4%BA%A4%E6%98%93%E5%9B%9B%E5%A4%A7%E6%8C%87%E5%8D%97-213858362.html",
+          "headline": "美股23小時交易上路 專家教戰「夜盤交易四大指南」",
           "lang": "zh"
         },
         {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5664496",
-          "headline": "輝達季報延後公告美股重挫 台股面臨四大變數",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93-%E8%A1%9D%E6%93%8A%E5%8F%B0%E8%82%A1-201000175.html",
+          "headline": "美股23小時交易 衝擊台股",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E4%B8%8A%E8%B7%AF-%E5%B0%88%E5%AE%B6-%E4%BA%9E%E6%B4%B2%E6%95%A3%E6%88%B6%E6%98%AF%E9%97%9C%E9%8D%B5-155035391.html",
+          "headline": "美股23小時交易上路!專家:亞洲散戶是關鍵",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6682122",
+          "headline": "整理包/美股23小時交易即將上路台灣周一上午10點開夜盤,交易時段、開戶一次看",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1-%E7%BE%8E%E8%82%A1%E7%99%BD%E5%A4%A9-%E8%B5%B7%E8%B2%B7-%E7%BE%8E%E8%82%A123%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E6%98%8E%E4%B8%8A%E8%B7%AF-%E4%B8%8A%E5%8D%8810%E6%99%82%E5%8F%AF%E8%B2%B7%E7%BE%8E%E8%82%A1-081309479.html",
+          "headline": "台股、美股白天一起買!美股23小時交易明上路 上午10時可買美股",
           "lang": "zh"
         }
       ],
       "rank": 1
     },
     {
-      "id": "s4524a063",
+      "id": "s6466d59d",
       "section": "business_tech",
       "title": "輝達AI伺服器暫停出貨? 仁寶、華碩重訊澄清「營運正常」",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "外媒指出,因應美國收緊先進晶片出口管制,AI晶片龍頭輝達(Nvidia)要求台灣合作夥伴暫停搭載其先進晶片的AI伺服器出貨,對此,華碩(2357)、仁寶(2324)今(6)日於重大訊息鄭重澄清,雙雙強",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E4%BB%81%E5%AF%B6-%E8%8F%AF%E7%A2%A9%E9%87%8D%E8%A8%8A%E6%BE%84%E6%B8%85-%E7%87%9F%E9%81%8B%E6%AD%A3%E5%B8%B8-055313232.html",
-      "publishedAt": "2026-12-06T20:53:59+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/06/35586638.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 90,
+      "summary": "外媒指出,因應美國收緊先進晶片出口管制,AI晶片龍頭輝達(Nvidia)要求台灣合作夥伴暫停搭載其先進晶片的AI伺服器出貨,對此,華碩(2357)、仁寶(2324)今(6…………",
+      "source": "自由財經",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5664608",
+      "publishedAt": "2026-12-07T06:35:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/11ee7601e8bc51668288d5797cfece9669532a60eb83ea94746d5ff84d82dbf6/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fmirrordaily_390%2F9d6a9f62f6048d7d1237aad1fef09f1e.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 94,
       "scoreBreakdown": {
         "resonance": 35,
         "impact": 35,
-        "data": 10,
+        "data": 14,
         "durability": 10
       },
       "mediaCount": 6,
@@ -3706,14 +3740,14 @@
           ]
         },
         {
-          "text": "華碩與仁寶6日公告表示,並無外電報導所述之情事,伺服器業務營運正常。",
-          "metric": "",
+          "text": "外媒傳出輝達因應美國收緊晶片出口管制,要求台灣合作夥伴暫停搭載先進晶片的AI伺服器出貨,恐波及供應鏈單季高達1320億元營收,也讓市場擔憂輝達執行長黃仁勳來台必辦的「兆元宴」將成最後絕響;遭點名的華碩、仁寶6日午間相繼發布重訊闢謠,強調伺服器營運與出貨均維持正常,並無外媒所述情事。",
+          "metric": "1320億元",
           "confirmed_by": [
-            "經濟日報"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "外電報導指出,輝達(Nvidia)要求華碩(2357)與仁寶(2324)暫停出貨搭載其先進晶片之AI伺服器。",
+          "text": "外電報導,輝達要求華碩與仁寶暫停出貨搭載先進晶片AI伺服器。",
           "metric": "",
           "confirmed_by": [
             "經濟日報"
@@ -3723,29 +3757,29 @@
       "media_perspectives": [
         {
           "media": "經濟日報",
-          "headline": "輝達 AI 伺服器暫停出貨?華碩與仁寶回應了",
+          "headline": "輝達要求暫停出貨 華碩、仁寶聲明營運正常",
           "angle": "先進技術與算力規格",
-          "focus": "外電報導指出,輝達(Nvidia)要求華碩(2357)與仁寶(2324)暫停出貨搭載其先進晶片之AI伺服器。",
-          "excerpt": "外電報導指出,輝達(Nvidia)要求華碩(2357)與仁寶(2324)暫停出貨搭載其先進晶片之AI伺服器。",
-          "url": "https://money.udn.com/money/story/5612/9923251",
+          "focus": "外電報導,輝達要求華碩與仁寶暫停出貨搭載先進晶片AI伺服器。",
+          "excerpt": "外電報導,輝達要求華碩與仁寶暫停出貨搭載先進晶片AI伺服器。",
+          "url": "https://money.udn.com/money/story/5612/9923884",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達卡出貨? 仁寶華碩否認",
+          "headline": "輝達調查台廠出貨惹烏龍 仁寶華碩莫名被外媒「停出貨」急喊冤",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "輝達延後提交季報並重新評估在台灣特定受管制產品出貨情況………",
-          "excerpt": "輝達延後提交季報並重新評估在台灣特定受管制產品出貨情況………",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%8D%A1%E5%87%BA%E8%B2%A8-%E4%BB%81%E5%AF%B6%E8%8F%AF%E7%A2%A9%E5%90%A6%E8%AA%8D-125359950.html",
+          "focus": "仁寶、華碩衰掃颱風尾!",
+          "excerpt": "仁寶、華碩衰掃颱風尾!",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8%E6%83%B9%E7%83%8F%E9%BE%8D-%E4%BB%81%E5%AF%B6%E8%8F%AF%E7%A2%A9%E8%8E%AB%E5%90%8D%E8%A2%AB%E5%A4%96%E5%AA%92-%E5%81%9C%E5%87%BA%E8%B2%A8-%E6%80%A5%E5%96%8A%E5%86%A4-223500166.html",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
-          "headline": "輝達AI伺服器暫停出貨風波延燒 仁寶澄清:並非事實、伺服器業務一切正常",
-          "angle": "先進技術與算力規格",
-          "focus": "根據外媒,輝達(Nvda-US)加強台灣AI伺服器出口審查,以確認出貨符合美國出口管制規定。",
-          "excerpt": "根據外媒,輝達(Nvda-US)加強台灣AI伺服器出口審查,以確認出貨符合美國出口管制規定。",
-          "url": "https://news.cnyes.com/news/id/6681922",
+          "headline": "華碩重訊駁斥輝達停出AI伺服器傳聞 強調出貨合規正常",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "華碩公告澄清,外媒稱輝達要求台灣夥伴暫停AI伺服器出貨並不屬實。",
+          "excerpt": "華碩公告澄清,外媒稱輝達要求台灣夥伴暫停AI伺服器出貨並不屬實。",
+          "url": "https://news.cnyes.com/news/id/6681925",
           "lang": "zh"
         }
       ],
@@ -3759,14 +3793,14 @@
           ]
         },
         {
-          "text": "華碩與仁寶6日公告表示,並無外電報導所述之情事,伺服器業務營運正常。",
-          "metric": "",
+          "text": "外媒傳出輝達因應美國收緊晶片出口管制,要求台灣合作夥伴暫停搭載先進晶片的AI伺服器出貨,恐波及供應鏈單季高達1320億元營收,也讓市場擔憂輝達執行長黃仁勳來台必辦的「兆元宴」將成最後絕響;遭點名的華碩、仁寶6日午間相繼發布重訊闢謠,強調伺服器營運與出貨均維持正常,並無外媒所述情事。",
+          "metric": "1320億元",
           "confirmed_by": [
-            "經濟日報"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "外電報導指出,輝達(Nvidia)要求華碩(2357)與仁寶(2324)暫停出貨搭載其先進晶片之AI伺服器。",
+          "text": "外電報導,輝達要求華碩與仁寶暫停出貨搭載先進晶片AI伺服器。",
           "metric": "",
           "confirmed_by": [
             "經濟日報"
@@ -3776,29 +3810,29 @@
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "輝達 AI 伺服器暫停出貨?華碩與仁寶回應了",
+          "headline": "輝達要求暫停出貨 華碩、仁寶聲明營運正常",
           "angle": "先進技術與算力規格",
-          "focus": "外電報導指出,輝達(Nvidia)要求華碩(2357)與仁寶(2324)暫停出貨搭載其先進晶片之AI伺服器。",
-          "excerpt": "外電報導指出,輝達(Nvidia)要求華碩(2357)與仁寶(2324)暫停出貨搭載其先進晶片之AI伺服器。",
-          "url": "https://money.udn.com/money/story/5612/9923251",
+          "focus": "外電報導,輝達要求華碩與仁寶暫停出貨搭載先進晶片AI伺服器。",
+          "excerpt": "外電報導,輝達要求華碩與仁寶暫停出貨搭載先進晶片AI伺服器。",
+          "url": "https://money.udn.com/money/story/5612/9923884",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達卡出貨? 仁寶華碩否認",
+          "headline": "輝達調查台廠出貨惹烏龍 仁寶華碩莫名被外媒「停出貨」急喊冤",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "輝達延後提交季報並重新評估在台灣特定受管制產品出貨情況………",
-          "excerpt": "輝達延後提交季報並重新評估在台灣特定受管制產品出貨情況………",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%8D%A1%E5%87%BA%E8%B2%A8-%E4%BB%81%E5%AF%B6%E8%8F%AF%E7%A2%A9%E5%90%A6%E8%AA%8D-125359950.html",
+          "focus": "仁寶、華碩衰掃颱風尾!",
+          "excerpt": "仁寶、華碩衰掃颱風尾!",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8%E6%83%B9%E7%83%8F%E9%BE%8D-%E4%BB%81%E5%AF%B6%E8%8F%AF%E7%A2%A9%E8%8E%AB%E5%90%8D%E8%A2%AB%E5%A4%96%E5%AA%92-%E5%81%9C%E5%87%BA%E8%B2%A8-%E6%80%A5%E5%96%8A%E5%86%A4-223500166.html",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
-          "headline": "輝達AI伺服器暫停出貨風波延燒 仁寶澄清:並非事實、伺服器業務一切正常",
-          "angle": "先進技術與算力規格",
-          "focus": "根據外媒,輝達(Nvda-US)加強台灣AI伺服器出口審查,以確認出貨符合美國出口管制規定。",
-          "excerpt": "根據外媒,輝達(Nvda-US)加強台灣AI伺服器出口審查,以確認出貨符合美國出口管制規定。",
-          "url": "https://news.cnyes.com/news/id/6681922",
+          "headline": "華碩重訊駁斥輝達停出AI伺服器傳聞 強調出貨合規正常",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "華碩公告澄清,外媒稱輝達要求台灣夥伴暫停AI伺服器出貨並不屬實。",
+          "excerpt": "華碩公告澄清,外媒稱輝達要求台灣夥伴暫停AI伺服器出貨並不屬實。",
+          "url": "https://news.cnyes.com/news/id/6681925",
           "lang": "zh"
         }
       ],
@@ -3806,14 +3840,20 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9923251",
-          "headline": "輝達 AI 伺服器暫停出貨?華碩與仁寶回應了",
+          "url": "https://money.udn.com/money/story/5612/9923884",
+          "headline": "輝達要求暫停出貨 華碩、仁寶聲明營運正常",
           "lang": "zh"
         },
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9923151",
-          "headline": "輝達加強出口審查 仁寶華碩否認暫停出貨",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8%E6%83%B9%E7%83%8F%E9%BE%8D-%E4%BB%81%E5%AF%B6%E8%8F%AF%E7%A2%A9%E8%8E%AB%E5%90%8D%E8%A2%AB%E5%A4%96%E5%AA%92-%E5%81%9C%E5%87%BA%E8%B2%A8-%E6%80%A5%E5%96%8A%E5%86%A4-223500166.html",
+          "headline": "輝達調查台廠出貨惹烏龍 仁寶華碩莫名被外媒「停出貨」急喊冤",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%82%B3%E5%96%8A%E5%81%9C%E5%87%BA%E8%B2%A8-%E8%8F%AF%E7%A2%A9-%E4%BB%81%E5%AF%B6%E9%A7%81%E6%96%A5-201000913.html",
+          "headline": "輝達傳喊停出貨 華碩、仁寶駁斥",
           "lang": "zh"
         },
         {
@@ -3829,93 +3869,15 @@
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E8%8F%AF%E7%A2%A9%E8%88%87%E4%BB%81%E5%AF%B6%E5%9B%9E%E6%87%89%E4%BA%86-080744038.html",
-          "headline": "輝達AI伺服器暫停出貨?華碩與仁寶回應了",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%82%B3%E8%BC%9D%E9%81%94%E8%A6%81%E6%B1%82%E6%9A%AB%E5%81%9C%E9%83%A8%E5%88%86ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E5%87%BA%E8%B2%A8-%E8%8F%AF%E7%A2%A9-%E4%BB%81%E5%AF%B6%E6%80%A5%E7%99%BC%E9%87%8D%E8%A8%8A%E6%BE%84%E6%B8%85-073052285.html",
-          "headline": "傳輝達要求暫停部分AI伺服器出貨 華碩、仁寶急發重訊澄清",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%82%B3%E8%BC%9D%E9%81%94%E8%A6%81%E6%B1%82%E6%9A%AB%E5%81%9Cai%E4%BC%BA%E6%9C%8D%E5%99%A8%E5%87%BA%E8%B2%A8%EF%BC%81%E8%8F%AF%E7%A2%A9%E3%80%81%E4%BB%81%E5%AF%B6%E9%87%8D%E8%A8%8A%E6%BE%84%E6%B8%85%EF%BC%9A%E7%87%9F%E9%81%8B%E6%AD%A3%E5%B8%B8-072914542.html",
-          "headline": "傳輝達要求暫停AI伺服器出貨!華碩、仁寶重訊澄清:營運正常",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E9%98%B2ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%B5%81%E5%85%A5%E4%B8%AD%E5%9C%8B-%E8%BC%9D%E9%81%94%E5%8A%A0%E5%BC%B7%E5%8F%B0%E7%81%A3%E5%87%BA%E5%8F%A3%E5%AF%A9%E6%9F%A5-%E5%82%B3%E8%A6%81%E4%BB%81%E5%AF%B6-%E8%8F%AF%E7%A2%A9%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-065500539.html",
-          "headline": "防AI伺服器流入中國!輝達加強台灣出口審查 傳要仁寶、華碩暫停出貨",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681925",
+          "headline": "華碩重訊駁斥輝達停出AI伺服器傳聞 強調出貨合規正常",
           "lang": "zh"
         },
         {
           "media": "鉅亨網 Anue",
           "url": "https://news.cnyes.com/news/id/6681922",
           "headline": "輝達AI伺服器暫停出貨風波延燒 仁寶澄清:並非事實、伺服器業務一切正常",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8%E9%A2%A8%E6%B3%A2%E5%BB%B6%E7%87%92-%E4%BB%81%E5%AF%B6%E6%BE%84%E6%B8%85-%E4%B8%A6%E9%9D%9E%E4%BA%8B%E5%AF%A6-%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%A5%AD%E5%8B%99-%E5%88%87%E6%AD%A3%E5%B8%B8-062558039.html",
-          "headline": "輝達AI伺服器暫停出貨風波延燒 仁寶澄清:並非事實、伺服器業務一切正常",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E5%82%B3-2%E5%8F%B0%E5%BB%A0-%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E8%8F%AF%E7%A2%A9-%E4%BB%81%E5%AF%B6%E9%87%8D%E8%A8%8A%E6%BE%84%E6%B8%85%E7%87%9F%E9%81%8B%E6%AD%A3%E5%B8%B8-062200775.html",
-          "headline": "輝達AI伺服器傳「2台廠」暫停出貨 華碩、仁寶重訊澄清營運正常",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%A6%81%E6%B1%82%E5%8F%B0%E5%BB%A0%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E4%BB%81%E5%AF%B6-%E8%8F%AF%E7%A2%A9%E5%9B%9E%E6%87%89%E4%BA%86-055736144.html",
-          "headline": "輝達要求台廠暫停出貨 仁寶、華碩回應了",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E8%A2%AB%E7%88%86%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E8%8F%AF%E7%A2%A9-%E4%BB%81%E5%AF%B6%E6%80%A5%E7%99%BC%E9%87%8D%E8%A8%8A%E9%A7%81%E6%96%A5-%E7%87%9F%E9%81%8B-%E5%88%87%E6%AD%A3%E5%B8%B8-061014094.html",
-          "headline": "輝達AI伺服器被爆暫停出貨!華碩、仁寶急發重訊駁斥:營運一切正常",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%BF%AB%E8%A8%8A-%E7%99%BC%E9%87%8D%E8%A8%8A%E9%A7%81%E6%96%A5%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E8%8F%AF%E7%A2%A9-%E4%BB%81%E5%AF%B6%E7%96%BE%E5%91%BC-%E7%87%9F%E9%81%8B%E6%AD%A3%E5%B8%B8-060700409.html",
-          "headline": "快訊/發重訊駁斥輝達AI伺服器暫停出貨 !華碩、仁寶疾呼:營運正常",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E5%82%B3-%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E8%8F%AF%E7%A2%A9-%E4%BB%81%E5%AF%B6%E6%80%A5%E7%99%BC%E9%87%8D%E8%A8%8A%E6%BE%84%E6%B8%85-060400266.html",
-          "headline": "傳「輝達AI伺服器暫停出貨」!華碩、仁寶急發重訊澄清",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%8A%A0%E5%BC%B7%E5%AF%A9%E6%9F%A5%E5%8F%B0%E5%87%BA%E5%8F%A3%E7%9A%84ai%E4%BC%BA%E6%9C%8D%E5%99%A8-%E5%82%B3%E4%BB%81%E5%AF%B6-%E8%8F%AF%E7%A2%A9%E8%A2%AB%E8%A6%81%E6%B1%82%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-013848832.html",
-          "headline": "輝達加強審查台出口AI伺服器 傳仁寶、華碩被要求暫停出貨",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E9%A2%A8%E6%9A%B4%E7%87%92%E5%8F%B0%E7%81%A3-%E5%82%B3%E5%8F%B0%E9%8F%88%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E4%BB%81%E5%AF%B6-%E8%8F%AF%E7%A2%A9%E7%99%BC%E9%87%8D%E8%A8%8A%E9%A7%81%E6%96%A5-055535356.html",
-          "headline": "輝達風暴燒台灣…傳台鏈暫停出貨? 仁寶、華碩發重訊駁斥",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-%E4%BB%81%E5%AF%B6-%E8%8F%AF%E7%A2%A9%E9%87%8D%E8%A8%8A%E6%BE%84%E6%B8%85-%E7%87%9F%E9%81%8B%E6%AD%A3%E5%B8%B8-055313232.html",
-          "headline": "輝達AI伺服器暫停出貨? 仁寶、華碩重訊澄清「營運正常」",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%A4%96%E5%AA%92-%E5%8F%B0%E7%81%A3%E6%88%90%E8%BC%9D%E9%81%94%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E6%95%B4%E9%A0%93%E9%87%8D%E9%BB%9E-%E4%BB%81%E5%AF%B6-%E8%8F%AF%E7%A2%A9%E6%9A%AB%E5%81%9C%E5%87%BA%E8%B2%A8-054634133.html",
-          "headline": "外媒:台灣成輝達出口管制整頓重點 仁寶、華碩暫停出貨",
           "lang": "zh"
         },
         {
@@ -3935,36 +3897,164 @@
           "url": "https://ec.ltn.com.tw/article/breakingnews/5664608",
           "headline": "輝達AI伺服器暫停出貨? 仁寶、華碩重訊澄清「營運正常」",
           "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "url": "https://finance.technews.tw/2026/12/06/nvidia-ai-server-compal-asus/",
-          "headline": "Nvidia 收緊 AI 伺服器出口審查,傳仁寶、華碩部分出貨喊停",
-          "lang": "zh"
         }
       ],
       "rank": 2
     },
     {
-      "id": "se74a5818",
+      "id": "s741b2c35",
       "section": "business_tech",
-      "title": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
+      "title": "空襲警報未解 台股恐回測4萬點",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
+      "summary": "輝達延遲提交財報,加上聯準會10日凌晨將公布利率決議,升息1碼機率大增,美股4大指數上周五全面收黑,衝擊恐蔓延至台股。法人預估,台股4萬點「成也輝達、敗也輝達」,面臨市場對AI發展疑慮未解,美方將加強審查從台灣出口的AI伺服器,台股恐回測4萬點支撐,今(7)日開盤不排除跌破4萬點。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E7%A9%BA%E8%A5%B2%E8%AD%A6%E5%A0%B1%E6%9C%AA%E8%A7%A3-%E5%8F%B0%E8%82%A1%E6%81%90%E5%9B%9E%E6%B8%AC4%E8%90%AC%E9%BB%9E-201000212.html",
+      "publishedAt": "2026-12-07T04:10:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/23fc27fed4d712b75d8c137dc40d0b92da28abfed2f3711a506fec0031a2a0a6/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fchinatimes.com.tw%2F30db512c98e2f3796947092e3d814c95.jpg_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 91,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 35,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
+          "metric": "40963.46點",
+          "confirmed_by": [
+            "中央社 CNA"
+          ]
+        },
+        {
+          "text": "不過輝達延遲提交完整的10-Q季報,且將加強審查從台灣出口的AI伺服器,加上聯準會本週可能升息,法人預估,台股本週恐面臨苦戰,恐再回測4萬點支撐。",
+          "metric": "4萬",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA"
+          ]
+        },
+        {
+          "text": "法人預估,台股4萬點「成也輝達、敗也輝達」,面臨市場對AI發展疑慮未解,美方將加強審查從台灣出口的AI伺服器,台股恐回測4萬點支撐,今(7)日開盤不排除跌破4萬點。",
+          "metric": "4萬",
+          "confirmed_by": [
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "空襲警報未解 台股恐回測4萬點",
+          "angle": "利率匯率與總經政策",
+          "focus": "輝達延遲提交財報,加上聯準會10日凌晨將公布利率決議,升息1碼機率大增,美股4大指數上周五全面收黑,衝擊恐蔓延至台股。",
+          "excerpt": "輝達延遲提交財報,加上聯準會10日凌晨將公布利率決議,升息1碼機率大增,美股4大指數上周五全面收黑,衝擊恐蔓延至台股。",
+          "url": "https://tw.news.yahoo.com/%E7%A9%BA%E8%A5%B2%E8%AD%A6%E5%A0%B1%E6%9C%AA%E8%A7%A3-%E5%8F%B0%E8%82%A1%E6%81%90%E5%9B%9E%E6%B8%AC4%E8%90%AC%E9%BB%9E-201000212.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
+          "angle": "資本預算與財報配置",
+          "focus": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
+          "excerpt": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
+          "url": "https://www.cna.com.tw/news/afe/202612060045.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
+          "metric": "40963.46點",
+          "confirmed_by": [
+            "中央社 CNA"
+          ]
+        },
+        {
+          "text": "不過輝達延遲提交完整的10-Q季報,且將加強審查從台灣出口的AI伺服器,加上聯準會本週可能升息,法人預估,台股本週恐面臨苦戰,恐再回測4萬點支撐。",
+          "metric": "4萬",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "中央社 CNA"
+          ]
+        },
+        {
+          "text": "法人預估,台股4萬點「成也輝達、敗也輝達」,面臨市場對AI發展疑慮未解,美方將加強審查從台灣出口的AI伺服器,台股恐回測4萬點支撐,今(7)日開盤不排除跌破4萬點。",
+          "metric": "4萬",
+          "confirmed_by": [
+            "中央社 CNA",
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "空襲警報未解 台股恐回測4萬點",
+          "angle": "利率匯率與總經政策",
+          "focus": "輝達延遲提交財報,加上聯準會10日凌晨將公布利率決議,升息1碼機率大增,美股4大指數上周五全面收黑,衝擊恐蔓延至台股。",
+          "excerpt": "輝達延遲提交財報,加上聯準會10日凌晨將公布利率決議,升息1碼機率大增,美股4大指數上周五全面收黑,衝擊恐蔓延至台股。",
+          "url": "https://tw.news.yahoo.com/%E7%A9%BA%E8%A5%B2%E8%AD%A6%E5%A0%B1%E6%9C%AA%E8%A7%A3-%E5%8F%B0%E8%82%A1%E6%81%90%E5%9B%9E%E6%B8%AC4%E8%90%AC%E9%BB%9E-201000212.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
+          "angle": "資本預算與財報配置",
+          "focus": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
+          "excerpt": "台股週線連2紅,上週上漲1655.38點或4.21%,指數收在40963.46點。",
+          "url": "https://www.cna.com.tw/news/afe/202612060045.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%A9%BA%E8%A5%B2%E8%AD%A6%E5%A0%B1%E6%9C%AA%E8%A7%A3-%E5%8F%B0%E8%82%A1%E6%81%90%E5%9B%9E%E6%B8%AC4%E8%90%AC%E9%BB%9E-201000212.html",
+          "headline": "空襲警報未解 台股恐回測4萬點",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/afe/202612060045.aspx",
+          "headline": "輝達延遲季報及升息預期 法人:台股恐回測4萬點",
+          "lang": "zh"
+        }
+      ],
+      "rank": 3
+    },
+    {
+      "id": "s7046985f",
+      "section": "business_tech",
+      "title": "美司法部長:無證據顯示輝達或黃仁勳涉及犯罪",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "美國司法部長布蘭希(Todd Blanche)今天表示,司法部沒有任何證據顯示晶片大廠輝達(Nvidia)或其執行長黃仁勳涉及犯罪。",
       "source": "自由財經",
-      "url": "https://ec.ltn.com.tw/article/breakingnews/5664749",
-      "publishedAt": "2026-12-06T16:43:17+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/webphotos/WebOg/600/20261206/898x471_471656826676.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 90,
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5665003",
+      "publishedAt": "2026-12-07T07:18:30+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/07/35587709.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 88,
       "scoreBreakdown": {
         "resonance": 35,
         "impact": 35,
-        "data": 12,
+        "data": 10,
         "durability": 8
       },
-      "mediaCount": 3,
+      "mediaCount": 6,
       "impactCategories": [
         "利率與法規政策",
         "供應鏈與整併",
@@ -3973,106 +4063,232 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "供應鏈台廠高度關注輝達重查出貨後續發展及影響。",
-          "metric": "",
+          "text": "消息傳出後,Hyperliquid平台上追蹤輝達股價的永續期貨合約上漲4.6%。",
+          "metric": "4.6%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "經濟日報"
           ]
         },
         {
-          "text": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發供應鏈台廠震動。",
+          "text": "不過,國會兩黨議員仍質疑輝達及商務部的出口管制措施,追查並未告一段落。",
           "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "經濟日報"
           ]
         },
         {
-          "text": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
+          "text": "美國司法部長布蘭奇周日表示,目前沒有證據顯示輝達(Nvidia)或執行長黃仁勳犯罪,輝達也協助調查疑似違反出口法規的公司。",
           "metric": "",
           "confirmed_by": [
-            "中央社 CNA"
+            "經濟日報"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "美司法部長稱無證據顯示黃仁勳或輝達犯罪 股價追蹤合約反彈",
+          "angle": "深度調查與結構剖析",
+          "focus": "美國司法部長布蘭奇周日表示,目前沒有證據顯示輝達(Nvidia)或執行長黃仁勳犯罪,輝達也協助調查疑似違反出口法規的公司。",
+          "excerpt": "美國司法部長布蘭奇周日表示,目前沒有證據顯示輝達(Nvidia)或執行長黃仁勳犯罪,輝達也協助調查疑似違反出口法規的公司。",
+          "url": "https://money.udn.com/money/story/123398/9924107",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美國調查輝達案,司法部長稱不排除約談黃仁勳可能性",
+          "angle": "深度調查與結構剖析",
+          "focus": "外電報導指出,美國司法部長布蘭奇(Todd Blanche)表示,不排除約談輝達首席執行長黃仁勳的可能性。",
+          "excerpt": "外電報導指出,美國司法部長布蘭奇(Todd Blanche)表示,不排除約談輝達首席執行長黃仁勳的可能性。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E8%AA%BF%E6%9F%A5%E8%BC%9D%E9%81%94%E6%A1%88-%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%B7%E7%A8%B1%E4%B8%8D%E6%8E%92%E9%99%A4%E7%B4%84%E8%AB%87%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8F%AF%E8%83%BD%E6%80%A7-231830704.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "美司法部:目前無證據顯示輝達、黃仁勳犯罪",
+          "angle": "先進技術與算力規格",
+          "focus": "美司法部長布蘭奇稱,現無證據顯示輝達或黃仁勳涉犯罪,司法部正調查多家違反出口法規企業。",
+          "excerpt": "美司法部長布蘭奇稱,現無證據顯示輝達或黃仁勳涉犯罪,司法部正調查多家違反出口法規企業。",
+          "url": "https://news.cnyes.com/news/id/6682120",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "經濟日報報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "coreFacts": [
+        {
+          "text": "消息傳出後,Hyperliquid平台上追蹤輝達股價的永續期貨合約上漲4.6%。",
+          "metric": "4.6%",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "不過,國會兩黨議員仍質疑輝達及商務部的出口管制措施,追查並未告一段落。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "美國司法部長布蘭奇周日表示,目前沒有證據顯示輝達(Nvidia)或執行長黃仁勳犯罪,輝達也協助調查疑似違反出口法規的公司。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "美司法部長稱無證據顯示黃仁勳或輝達犯罪 股價追蹤合約反彈",
+          "angle": "深度調查與結構剖析",
+          "focus": "美國司法部長布蘭奇周日表示,目前沒有證據顯示輝達(Nvidia)或執行長黃仁勳犯罪,輝達也協助調查疑似違反出口法規的公司。",
+          "excerpt": "美國司法部長布蘭奇周日表示,目前沒有證據顯示輝達(Nvidia)或執行長黃仁勳犯罪,輝達也協助調查疑似違反出口法規的公司。",
+          "url": "https://money.udn.com/money/story/123398/9924107",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美國調查輝達案,司法部長稱不排除約談黃仁勳可能性",
+          "angle": "深度調查與結構剖析",
+          "focus": "外電報導指出,美國司法部長布蘭奇(Todd Blanche)表示,不排除約談輝達首席執行長黃仁勳的可能性。",
+          "excerpt": "外電報導指出,美國司法部長布蘭奇(Todd Blanche)表示,不排除約談輝達首席執行長黃仁勳的可能性。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E8%AA%BF%E6%9F%A5%E8%BC%9D%E9%81%94%E6%A1%88-%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%B7%E7%A8%B1%E4%B8%8D%E6%8E%92%E9%99%A4%E7%B4%84%E8%AB%87%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8F%AF%E8%83%BD%E6%80%A7-231830704.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "美司法部:目前無證據顯示輝達、黃仁勳犯罪",
+          "angle": "先進技術與算力規格",
+          "focus": "美司法部長布蘭奇稱,現無證據顯示輝達或黃仁勳涉犯罪,司法部正調查多家違反出口法規企業。",
+          "excerpt": "美司法部長布蘭奇稱,現無證據顯示輝達或黃仁勳涉犯罪,司法部正調查多家違反出口法規企業。",
+          "url": "https://news.cnyes.com/news/id/6682120",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "經濟日報報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/123398/9924107",
+          "headline": "美司法部長稱無證據顯示黃仁勳或輝達犯罪 股價追蹤合約反彈",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E8%AA%BF%E6%9F%A5%E8%BC%9D%E9%81%94%E6%A1%88-%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%B7%E7%A8%B1%E4%B8%8D%E6%8E%92%E9%99%A4%E7%B4%84%E8%AB%87%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8F%AF%E8%83%BD%E6%80%A7-231830704.html",
+          "headline": "美國調查輝達案,司法部長稱不排除約談黃仁勳可能性",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%B7%9F%E9%BB%83%E4%BB%81%E5%8B%B3%E6%9C%AA%E6%B6%89%E7%8A%AF%E7%BD%AA-%E7%BE%8E%E5%8F%B8%E6%B3%95%E9%83%A8-%E8%AA%BF%E6%9F%A5%E6%9C%AA%E5%AE%8C-215959698.html",
+          "headline": "輝達跟黃仁勳未涉犯罪?美司法部:調查未完",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6682120",
+          "headline": "美司法部:目前無證據顯示輝達、黃仁勳犯罪",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%B7-%E7%84%A1%E8%AD%89%E6%93%9A%E9%A1%AF%E7%A4%BA%E8%BC%9D%E9%81%94%E6%88%96%E9%BB%83%E4%BB%81%E5%8B%B3%E6%B6%89%E5%8F%8A%E7%8A%AF%E7%BD%AA-150936174.html",
+          "headline": "美司法部長:無證據顯示輝達或黃仁勳涉及犯罪",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/aopl/202612060192.aspx",
+          "headline": "美司法部長:無證據顯示輝達或黃仁勳涉及犯罪",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%83%BD%E5%96%98%E5%8F%A3%E6%B0%A3%E4%BA%86-%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%B7%E6%9B%BF%E9%BB%83%E4%BB%81%E5%8B%B3%E8%83%8C%E6%9B%B8-%E8%BC%9D%E9%81%94%E6%9A%97%E7%9B%A4%E8%82%A1%E5%83%B9%E7%8B%82%E5%99%B4-145400039.html",
+          "headline": "台股能喘口氣了?司法部長替黃仁勳背書 輝達暗盤股價狂噴",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5665003",
+          "headline": "美司法部長:無證據顯示輝達或黃仁勳涉及犯罪",
+          "lang": "zh"
+        },
+        {
+          "media": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html",
+          "headline": "司法部長托德布蘭奇表示，沒有證據顯示黃仁勳、輝達犯下犯罪行為，但調查仍在繼續",
+          "lang": "zh"
+        }
+      ],
+      "rank": 4
+    },
+    {
+      "id": "seb4b6ad7",
+      "section": "business_tech",
+      "title": "iPhone降溫沒在怕 鴻海前11月營收首破10兆元 創台灣上市公司紀錄",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "受到iPhone 18 Pro出貨高峰期結束影響,鴻海11月營收比10月的歷史新高下滑3.4%,不過在AI伺服器出貨旺盛帶動下,仍以1.26兆元創下單月歷史次高,累積前11月營收高達10.23兆元,不只是鴻海累積營收突破10兆元大關,更是台灣上市公司中第一家年營收突破10兆元大關的企業。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/iphone%E9%99%8D%E6%BA%AB%E6%B2%92%E5%9C%A8%E6%80%95-%E9%B4%BB%E6%B5%B7%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B410%E5%85%86%E5%85%83-%E5%89%B5%E5%8F%B0%E7%81%A3%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E7%B4%80%E9%8C%84-223000783.html",
+      "publishedAt": "2026-12-07T06:30:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/ee03cb4bbd511dfe2d9391b3710cf902c608a13e6858ab87226b890213836c8f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fmirrordaily_390%2Fac0fab0a96b8bdf361d8de006f06a6b9.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 88,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 35,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "受到iPhone 18 Pro出貨高峰期結束影響,鴻海11月營收比10月的歷史新高下滑3.4%,不過在AI伺服器出貨旺盛帶動下,仍以1.26兆元創下單月歷史次高,累積前11月營收高達10.23兆元,不只是鴻海累積營收突破10兆元大關,更是台灣上市公司中第一家年營收突破10兆元大關的企業。",
+          "metric": "10.23兆元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發供應鏈台廠震動。",
-          "excerpt": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發供應鏈台廠震動。",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E9%87%8D%E6%9F%A5%E5%87%BA%E8%B2%A8%E9%9C%87%E5%8B%95%E4%BE%9B%E6%87%89%E9%8F%88-%E6%B3%95%E4%BA%BA%E4%BC%B0%E5%BD%B1%E9%9F%BF%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B5%84%E8%A3%9D-asic%E7%84%A1%E7%A4%99-081721680.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "excerpt": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "url": "https://www.cna.com.tw/news/afe/202612060122.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "excerpt": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5664749",
+          "headline": "iPhone降溫沒在怕 鴻海前11月營收首破10兆元 創台灣上市公司紀錄",
+          "angle": "資本預算與財報配置",
+          "focus": "受到iPhone 18 Pro出貨高峰期結束影響,鴻海11月營收比10月的歷史新高下滑3.4%,不過在AI伺服器出貨旺盛帶動下,仍以1.26兆元創下單月歷史次高,累積前11月營收高達10.23兆元,不只是鴻海累積營收突破10兆元大關,更是台灣上市公司中第一家年營收突破10兆元大關的企業。",
+          "excerpt": "受到iPhone 18 Pro出貨高峰期結束影響,鴻海11月營收比10月的歷史新高下滑3.4%,不過在AI伺服器出貨旺盛帶動下,仍以1.26兆元創下單月歷史次高,累積前11月營收高達10.23兆元,不只是鴻海累積營收突破10兆元大關,更是台灣上市公司中第一家年營收突破10兆元大關的企業。",
+          "url": "https://tw.news.yahoo.com/iphone%E9%99%8D%E6%BA%AB%E6%B2%92%E5%9C%A8%E6%80%95-%E9%B4%BB%E6%B5%B7%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B410%E5%85%86%E5%85%83-%E5%89%B5%E5%8F%B0%E7%81%A3%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E7%B4%80%E9%8C%84-223000783.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "供應鏈台廠高度關注輝達重查出貨後續發展及影響。",
-          "metric": "",
+          "text": "受到iPhone 18 Pro出貨高峰期結束影響,鴻海11月營收比10月的歷史新高下滑3.4%,不過在AI伺服器出貨旺盛帶動下,仍以1.26兆元創下單月歷史次高,累積前11月營收高達10.23兆元,不只是鴻海累積營收突破10兆元大關,更是台灣上市公司中第一家年營收突破10兆元大關的企業。",
+          "metric": "10.23兆元",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發供應鏈台廠震動。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "metric": "",
-          "confirmed_by": [
-            "中央社 CNA"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發供應鏈台廠震動。",
-          "excerpt": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發供應鏈台廠震動。",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E9%87%8D%E6%9F%A5%E5%87%BA%E8%B2%A8%E9%9C%87%E5%8B%95%E4%BE%9B%E6%87%89%E9%8F%88-%E6%B3%95%E4%BA%BA%E4%BC%B0%E5%BD%B1%E9%9F%BF%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B5%84%E8%A3%9D-asic%E7%84%A1%E7%A4%99-081721680.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "excerpt": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "url": "https://www.cna.com.tw/news/afe/202612060122.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "excerpt": "輝達(Nvidia)延後提交季報並重新評估在台灣特定受管制產品出貨情況,引發台廠供應鏈震動。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5664749",
+          "headline": "iPhone降溫沒在怕 鴻海前11月營收首破10兆元 創台灣上市公司紀錄",
+          "angle": "資本預算與財報配置",
+          "focus": "受到iPhone 18 Pro出貨高峰期結束影響,鴻海11月營收比10月的歷史新高下滑3.4%,不過在AI伺服器出貨旺盛帶動下,仍以1.26兆元創下單月歷史次高,累積前11月營收高達10.23兆元,不只是鴻海累積營收突破10兆元大關,更是台灣上市公司中第一家年營收突破10兆元大關的企業。",
+          "excerpt": "受到iPhone 18 Pro出貨高峰期結束影響,鴻海11月營收比10月的歷史新高下滑3.4%,不過在AI伺服器出貨旺盛帶動下,仍以1.26兆元創下單月歷史次高,累積前11月營收高達10.23兆元,不只是鴻海累積營收突破10兆元大關,更是台灣上市公司中第一家年營收突破10兆元大關的企業。",
+          "url": "https://tw.news.yahoo.com/iphone%E9%99%8D%E6%BA%AB%E6%B2%92%E5%9C%A8%E6%80%95-%E9%B4%BB%E6%B5%B7%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B410%E5%85%86%E5%85%83-%E5%89%B5%E5%8F%B0%E7%81%A3%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E7%B4%80%E9%8C%84-223000783.html",
           "lang": "zh"
         }
       ],
@@ -4080,48 +4296,450 @@
       "sources": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E9%87%8D%E6%9F%A5%E5%87%BA%E8%B2%A8%E9%9C%87%E5%8B%95%E4%BE%9B%E6%87%89%E9%8F%88-%E6%B3%95%E4%BA%BA%E4%BC%B0%E5%BD%B1%E9%9F%BF%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B5%84%E8%A3%9D-asic%E7%84%A1%E7%A4%99-081721680.html",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
+          "url": "https://tw.news.yahoo.com/iphone%E9%99%8D%E6%BA%AB%E6%B2%92%E5%9C%A8%E6%80%95-%E9%B4%BB%E6%B5%B7%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B410%E5%85%86%E5%85%83-%E5%89%B5%E5%8F%B0%E7%81%A3%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E7%B4%80%E9%8C%84-223000783.html",
+          "headline": "iPhone降溫沒在怕 鴻海前11月營收首破10兆元 創台灣上市公司紀錄",
+          "lang": "zh"
+        }
+      ],
+      "rank": 5
+    },
+    {
+      "id": "sbb97cfce",
+      "section": "business_tech",
+      "title": "輝達B300、GB300租金首度月減!馬斯克揭AI算力市場兩極化",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "輝達B300、GB300 11月租賃價首見月減10%,市場關注AI算力需求是否觸頂。 SemiAnalysis稱下跌主因是新增供給釋出、短租市場回升,非整體需求降溫。 馬斯克指大型高速互聯GPU集群仍供不應求,SpaceX正尋求現貨GB300外部算力。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6681861",
+      "publishedAt": "2026-12-07T07:10:03+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6681861/xl/03cd6767497c9248020e20c083c5bc47.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 87,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 34,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "以實際成交編製的Ornn算力價格指數顯示,B300截至12月4日每顆每小時為10.74美元,較一個月前低14.1%。",
+          "metric": "10.74美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "如今,買方已可洽談最快明年2月起租、規模達2萬顆GB300的案子。",
+          "metric": "2萬顆",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "輝達B300、GB300 11月租賃價首見月減10%,市場關注AI算力需求是否觸頂。",
+          "metric": "10%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "輝達B300、GB300租金首度月減!馬斯克揭AI算力市場兩極化",
+          "angle": "先進技術與算力規格",
+          "focus": "輝達B300、GB300 11月租賃價首見月減10%,市場關注AI算力需求是否觸頂。",
+          "excerpt": "輝達B300、GB300 11月租賃價首見月減10%,市場關注AI算力需求是否觸頂。",
+          "url": "https://news.cnyes.com/news/id/6681861",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "以實際成交編製的Ornn算力價格指數顯示,B300截至12月4日每顆每小時為10.74美元,較一個月前低14.1%。",
+          "metric": "10.74美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "如今,買方已可洽談最快明年2月起租、規模達2萬顆GB300的案子。",
+          "metric": "2萬顆",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "輝達B300、GB300 11月租賃價首見月減10%,市場關注AI算力需求是否觸頂。",
+          "metric": "10%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "輝達B300、GB300租金首度月減!馬斯克揭AI算力市場兩極化",
+          "angle": "先進技術與算力規格",
+          "focus": "輝達B300、GB300 11月租賃價首見月減10%,市場關注AI算力需求是否觸頂。",
+          "excerpt": "輝達B300、GB300 11月租賃價首見月減10%,市場關注AI算力需求是否觸頂。",
+          "url": "https://news.cnyes.com/news/id/6681861",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681861",
+          "headline": "輝達B300、GB300租金首度月減!馬斯克揭AI算力市場兩極化",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612060122.aspx",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6681880",
+          "headline": "輝達B300、GB300算力合約租金月減一成大型叢集報價仍分化",
+          "lang": "zh"
+        }
+      ],
+      "rank": 6
+    },
+    {
+      "id": "s507e85a3",
+      "section": "business_tech",
+      "title": "輝達Rubin助攻!「這大廠」目標價衝破2750元 明年每股純益上看138元",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "本土投顧看好Nvidia Rubin平台出貨及光通訊布局,調升貿聯-KY(3665)2026、2027年營收與獲利預估,預測今年每股純益達75.5元,明年每股純益達137.75元,維持「買進」評等,目標價2,755元。AI伺服器高速互連需求持續升溫,貿聯-KY受惠HPC業務強勁成長,第三季獲利優於預期。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94rubin%E5%8A%A9%E6%94%BB-%E9%80%99%E5%A4%A7%E5%BB%A0-%E7%9B%AE%E6%A8%99%E5%83%B9%E8%A1%9D%E7%A0%B42750%E5%85%83-%E6%98%8E%E5%B9%B4eps%E4%B8%8A%E7%9C%8B138%E5%85%83-182700266.html",
+      "publishedAt": "2026-12-07T02:27:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/53ec6d8de16e26ae8a8e51c98979cfe0b2a4087d1c58458ba0e3400060fe1b05/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fvi%2Fsetn.com.tw%2Fbece90b8cd2584c7ab8425f59d42b49f.jpg_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 85,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 30,
+        "data": 20,
+        "durability": 8
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "本土投顧看好Nvidia Rubin平台出貨及光通訊布局,調升貿聯-KY(3665)2026、2027年營收與獲利預估,預測今年每股純益達75.5元,明年每股純益達137.75元,維持「買進」評等,目標價2,755元。",
+          "metric": "137.75元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "AI伺服器高速互連需求持續升溫,貿聯-KY受惠HPC業務強勁成長,第三季獲利優於預期。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達Rubin助攻!「這大廠」目標價衝破2750元 明年每股純益上看138元",
+          "angle": "資本預算與財報配置",
+          "focus": "本土投顧看好Nvidia Rubin平台出貨及光通訊布局,調升貿聯-KY(3665)2026、2027年營收與獲利預估,預測今年每股純益達75.5元,明年每股純益達137.75元,維持「買進」評等,目標價2,755元。",
+          "excerpt": "本土投顧看好Nvidia Rubin平台出貨及光通訊布局,調升貿聯-KY(3665)2026、2027年營收與獲利預估,預測今年每股純益達75.5元,明年每股純益達137.75元,維持「買進」評等,目標價2,755元。",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94rubin%E5%8A%A9%E6%94%BB-%E9%80%99%E5%A4%A7%E5%BB%A0-%E7%9B%AE%E6%A8%99%E5%83%B9%E8%A1%9D%E7%A0%B42750%E5%85%83-%E6%98%8E%E5%B9%B4eps%E4%B8%8A%E7%9C%8B138%E5%85%83-182700266.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "本土投顧看好Nvidia Rubin平台出貨及光通訊布局,調升貿聯-KY(3665)2026、2027年營收與獲利預估,預測今年每股純益達75.5元,明年每股純益達137.75元,維持「買進」評等,目標價2,755元。",
+          "metric": "137.75元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "AI伺服器高速互連需求持續升溫,貿聯-KY受惠HPC業務強勁成長,第三季獲利優於預期。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達Rubin助攻!「這大廠」目標價衝破2750元 明年每股純益上看138元",
+          "angle": "資本預算與財報配置",
+          "focus": "本土投顧看好Nvidia Rubin平台出貨及光通訊布局,調升貿聯-KY(3665)2026、2027年營收與獲利預估,預測今年每股純益達75.5元,明年每股純益達137.75元,維持「買進」評等,目標價2,755元。",
+          "excerpt": "本土投顧看好Nvidia Rubin平台出貨及光通訊布局,調升貿聯-KY(3665)2026、2027年營收與獲利預估,預測今年每股純益達75.5元,明年每股純益達137.75元,維持「買進」評等,目標價2,755元。",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94rubin%E5%8A%A9%E6%94%BB-%E9%80%99%E5%A4%A7%E5%BB%A0-%E7%9B%AE%E6%A8%99%E5%83%B9%E8%A1%9D%E7%A0%B42750%E5%85%83-%E6%98%8E%E5%B9%B4eps%E4%B8%8A%E7%9C%8B138%E5%85%83-182700266.html",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94rubin%E5%8A%A9%E6%94%BB-%E9%80%99%E5%A4%A7%E5%BB%A0-%E7%9B%AE%E6%A8%99%E5%83%B9%E8%A1%9D%E7%A0%B42750%E5%85%83-%E6%98%8E%E5%B9%B4eps%E4%B8%8A%E7%9C%8B138%E5%85%83-182700266.html",
+          "headline": "輝達Rubin助攻!「這大廠」目標價衝破2750元 明年每股純益上看138元",
+          "lang": "zh"
+        }
+      ],
+      "rank": 7
+    },
+    {
+      "id": "s125ac077",
+      "section": "business_tech",
+      "title": "黃仁勳防線2/台股年底挑戰攀越44522點 2027年上看5萬5千點",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "富邦投顧董事長陳奕光最新發表台股展望,2027年在企業獲利成長與內資撐盤下可望締造年線「五連霸」,指數區間預估落在35000點至55000點,並強調投資主軸將從「追逐題材」轉向「基本面與投資效益大檢驗",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%98%B2%E7%B7%9A2-%E5%8F%B0%E8%82%A1%E5%B9%B4%E5%BA%95%E6%8C%91%E6%88%B0%E6%94%80%E8%B6%8A44522%E9%BB%9E-2027%E5%B9%B4%E4%B8%8A%E7%9C%8B5%E8%90%AC5%E5%8D%83%E9%BB%9E-220000172.html",
+      "publishedAt": "2026-12-07T06:00:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/ddace83646035867aba4a0c7132567bf96fec2001bba18c1564d614e08e9d128/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fzh-tw%2Fctwant_com_582%2F383629349f782e6974c2ee97ac07770c.jpg_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 85,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 30,
+        "data": 20,
+        "durability": 8
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "富邦投顧董事長陳奕光最新發表台股展望,2027年在企業獲利成長與內資撐盤下可望締造年線「五連霸」,指數區間預估落在35000點至55000點,並強調投資主軸將從「追逐題材」轉向「基本面與投資效益大檢驗",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "黃仁勳防線2/台股年底挑戰攀越44522點 2027年上看5萬5千點",
+          "angle": "資本預算與財報配置",
+          "focus": "富邦投顧董事長陳奕光最新發表台股展望,2027年在企業獲利成長與內資撐盤下可望締造年線「五連霸」,指數區間預估落在35000點至55000點,並強調投資主軸將從「追逐題材」轉向「基本面與投資效益大檢驗",
+          "excerpt": "富邦投顧董事長陳奕光最新發表台股展望,2027年在企業獲利成長與內資撐盤下可望締造年線「五連霸」,指數區間預估落在35000點至55000點,並強調投資主軸將從「追逐題材」轉向「基本面與投資效益大檢驗",
+          "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%98%B2%E7%B7%9A2-%E5%8F%B0%E8%82%A1%E5%B9%B4%E5%BA%95%E6%8C%91%E6%88%B0%E6%94%80%E8%B6%8A44522%E9%BB%9E-2027%E5%B9%B4%E4%B8%8A%E7%9C%8B5%E8%90%AC5%E5%8D%83%E9%BB%9E-220000172.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "富邦投顧董事長陳奕光最新發表台股展望,2027年在企業獲利成長與內資撐盤下可望締造年線「五連霸」,指數區間預估落在35000點至55000點,並強調投資主軸將從「追逐題材」轉向「基本面與投資效益大檢驗",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "黃仁勳防線2/台股年底挑戰攀越44522點 2027年上看5萬5千點",
+          "angle": "資本預算與財報配置",
+          "focus": "富邦投顧董事長陳奕光最新發表台股展望,2027年在企業獲利成長與內資撐盤下可望締造年線「五連霸」,指數區間預估落在35000點至55000點,並強調投資主軸將從「追逐題材」轉向「基本面與投資效益大檢驗",
+          "excerpt": "富邦投顧董事長陳奕光最新發表台股展望,2027年在企業獲利成長與內資撐盤下可望締造年線「五連霸」,指數區間預估落在35000點至55000點,並強調投資主軸將從「追逐題材」轉向「基本面與投資效益大檢驗",
+          "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%98%B2%E7%B7%9A2-%E5%8F%B0%E8%82%A1%E5%B9%B4%E5%BA%95%E6%8C%91%E6%88%B0%E6%94%80%E8%B6%8A44522%E9%BB%9E-2027%E5%B9%B4%E4%B8%8A%E7%9C%8B5%E8%90%AC5%E5%8D%83%E9%BB%9E-220000172.html",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%98%B2%E7%B7%9A2-%E5%8F%B0%E8%82%A1%E5%B9%B4%E5%BA%95%E6%8C%91%E6%88%B0%E6%94%80%E8%B6%8A44522%E9%BB%9E-2027%E5%B9%B4%E4%B8%8A%E7%9C%8B5%E8%90%AC5%E5%8D%83%E9%BB%9E-220000172.html",
+          "headline": "黃仁勳防線2/台股年底挑戰攀越44522點 2027年上看5萬5千點",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E9%87%8D%E6%9F%A5%E5%87%BA%E8%B2%A8%E9%9C%87%E5%8B%95%E4%BE%9B%E6%87%89%E9%8F%88-%E6%B3%95%E4%BA%BA%E4%BC%B0%E5%BD%B1%E9%9F%BF%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B5%84%E8%A3%9D-asic%E7%84%A1%E7%A4%99-081653551.html",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5664749",
-          "headline": "輝達重查出貨震動供應鏈 法人估影響伺服器組裝、客製化晶片無礙",
+          "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%98%B2%E7%B7%9A1-%E8%81%BD%E8%AD%89%E6%9C%83%E4%B9%8B%E5%BE%8C%E7%BE%8E%E8%82%A1%E5%8F%B0%E8%82%A1%E8%B5%B0%E5%8B%A2%E9%9C%87%E7%9B%AA-%E5%AD%A3%E7%AF%80%E7%B4%85%E5%88%A9%E6%94%BF%E7%AD%96%E8%AD%B7%E7%9B%A4%E9%A1%8C%E6%9D%90%E5%A5%8F%E6%95%88-220000045.html",
+          "headline": "黃仁勳防線1/聽證會之後美股台股走勢震盪 季節紅利政策護盤題材奏效",
           "lang": "zh"
         }
       ],
-      "rank": 3
+      "rank": 8
     },
     {
-      "id": "sa99aa9d3",
+      "id": "s933e6b4d",
       "section": "business_tech",
-      "title": "魏哲家宣布再砸3兆!台積電在美國總投資衝破8兆 A14製程與它全導入",
+      "title": "輝達急喊卡台廠出貨?嚴防AI伺服器違規轉運中國 經部證實三點",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "台積電於美國亞利桑那州舉行動土典禮,董事長魏哲家宣布再加碼投資1000億美元,累計在美總投資額達2650億美元,創下美國史上最大外國直接投資紀錄。美國總統川普與蘋果、輝達、超微等科技巨頭高層皆親自出席。未來廠區將生產N4至先進的A14製程與封裝技術,全力滿足全球AI與高效能運算需求,並帶動龐大就業機會與當地半導體生態系發展。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E9%AD%8F%E5%93%B2%E5%AE%B6%E5%AE%A3%E5%B8%83%E5%86%8D%E7%A0%B83%E5%85%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%9C%A8%E7%BE%8E%E5%9C%8B%E7%B8%BD%E6%8A%95%E8%B3%87%E8%A1%9D%E7%A0%B48%E5%85%86-a14%E8%A3%BD%E7%A8%8B%E8%88%87%E5%AE%83%E5%85%A8%E5%B0%8E%E5%85%A5-033500143.html",
-      "publishedAt": "2026-12-06T11:35:00+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/06/35585710.jpg&M=1&s=Y&x=0&y=433&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 90,
+      "summary": "經濟部回應外媒稱輝達要求仁寶、技嘉等台廠暫停出貨,強調已緊急發布三點聲明。 經濟部正依台美對等貿易協定(ART)與《貿易法》研議擴大高階晶片等高科技貨品出口管制。 政府已與美國合作查辦違規轉運案,數起案件進入司法調查,今年已辦18場宣導會。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6682116",
+      "publishedAt": "2026-12-07T00:30:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/ffc20a9ea116cc3b2e7645ef5d3ad8be5e67f8152be374632e2128a6f9474bd2/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Ftaisounds_com_380%2F41322d31e80501c60648d5be15dd725c.jpg_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 84,
       "scoreBreakdown": {
         "resonance": 30,
         "impact": 34,
-        "data": 20,
+        "data": 10,
+        "durability": 10
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "AI多空消息爆炸性夾雜,傳輝達AI供應鏈出貨踩煞車,台廠供應鏈本周恐臨壓力測試,台積電收跌4.69%,投信業者表示,從盤面結構來看,近期台股在急跌與急彈之間快速切換,顯示AI與半導體中長期趨勢仍具支撐,但市場對高估值、籌碼及國際政策變數敏感度升高,台股短線震盪加劇,盤勢也由全面反彈轉向產業與個股分化,選股重要性進一步提升。",
+          "metric": "4.69%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "經濟部回應外媒稱輝達要求仁寶、技嘉等台廠暫停出貨,強調已緊急發布三點聲明。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "政府已與美國合作查辦違規轉運案,數起案件進入司法調查,今年已辦18場宣導會。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達傳查台廠出貨鏈、ODM壓力測試來了! 台股恐臨四萬點保衛戰",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "AI多空消息爆炸性夾雜,傳輝達AI供應鏈出貨踩煞車,台廠供應鏈本周恐臨壓力測試,台積電收跌4.69%,投信業者表示,從盤面結構來看,近期台股在急跌與急彈之間快速切換,顯示AI與半導體中長期趨勢仍具支撐,但市場對高估值、籌碼及國際政策變數敏感度升高,台股短線震盪加劇…",
+          "excerpt": "AI多空消息爆炸性夾雜,傳輝達AI供應鏈出貨踩煞車,台廠供應鏈本周恐臨壓力測試,台積電收跌4.69%,投信業者表示,從盤面結構來看,近期台股在急跌與急彈之間快速切換,顯示AI與半導體中長期趨勢仍具支撐,但市場對高估值、籌碼及國際政策變數敏感度升高,台股短線震盪加劇…",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%82%B3%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8%E9%8F%88-odm%E5%A3%93%E5%8A%9B%E6%B8%AC%E8%A9%A6%E4%BE%86%E4%BA%86-%E5%8F%B0%E8%82%A1%E6%81%90%E8%87%A8%E5%9B%9B%E8%90%AC%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0-163000250.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "輝達急喊卡台廠出貨?嚴防AI伺服器違規轉運中國 經部證實三點",
+          "angle": "先進技術與算力規格",
+          "focus": "經濟部回應外媒稱輝達要求仁寶、技嘉等台廠暫停出貨,強調已緊急發布三點聲明。",
+          "excerpt": "經濟部回應外媒稱輝達要求仁寶、技嘉等台廠暫停出貨,強調已緊急發布三點聲明。",
+          "url": "https://news.cnyes.com/news/id/6682116",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "AI多空消息爆炸性夾雜,傳輝達AI供應鏈出貨踩煞車,台廠供應鏈本周恐臨壓力測試,台積電收跌4.69%,投信業者表示,從盤面結構來看,近期台股在急跌與急彈之間快速切換,顯示AI與半導體中長期趨勢仍具支撐,但市場對高估值、籌碼及國際政策變數敏感度升高,台股短線震盪加劇,盤勢也由全面反彈轉向產業與個股分化,選股重要性進一步提升。",
+          "metric": "4.69%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "經濟部回應外媒稱輝達要求仁寶、技嘉等台廠暫停出貨,強調已緊急發布三點聲明。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "政府已與美國合作查辦違規轉運案,數起案件進入司法調查,今年已辦18場宣導會。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達傳查台廠出貨鏈、ODM壓力測試來了! 台股恐臨四萬點保衛戰",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "AI多空消息爆炸性夾雜,傳輝達AI供應鏈出貨踩煞車,台廠供應鏈本周恐臨壓力測試,台積電收跌4.69%,投信業者表示,從盤面結構來看,近期台股在急跌與急彈之間快速切換,顯示AI與半導體中長期趨勢仍具支撐,但市場對高估值、籌碼及國際政策變數敏感度升高,台股短線震盪加劇…",
+          "excerpt": "AI多空消息爆炸性夾雜,傳輝達AI供應鏈出貨踩煞車,台廠供應鏈本周恐臨壓力測試,台積電收跌4.69%,投信業者表示,從盤面結構來看,近期台股在急跌與急彈之間快速切換,顯示AI與半導體中長期趨勢仍具支撐,但市場對高估值、籌碼及國際政策變數敏感度升高,台股短線震盪加劇…",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%82%B3%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8%E9%8F%88-odm%E5%A3%93%E5%8A%9B%E6%B8%AC%E8%A9%A6%E4%BE%86%E4%BA%86-%E5%8F%B0%E8%82%A1%E6%81%90%E8%87%A8%E5%9B%9B%E8%90%AC%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0-163000250.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "輝達急喊卡台廠出貨?嚴防AI伺服器違規轉運中國 經部證實三點",
+          "angle": "先進技術與算力規格",
+          "focus": "經濟部回應外媒稱輝達要求仁寶、技嘉等台廠暫停出貨,強調已緊急發布三點聲明。",
+          "excerpt": "經濟部回應外媒稱輝達要求仁寶、技嘉等台廠暫停出貨,強調已緊急發布三點聲明。",
+          "url": "https://news.cnyes.com/news/id/6682116",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E5%82%B3%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8%E9%8F%88-odm%E5%A3%93%E5%8A%9B%E6%B8%AC%E8%A9%A6%E4%BE%86%E4%BA%86-%E5%8F%B0%E8%82%A1%E6%81%90%E8%87%A8%E5%9B%9B%E8%90%AC%E9%BB%9E%E4%BF%9D%E8%A1%9B%E6%88%B0-163000250.html",
+          "headline": "輝達傳查台廠出貨鏈、ODM壓力測試來了! 台股恐臨四萬點保衛戰",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6682116",
+          "headline": "輝達急喊卡台廠出貨?嚴防AI伺服器違規轉運中國 經部證實三點",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E6%80%A5%E5%96%8A%E5%8D%A1%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8-%E5%9A%B4%E9%98%B2ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E9%81%95%E8%A6%8F%E8%BD%89%E9%81%8B%E4%B8%AD%E5%9C%8B-%E7%B6%93%E9%83%A8%E8%AD%89%E5%AF%A6%E4%B8%89%E9%BB%9E-150859307.html",
+          "headline": "輝達急喊卡台廠出貨?嚴防AI伺服器違規轉運中國 經部證實三點",
+          "lang": "zh"
+        }
+      ],
+      "rank": 9
+    },
+    {
+      "id": "sdc5b045f",
+      "section": "business_tech",
+      "title": "輝達該擔心嗎?最大客戶OpenAI開始自研晶片 推理效能高出GB200近一倍",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2027年底",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6682105",
+      "publishedAt": "2026-12-07T05:50:04+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6682105/xl/962efb04881c7a55f2eadc1b192e516f.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 84,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 34,
+        "data": 14,
         "durability": 6
       },
       "mediaCount": 2,
@@ -4132,308 +4750,60 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "台積電亞利桑那州廠於美國時間4日(台灣時間5日凌晨)舉行動工典禮,董事長魏哲家致詞時指出,台積電鳳凰城廠已創下美國單一投資最大外商紀錄,累計投資金額上看2,650億美元;出席動工典禮的美國總統川普則在現場順勢將投資金額加碼喊價到3,650億美元,甚至說不如湊整數到4,000億美元。",
-          "metric": "2650億美元",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電於美國亞利桑那州舉行動土典禮,董事長魏哲家宣布再加碼投資1000億美元,累計在美總投資額達2650億美元,創下美國史上最大外國直接投資紀錄。",
-          "metric": "1000億美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美國總統川普與蘋果、輝達、超微等科技巨頭高層皆親自出席。",
+          "text": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2027年底",
           "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "台積電美國新廠動工 川普喊投資加碼到4,000億美元",
-          "angle": "產業動態與市場焦點",
-          "focus": "台積電亞利桑那州廠於美國時間4日(台灣時間5日凌晨)舉行動工典禮,董事長魏哲家致詞時指出,台積電鳳凰城廠已創下美國單一投資最大外商紀錄,累計投資金額上看2,650億美元;出席動工典禮的美國總統川普則在現場順勢將投資金額加碼喊價到3,650億美元,甚至說不如湊整數到4,000億美元。",
-          "excerpt": "台積電亞利桑那州廠於美國時間4日(台灣時間5日凌晨)舉行動工典禮,董事長魏哲家致詞時指出,台積電鳳凰城廠已創下美國單一投資最大外商紀錄,累計投資金額上看2,650億美元;出席動工典禮的美國總統川普則在現場順勢將投資金額加碼喊價到3,650億美元,甚至說不如湊整數到4,000億美元。",
-          "url": "https://money.udn.com/money/story/5612/9922573",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "魏哲家宣布再砸3兆!台積電在美國總投資衝破8兆 A14製程與它全導入",
+          "media": "鉅亨網 Anue",
+          "headline": "輝達該擔心嗎?最大客戶OpenAI開始自研晶片 推理效能高出GB200近一倍",
           "angle": "先進技術與算力規格",
-          "focus": "台積電於美國亞利桑那州舉行動土典禮,董事長魏哲家宣布再加碼投資1000億美元,累計在美總投資額達2650億美元,創下美國史上最大外國直接投資紀錄。",
-          "excerpt": "台積電於美國亞利桑那州舉行動土典禮,董事長魏哲家宣布再加碼投資1000億美元,累計在美總投資額達2650億美元,創下美國史上最大外國直接投資紀錄。",
-          "url": "https://tw.news.yahoo.com/%E9%AD%8F%E5%93%B2%E5%AE%B6%E5%AE%A3%E5%B8%83%E5%86%8D%E7%A0%B83%E5%85%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%9C%A8%E7%BE%8E%E5%9C%8B%E7%B8%BD%E6%8A%95%E8%B3%87%E8%A1%9D%E7%A0%B48%E5%85%86-a14%E8%A3%BD%E7%A8%8B%E8%88%87%E5%AE%83%E5%85%A8%E5%B0%8E%E5%85%A5-033500143.html",
+          "focus": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2027年底",
+          "excerpt": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2027年底",
+          "url": "https://news.cnyes.com/news/id/6682105",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達該擔心嗎?最大客戶OpenAI開始自研晶片 推理效能高出GB200近一倍",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2",
+          "excerpt": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E8%A9%B2%E6%93%94%E5%BF%83%E5%97%8E-%E6%9C%80%E5%A4%A7%E5%AE%A2%E6%88%B6openai%E9%96%8B%E5%A7%8B%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87-%E6%8E%A8%E7%90%86%E6%95%88%E8%83%BD%E9%AB%98%E5%87%BAgb200%E8%BF%91-%E5%80%8D-215004012.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "台積電亞利桑那州廠於美國時間4日(台灣時間5日凌晨)舉行動工典禮,董事長魏哲家致詞時指出,台積電鳳凰城廠已創下美國單一投資最大外商紀錄,累計投資金額上看2,650億美元;出席動工典禮的美國總統川普則在現場順勢將投資金額加碼喊價到3,650億美元,甚至說不如湊整數到4,000億美元。",
-          "metric": "2650億美元",
-          "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "台積電於美國亞利桑那州舉行動土典禮,董事長魏哲家宣布再加碼投資1000億美元,累計在美總投資額達2650億美元,創下美國史上最大外國直接投資紀錄。",
-          "metric": "1000億美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美國總統川普與蘋果、輝達、超微等科技巨頭高層皆親自出席。",
+          "text": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2027年底",
           "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "台積電美國新廠動工 川普喊投資加碼到4,000億美元",
-          "angle": "產業動態與市場焦點",
-          "focus": "台積電亞利桑那州廠於美國時間4日(台灣時間5日凌晨)舉行動工典禮,董事長魏哲家致詞時指出,台積電鳳凰城廠已創下美國單一投資最大外商紀錄,累計投資金額上看2,650億美元;出席動工典禮的美國總統川普則在現場順勢將投資金額加碼喊價到3,650億美元,甚至說不如湊整數到4,000億美元。",
-          "excerpt": "台積電亞利桑那州廠於美國時間4日(台灣時間5日凌晨)舉行動工典禮,董事長魏哲家致詞時指出,台積電鳳凰城廠已創下美國單一投資最大外商紀錄,累計投資金額上看2,650億美元;出席動工典禮的美國總統川普則在現場順勢將投資金額加碼喊價到3,650億美元,甚至說不如湊整數到4,000億美元。",
-          "url": "https://money.udn.com/money/story/5612/9922573",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "魏哲家宣布再砸3兆!台積電在美國總投資衝破8兆 A14製程與它全導入",
+          "media": "鉅亨網 Anue",
+          "headline": "輝達該擔心嗎?最大客戶OpenAI開始自研晶片 推理效能高出GB200近一倍",
           "angle": "先進技術與算力規格",
-          "focus": "台積電於美國亞利桑那州舉行動土典禮,董事長魏哲家宣布再加碼投資1000億美元,累計在美總投資額達2650億美元,創下美國史上最大外國直接投資紀錄。",
-          "excerpt": "台積電於美國亞利桑那州舉行動土典禮,董事長魏哲家宣布再加碼投資1000億美元,累計在美總投資額達2650億美元,創下美國史上最大外國直接投資紀錄。",
-          "url": "https://tw.news.yahoo.com/%E9%AD%8F%E5%93%B2%E5%AE%B6%E5%AE%A3%E5%B8%83%E5%86%8D%E7%A0%B83%E5%85%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%9C%A8%E7%BE%8E%E5%9C%8B%E7%B8%BD%E6%8A%95%E8%B3%87%E8%A1%9D%E7%A0%B48%E5%85%86-a14%E8%A3%BD%E7%A8%8B%E8%88%87%E5%AE%83%E5%85%A8%E5%B0%8E%E5%85%A5-033500143.html",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9922573",
-          "headline": "台積電美國新廠動工 川普喊投資加碼到4,000億美元",
+          "focus": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2027年底",
+          "excerpt": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2027年底",
+          "url": "https://news.cnyes.com/news/id/6682105",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E9%AD%8F%E5%93%B2%E5%AE%B6%E5%AE%A3%E5%B8%83%E5%86%8D%E7%A0%B83%E5%85%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%9C%A8%E7%BE%8E%E5%9C%8B%E7%B8%BD%E6%8A%95%E8%B3%87%E8%A1%9D%E7%A0%B48%E5%85%86-a14%E8%A3%BD%E7%A8%8B%E8%88%87%E5%AE%83%E5%85%A8%E5%B0%8E%E5%85%A5-033500143.html",
-          "headline": "魏哲家宣布再砸3兆!台積電在美國總投資衝破8兆 A14製程與它全導入",
-          "lang": "zh"
-        }
-      ],
-      "rank": 4
-    },
-    {
-      "id": "s18f470c3",
-      "section": "business_tech",
-      "title": "走出轉型陣痛期 老牌自動化整合廠盟立在紅什麼?",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "盟立(2464)搭上先進封裝及人形機器人大擴產潮,第3季獲利表現一舉站上單季新高好成績;推升前三季累計稅後純益7.46億元,一掃去年虧損陰霾,躍居史上同期新高。上周股價連四漲於12月3日站上180元的波段新高;周五小跌1元,成交量逾3.3萬張,為近三個月大量。相較於11月20日收盤價的117.5元的低點,十個交易日漲幅已逾52%。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/11162/9923581",
-      "publishedAt": "2026-12-06T19:22:04+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/06/35587126.jpg&M=1&s=Y&x=0&y=513&sw=1280&sh=854&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 90,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 33,
-        "data": 20,
-        "durability": 10
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "上周股價連四漲於12月3日站上180元的波段新高;周五小跌1元,成交量逾3.3萬張,為近三個月大量。",
-          "metric": "180元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "相較於11月20日收盤價的117.5元的低點,十個交易日漲幅已逾52%。",
-          "metric": "117.5元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "盟立(2464)搭上先進封裝及人形機器人大擴產潮,第3季獲利表現一舉站上單季新高好成績;推升前三季累計稅後純益7.46億元,一掃去年虧損陰霾,躍居史上同期新高。",
-          "metric": "7.46億元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "走出轉型陣痛期 老牌自動化整合廠盟立在紅什麼?",
+          "headline": "輝達該擔心嗎?最大客戶OpenAI開始自研晶片 推理效能高出GB200近一倍",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "盟立(2464)搭上先進封裝及人形機器人大擴產潮,第3季獲利表現一舉站上單季新高好成績;推升前三季累計稅後純益7.46億元,一掃去年虧損陰霾,躍居史上同期新高。",
-          "excerpt": "盟立(2464)搭上先進封裝及人形機器人大擴產潮,第3季獲利表現一舉站上單季新高好成績;推升前三季累計稅後純益7.46億元,一掃去年虧損陰霾,躍居史上同期新高。",
-          "url": "https://money.udn.com/money/story/11162/9923581",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "上周股價連四漲於12月3日站上180元的波段新高;周五小跌1元,成交量逾3.3萬張,為近三個月大量。",
-          "metric": "180元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "相較於11月20日收盤價的117.5元的低點,十個交易日漲幅已逾52%。",
-          "metric": "117.5元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "盟立(2464)搭上先進封裝及人形機器人大擴產潮,第3季獲利表現一舉站上單季新高好成績;推升前三季累計稅後純益7.46億元,一掃去年虧損陰霾,躍居史上同期新高。",
-          "metric": "7.46億元",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "走出轉型陣痛期 老牌自動化整合廠盟立在紅什麼?",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "盟立(2464)搭上先進封裝及人形機器人大擴產潮,第3季獲利表現一舉站上單季新高好成績;推升前三季累計稅後純益7.46億元,一掃去年虧損陰霾,躍居史上同期新高。",
-          "excerpt": "盟立(2464)搭上先進封裝及人形機器人大擴產潮,第3季獲利表現一舉站上單季新高好成績;推升前三季累計稅後純益7.46億元,一掃去年虧損陰霾,躍居史上同期新高。",
-          "url": "https://money.udn.com/money/story/11162/9923581",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/11162/9923581",
-          "headline": "走出轉型陣痛期 老牌自動化整合廠盟立在紅什麼?",
-          "lang": "zh"
-        }
-      ],
-      "rank": 5
-    },
-    {
-      "id": "s31dcc406",
-      "section": "business_tech",
-      "title": "越南同奈擬建260MW AI資料中心投資估28億美元,園區首期設施啟用",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6681938/o/1e2e087be277e4475ebef829bd2109b8.jpg\" alt=\"Reuters/TPG\" /><p>2026年12月06日(優分析/產業資料中心報導)⸺ 越南工業園區開發商KN Holdings 12月5日宣布,與Reech Corporations Group(RCG)簽署主要條款協議,規劃在越南南部同奈市的KNIC南隆城工業園區興建AI資料中心,規模260MW,預估投資28億美元。雙方尚未公布資料中心動工或營運時程。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6681938",
-      "publishedAt": "2026-12-06T15:30:07+08:00",
-      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 90,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 20,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "供應鏈與整併",
-        "技術與算力突破",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "2026年12月06日(優分析/產業資料中心報導)⸺ 越南工業園區開發商KN Holdings 12月5日宣布,與Reech Corporations Group(RCG)簽署主要條款協議,規劃在越南南部同奈市的KNIC南隆城工業園區興建AI資料中心,規模260MW,預估投資28億美元。",
-          "metric": "260mw",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "KN Holdings同日公布園區預計引進38.5億美元投資,除資料中心外,還涵蓋智慧工廠、電子製造及電力設備等項目。",
-          "metric": "38.5億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "勝科發展與越南BB Holding合資的StarMason,12月3日在胡志明市高科技園區為總投資4.8億美元的資料中心動土,首期目標2029年營運。",
-          "metric": "4.8億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "越南同奈擬建260MW AI資料中心投資估28億美元,園區首期設施啟用",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "2026年12月06日(優分析/產業資料中心報導)⸺ 越南工業園區開發商KN Holdings 12月5日宣布,與Reech Corporations Group(RCG)簽署主要條款協議,規劃在越南南部同奈市的KNIC南隆城工業園區興建AI資料中心,規模260MW,預估投資28億美元。",
-          "excerpt": "2026年12月06日(優分析/產業資料中心報導)⸺ 越南工業園區開發商KN Holdings 12月5日宣布,與Reech Corporations Group(RCG)簽署主要條款協議,規劃在越南南部同奈市的KNIC南隆城工業園區興建AI資料中心,規模260MW,預估投資28億美元。",
-          "url": "https://news.cnyes.com/news/id/6681938",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "2026年12月06日(優分析/產業資料中心報導)⸺ 越南工業園區開發商KN Holdings 12月5日宣布,與Reech Corporations Group(RCG)簽署主要條款協議,規劃在越南南部同奈市的KNIC南隆城工業園區興建AI資料中心,規模260MW,預估投資28億美元。",
-          "metric": "260mw",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "KN Holdings同日公布園區預計引進38.5億美元投資,除資料中心外,還涵蓋智慧工廠、電子製造及電力設備等項目。",
-          "metric": "38.5億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "勝科發展與越南BB Holding合資的StarMason,12月3日在胡志明市高科技園區為總投資4.8億美元的資料中心動土,首期目標2029年營運。",
-          "metric": "4.8億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "越南同奈擬建260MW AI資料中心投資估28億美元,園區首期設施啟用",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "2026年12月06日(優分析/產業資料中心報導)⸺ 越南工業園區開發商KN Holdings 12月5日宣布,與Reech Corporations Group(RCG)簽署主要條款協議,規劃在越南南部同奈市的KNIC南隆城工業園區興建AI資料中心,規模260MW,預估投資28億美元。",
-          "excerpt": "2026年12月06日(優分析/產業資料中心報導)⸺ 越南工業園區開發商KN Holdings 12月5日宣布,與Reech Corporations Group(RCG)簽署主要條款協議,規劃在越南南部同奈市的KNIC南隆城工業園區興建AI資料中心,規模260MW,預估投資28億美元。",
-          "url": "https://news.cnyes.com/news/id/6681938",
+          "focus": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2",
+          "excerpt": "OpenAI加速自研晶片商業化,擬在德州資料中心部署Jalapeño推理晶片 測試顯示同吞吐量下,Jalapeño額定功率較輝達GB200低約47% SB Energy正洽談數十億美元融資,出貨恐待2",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E8%A9%B2%E6%93%94%E5%BF%83%E5%97%8E-%E6%9C%80%E5%A4%A7%E5%AE%A2%E6%88%B6openai%E9%96%8B%E5%A7%8B%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87-%E6%8E%A8%E7%90%86%E6%95%88%E8%83%BD%E9%AB%98%E5%87%BAgb200%E8%BF%91-%E5%80%8D-215004012.html",
           "lang": "zh"
         }
       ],
@@ -4441,654 +4811,235 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6681938",
-          "headline": "越南同奈擬建260MW AI資料中心投資估28億美元,園區首期設施啟用",
-          "lang": "zh"
-        }
-      ],
-      "rank": 6
-    },
-    {
-      "id": "s158bd781",
-      "section": "business_tech",
-      "title": "19名質詢黃仁勳的美參議員收受Anthropic政治獻金!逾120萬美元引發利益衝突疑慮",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "美參院就輝達晶片出口管制聽證,23名參議員質詢黃仁勳,焦點原為AI優勢、國安與出口管制。 調查指23人中19人與Anthropic有政治獻金往來,合計約120萬美元,多數集中近一年。 Anthropic兼具輝達客戶與競爭對手身分,引發聽證公正性與AI監管受遊說影響疑慮。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6681699",
-      "publishedAt": "2026-12-06T16:38:00+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/06/35586929.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 30,
-        "data": 18,
-        "durability": 6
-      },
-      "mediaCount": 3,
-      "impactCategories": [
-        "利率與法規政策",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "調查作家巴斯(Kevin Bass)在社群媒體X發文揭露,質詢黃仁勳的23名參議員多達19人收受Anthropic公司政治捐款,金額合計約120萬美元(約新台幣3968萬元),這些款項幾乎都是在過去一年內收到。",
-          "metric": "3968萬",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "調查指23人中19人與Anthropic有政治獻金往來,合計約120萬美元,多數集中近一年。",
-          "metric": "120萬",
-          "confirmed_by": [
-            "經濟日報",
-            "鉅亨網 Anue",
-            "自由財經"
-          ]
-        },
-        {
-          "text": "美國聯邦參議院日前針對輝達片出口管制舉行聽證會,共23名參議員質詢黃仁勳。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "利益衝突?質詢黃仁勳23名美參議員19人收 Anthropic 捐款 金額近4000萬",
-          "angle": "深度調查與結構剖析",
-          "focus": "美國聯邦參議院日前針對輝達片出口管制舉行聽證會,共23名參議員質詢黃仁勳。",
-          "excerpt": "美國聯邦參議院日前針對輝達片出口管制舉行聽證會,共23名參議員質詢黃仁勳。",
-          "url": "https://money.udn.com/money/story/5599/9923441",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "19名質詢黃仁勳的美參議員收受Anthropic政治獻金!逾120萬美元引發利益衝突疑慮",
-          "angle": "先進技術與算力規格",
-          "focus": "美參院就輝達晶片出口管制聽證,23名參議員質詢黃仁勳,焦點原為AI優勢、國安與出口管制。",
-          "excerpt": "美參院就輝達晶片出口管制聽證,23名參議員質詢黃仁勳,焦點原為AI優勢、國安與出口管制。",
-          "url": "https://news.cnyes.com/news/id/6681699",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "質詢黃仁勳的美參議員被揭收Anthropic捐款 19人涉款逾120萬美元",
-          "angle": "產業動態與市場焦點",
-          "focus": "〔財經頻道/綜合報導〕美國AI產業競爭日益激烈,背後的政治角力也逐漸浮上檯面。",
-          "excerpt": "〔財經頻道/綜合報導〕美國AI產業競爭日益激烈,背後的政治角力也逐漸浮上檯面。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5664560",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "調查作家巴斯(Kevin Bass)在社群媒體X發文揭露,質詢黃仁勳的23名參議員多達19人收受Anthropic公司政治捐款,金額合計約120萬美元(約新台幣3968萬元),這些款項幾乎都是在過去一年內收到。",
-          "metric": "3968萬",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "調查指23人中19人與Anthropic有政治獻金往來,合計約120萬美元,多數集中近一年。",
-          "metric": "120萬",
-          "confirmed_by": [
-            "經濟日報",
-            "鉅亨網 Anue",
-            "自由財經"
-          ]
-        },
-        {
-          "text": "美國聯邦參議院日前針對輝達片出口管制舉行聽證會,共23名參議員質詢黃仁勳。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "利益衝突?質詢黃仁勳23名美參議員19人收 Anthropic 捐款 金額近4000萬",
-          "angle": "深度調查與結構剖析",
-          "focus": "美國聯邦參議院日前針對輝達片出口管制舉行聽證會,共23名參議員質詢黃仁勳。",
-          "excerpt": "美國聯邦參議院日前針對輝達片出口管制舉行聽證會,共23名參議員質詢黃仁勳。",
-          "url": "https://money.udn.com/money/story/5599/9923441",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "19名質詢黃仁勳的美參議員收受Anthropic政治獻金!逾120萬美元引發利益衝突疑慮",
-          "angle": "先進技術與算力規格",
-          "focus": "美參院就輝達晶片出口管制聽證,23名參議員質詢黃仁勳,焦點原為AI優勢、國安與出口管制。",
-          "excerpt": "美參院就輝達晶片出口管制聽證,23名參議員質詢黃仁勳,焦點原為AI優勢、國安與出口管制。",
-          "url": "https://news.cnyes.com/news/id/6681699",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "質詢黃仁勳的美參議員被揭收Anthropic捐款 19人涉款逾120萬美元",
-          "angle": "產業動態與市場焦點",
-          "focus": "〔財經頻道/綜合報導〕美國AI產業競爭日益激烈,背後的政治角力也逐漸浮上檯面。",
-          "excerpt": "〔財經頻道/綜合報導〕美國AI產業競爭日益激烈,背後的政治角力也逐漸浮上檯面。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5664560",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9923441",
-          "headline": "利益衝突?質詢黃仁勳23名美參議員19人收 Anthropic 捐款 金額近4000萬",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6681699",
-          "headline": "19名質詢黃仁勳的美參議員收受Anthropic政治獻金!逾120萬美元引發利益衝突疑慮",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5664560",
-          "headline": "質詢黃仁勳的美參議員被揭收Anthropic捐款 19人涉款逾120萬美元",
-          "lang": "zh"
-        }
-      ],
-      "rank": 7
-    },
-    {
-      "id": "s18a42c74",
-      "section": "business_tech",
-      "title": "銅退光進大爆發!2027年CPO出貨狂增7倍,台廠搶佔『亞微米』新藍海",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "AI算力推升銅退光進,估2027年1.6T光模組比重升至38%,NPO與CPO出貨增7倍至320萬個。 光晶片與DSP占成本75%,InP基板擴產不易、出口管制,推升EML報價與矽光子CW Laser滲透。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6680299",
-      "publishedAt": "2026-12-06T09:10:04+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6680299/xl/ccb387c0429fad79549d3f5dadbc38f0.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
-        "data": 20,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "AI算力推升銅退光進,估2027年1.6T光模組比重升至38%,NPO與CPO出貨增7倍至320萬個。",
-          "metric": "320萬",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "光晶片與DSP占成本75%,InP基板擴產不易、出口管制,推升EML報價與矽光子CW Laser滲透。",
-          "metric": "75%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "銅退光進大爆發!2027年CPO出貨狂增7倍,台廠搶佔『亞微米』新藍海",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "AI算力推升銅退光進,估2027年1.6T光模組比重升至38%,NPO與CPO出貨增7倍至320萬個。",
-          "excerpt": "AI算力推升銅退光進,估2027年1.6T光模組比重升至38%,NPO與CPO出貨增7倍至320萬個。",
-          "url": "https://news.cnyes.com/news/id/6680299",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "AI算力推升銅退光進,估2027年1.6T光模組比重升至38%,NPO與CPO出貨增7倍至320萬個。",
-          "metric": "320萬",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "光晶片與DSP占成本75%,InP基板擴產不易、出口管制,推升EML報價與矽光子CW Laser滲透。",
-          "metric": "75%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "銅退光進大爆發!2027年CPO出貨狂增7倍,台廠搶佔『亞微米』新藍海",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "AI算力推升銅退光進,估2027年1.6T光模組比重升至38%,NPO與CPO出貨增7倍至320萬個。",
-          "excerpt": "AI算力推升銅退光進,估2027年1.6T光模組比重升至38%,NPO與CPO出貨增7倍至320萬個。",
-          "url": "https://news.cnyes.com/news/id/6680299",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6680299",
-          "headline": "銅退光進大爆發!2027年CPO出貨狂增7倍,台廠搶佔『亞微米』新藍海",
-          "lang": "zh"
-        }
-      ],
-      "rank": 8
-    },
-    {
-      "id": "sc1c31a99",
-      "section": "business_tech",
-      "title": "科技巨頭重摔+輝達調查台廠出貨 週一台股首當其衝",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "美股費半指數大跌超過6%,輝達、AMD、OpenAI等科技巨頭慘摔,加上輝達爆出財報延後公布,甚至要著手調查台廠供應鏈出貨狀況,AI利空消息連環爆,都讓周一的台股岌岌可危,有分析師說,恐怕4萬大關守不住,還有網友恐慌說,這下真的涼了。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%87%8D%E6%91%94-%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8-%E9%80%B1-%E5%8F%B0%E8%82%A1%E9%A6%96%E7%95%B6%E5%85%B6%E8%A1%9D-041902146.html",
-      "publishedAt": "2026-12-06T12:19:02+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/8213950624828dfd6ccf411a634c60e6755aee28f901a727ce87f102427035f4/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fftvn_finance_535%2Fae5ee397380dd959432bfeb4dd238be3.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 88,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 18,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "AI晶片龍頭輝達(Nvidia)由於季報延遲無法如期提交並坦承內控有重大缺失,加上OpenAI營收不如預期,上週五(4日)股價重挫7.81%、每股收在138.81美元,近一個月累計跌幅已達約27%,並拖累費城半導體指數單日大跌6.4%。",
-          "metric": "138.81美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股費半指數大跌超過6%,輝達、AMD、OpenAI等科技巨頭慘摔,加上輝達爆出財報延後公布,甚至要著手調查台廠供應鏈出貨狀況,AI利空消息連環爆,都讓周一的台股岌岌可危,有分析師說,恐怕4萬大關守不住,還有網友恐慌說,這下真的涼了。",
-          "metric": "4萬",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "財經專家阮慕驊在臉書發文分析,輝達正重新檢視部分受管制產品在台灣的出貨是否符合美國規定,台灣伺服器組裝與通路業者恐面臨更嚴格的出口查核;加上週四(10日)適逢美國聯準會(Fed)利率決議公布,恐將加劇台股波動。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "科技巨頭重摔+輝達調查台廠出貨 週一台股首當其衝",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "美股費半指數大跌超過6%,輝達、AMD、OpenAI等科技巨頭慘摔,加上輝達爆出財報延後公布,甚至要著手調查台廠供應鏈出貨狀況,AI利空消息連環爆,都讓周一的台股岌岌可危,有分析師說,恐怕4萬大關守不住,還有網友恐慌說,這下真的涼了。",
-          "excerpt": "美股費半指數大跌超過6%,輝達、AMD、OpenAI等科技巨頭慘摔,加上輝達爆出財報延後公布,甚至要著手調查台廠供應鏈出貨狀況,AI利空消息連環爆,都讓周一的台股岌岌可危,有分析師說,恐怕4萬大關守不住,還有網友恐慌說,這下真的涼了。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%87%8D%E6%91%94-%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8-%E9%80%B1-%E5%8F%B0%E8%82%A1%E9%A6%96%E7%95%B6%E5%85%B6%E8%A1%9D-041902146.html",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "AI晶片龍頭輝達(Nvidia)由於季報延遲無法如期提交並坦承內控有重大缺失,加上OpenAI營收不如預期,上週五(4日)股價重挫7.81%、每股收在138.81美元,近一個月累計跌幅已達約27%,並拖累費城半導體指數單日大跌6.4%。",
-          "metric": "138.81美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股費半指數大跌超過6%,輝達、AMD、OpenAI等科技巨頭慘摔,加上輝達爆出財報延後公布,甚至要著手調查台廠供應鏈出貨狀況,AI利空消息連環爆,都讓周一的台股岌岌可危,有分析師說,恐怕4萬大關守不住,還有網友恐慌說,這下真的涼了。",
-          "metric": "4萬",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "財經專家阮慕驊在臉書發文分析,輝達正重新檢視部分受管制產品在台灣的出貨是否符合美國規定,台灣伺服器組裝與通路業者恐面臨更嚴格的出口查核;加上週四(10日)適逢美國聯準會(Fed)利率決議公布,恐將加劇台股波動。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "科技巨頭重摔+輝達調查台廠出貨 週一台股首當其衝",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "美股費半指數大跌超過6%,輝達、AMD、OpenAI等科技巨頭慘摔,加上輝達爆出財報延後公布,甚至要著手調查台廠供應鏈出貨狀況,AI利空消息連環爆,都讓周一的台股岌岌可危,有分析師說,恐怕4萬大關守不住,還有網友恐慌說,這下真的涼了。",
-          "excerpt": "美股費半指數大跌超過6%,輝達、AMD、OpenAI等科技巨頭慘摔,加上輝達爆出財報延後公布,甚至要著手調查台廠供應鏈出貨狀況,AI利空消息連環爆,都讓周一的台股岌岌可危,有分析師說,恐怕4萬大關守不住,還有網友恐慌說,這下真的涼了。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%87%8D%E6%91%94-%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8-%E9%80%B1-%E5%8F%B0%E8%82%A1%E9%A6%96%E7%95%B6%E5%85%B6%E8%A1%9D-041902146.html",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%87%8D%E6%91%94-%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E5%8F%B0%E5%BB%A0%E5%87%BA%E8%B2%A8-%E9%80%B1-%E5%8F%B0%E8%82%A1%E9%A6%96%E7%95%B6%E5%85%B6%E8%A1%9D-041902146.html",
-          "headline": "科技巨頭重摔+輝達調查台廠出貨 週一台股首當其衝",
+          "url": "https://news.cnyes.com/news/id/6682105",
+          "headline": "輝達該擔心嗎?最大客戶OpenAI開始自研晶片 推理效能高出GB200近一倍",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E9%80%992%E9%A1%9E-%E5%8F%B0%E5%BB%A0%E9%A6%96%E7%95%B6%E5%85%B6%E8%A1%9D-%E8%BC%9D%E9%81%94%E6%80%A5%E6%9F%A5%E5%8F%B0%E7%81%A3%E5%87%BA%E8%B2%A8-%E9%98%AE%E6%85%95%E9%A9%8A%E8%AD%A6%E5%91%8A-%E5%8F%B0%E8%82%A1%E6%B3%A2%E5%8B%95%E6%81%90%E5%8A%A0%E5%8A%87-233050040.html",
-          "headline": "「這2類」台廠首當其衝!輝達急查台灣出貨 阮慕驊警告:台股波動恐加劇",
-          "lang": "zh"
-        }
-      ],
-      "rank": 9
-    },
-    {
-      "id": "s90943b12",
-      "section": "business_tech",
-      "title": "高盛點名2028 AI半導體投資方向!台積電先進封裝、Asic、背面供電成新戰場",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "高盛指AI需求續升下,半導體重心轉向STCO系統級最佳化,估可帶來15%至20%功耗與效能改善。 晶片微縮逼近極限,GAA與背面供電成關鍵;台積電N2、A16與先進封裝優勢受看好。 高盛料2028年後投資聚焦晶圓代工、Asic、先進封裝、設備與記憶體,GPU營收仍約75%。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6681596",
-      "publishedAt": "2026-12-06T10:00:05+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6681596/xl/cf84c7a60470d41b34c0ad0136464f46.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 88,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "高盛指AI需求續升下,半導體重心轉向STCO系統級最佳化,估可帶來15%至20%功耗與效能改善。",
-          "metric": "15%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "高盛料2028年後投資聚焦晶圓代工、Asic、先進封裝、設備與記憶體,GPU營收仍約75%。",
-          "metric": "75%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "晶片微縮逼近極限,GAA與背面供電成關鍵;台積電N2、A16與先進封裝優勢受看好。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "高盛點名2028 AI半導體投資方向!台積電先進封裝、Asic、背面供電成新戰場",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "高盛指AI需求續升下,半導體重心轉向STCO系統級最佳化,估可帶來15%至20%功耗與效能改善。",
-          "excerpt": "高盛指AI需求續升下,半導體重心轉向STCO系統級最佳化,估可帶來15%至20%功耗與效能改善。",
-          "url": "https://news.cnyes.com/news/id/6681596",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "高盛指AI需求續升下,半導體重心轉向STCO系統級最佳化,估可帶來15%至20%功耗與效能改善。",
-          "metric": "15%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "高盛料2028年後投資聚焦晶圓代工、Asic、先進封裝、設備與記憶體,GPU營收仍約75%。",
-          "metric": "75%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "晶片微縮逼近極限,GAA與背面供電成關鍵;台積電N2、A16與先進封裝優勢受看好。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "高盛點名2028 AI半導體投資方向!台積電先進封裝、Asic、背面供電成新戰場",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "高盛指AI需求續升下,半導體重心轉向STCO系統級最佳化,估可帶來15%至20%功耗與效能改善。",
-          "excerpt": "高盛指AI需求續升下,半導體重心轉向STCO系統級最佳化,估可帶來15%至20%功耗與效能改善。",
-          "url": "https://news.cnyes.com/news/id/6681596",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6681596",
-          "headline": "高盛點名2028 AI半導體投資方向!台積電先進封裝、Asic、背面供電成新戰場",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E8%A9%B2%E6%93%94%E5%BF%83%E5%97%8E-%E6%9C%80%E5%A4%A7%E5%AE%A2%E6%88%B6openai%E9%96%8B%E5%A7%8B%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87-%E6%8E%A8%E7%90%86%E6%95%88%E8%83%BD%E9%AB%98%E5%87%BAgb200%E8%BF%91-%E5%80%8D-215004012.html",
+          "headline": "輝達該擔心嗎?最大客戶OpenAI開始自研晶片 推理效能高出GB200近一倍",
           "lang": "zh"
         }
       ],
       "rank": 10
     },
     {
-      "id": "s2556636d",
-      "section": "deep",
-      "title": "西非甘比亞總統大選 採彈珠投票替代紙本",
+      "id": "s203b3ec2",
+      "section": "business_tech",
+      "title": "伺服器鏈喊出貨無虞 鴻海、廣達、緯創稱嚴格執行 KYC 流程",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "西非國家甘比亞5日舉行總統大選,當地沿用特殊的投票制度,不是用紙本,而是用一顆顆玻璃彈珠,決定國家的未來。現任總統「巴羅」尋求第3任,面對物價上漲、失業及電力短缺等民生問題,以及6名對手的挑戰,選舉結果預計當地時間6日揭曉。",
-      "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/838817",
-      "publishedAt": "2026-12-06T12:58:02+08:00",
-      "imageUrl": "https://news-data.pts.org.tw/media/303972/conversions/JGetOgjzwKLe8JcHx6Mpr2gZfYI7OoV0XG8DkPQl-og_jpg.jpg",
-      "imageCredit": "公視新聞網",
-      "score": 83,
+      "summary": "外電報導輝達要求台灣AI供應鏈確認出貨對象符合美國法規,恐導致台系AI伺服器延後出貨。伺服器鏈包括鴻海、廣達、緯創等業者早已嚴格執行「認識客戶」(Kyc)流程,強調目前出貨無虞。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9923882",
+      "publishedAt": "2026-12-07T02:19:57+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/01/35571729.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 84,
       "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 28,
-        "data": 15,
+        "resonance": 27,
+        "impact": 35,
+        "data": 12,
         "durability": 10
       },
       "mediaCount": 1,
       "impactCategories": [
-        "公共治理與結構轉型"
+        "利率與法規政策",
+        "供應鏈與整併",
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "西非國家甘比亞5日舉行總統大選,當地沿用特殊的投票制度,不是用紙本,而是用一顆顆玻璃彈珠,決定國家的未來。",
+          "text": "外電報導輝達要求台灣AI供應鏈確認出貨對象符合美國法規,恐導致台系AI伺服器延後出貨。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "經濟日報"
           ]
         },
         {
-          "text": "現任總統「巴羅」尋求第3任,面對物價上漲、失業及電力短缺等民生問題,以及6名對手的挑戰,選舉結果預計當地時間6日揭曉。",
+          "text": "伺服器鏈包括鴻海、廣達、緯創等業者早已嚴格執行「認識客戶」(Kyc)流程,強調目前出貨無虞。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "經濟日報"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "西非甘比亞總統大選 採彈珠投票替代紙本",
-          "angle": "產業動態與市場焦點",
-          "focus": "西非國家甘比亞5日舉行總統大選,當地沿用特殊的投票制度,不是用紙本,而是用一顆顆玻璃彈珠,決定國家的未來。",
-          "excerpt": "西非國家甘比亞5日舉行總統大選,當地沿用特殊的投票制度,不是用紙本,而是用一顆顆玻璃彈珠,決定國家的未來。",
-          "url": "https://news.pts.org.tw/article/838817",
+          "media": "經濟日報",
+          "headline": "伺服器鏈喊出貨無虞 鴻海、廣達、緯創稱嚴格執行 KYC 流程",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "外電報導輝達要求台灣AI供應鏈確認出貨對象符合美國法規,恐導致台系AI伺服器延後出貨。",
+          "excerpt": "外電報導輝達要求台灣AI供應鏈確認出貨對象符合美國法規,恐導致台系AI伺服器延後出貨。",
+          "url": "https://money.udn.com/money/story/5612/9923882",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "西非國家甘比亞5日舉行總統大選,當地沿用特殊的投票制度,不是用紙本,而是用一顆顆玻璃彈珠,決定國家的未來。",
+          "text": "外電報導輝達要求台灣AI供應鏈確認出貨對象符合美國法規,恐導致台系AI伺服器延後出貨。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "經濟日報"
           ]
         },
         {
-          "text": "現任總統「巴羅」尋求第3任,面對物價上漲、失業及電力短缺等民生問題,以及6名對手的挑戰,選舉結果預計當地時間6日揭曉。",
+          "text": "伺服器鏈包括鴻海、廣達、緯創等業者早已嚴格執行「認識客戶」(Kyc)流程,強調目前出貨無虞。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "經濟日報"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "西非甘比亞總統大選 採彈珠投票替代紙本",
-          "angle": "產業動態與市場焦點",
-          "focus": "西非國家甘比亞5日舉行總統大選,當地沿用特殊的投票制度,不是用紙本,而是用一顆顆玻璃彈珠,決定國家的未來。",
-          "excerpt": "西非國家甘比亞5日舉行總統大選,當地沿用特殊的投票制度,不是用紙本,而是用一顆顆玻璃彈珠,決定國家的未來。",
-          "url": "https://news.pts.org.tw/article/838817",
+          "media": "經濟日報",
+          "headline": "伺服器鏈喊出貨無虞 鴻海、廣達、緯創稱嚴格執行 KYC 流程",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "外電報導輝達要求台灣AI供應鏈確認出貨對象符合美國法規,恐導致台系AI伺服器延後出貨。",
+          "excerpt": "外電報導輝達要求台灣AI供應鏈確認出貨對象符合美國法規,恐導致台系AI伺服器延後出貨。",
+          "url": "https://money.udn.com/money/story/5612/9923882",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/838817",
-          "headline": "西非甘比亞總統大選 採彈珠投票替代紙本",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9923882",
+          "headline": "伺服器鏈喊出貨無虞 鴻海、廣達、緯創稱嚴格執行 KYC 流程",
           "lang": "zh"
         }
       ],
       "rank": 11
     },
     {
-      "id": "s0486e742",
-      "section": "deep",
-      "title": "AI恐加速生化武器研發 英情報首長點名中國網攻示警",
+      "id": "s8995c006",
+      "section": "business_tech",
+      "title": "減少依賴輝達 晶片巨頭新課題",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "人工智慧快速發展,英國倫敦5日有民眾上街,要求加強AI監管。同一天,英國軍情六處首長也在卡達杜哈論壇示警,AI可能加速、生化武器研發等,帶來災難性風險。",
-      "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/838841",
-      "publishedAt": "2026-12-06T19:50:16+08:00",
-      "imageUrl": "https://news-data.pts.org.tw/media/304003/conversions/J3FcXRtcjvYCYC6T9hyUX6HCKCmNypu0KptW7Ac0-og_jpg.jpg",
-      "imageCredit": "公視新聞網",
-      "score": 80,
+      "summary": "〔編譯盧永山/綜合報導〕英國《金融時報》報導,輝達(Nvidia)醜聞引發的風暴餘波盪漾,包括企業治理問題,以及美國政府針對輝達客戶疑似向中國銷售晶片展開調查,凸顯台積電與SK海力士等晶片供應商營收過度依賴單一客戶所面臨的風險。",
+      "source": "自由財經",
+      "url": "https://ec.ltn.com.tw/article/paper/1781314",
+      "publishedAt": "2026-12-07T05:30:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/f4155319f788afc3ae3790d5ab57354d7c7d23279d79282252862e9eae155ae6/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fstormmediagroup.com%2F4a90648ab57ebc57a069fe28dd64661c_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 82,
       "scoreBreakdown": {
         "resonance": 30,
-        "impact": 28,
+        "impact": 34,
         "data": 12,
-        "durability": 10
+        "durability": 6
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "利率與法規政策"
+        "財報與資本配置",
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "人工智慧快速發展,英國倫敦5日有民眾上街,要求加強AI監管。",
+          "text": "這些公司總部位於加州,名為「Ricloud AI」、「Aivres」,分別源於中國母公司「裕興科技」、「浪潮集團」。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "同一天,英國軍情六處首長也在卡達杜哈論壇示警,AI可能加速、生化武器研發等,帶來災難性風險。",
+          "text": "美國媒體《哥倫比亞廣播公司新聞網》(CBS News)近期報導,跨國科技公司輝達(Nvidia)至少向兩家由中國企業掌控的美國公司出售尖端晶片,導致晶片流入中國。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "〔編譯盧永山/綜合報導〕英國《金融時報》報導,輝達(Nvidia)醜聞引發的風暴餘波盪漾,包括企業治理問題,以及美國政府針對輝達客戶疑似向中國銷售晶片展開調查,凸顯台積電與SK海力士等晶片供應商營收過度依賴單一客戶所面臨的風險。",
+          "metric": "",
+          "confirmed_by": [
+            "自由財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "AI恐加速生化武器研發 英情報首長點名中國網攻示警",
-          "angle": "政策法規與公共治理",
-          "focus": "人工智慧快速發展,英國倫敦5日有民眾上街,要求加強AI監管。",
-          "excerpt": "人工智慧快速發展,英國倫敦5日有民眾上街,要求加強AI監管。",
-          "url": "https://news.pts.org.tw/article/838841",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美媒再爆輝達晶片流入中國!郭正亮疑黃仁勳遭打壓:晶片巨頭都是華人,美國怎麼受得了?",
+          "angle": "先進技術與算力規格",
+          "focus": "美國媒體《哥倫比亞廣播公司新聞網》(CBS News)近期報導,跨國科技公司輝達(Nvidia)至少向兩家由中國企業掌控的美國公司出售尖端晶片,導致晶片流入中國。",
+          "excerpt": "美國媒體《哥倫比亞廣播公司新聞網》(CBS News)近期報導,跨國科技公司輝達(Nvidia)至少向兩家由中國企業掌控的美國公司出售尖端晶片,導致晶片流入中國。",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%AA%92%E5%86%8D%E7%88%86%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87%E6%B5%81%E5%85%A5%E4%B8%AD%E5%9C%8B-%E9%83%AD%E6%AD%A3%E4%BA%AE%E7%96%91%E9%BB%83%E4%BB%81%E5%8B%B3%E9%81%AD%E6%89%93%E5%A3%93-%E6%99%B6%E7%89%87%E5%B7%A8%E9%A0%AD%E9%83%BD%E6%98%AF%E8%8F%AF%E4%BA%BA-%E7%BE%8E%E5%9C%8B%E6%80%8E%E9%BA%BC%E5%8F%97%E5%BE%97%E4%BA%86-160000819.html",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "減少依賴輝達 晶片巨頭新課題",
+          "angle": "資本預算與財報配置",
+          "focus": "〔編譯盧永山/綜合報導〕英國《金融時報》報導,輝達(Nvidia)醜聞引發的風暴餘波盪漾,包括企業治理問題,以及美國政府針對輝達客戶疑似向中國銷售晶片展開調查,凸顯台積電與SK海力士等晶片供應商營收過度依賴單一客戶所面臨的風險。",
+          "excerpt": "〔編譯盧永山/綜合報導〕英國《金融時報》報導,輝達(Nvidia)醜聞引發的風暴餘波盪漾,包括企業治理問題,以及美國政府針對輝達客戶疑似向中國銷售晶片展開調查,凸顯台積電與SK海力士等晶片供應商營收過度依賴單一客戶所面臨的風險。",
+          "url": "https://ec.ltn.com.tw/article/paper/1781314",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "人工智慧快速發展,英國倫敦5日有民眾上街,要求加強AI監管。",
+          "text": "這些公司總部位於加州,名為「Ricloud AI」、「Aivres」,分別源於中國母公司「裕興科技」、「浪潮集團」。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "同一天,英國軍情六處首長也在卡達杜哈論壇示警,AI可能加速、生化武器研發等,帶來災難性風險。",
+          "text": "美國媒體《哥倫比亞廣播公司新聞網》(CBS News)近期報導,跨國科技公司輝達(Nvidia)至少向兩家由中國企業掌控的美國公司出售尖端晶片,導致晶片流入中國。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "〔編譯盧永山/綜合報導〕英國《金融時報》報導,輝達(Nvidia)醜聞引發的風暴餘波盪漾,包括企業治理問題,以及美國政府針對輝達客戶疑似向中國銷售晶片展開調查,凸顯台積電與SK海力士等晶片供應商營收過度依賴單一客戶所面臨的風險。",
+          "metric": "",
+          "confirmed_by": [
+            "自由財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "AI恐加速生化武器研發 英情報首長點名中國網攻示警",
-          "angle": "政策法規與公共治理",
-          "focus": "人工智慧快速發展,英國倫敦5日有民眾上街,要求加強AI監管。",
-          "excerpt": "人工智慧快速發展,英國倫敦5日有民眾上街,要求加強AI監管。",
-          "url": "https://news.pts.org.tw/article/838841",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美媒再爆輝達晶片流入中國!郭正亮疑黃仁勳遭打壓:晶片巨頭都是華人,美國怎麼受得了?",
+          "angle": "先進技術與算力規格",
+          "focus": "美國媒體《哥倫比亞廣播公司新聞網》(CBS News)近期報導,跨國科技公司輝達(Nvidia)至少向兩家由中國企業掌控的美國公司出售尖端晶片,導致晶片流入中國。",
+          "excerpt": "美國媒體《哥倫比亞廣播公司新聞網》(CBS News)近期報導,跨國科技公司輝達(Nvidia)至少向兩家由中國企業掌控的美國公司出售尖端晶片,導致晶片流入中國。",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%AA%92%E5%86%8D%E7%88%86%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87%E6%B5%81%E5%85%A5%E4%B8%AD%E5%9C%8B-%E9%83%AD%E6%AD%A3%E4%BA%AE%E7%96%91%E9%BB%83%E4%BB%81%E5%8B%B3%E9%81%AD%E6%89%93%E5%A3%93-%E6%99%B6%E7%89%87%E5%B7%A8%E9%A0%AD%E9%83%BD%E6%98%AF%E8%8F%AF%E4%BA%BA-%E7%BE%8E%E5%9C%8B%E6%80%8E%E9%BA%BC%E5%8F%97%E5%BE%97%E4%BA%86-160000819.html",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "減少依賴輝達 晶片巨頭新課題",
+          "angle": "資本預算與財報配置",
+          "focus": "〔編譯盧永山/綜合報導〕英國《金融時報》報導,輝達(Nvidia)醜聞引發的風暴餘波盪漾,包括企業治理問題,以及美國政府針對輝達客戶疑似向中國銷售晶片展開調查,凸顯台積電與SK海力士等晶片供應商營收過度依賴單一客戶所面臨的風險。",
+          "excerpt": "〔編譯盧永山/綜合報導〕英國《金融時報》報導,輝達(Nvidia)醜聞引發的風暴餘波盪漾,包括企業治理問題,以及美國政府針對輝達客戶疑似向中國銷售晶片展開調查,凸顯台積電與SK海力士等晶片供應商營收過度依賴單一客戶所面臨的風險。",
+          "url": "https://ec.ltn.com.tw/article/paper/1781314",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/838841",
-          "headline": "AI恐加速生化武器研發 英情報首長點名中國網攻示警",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%AA%92%E5%86%8D%E7%88%86%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87%E6%B5%81%E5%85%A5%E4%B8%AD%E5%9C%8B-%E9%83%AD%E6%AD%A3%E4%BA%AE%E7%96%91%E9%BB%83%E4%BB%81%E5%8B%B3%E9%81%AD%E6%89%93%E5%A3%93-%E6%99%B6%E7%89%87%E5%B7%A8%E9%A0%AD%E9%83%BD%E6%98%AF%E8%8F%AF%E4%BA%BA-%E7%BE%8E%E5%9C%8B%E6%80%8E%E9%BA%BC%E5%8F%97%E5%BE%97%E4%BA%86-160000819.html",
+          "headline": "美媒再爆輝達晶片流入中國!郭正亮疑黃仁勳遭打壓:晶片巨頭都是華人,美國怎麼受得了?",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/paper/1781314",
+          "headline": "減少依賴輝達 晶片巨頭新課題",
           "lang": "zh"
         }
       ],
@@ -5096,11 +5047,11 @@
     }
   ],
   "stats": {
-    "clusters": 245,
+    "clusters": 291,
     "passed": 12,
-    "totalQualified": 47,
-    "below_threshold": 198,
-    "articlesAnalysed": 336
+    "totalQualified": 48,
+    "below_threshold": 243,
+    "articlesAnalysed": 355
   },
   "sourcesStatus": [
     {
@@ -5109,7 +5060,7 @@
       "group": "business",
       "section": "產業與科技",
       "ok": true,
-      "count": 68,
+      "count": 66,
       "error": null
     },
     {
@@ -5118,7 +5069,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 56,
+      "count": 67,
       "error": null
     },
     {
@@ -5136,7 +5087,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 169,
+      "count": 181,
       "error": null
     },
     {
@@ -5145,7 +5096,7 @@
       "group": "business",
       "section": "產經與財經政策",
       "ok": true,
-      "count": 32,
+      "count": 34,
       "error": null
     },
     {
@@ -5163,7 +5114,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 12,
+      "count": 17,
       "error": null
     },
     {
@@ -5172,7 +5123,7 @@
       "group": "business",
       "section": "Finance & Markets",
       "ok": true,
-      "count": 8,
+      "count": 5,
       "error": null
     },
     {
@@ -5207,8 +5158,8 @@
       "name": "報導者",
       "group": "deep",
       "section": "深度調查報導",
-      "ok": true,
-      "count": 1,
+      "ok": false,
+      "count": 0,
       "error": null
     },
     {
