@@ -30,9 +30,9 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 5.012,
-        "change": 0.008,
-        "changePct": 0.16,
+        "value": 5.0,
+        "change": -0.004,
+        "changePct": -0.08,
         "asOf": "2026-12-08",
         "history": [
           5.066,
@@ -49,7 +49,7 @@
           5.076,
           5.022,
           5.004,
-          5.012
+          5.0
         ],
         "source": "CNBC Market Data"
       },
@@ -62,12 +62,11 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 23.26,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-07",
+        "value": 22.43,
+        "change": -0.83,
+        "changePct": -3.57,
+        "asOf": "2026-12-08",
         "history": [
-          25.46,
           24.56,
           28.44,
           35.89,
@@ -81,7 +80,8 @@
           18.21,
           18.46,
           21.67,
-          23.26
+          23.26,
+          22.43
         ],
         "source": "CNBC Market Data"
       },
@@ -94,9 +94,9 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 104.721,
-        "change": 0.077,
-        "changePct": 0.07,
+        "value": 104.866,
+        "change": 0.222,
+        "changePct": 0.21,
         "asOf": "2026-12-08",
         "history": [
           103.84,
@@ -113,7 +113,7 @@
           104.898,
           104.945,
           104.644,
-          104.721
+          104.866
         ],
         "source": "CNBC Market Data"
       },
@@ -126,9 +126,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 81.9,
-        "change": 0.31,
-        "changePct": 0.38,
+        "value": 82.54,
+        "change": 0.95,
+        "changePct": 1.16,
         "asOf": "2026-12-08",
         "history": [
           86.01,
@@ -145,7 +145,7 @@
           84.36,
           83.15,
           81.59,
-          81.9
+          82.54
         ],
         "source": "CNBC Market Data"
       },
@@ -158,12 +158,11 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3801.2,
-        "change": 16.4,
-        "changePct": 0.43,
+        "value": 3791.6,
+        "change": 6.8,
+        "changePct": 0.18,
         "asOf": "2026-12-08",
         "history": [
-          3853.0,
           3864.2,
           3741.9,
           3685.5,
@@ -177,7 +176,8 @@
           3651.9,
           3770.9,
           3783.3,
-          3801.2
+          3784.8,
+          3791.6
         ],
         "source": "CNBC Market Data"
       },
@@ -205,7 +205,7 @@
         "changePct": 5.13,
         "source": "國家發展委員會",
         "status": "ok",
-        "value": 40,
+        "value": 41,
         "light": "紅燈（連10紅）",
         "asOf": "2026-09"
       }
@@ -220,9 +220,9 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 5.012,
-        "change": 0.008,
-        "changePct": 0.16,
+        "value": 5.0,
+        "change": -0.004,
+        "changePct": -0.08,
         "asOf": "2026-12-08",
         "history": [
           5.066,
@@ -239,7 +239,7 @@
           5.076,
           5.022,
           5.004,
-          5.012
+          5.0
         ],
         "source": "CNBC Market Data"
       },
@@ -252,12 +252,11 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 23.26,
-        "change": 0.0,
-        "changePct": 0.0,
-        "asOf": "2026-12-07",
+        "value": 22.43,
+        "change": -0.83,
+        "changePct": -3.57,
+        "asOf": "2026-12-08",
         "history": [
-          25.46,
           24.56,
           28.44,
           35.89,
@@ -271,7 +270,8 @@
           18.21,
           18.46,
           21.67,
-          23.26
+          23.26,
+          22.43
         ],
         "source": "CNBC Market Data"
       },
@@ -284,9 +284,9 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 104.721,
-        "change": 0.077,
-        "changePct": 0.07,
+        "value": 104.866,
+        "change": 0.222,
+        "changePct": 0.21,
         "asOf": "2026-12-08",
         "history": [
           103.84,
@@ -303,7 +303,7 @@
           104.898,
           104.945,
           104.644,
-          104.721
+          104.866
         ],
         "source": "CNBC Market Data"
       },
@@ -316,9 +316,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 81.9,
-        "change": 0.31,
-        "changePct": 0.38,
+        "value": 82.54,
+        "change": 0.95,
+        "changePct": 1.16,
         "asOf": "2026-12-08",
         "history": [
           86.01,
@@ -335,7 +335,7 @@
           84.36,
           83.15,
           81.59,
-          81.9
+          82.54
         ],
         "source": "CNBC Market Data"
       },
@@ -348,12 +348,11 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3801.2,
-        "change": 16.4,
-        "changePct": 0.43,
+        "value": 3791.6,
+        "change": 6.8,
+        "changePct": 0.18,
         "asOf": "2026-12-08",
         "history": [
-          3853.0,
           3864.2,
           3741.9,
           3685.5,
@@ -367,7 +366,8 @@
           3651.9,
           3770.9,
           3783.3,
-          3801.2
+          3784.8,
+          3791.6
         ],
         "source": "CNBC Market Data"
       },
@@ -395,7 +395,7 @@
         "changePct": 5.13,
         "source": "國家發展委員會",
         "status": "ok",
-        "value": 40,
+        "value": 41,
         "light": "紅燈（連10紅）",
         "asOf": "2026-09"
       }
@@ -1702,9 +1702,9 @@
       "unit": "%",
       "digits": 2,
       "status": "ok",
-      "value": 5.012,
-      "change": 0.008,
-      "changePct": 0.16,
+      "value": 5.0,
+      "change": -0.004,
+      "changePct": -0.08,
       "asOf": "2026-12-08",
       "history": [
         5.066,
@@ -1721,7 +1721,7 @@
         5.076,
         5.022,
         5.004,
-        5.012
+        5.0
       ],
       "source": "CNBC Market Data"
     },
@@ -1734,12 +1734,11 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 23.26,
-      "change": 0.0,
-      "changePct": 0.0,
-      "asOf": "2026-12-07",
+      "value": 22.43,
+      "change": -0.83,
+      "changePct": -3.57,
+      "asOf": "2026-12-08",
       "history": [
-        25.46,
         24.56,
         28.44,
         35.89,
@@ -1753,7 +1752,8 @@
         18.21,
         18.46,
         21.67,
-        23.26
+        23.26,
+        22.43
       ],
       "source": "CNBC Market Data"
     },
@@ -1766,9 +1766,9 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 104.721,
-      "change": 0.077,
-      "changePct": 0.07,
+      "value": 104.866,
+      "change": 0.222,
+      "changePct": 0.21,
       "asOf": "2026-12-08",
       "history": [
         103.84,
@@ -1785,7 +1785,7 @@
         104.898,
         104.945,
         104.644,
-        104.721
+        104.866
       ],
       "source": "CNBC Market Data"
     },
@@ -1798,9 +1798,9 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 81.9,
-      "change": 0.31,
-      "changePct": 0.38,
+      "value": 82.54,
+      "change": 0.95,
+      "changePct": 1.16,
       "asOf": "2026-12-08",
       "history": [
         86.01,
@@ -1817,7 +1817,7 @@
         84.36,
         83.15,
         81.59,
-        81.9
+        82.54
       ],
       "source": "CNBC Market Data"
     },
@@ -1830,12 +1830,11 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 3801.2,
-      "change": 16.4,
-      "changePct": 0.43,
+      "value": 3791.6,
+      "change": 6.8,
+      "changePct": 0.18,
       "asOf": "2026-12-08",
       "history": [
-        3853.0,
         3864.2,
         3741.9,
         3685.5,
@@ -1849,7 +1848,8 @@
         3651.9,
         3770.9,
         3783.3,
-        3801.2
+        3784.8,
+        3791.6
       ],
       "source": "CNBC Market Data"
     },
@@ -1877,7 +1877,7 @@
       "changePct": 5.13,
       "source": "國家發展委員會",
       "status": "ok",
-      "value": 40,
+      "value": 41,
       "light": "紅燈（連10紅）",
       "asOf": "2026-09"
     }
