@@ -30,10 +30,10 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 4.998,
-        "change": -0.01,
-        "changePct": -0.2,
-        "asOf": "2026-12-08",
+        "value": 4.989,
+        "change": -0.019,
+        "changePct": -0.38,
+        "asOf": "2026-12-09",
         "history": [
           5.052,
           4.912,
@@ -49,7 +49,7 @@
           5.022,
           5.004,
           5.004,
-          4.998
+          4.989
         ],
         "source": "CNBC Market Data"
       },
@@ -63,8 +63,8 @@
         "digits": 2,
         "status": "ok",
         "value": 21.83,
-        "change": -1.43,
-        "changePct": -6.15,
+        "change": 0.0,
+        "changePct": 0.0,
         "asOf": "2026-12-08",
         "history": [
           24.56,
@@ -93,29 +93,22 @@
         "market": "us",
         "unit": "",
         "digits": 2,
-        "status": "ok",
-        "value": 104.74,
-        "change": -0.004,
-        "changePct": 0.0,
-        "asOf": "2026-12-08",
+        "status": "cached",
+        "value": 102.28,
+        "change": 0.63,
+        "changePct": 0.62,
+        "asOf": "2026-12-09",
         "history": [
-          103.84,
-          104.318,
-          103.814,
-          103.665,
-          103.665,
-          104.014,
-          104.035,
-          104.388,
-          104.721,
-          104.836,
-          105.039,
-          104.898,
-          104.945,
-          104.644,
-          104.74
+          101.8,
+          102.0,
+          102.1,
+          101.9,
+          102.2,
+          102.3,
+          101.65,
+          102.28
         ],
-        "source": "CNBC Market Data"
+        "source": "Market Cache"
       },
       {
         "id": "wti",
@@ -126,10 +119,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 82.3,
-        "change": 0.01,
-        "changePct": 0.01,
-        "asOf": "2026-12-08",
+        "value": 82.71,
+        "change": 0.42,
+        "changePct": 0.51,
+        "asOf": "2026-12-09",
         "history": [
           86.01,
           83.26,
@@ -145,7 +138,7 @@
           84.36,
           83.15,
           81.59,
-          82.3
+          82.71
         ],
         "source": "CNBC Market Data"
       },
@@ -158,10 +151,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3807.2,
-        "change": 10.1,
-        "changePct": 0.27,
-        "asOf": "2026-12-08",
+        "value": 3796.0,
+        "change": -1.1,
+        "changePct": -0.03,
+        "asOf": "2026-12-09",
         "history": [
           3741.9,
           3685.5,
@@ -177,7 +170,7 @@
           3783.3,
           3784.8,
           3797.1,
-          3807.2
+          3796.0
         ],
         "source": "CNBC Market Data"
       },
@@ -220,10 +213,10 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 4.998,
-        "change": -0.01,
-        "changePct": -0.2,
-        "asOf": "2026-12-08",
+        "value": 4.989,
+        "change": -0.019,
+        "changePct": -0.38,
+        "asOf": "2026-12-09",
         "history": [
           5.052,
           4.912,
@@ -239,7 +232,7 @@
           5.022,
           5.004,
           5.004,
-          4.998
+          4.989
         ],
         "source": "CNBC Market Data"
       },
@@ -253,8 +246,8 @@
         "digits": 2,
         "status": "ok",
         "value": 21.83,
-        "change": -1.43,
-        "changePct": -6.15,
+        "change": 0.0,
+        "changePct": 0.0,
         "asOf": "2026-12-08",
         "history": [
           24.56,
@@ -283,29 +276,22 @@
         "market": "us",
         "unit": "",
         "digits": 2,
-        "status": "ok",
-        "value": 104.74,
-        "change": -0.004,
-        "changePct": 0.0,
-        "asOf": "2026-12-08",
+        "status": "cached",
+        "value": 102.28,
+        "change": 0.63,
+        "changePct": 0.62,
+        "asOf": "2026-12-09",
         "history": [
-          103.84,
-          104.318,
-          103.814,
-          103.665,
-          103.665,
-          104.014,
-          104.035,
-          104.388,
-          104.721,
-          104.836,
-          105.039,
-          104.898,
-          104.945,
-          104.644,
-          104.74
+          101.8,
+          102.0,
+          102.1,
+          101.9,
+          102.2,
+          102.3,
+          101.65,
+          102.28
         ],
-        "source": "CNBC Market Data"
+        "source": "Market Cache"
       },
       {
         "id": "wti",
@@ -316,10 +302,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 82.3,
-        "change": 0.01,
-        "changePct": 0.01,
-        "asOf": "2026-12-08",
+        "value": 82.71,
+        "change": 0.42,
+        "changePct": 0.51,
+        "asOf": "2026-12-09",
         "history": [
           86.01,
           83.26,
@@ -335,7 +321,7 @@
           84.36,
           83.15,
           81.59,
-          82.3
+          82.71
         ],
         "source": "CNBC Market Data"
       },
@@ -348,10 +334,10 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3807.2,
-        "change": 10.1,
-        "changePct": 0.27,
-        "asOf": "2026-12-08",
+        "value": 3796.0,
+        "change": -1.1,
+        "changePct": -0.03,
+        "asOf": "2026-12-09",
         "history": [
           3741.9,
           3685.5,
@@ -367,7 +353,7 @@
           3783.3,
           3784.8,
           3797.1,
-          3807.2
+          3796.0
         ],
         "source": "CNBC Market Data"
       },
@@ -539,8 +525,8 @@
         "digits": 2,
         "status": "ok",
         "value": 337.64,
-        "change": 0.0,
-        "changePct": 0.0,
+        "change": -3.16,
+        "changePct": -0.93,
         "asOf": "2026-12-08",
         "history": [
           359.69,
@@ -571,8 +557,8 @@
         "digits": 2,
         "status": "ok",
         "value": 129.86,
-        "change": 0.0,
-        "changePct": 0.0,
+        "change": -1.01,
+        "changePct": -0.77,
         "asOf": "2026-12-08",
         "history": [
           155.46,
@@ -603,8 +589,8 @@
         "digits": 2,
         "status": "ok",
         "value": 354.05,
-        "change": 0.0,
-        "changePct": 0.0,
+        "change": 4.59,
+        "changePct": 1.31,
         "asOf": "2026-12-08",
         "history": [
           351.91,
@@ -635,8 +621,8 @@
         "digits": 2,
         "status": "ok",
         "value": 364.7,
-        "change": 0.0,
-        "changePct": 0.0,
+        "change": -3.42,
+        "changePct": -0.93,
         "asOf": "2026-12-08",
         "history": [
           380.11,
@@ -805,8 +791,8 @@
             "digits": 2,
             "status": "ok",
             "value": 337.64,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -3.16,
+            "changePct": -0.93,
             "asOf": "2026-12-08",
             "history": [
               359.69,
@@ -837,8 +823,8 @@
             "digits": 2,
             "status": "ok",
             "value": 129.86,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -1.01,
+            "changePct": -0.77,
             "asOf": "2026-12-08",
             "history": [
               155.46,
@@ -869,8 +855,8 @@
             "digits": 2,
             "status": "ok",
             "value": 354.05,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": 4.59,
+            "changePct": 1.31,
             "asOf": "2026-12-08",
             "history": [
               351.91,
@@ -901,8 +887,8 @@
             "digits": 2,
             "status": "ok",
             "value": 364.7,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -3.42,
+            "changePct": -0.93,
             "asOf": "2026-12-08",
             "history": [
               380.11,
@@ -1063,8 +1049,8 @@
             "digits": 2,
             "status": "ok",
             "value": 337.64,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -3.16,
+            "changePct": -0.93,
             "asOf": "2026-12-08",
             "history": [
               359.69,
@@ -1095,8 +1081,8 @@
             "digits": 2,
             "status": "ok",
             "value": 129.86,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -1.01,
+            "changePct": -0.77,
             "asOf": "2026-12-08",
             "history": [
               155.46,
@@ -1127,8 +1113,8 @@
             "digits": 2,
             "status": "ok",
             "value": 354.05,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": 4.59,
+            "changePct": 1.31,
             "asOf": "2026-12-08",
             "history": [
               351.91,
@@ -1159,8 +1145,8 @@
             "digits": 2,
             "status": "ok",
             "value": 364.7,
-            "change": 0.0,
-            "changePct": 0.0,
+            "change": -3.42,
+            "changePct": -0.93,
             "asOf": "2026-12-08",
             "history": [
               380.11,
@@ -1198,9 +1184,9 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 38599.77,
-            "change": -377.04,
-            "changePct": -0.97,
+            "value": 38633.29,
+            "change": -343.52,
+            "changePct": -0.88,
             "asOf": "2026-12-09",
             "history": [
               38426.89,
@@ -1217,7 +1203,7 @@
               40963.46,
               38886.28,
               38976.81,
-              38599.77
+              38633.29
             ],
             "source": "TWSE / TPEx"
           },
@@ -1230,9 +1216,9 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 300.95,
-            "change": -3.44,
-            "changePct": -1.13,
+            "value": 302.13,
+            "change": -2.26,
+            "changePct": -0.74,
             "asOf": "2026-12-09",
             "history": [
               317.46,
@@ -1241,7 +1227,7 @@
               317.9,
               300.13,
               304.39,
-              300.95
+              302.13
             ],
             "source": "TWSE / TPEx"
           }
@@ -1256,9 +1242,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 90.475,
-            "change": -0.825,
-            "changePct": -0.9,
+            "value": 90.45,
+            "change": -0.85,
+            "changePct": -0.93,
             "asOf": "2026-12-09",
             "history": [
               90.2,
@@ -1275,7 +1261,7 @@
               96.4,
               91.65,
               91.3,
-              90.475
+              90.45
             ],
             "source": "TWSE / TPEx"
           },
@@ -1288,9 +1274,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 203.475,
-            "change": -2.325,
-            "changePct": -1.13,
+            "value": 203.1,
+            "change": -2.7,
+            "changePct": -1.31,
             "asOf": "2026-12-09",
             "history": [
               202.65,
@@ -1307,7 +1293,7 @@
               217.3,
               206.3,
               205.8,
-              203.475
+              203.1
             ],
             "source": "TWSE / TPEx"
           },
@@ -1320,9 +1306,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2112.5,
-            "change": -17.5,
-            "changePct": -0.82,
+            "value": 2120.0,
+            "change": -10.0,
+            "changePct": -0.47,
             "asOf": "2026-12-09",
             "history": [
               2100.0,
@@ -1339,7 +1325,7 @@
               2260.0,
               2140.0,
               2130.0,
-              2112.5
+              2120.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1352,9 +1338,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 86.45,
-            "change": -2.45,
-            "changePct": -2.76,
+            "value": 86.5,
+            "change": -2.4,
+            "changePct": -2.7,
             "asOf": "2026-12-09",
             "history": [
               88.2,
@@ -1371,7 +1357,7 @@
               91.5,
               87.1,
               88.9,
-              86.45
+              86.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1384,9 +1370,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 3645.0,
-            "change": -130.0,
-            "changePct": -3.44,
+            "value": 3605.0,
+            "change": -170.0,
+            "changePct": -4.5,
             "asOf": "2026-12-09",
             "history": [
               3720.0,
@@ -1403,7 +1389,7 @@
               3850.0,
               3725.0,
               3775.0,
-              3645.0
+              3605.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1416,9 +1402,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 215.75,
-            "change": -1.25,
-            "changePct": -0.58,
+            "value": 215.5,
+            "change": -1.5,
+            "changePct": -0.69,
             "asOf": "2026-12-09",
             "history": [
               220.5,
@@ -1435,7 +1421,7 @@
               223.0,
               214.0,
               217.0,
-              215.75
+              215.5
             ],
             "source": "TWSE / TPEx"
           }
@@ -1450,9 +1436,9 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 38599.77,
-            "change": -377.04,
-            "changePct": -0.97,
+            "value": 38633.29,
+            "change": -343.52,
+            "changePct": -0.88,
             "asOf": "2026-12-09",
             "history": [
               38426.89,
@@ -1469,7 +1455,7 @@
               40963.46,
               38886.28,
               38976.81,
-              38599.77
+              38633.29
             ],
             "source": "TWSE / TPEx"
           },
@@ -1482,9 +1468,9 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 300.95,
-            "change": -3.44,
-            "changePct": -1.13,
+            "value": 302.13,
+            "change": -2.26,
+            "changePct": -0.74,
             "asOf": "2026-12-09",
             "history": [
               317.46,
@@ -1493,7 +1479,7 @@
               317.9,
               300.13,
               304.39,
-              300.95
+              302.13
             ],
             "source": "TWSE / TPEx"
           },
@@ -1506,9 +1492,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 90.475,
-            "change": -0.825,
-            "changePct": -0.9,
+            "value": 90.45,
+            "change": -0.85,
+            "changePct": -0.93,
             "asOf": "2026-12-09",
             "history": [
               90.2,
@@ -1525,7 +1511,7 @@
               96.4,
               91.65,
               91.3,
-              90.475
+              90.45
             ],
             "source": "TWSE / TPEx"
           },
@@ -1538,9 +1524,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 203.475,
-            "change": -2.325,
-            "changePct": -1.13,
+            "value": 203.1,
+            "change": -2.7,
+            "changePct": -1.31,
             "asOf": "2026-12-09",
             "history": [
               202.65,
@@ -1557,7 +1543,7 @@
               217.3,
               206.3,
               205.8,
-              203.475
+              203.1
             ],
             "source": "TWSE / TPEx"
           },
@@ -1570,9 +1556,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2112.5,
-            "change": -17.5,
-            "changePct": -0.82,
+            "value": 2120.0,
+            "change": -10.0,
+            "changePct": -0.47,
             "asOf": "2026-12-09",
             "history": [
               2100.0,
@@ -1589,7 +1575,7 @@
               2260.0,
               2140.0,
               2130.0,
-              2112.5
+              2120.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1602,9 +1588,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 86.45,
-            "change": -2.45,
-            "changePct": -2.76,
+            "value": 86.5,
+            "change": -2.4,
+            "changePct": -2.7,
             "asOf": "2026-12-09",
             "history": [
               88.2,
@@ -1621,7 +1607,7 @@
               91.5,
               87.1,
               88.9,
-              86.45
+              86.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1634,9 +1620,9 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 3645.0,
-            "change": -130.0,
-            "changePct": -3.44,
+            "value": 3605.0,
+            "change": -170.0,
+            "changePct": -4.5,
             "asOf": "2026-12-09",
             "history": [
               3720.0,
@@ -1653,7 +1639,7 @@
               3850.0,
               3725.0,
               3775.0,
-              3645.0
+              3605.0
             ],
             "source": "TWSE / TPEx"
           },
@@ -1666,9 +1652,9 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 215.75,
-            "change": -1.25,
-            "changePct": -0.58,
+            "value": 215.5,
+            "change": -1.5,
+            "changePct": -0.69,
             "asOf": "2026-12-09",
             "history": [
               220.5,
@@ -1685,7 +1671,7 @@
               223.0,
               214.0,
               217.0,
-              215.75
+              215.5
             ],
             "source": "TWSE / TPEx"
           }
@@ -1704,10 +1690,10 @@
       "unit": "%",
       "digits": 2,
       "status": "ok",
-      "value": 4.998,
-      "change": -0.01,
-      "changePct": -0.2,
-      "asOf": "2026-12-08",
+      "value": 4.989,
+      "change": -0.019,
+      "changePct": -0.38,
+      "asOf": "2026-12-09",
       "history": [
         5.052,
         4.912,
@@ -1723,7 +1709,7 @@
         5.022,
         5.004,
         5.004,
-        4.998
+        4.989
       ],
       "source": "CNBC Market Data"
     },
@@ -1737,8 +1723,8 @@
       "digits": 2,
       "status": "ok",
       "value": 21.83,
-      "change": -1.43,
-      "changePct": -6.15,
+      "change": 0.0,
+      "changePct": 0.0,
       "asOf": "2026-12-08",
       "history": [
         24.56,
@@ -1767,29 +1753,22 @@
       "market": "us",
       "unit": "",
       "digits": 2,
-      "status": "ok",
-      "value": 104.74,
-      "change": -0.004,
-      "changePct": 0.0,
-      "asOf": "2026-12-08",
+      "status": "cached",
+      "value": 102.28,
+      "change": 0.63,
+      "changePct": 0.62,
+      "asOf": "2026-12-09",
       "history": [
-        103.84,
-        104.318,
-        103.814,
-        103.665,
-        103.665,
-        104.014,
-        104.035,
-        104.388,
-        104.721,
-        104.836,
-        105.039,
-        104.898,
-        104.945,
-        104.644,
-        104.74
+        101.8,
+        102.0,
+        102.1,
+        101.9,
+        102.2,
+        102.3,
+        101.65,
+        102.28
       ],
-      "source": "CNBC Market Data"
+      "source": "Market Cache"
     },
     {
       "id": "wti",
@@ -1800,10 +1779,10 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 82.3,
-      "change": 0.01,
-      "changePct": 0.01,
-      "asOf": "2026-12-08",
+      "value": 82.71,
+      "change": 0.42,
+      "changePct": 0.51,
+      "asOf": "2026-12-09",
       "history": [
         86.01,
         83.26,
@@ -1819,7 +1798,7 @@
         84.36,
         83.15,
         81.59,
-        82.3
+        82.71
       ],
       "source": "CNBC Market Data"
     },
@@ -1832,10 +1811,10 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 3807.2,
-      "change": 10.1,
-      "changePct": 0.27,
-      "asOf": "2026-12-08",
+      "value": 3796.0,
+      "change": -1.1,
+      "changePct": -0.03,
+      "asOf": "2026-12-09",
       "history": [
         3741.9,
         3685.5,
@@ -1851,7 +1830,7 @@
         3783.3,
         3784.8,
         3797.1,
-        3807.2
+        3796.0
       ],
       "source": "CNBC Market Data"
     },
@@ -2023,8 +2002,8 @@
       "digits": 2,
       "status": "ok",
       "value": 337.64,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": -3.16,
+      "changePct": -0.93,
       "asOf": "2026-12-08",
       "history": [
         359.69,
@@ -2055,8 +2034,8 @@
       "digits": 2,
       "status": "ok",
       "value": 129.86,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": -1.01,
+      "changePct": -0.77,
       "asOf": "2026-12-08",
       "history": [
         155.46,
@@ -2087,8 +2066,8 @@
       "digits": 2,
       "status": "ok",
       "value": 354.05,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": 4.59,
+      "changePct": 1.31,
       "asOf": "2026-12-08",
       "history": [
         351.91,
@@ -2119,8 +2098,8 @@
       "digits": 2,
       "status": "ok",
       "value": 364.7,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": -3.42,
+      "changePct": -0.93,
       "asOf": "2026-12-08",
       "history": [
         380.11,
@@ -2289,8 +2268,8 @@
           "digits": 2,
           "status": "ok",
           "value": 337.64,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -3.16,
+          "changePct": -0.93,
           "asOf": "2026-12-08",
           "history": [
             359.69,
@@ -2321,8 +2300,8 @@
           "digits": 2,
           "status": "ok",
           "value": 129.86,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -1.01,
+          "changePct": -0.77,
           "asOf": "2026-12-08",
           "history": [
             155.46,
@@ -2353,8 +2332,8 @@
           "digits": 2,
           "status": "ok",
           "value": 354.05,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": 4.59,
+          "changePct": 1.31,
           "asOf": "2026-12-08",
           "history": [
             351.91,
@@ -2385,8 +2364,8 @@
           "digits": 2,
           "status": "ok",
           "value": 364.7,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -3.42,
+          "changePct": -0.93,
           "asOf": "2026-12-08",
           "history": [
             380.11,
@@ -2547,8 +2526,8 @@
           "digits": 2,
           "status": "ok",
           "value": 337.64,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -3.16,
+          "changePct": -0.93,
           "asOf": "2026-12-08",
           "history": [
             359.69,
@@ -2579,8 +2558,8 @@
           "digits": 2,
           "status": "ok",
           "value": 129.86,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -1.01,
+          "changePct": -0.77,
           "asOf": "2026-12-08",
           "history": [
             155.46,
@@ -2611,8 +2590,8 @@
           "digits": 2,
           "status": "ok",
           "value": 354.05,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": 4.59,
+          "changePct": 1.31,
           "asOf": "2026-12-08",
           "history": [
             351.91,
@@ -2643,8 +2622,8 @@
           "digits": 2,
           "status": "ok",
           "value": 364.7,
-          "change": 0.0,
-          "changePct": 0.0,
+          "change": -3.42,
+          "changePct": -0.93,
           "asOf": "2026-12-08",
           "history": [
             380.11,
@@ -2682,9 +2661,9 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 38599.77,
-          "change": -377.04,
-          "changePct": -0.97,
+          "value": 38633.29,
+          "change": -343.52,
+          "changePct": -0.88,
           "asOf": "2026-12-09",
           "history": [
             38426.89,
@@ -2701,7 +2680,7 @@
             40963.46,
             38886.28,
             38976.81,
-            38599.77
+            38633.29
           ],
           "source": "TWSE / TPEx"
         },
@@ -2714,9 +2693,9 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 300.95,
-          "change": -3.44,
-          "changePct": -1.13,
+          "value": 302.13,
+          "change": -2.26,
+          "changePct": -0.74,
           "asOf": "2026-12-09",
           "history": [
             317.46,
@@ -2725,7 +2704,7 @@
             317.9,
             300.13,
             304.39,
-            300.95
+            302.13
           ],
           "source": "TWSE / TPEx"
         }
@@ -2740,9 +2719,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 90.475,
-          "change": -0.825,
-          "changePct": -0.9,
+          "value": 90.45,
+          "change": -0.85,
+          "changePct": -0.93,
           "asOf": "2026-12-09",
           "history": [
             90.2,
@@ -2759,7 +2738,7 @@
             96.4,
             91.65,
             91.3,
-            90.475
+            90.45
           ],
           "source": "TWSE / TPEx"
         },
@@ -2772,9 +2751,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 203.475,
-          "change": -2.325,
-          "changePct": -1.13,
+          "value": 203.1,
+          "change": -2.7,
+          "changePct": -1.31,
           "asOf": "2026-12-09",
           "history": [
             202.65,
@@ -2791,7 +2770,7 @@
             217.3,
             206.3,
             205.8,
-            203.475
+            203.1
           ],
           "source": "TWSE / TPEx"
         },
@@ -2804,9 +2783,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2112.5,
-          "change": -17.5,
-          "changePct": -0.82,
+          "value": 2120.0,
+          "change": -10.0,
+          "changePct": -0.47,
           "asOf": "2026-12-09",
           "history": [
             2100.0,
@@ -2823,7 +2802,7 @@
             2260.0,
             2140.0,
             2130.0,
-            2112.5
+            2120.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -2836,9 +2815,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 86.45,
-          "change": -2.45,
-          "changePct": -2.76,
+          "value": 86.5,
+          "change": -2.4,
+          "changePct": -2.7,
           "asOf": "2026-12-09",
           "history": [
             88.2,
@@ -2855,7 +2834,7 @@
             91.5,
             87.1,
             88.9,
-            86.45
+            86.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -2868,9 +2847,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 3645.0,
-          "change": -130.0,
-          "changePct": -3.44,
+          "value": 3605.0,
+          "change": -170.0,
+          "changePct": -4.5,
           "asOf": "2026-12-09",
           "history": [
             3720.0,
@@ -2887,7 +2866,7 @@
             3850.0,
             3725.0,
             3775.0,
-            3645.0
+            3605.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -2900,9 +2879,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 215.75,
-          "change": -1.25,
-          "changePct": -0.58,
+          "value": 215.5,
+          "change": -1.5,
+          "changePct": -0.69,
           "asOf": "2026-12-09",
           "history": [
             220.5,
@@ -2919,7 +2898,7 @@
             223.0,
             214.0,
             217.0,
-            215.75
+            215.5
           ],
           "source": "TWSE / TPEx"
         }
@@ -2934,9 +2913,9 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 38599.77,
-          "change": -377.04,
-          "changePct": -0.97,
+          "value": 38633.29,
+          "change": -343.52,
+          "changePct": -0.88,
           "asOf": "2026-12-09",
           "history": [
             38426.89,
@@ -2953,7 +2932,7 @@
             40963.46,
             38886.28,
             38976.81,
-            38599.77
+            38633.29
           ],
           "source": "TWSE / TPEx"
         },
@@ -2966,9 +2945,9 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 300.95,
-          "change": -3.44,
-          "changePct": -1.13,
+          "value": 302.13,
+          "change": -2.26,
+          "changePct": -0.74,
           "asOf": "2026-12-09",
           "history": [
             317.46,
@@ -2977,7 +2956,7 @@
             317.9,
             300.13,
             304.39,
-            300.95
+            302.13
           ],
           "source": "TWSE / TPEx"
         },
@@ -2990,9 +2969,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 90.475,
-          "change": -0.825,
-          "changePct": -0.9,
+          "value": 90.45,
+          "change": -0.85,
+          "changePct": -0.93,
           "asOf": "2026-12-09",
           "history": [
             90.2,
@@ -3009,7 +2988,7 @@
             96.4,
             91.65,
             91.3,
-            90.475
+            90.45
           ],
           "source": "TWSE / TPEx"
         },
@@ -3022,9 +3001,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 203.475,
-          "change": -2.325,
-          "changePct": -1.13,
+          "value": 203.1,
+          "change": -2.7,
+          "changePct": -1.31,
           "asOf": "2026-12-09",
           "history": [
             202.65,
@@ -3041,7 +3020,7 @@
             217.3,
             206.3,
             205.8,
-            203.475
+            203.1
           ],
           "source": "TWSE / TPEx"
         },
@@ -3054,9 +3033,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2112.5,
-          "change": -17.5,
-          "changePct": -0.82,
+          "value": 2120.0,
+          "change": -10.0,
+          "changePct": -0.47,
           "asOf": "2026-12-09",
           "history": [
             2100.0,
@@ -3073,7 +3052,7 @@
             2260.0,
             2140.0,
             2130.0,
-            2112.5
+            2120.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -3086,9 +3065,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 86.45,
-          "change": -2.45,
-          "changePct": -2.76,
+          "value": 86.5,
+          "change": -2.4,
+          "changePct": -2.7,
           "asOf": "2026-12-09",
           "history": [
             88.2,
@@ -3105,7 +3084,7 @@
             91.5,
             87.1,
             88.9,
-            86.45
+            86.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -3118,9 +3097,9 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 3645.0,
-          "change": -130.0,
-          "changePct": -3.44,
+          "value": 3605.0,
+          "change": -170.0,
+          "changePct": -4.5,
           "asOf": "2026-12-09",
           "history": [
             3720.0,
@@ -3137,7 +3116,7 @@
             3850.0,
             3725.0,
             3775.0,
-            3645.0
+            3605.0
           ],
           "source": "TWSE / TPEx"
         },
@@ -3150,9 +3129,9 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 215.75,
-          "change": -1.25,
-          "changePct": -0.58,
+          "value": 215.5,
+          "change": -1.5,
+          "changePct": -0.69,
           "asOf": "2026-12-09",
           "history": [
             220.5,
@@ -3169,7 +3148,7 @@
             223.0,
             214.0,
             217.0,
-            215.75
+            215.5
           ],
           "source": "TWSE / TPEx"
         }
