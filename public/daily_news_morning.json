@@ -7,8 +7,8 @@
     "name": "晨報版",
     "scheduledTime": "07:30"
   },
-  "generatedAt": "2026-12-11T07:30:17+08:00",
-  "updatedAt": "2026-12-11 07:30",
+  "generatedAt": "2026-12-11T09:15:16+08:00",
+  "updatedAt": "2026-12-11 09:15",
   "date": "2026-12-11",
   "weekday": "星期五",
   "dataMode": "live",
@@ -30,9 +30,9 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 4.911,
-        "change": -0.018,
-        "changePct": -0.37,
+        "value": 4.903,
+        "change": -0.026,
+        "changePct": -0.53,
         "asOf": "2026-12-10",
         "history": [
           4.912,
@@ -49,7 +49,7 @@
           5.004,
           5.004,
           4.937,
-          4.911
+          4.903
         ],
         "source": "CNBC Market Data"
       },
@@ -94,9 +94,9 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 105.67,
-        "change": 0.0,
-        "changePct": 0.0,
+        "value": 105.622,
+        "change": -0.048,
+        "changePct": -0.05,
         "asOf": "2026-12-10",
         "history": [
           103.814,
@@ -113,7 +113,7 @@
           104.644,
           104.744,
           104.653,
-          105.67
+          105.622
         ],
         "source": "CNBC Market Data"
       },
@@ -126,9 +126,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 81.3,
-        "change": -0.61,
-        "changePct": -0.74,
+        "value": 80.86,
+        "change": -1.05,
+        "changePct": -1.28,
         "asOf": "2026-12-10",
         "history": [
           83.21,
@@ -145,7 +145,7 @@
           81.59,
           82.29,
           82.01,
-          81.3
+          80.86
         ],
         "source": "CNBC Market Data"
       },
@@ -158,9 +158,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3703.7,
-        "change": -42.1,
-        "changePct": -1.12,
+        "value": 3695.9,
+        "change": -49.9,
+        "changePct": -1.33,
         "asOf": "2026-12-10",
         "history": [
           3685.5,
@@ -177,7 +177,7 @@
           3784.8,
           3797.1,
           3801.8,
-          3703.7
+          3695.9
         ],
         "source": "CNBC Market Data"
       },
@@ -220,9 +220,9 @@
         "unit": "%",
         "digits": 2,
         "status": "ok",
-        "value": 4.911,
-        "change": -0.018,
-        "changePct": -0.37,
+        "value": 4.903,
+        "change": -0.026,
+        "changePct": -0.53,
         "asOf": "2026-12-10",
         "history": [
           4.912,
@@ -239,7 +239,7 @@
           5.004,
           5.004,
           4.937,
-          4.911
+          4.903
         ],
         "source": "CNBC Market Data"
       },
@@ -284,9 +284,9 @@
         "unit": "",
         "digits": 2,
         "status": "ok",
-        "value": 105.67,
-        "change": 0.0,
-        "changePct": 0.0,
+        "value": 105.622,
+        "change": -0.048,
+        "changePct": -0.05,
         "asOf": "2026-12-10",
         "history": [
           103.814,
@@ -303,7 +303,7 @@
           104.644,
           104.744,
           104.653,
-          105.67
+          105.622
         ],
         "source": "CNBC Market Data"
       },
@@ -316,9 +316,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 81.3,
-        "change": -0.61,
-        "changePct": -0.74,
+        "value": 80.86,
+        "change": -1.05,
+        "changePct": -1.28,
         "asOf": "2026-12-10",
         "history": [
           83.21,
@@ -335,7 +335,7 @@
           81.59,
           82.29,
           82.01,
-          81.3
+          80.86
         ],
         "source": "CNBC Market Data"
       },
@@ -348,9 +348,9 @@
         "unit": "美元",
         "digits": 2,
         "status": "ok",
-        "value": 3703.7,
-        "change": -42.1,
-        "changePct": -1.12,
+        "value": 3695.9,
+        "change": -49.9,
+        "changePct": -1.33,
         "asOf": "2026-12-10",
         "history": [
           3685.5,
@@ -367,7 +367,7 @@
           3784.8,
           3797.1,
           3801.8,
-          3703.7
+          3695.9
         ],
         "source": "CNBC Market Data"
       },
@@ -1198,12 +1198,11 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 38880.12,
-            "change": 246.83,
-            "changePct": 0.64,
-            "asOf": "2026-12-10",
+            "value": 37296.76,
+            "change": -1583.36,
+            "changePct": -4.07,
+            "asOf": "2026-12-11",
             "history": [
-              36033.29,
               36811.89,
               40122.35,
               38195.43,
@@ -1217,7 +1216,8 @@
               38886.28,
               38976.81,
               38633.29,
-              38880.12
+              38880.12,
+              37296.76
             ],
             "source": "TWSE / TPEx"
           },
@@ -1230,10 +1230,10 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 310.27,
-            "change": 8.14,
-            "changePct": 2.69,
-            "asOf": "2026-12-10",
+            "value": 293.63,
+            "change": -16.64,
+            "changePct": -5.36,
+            "asOf": "2026-12-11",
             "history": [
               317.46,
               310.92,
@@ -1242,7 +1242,8 @@
               300.13,
               304.39,
               302.13,
-              310.27
+              310.27,
+              293.63
             ],
             "source": "TWSE / TPEx"
           }
@@ -1257,12 +1258,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 91.1,
-            "change": 0.65,
-            "changePct": 0.72,
-            "asOf": "2026-12-10",
+            "value": 87.175,
+            "change": -3.925,
+            "changePct": -4.31,
+            "asOf": "2026-12-11",
             "history": [
-              84.45,
               87.0,
               95.7,
               90.3,
@@ -1276,7 +1276,8 @@
               91.65,
               91.3,
               90.45,
-              91.1
+              91.1,
+              87.175
             ],
             "source": "TWSE / TPEx"
           },
@@ -1289,12 +1290,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 205.65,
-            "change": 2.55,
-            "changePct": 1.26,
-            "asOf": "2026-12-10",
+            "value": 196.3,
+            "change": -9.35,
+            "changePct": -4.55,
+            "asOf": "2026-12-11",
             "history": [
-              189.8,
               195.55,
               215.1,
               203.15,
@@ -1308,7 +1308,8 @@
               206.3,
               205.8,
               203.1,
-              205.65
+              205.65,
+              196.3
             ],
             "source": "TWSE / TPEx"
           },
@@ -1321,12 +1322,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2110.0,
-            "change": -5.0,
-            "changePct": -0.24,
-            "asOf": "2026-12-10",
+            "value": 2022.5,
+            "change": -87.5,
+            "changePct": -4.15,
+            "asOf": "2026-12-11",
             "history": [
-              2000.0,
               2030.0,
               2230.0,
               2150.0,
@@ -1340,7 +1340,8 @@
               2140.0,
               2130.0,
               2120.0,
-              2110.0
+              2110.0,
+              2022.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1353,12 +1354,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 88.1,
-            "change": 1.6,
-            "changePct": 1.85,
-            "asOf": "2026-12-10",
+            "value": 84.95,
+            "change": -3.15,
+            "changePct": -3.58,
+            "asOf": "2026-12-11",
             "history": [
-              80.3,
               88.3,
               97.1,
               87.4,
@@ -1372,7 +1372,8 @@
               87.1,
               88.9,
               86.5,
-              88.1
+              88.1,
+              84.95
             ],
             "source": "TWSE / TPEx"
           },
@@ -1385,12 +1386,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 3795.0,
-            "change": 190.0,
-            "changePct": 5.27,
-            "asOf": "2026-12-10",
+            "value": 3607.5,
+            "change": -187.5,
+            "changePct": -4.94,
+            "asOf": "2026-12-11",
             "history": [
-              3350.0,
               3685.0,
               4050.0,
               3645.0,
@@ -1404,7 +1404,8 @@
               3725.0,
               3775.0,
               3605.0,
-              3795.0
+              3795.0,
+              3607.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1417,12 +1418,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 213.0,
-            "change": -2.5,
-            "changePct": -1.16,
-            "asOf": "2026-12-10",
+            "value": 210.25,
+            "change": -2.75,
+            "changePct": -1.29,
+            "asOf": "2026-12-11",
             "history": [
-              210.0,
               206.0,
               226.5,
               206.5,
@@ -1436,7 +1436,8 @@
               214.0,
               217.0,
               215.5,
-              213.0
+              213.0,
+              210.25
             ],
             "source": "TWSE / TPEx"
           }
@@ -1451,12 +1452,11 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 38880.12,
-            "change": 246.83,
-            "changePct": 0.64,
-            "asOf": "2026-12-10",
+            "value": 37296.76,
+            "change": -1583.36,
+            "changePct": -4.07,
+            "asOf": "2026-12-11",
             "history": [
-              36033.29,
               36811.89,
               40122.35,
               38195.43,
@@ -1470,7 +1470,8 @@
               38886.28,
               38976.81,
               38633.29,
-              38880.12
+              38880.12,
+              37296.76
             ],
             "source": "TWSE / TPEx"
           },
@@ -1483,10 +1484,10 @@
             "unit": "",
             "digits": 2,
             "status": "ok",
-            "value": 310.27,
-            "change": 8.14,
-            "changePct": 2.69,
-            "asOf": "2026-12-10",
+            "value": 293.63,
+            "change": -16.64,
+            "changePct": -5.36,
+            "asOf": "2026-12-11",
             "history": [
               317.46,
               310.92,
@@ -1495,7 +1496,8 @@
               300.13,
               304.39,
               302.13,
-              310.27
+              310.27,
+              293.63
             ],
             "source": "TWSE / TPEx"
           },
@@ -1508,12 +1510,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 91.1,
-            "change": 0.65,
-            "changePct": 0.72,
-            "asOf": "2026-12-10",
+            "value": 87.175,
+            "change": -3.925,
+            "changePct": -4.31,
+            "asOf": "2026-12-11",
             "history": [
-              84.45,
               87.0,
               95.7,
               90.3,
@@ -1527,7 +1528,8 @@
               91.65,
               91.3,
               90.45,
-              91.1
+              91.1,
+              87.175
             ],
             "source": "TWSE / TPEx"
           },
@@ -1540,12 +1542,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 205.65,
-            "change": 2.55,
-            "changePct": 1.26,
-            "asOf": "2026-12-10",
+            "value": 196.3,
+            "change": -9.35,
+            "changePct": -4.55,
+            "asOf": "2026-12-11",
             "history": [
-              189.8,
               195.55,
               215.1,
               203.15,
@@ -1559,7 +1560,8 @@
               206.3,
               205.8,
               203.1,
-              205.65
+              205.65,
+              196.3
             ],
             "source": "TWSE / TPEx"
           },
@@ -1572,12 +1574,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 2110.0,
-            "change": -5.0,
-            "changePct": -0.24,
-            "asOf": "2026-12-10",
+            "value": 2022.5,
+            "change": -87.5,
+            "changePct": -4.15,
+            "asOf": "2026-12-11",
             "history": [
-              2000.0,
               2030.0,
               2230.0,
               2150.0,
@@ -1591,7 +1592,8 @@
               2140.0,
               2130.0,
               2120.0,
-              2110.0
+              2110.0,
+              2022.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1604,12 +1606,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 88.1,
-            "change": 1.6,
-            "changePct": 1.85,
-            "asOf": "2026-12-10",
+            "value": 84.95,
+            "change": -3.15,
+            "changePct": -3.58,
+            "asOf": "2026-12-11",
             "history": [
-              80.3,
               88.3,
               97.1,
               87.4,
@@ -1623,7 +1624,8 @@
               87.1,
               88.9,
               86.5,
-              88.1
+              88.1,
+              84.95
             ],
             "source": "TWSE / TPEx"
           },
@@ -1636,12 +1638,11 @@
             "unit": "元",
             "digits": 0,
             "status": "ok",
-            "value": 3795.0,
-            "change": 190.0,
-            "changePct": 5.27,
-            "asOf": "2026-12-10",
+            "value": 3607.5,
+            "change": -187.5,
+            "changePct": -4.94,
+            "asOf": "2026-12-11",
             "history": [
-              3350.0,
               3685.0,
               4050.0,
               3645.0,
@@ -1655,7 +1656,8 @@
               3725.0,
               3775.0,
               3605.0,
-              3795.0
+              3795.0,
+              3607.5
             ],
             "source": "TWSE / TPEx"
           },
@@ -1668,12 +1670,11 @@
             "unit": "元",
             "digits": 2,
             "status": "ok",
-            "value": 213.0,
-            "change": -2.5,
-            "changePct": -1.16,
-            "asOf": "2026-12-10",
+            "value": 210.25,
+            "change": -2.75,
+            "changePct": -1.29,
+            "asOf": "2026-12-11",
             "history": [
-              210.0,
               206.0,
               226.5,
               206.5,
@@ -1687,7 +1688,8 @@
               214.0,
               217.0,
               215.5,
-              213.0
+              213.0,
+              210.25
             ],
             "source": "TWSE / TPEx"
           }
@@ -1706,9 +1708,9 @@
       "unit": "%",
       "digits": 2,
       "status": "ok",
-      "value": 4.911,
-      "change": -0.018,
-      "changePct": -0.37,
+      "value": 4.903,
+      "change": -0.026,
+      "changePct": -0.53,
       "asOf": "2026-12-10",
       "history": [
         4.912,
@@ -1725,7 +1727,7 @@
         5.004,
         5.004,
         4.937,
-        4.911
+        4.903
       ],
       "source": "CNBC Market Data"
     },
@@ -1770,9 +1772,9 @@
       "unit": "",
       "digits": 2,
       "status": "ok",
-      "value": 105.67,
-      "change": 0.0,
-      "changePct": 0.0,
+      "value": 105.622,
+      "change": -0.048,
+      "changePct": -0.05,
       "asOf": "2026-12-10",
       "history": [
         103.814,
@@ -1789,7 +1791,7 @@
         104.644,
         104.744,
         104.653,
-        105.67
+        105.622
       ],
       "source": "CNBC Market Data"
     },
@@ -1802,9 +1804,9 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 81.3,
-      "change": -0.61,
-      "changePct": -0.74,
+      "value": 80.86,
+      "change": -1.05,
+      "changePct": -1.28,
       "asOf": "2026-12-10",
       "history": [
         83.21,
@@ -1821,7 +1823,7 @@
         81.59,
         82.29,
         82.01,
-        81.3
+        80.86
       ],
       "source": "CNBC Market Data"
     },
@@ -1834,9 +1836,9 @@
       "unit": "美元",
       "digits": 2,
       "status": "ok",
-      "value": 3703.7,
-      "change": -42.1,
-      "changePct": -1.12,
+      "value": 3695.9,
+      "change": -49.9,
+      "changePct": -1.33,
       "asOf": "2026-12-10",
       "history": [
         3685.5,
@@ -1853,7 +1855,7 @@
         3784.8,
         3797.1,
         3801.8,
-        3703.7
+        3695.9
       ],
       "source": "CNBC Market Data"
     },
@@ -2684,12 +2686,11 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 38880.12,
-          "change": 246.83,
-          "changePct": 0.64,
-          "asOf": "2026-12-10",
+          "value": 37296.76,
+          "change": -1583.36,
+          "changePct": -4.07,
+          "asOf": "2026-12-11",
           "history": [
-            36033.29,
             36811.89,
             40122.35,
             38195.43,
@@ -2703,7 +2704,8 @@
             38886.28,
             38976.81,
             38633.29,
-            38880.12
+            38880.12,
+            37296.76
           ],
           "source": "TWSE / TPEx"
         },
@@ -2716,10 +2718,10 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 310.27,
-          "change": 8.14,
-          "changePct": 2.69,
-          "asOf": "2026-12-10",
+          "value": 293.63,
+          "change": -16.64,
+          "changePct": -5.36,
+          "asOf": "2026-12-11",
           "history": [
             317.46,
             310.92,
@@ -2728,7 +2730,8 @@
             300.13,
             304.39,
             302.13,
-            310.27
+            310.27,
+            293.63
           ],
           "source": "TWSE / TPEx"
         }
@@ -2743,12 +2746,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 91.1,
-          "change": 0.65,
-          "changePct": 0.72,
-          "asOf": "2026-12-10",
+          "value": 87.175,
+          "change": -3.925,
+          "changePct": -4.31,
+          "asOf": "2026-12-11",
           "history": [
-            84.45,
             87.0,
             95.7,
             90.3,
@@ -2762,7 +2764,8 @@
             91.65,
             91.3,
             90.45,
-            91.1
+            91.1,
+            87.175
           ],
           "source": "TWSE / TPEx"
         },
@@ -2775,12 +2778,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 205.65,
-          "change": 2.55,
-          "changePct": 1.26,
-          "asOf": "2026-12-10",
+          "value": 196.3,
+          "change": -9.35,
+          "changePct": -4.55,
+          "asOf": "2026-12-11",
           "history": [
-            189.8,
             195.55,
             215.1,
             203.15,
@@ -2794,7 +2796,8 @@
             206.3,
             205.8,
             203.1,
-            205.65
+            205.65,
+            196.3
           ],
           "source": "TWSE / TPEx"
         },
@@ -2807,12 +2810,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2110.0,
-          "change": -5.0,
-          "changePct": -0.24,
-          "asOf": "2026-12-10",
+          "value": 2022.5,
+          "change": -87.5,
+          "changePct": -4.15,
+          "asOf": "2026-12-11",
           "history": [
-            2000.0,
             2030.0,
             2230.0,
             2150.0,
@@ -2826,7 +2828,8 @@
             2140.0,
             2130.0,
             2120.0,
-            2110.0
+            2110.0,
+            2022.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -2839,12 +2842,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 88.1,
-          "change": 1.6,
-          "changePct": 1.85,
-          "asOf": "2026-12-10",
+          "value": 84.95,
+          "change": -3.15,
+          "changePct": -3.58,
+          "asOf": "2026-12-11",
           "history": [
-            80.3,
             88.3,
             97.1,
             87.4,
@@ -2858,7 +2860,8 @@
             87.1,
             88.9,
             86.5,
-            88.1
+            88.1,
+            84.95
           ],
           "source": "TWSE / TPEx"
         },
@@ -2871,12 +2874,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 3795.0,
-          "change": 190.0,
-          "changePct": 5.27,
-          "asOf": "2026-12-10",
+          "value": 3607.5,
+          "change": -187.5,
+          "changePct": -4.94,
+          "asOf": "2026-12-11",
           "history": [
-            3350.0,
             3685.0,
             4050.0,
             3645.0,
@@ -2890,7 +2892,8 @@
             3725.0,
             3775.0,
             3605.0,
-            3795.0
+            3795.0,
+            3607.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -2903,12 +2906,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 213.0,
-          "change": -2.5,
-          "changePct": -1.16,
-          "asOf": "2026-12-10",
+          "value": 210.25,
+          "change": -2.75,
+          "changePct": -1.29,
+          "asOf": "2026-12-11",
           "history": [
-            210.0,
             206.0,
             226.5,
             206.5,
@@ -2922,7 +2924,8 @@
             214.0,
             217.0,
             215.5,
-            213.0
+            213.0,
+            210.25
           ],
           "source": "TWSE / TPEx"
         }
@@ -2937,12 +2940,11 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 38880.12,
-          "change": 246.83,
-          "changePct": 0.64,
-          "asOf": "2026-12-10",
+          "value": 37296.76,
+          "change": -1583.36,
+          "changePct": -4.07,
+          "asOf": "2026-12-11",
           "history": [
-            36033.29,
             36811.89,
             40122.35,
             38195.43,
@@ -2956,7 +2958,8 @@
             38886.28,
             38976.81,
             38633.29,
-            38880.12
+            38880.12,
+            37296.76
           ],
           "source": "TWSE / TPEx"
         },
@@ -2969,10 +2972,10 @@
           "unit": "",
           "digits": 2,
           "status": "ok",
-          "value": 310.27,
-          "change": 8.14,
-          "changePct": 2.69,
-          "asOf": "2026-12-10",
+          "value": 293.63,
+          "change": -16.64,
+          "changePct": -5.36,
+          "asOf": "2026-12-11",
           "history": [
             317.46,
             310.92,
@@ -2981,7 +2984,8 @@
             300.13,
             304.39,
             302.13,
-            310.27
+            310.27,
+            293.63
           ],
           "source": "TWSE / TPEx"
         },
@@ -2994,12 +2998,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 91.1,
-          "change": 0.65,
-          "changePct": 0.72,
-          "asOf": "2026-12-10",
+          "value": 87.175,
+          "change": -3.925,
+          "changePct": -4.31,
+          "asOf": "2026-12-11",
           "history": [
-            84.45,
             87.0,
             95.7,
             90.3,
@@ -3013,7 +3016,8 @@
             91.65,
             91.3,
             90.45,
-            91.1
+            91.1,
+            87.175
           ],
           "source": "TWSE / TPEx"
         },
@@ -3026,12 +3030,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 205.65,
-          "change": 2.55,
-          "changePct": 1.26,
-          "asOf": "2026-12-10",
+          "value": 196.3,
+          "change": -9.35,
+          "changePct": -4.55,
+          "asOf": "2026-12-11",
           "history": [
-            189.8,
             195.55,
             215.1,
             203.15,
@@ -3045,7 +3048,8 @@
             206.3,
             205.8,
             203.1,
-            205.65
+            205.65,
+            196.3
           ],
           "source": "TWSE / TPEx"
         },
@@ -3058,12 +3062,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 2110.0,
-          "change": -5.0,
-          "changePct": -0.24,
-          "asOf": "2026-12-10",
+          "value": 2022.5,
+          "change": -87.5,
+          "changePct": -4.15,
+          "asOf": "2026-12-11",
           "history": [
-            2000.0,
             2030.0,
             2230.0,
             2150.0,
@@ -3077,7 +3080,8 @@
             2140.0,
             2130.0,
             2120.0,
-            2110.0
+            2110.0,
+            2022.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -3090,12 +3094,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 88.1,
-          "change": 1.6,
-          "changePct": 1.85,
-          "asOf": "2026-12-10",
+          "value": 84.95,
+          "change": -3.15,
+          "changePct": -3.58,
+          "asOf": "2026-12-11",
           "history": [
-            80.3,
             88.3,
             97.1,
             87.4,
@@ -3109,7 +3112,8 @@
             87.1,
             88.9,
             86.5,
-            88.1
+            88.1,
+            84.95
           ],
           "source": "TWSE / TPEx"
         },
@@ -3122,12 +3126,11 @@
           "unit": "元",
           "digits": 0,
           "status": "ok",
-          "value": 3795.0,
-          "change": 190.0,
-          "changePct": 5.27,
-          "asOf": "2026-12-10",
+          "value": 3607.5,
+          "change": -187.5,
+          "changePct": -4.94,
+          "asOf": "2026-12-11",
           "history": [
-            3350.0,
             3685.0,
             4050.0,
             3645.0,
@@ -3141,7 +3144,8 @@
             3725.0,
             3775.0,
             3605.0,
-            3795.0
+            3795.0,
+            3607.5
           ],
           "source": "TWSE / TPEx"
         },
@@ -3154,12 +3158,11 @@
           "unit": "元",
           "digits": 2,
           "status": "ok",
-          "value": 213.0,
-          "change": -2.5,
-          "changePct": -1.16,
-          "asOf": "2026-12-10",
+          "value": 210.25,
+          "change": -2.75,
+          "changePct": -1.29,
+          "asOf": "2026-12-11",
           "history": [
-            210.0,
             206.0,
             226.5,
             206.5,
@@ -3173,7 +3176,8 @@
             214.0,
             217.0,
             215.5,
-            213.0
+            213.0,
+            210.25
           ],
           "source": "TWSE / TPEx"
         }
@@ -3188,87 +3192,99 @@
     "podcastUrl": "https://podcasts.apple.com/tw/podcast/%E6%B8%B8%E5%BA%AD%E7%9A%93%E7%9A%84%E8%B2%A1%E7%B6%93%E7%9A%93%E8%A7%92/id1488295306",
     "status": "ok",
     "latest": {
-      "videoId": "5dzsqSb3o1M",
-      "title": "2026/12/10(四)華許鷹派升息!美股跌不完?最後一次升息有多遠？",
-      "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M",
-      "publishedAt": "2026-12-10 09:07",
-      "chapters": [
-        {
-          "time": "00:00",
-          "label": "市場總覽",
-          "seconds": 0,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=0s"
-        },
-        {
-          "time": "03:50",
-          "label": "聯準會升息",
-          "seconds": 230,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=230s"
-        },
-        {
-          "time": "06:40",
-          "label": "點陣圖",
-          "seconds": 400,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=400s"
-        },
-        {
-          "time": "09:00",
-          "label": "經濟歧見",
-          "seconds": 540,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=540s"
-        },
-        {
-          "time": "13:45",
-          "label": "就業市場",
-          "seconds": 825,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=825s"
-        },
-        {
-          "time": "15:20",
-          "label": "消費收縮",
-          "seconds": 920,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=920s"
-        },
-        {
-          "time": "19:10",
-          "label": "週期對照",
-          "seconds": 1150,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1150s"
-        },
-        {
-          "time": "23:30",
-          "label": "研究歷史",
-          "seconds": 1410,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1410s"
-        },
-        {
-          "time": "26:30",
-          "label": "台灣央行",
-          "seconds": 1590,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1590s"
-        },
-        {
-          "time": "27:50",
-          "label": "零售衝擊",
-          "seconds": 1670,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1670s"
-        },
-        {
-          "time": "31:20",
-          "label": "總結",
-          "seconds": 1880,
-          "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1880s"
-        }
-      ],
-      "outlineIntro": "本集《早晨財經速解讀》主要聚焦「華許鷹派升息!美股跌不完?」與「最後一次升息有多遠？」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+      "videoId": "XAWo65j5tYk",
+      "title": "2026/12/11(五)輝達跌回原形 老黃救不了股價?AI殺估值 下一步殺獲利?",
+      "url": "https://www.youtube.com/watch?v=XAWo65j5tYk",
+      "publishedAt": "2026-12-11 08:00",
+      "chapters": [],
+      "outlineIntro": "本集《早晨財經速解讀》主要聚焦「輝達跌回原形 老黃救不了股價?」與「AI殺估值 下一步殺獲利?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
       "summaryPoints": [
-        "前半場｜全球總經與美股動向：市場總覽（00:00）、聯準會升息（03:50）、點陣圖（06:40），檢視美股指數基期與避險情緒變化。",
-        "中半場｜焦點事件與台股籌碼政策：經濟歧見（09:00）、就業市場（13:45）、消費收縮（15:20）、週期對照（19:10），拆解關鍵企業動態、法人籌碼與官方政策防線。",
-        "後半場｜延續推演與專題總結：研究歷史（23:30）、台灣央行（26:30）、零售衝擊（27:50）、總結（31:20），歸納市場底部訊號與中長線操作紀律。",
-        "更新與播出時段：2026-12-10 09:07 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+        "節目聚焦：輝達跌回原形 老黃救不了股價?；AI殺估值 下一步殺獲利?",
+        "更新與播出時段：2026-12-11 08:00 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
       ]
     },
     "recent": [
+      {
+        "videoId": "5dzsqSb3o1M",
+        "title": "2026/12/10(四)華許鷹派升息!美股跌不完?最後一次升息有多遠？",
+        "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M",
+        "publishedAt": "2026-12-10 09:07",
+        "chapters": [
+          {
+            "time": "00:00",
+            "label": "市場總覽",
+            "seconds": 0,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=0s"
+          },
+          {
+            "time": "03:50",
+            "label": "聯準會升息",
+            "seconds": 230,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=230s"
+          },
+          {
+            "time": "06:40",
+            "label": "點陣圖",
+            "seconds": 400,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=400s"
+          },
+          {
+            "time": "09:00",
+            "label": "經濟歧見",
+            "seconds": 540,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=540s"
+          },
+          {
+            "time": "13:45",
+            "label": "就業市場",
+            "seconds": 825,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=825s"
+          },
+          {
+            "time": "15:20",
+            "label": "消費收縮",
+            "seconds": 920,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=920s"
+          },
+          {
+            "time": "19:10",
+            "label": "週期對照",
+            "seconds": 1150,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1150s"
+          },
+          {
+            "time": "23:30",
+            "label": "研究歷史",
+            "seconds": 1410,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1410s"
+          },
+          {
+            "time": "26:30",
+            "label": "台灣央行",
+            "seconds": 1590,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1590s"
+          },
+          {
+            "time": "27:50",
+            "label": "零售衝擊",
+            "seconds": 1670,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1670s"
+          },
+          {
+            "time": "31:20",
+            "label": "總結",
+            "seconds": 1880,
+            "url": "https://www.youtube.com/watch?v=5dzsqSb3o1M&t=1880s"
+          }
+        ],
+        "outlineIntro": "本集《早晨財經速解讀》主要聚焦「華許鷹派升息!美股跌不完?」與「最後一次升息有多遠？」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+        "summaryPoints": [
+          "前半場｜全球總經與美股動向：市場總覽（00:00）、聯準會升息（03:50）、點陣圖（06:40），檢視美股指數基期與避險情緒變化。",
+          "中半場｜焦點事件與台股籌碼政策：經濟歧見（09:00）、就業市場（13:45）、消費收縮（15:20）、週期對照（19:10），拆解關鍵企業動態、法人籌碼與官方政策防線。",
+          "後半場｜延續推演與專題總結：研究歷史（23:30）、台灣央行（26:30）、零售衝擊（27:50）、總結（31:20），歸納市場底部訊號與中長線操作紀律。",
+          "更新與播出時段：2026-12-10 09:07 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+        ]
+      },
       {
         "videoId": "d6vS6KW4sWc",
         "title": "2026/12/9(三)輝達連五跌 台股還有救?升息在即 美股扛得住?",
@@ -3424,100 +3440,192 @@
           "後半場｜延續推演與專題總結：製造業復興（26:20）、AI資本支出（29:00）、學習真相（31:00）、倒貨壓力（34:00），歸納市場底部訊號與中長線操作紀律。",
           "更新與播出時段：2026-12-08 09:10 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
         ]
-      },
-      {
-        "videoId": "QKbaAihYQMQ",
-        "title": "2026/12/7(一)輝達跌出價值 還是跌出危機?反彈遇阻 年底行情還有戲?",
-        "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ",
-        "publishedAt": "2026-12-07 09:06",
-        "chapters": [
-          {
-            "time": "00:00",
-            "label": "市場總覽",
-            "seconds": 0,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=0s"
-          },
-          {
-            "time": "04:40",
-            "label": "情緒放大",
-            "seconds": 280,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=280s"
-          },
-          {
-            "time": "07:00",
-            "label": "比特幣衝擊",
-            "seconds": 420,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=420s"
-          },
-          {
-            "time": "11:00",
-            "label": "美股位階",
-            "seconds": 660,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=660s"
-          },
-          {
-            "time": "14:00",
-            "label": "超額流動性",
-            "seconds": 840,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=840s"
-          },
-          {
-            "time": "17:00",
-            "label": "美股台股追蹤",
-            "seconds": 1020,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=1020s"
-          },
-          {
-            "time": "20:30",
-            "label": "青樓韻語",
-            "seconds": 1230,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=1230s"
-          },
-          {
-            "time": "23:10",
-            "label": "輝達風暴",
-            "seconds": 1390,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=1390s"
-          },
-          {
-            "time": "28:20",
-            "label": "多重博弈",
-            "seconds": 1700,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=1700s"
-          },
-          {
-            "time": "31:10",
-            "label": "總結",
-            "seconds": 1870,
-            "url": "https://www.youtube.com/watch?v=QKbaAihYQMQ&t=1870s"
-          }
-        ],
-        "outlineIntro": "本集《早晨財經速解讀》主要聚焦「輝達跌出價值 還是跌出危機?」與「反彈遇阻 年底行情還有戲?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
-        "summaryPoints": [
-          "前半場｜全球總經與美股動向：市場總覽（00:00）、情緒放大（04:40）、比特幣衝擊（07:00），檢視美股指數基期與避險情緒變化。",
-          "中半場｜焦點事件與台股籌碼政策：美股位階（11:00）、超額流動性（14:00）、美股台股追蹤（17:00），拆解關鍵企業動態、法人籌碼與官方政策防線。",
-          "後半場｜延續推演與專題總結：青樓韻語（20:30）、輝達風暴（23:10）、多重博弈（28:20）、總結（31:10），歸納市場底部訊號與中長線操作紀律。",
-          "更新與播出時段：2026-12-07 09:06 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
-        ]
       }
     ]
   },
   "leadIds": [
-    "s768eef8e",
-    "s54762a07"
+    "s95981e0e",
+    "sb6d09470"
   ],
   "stories": [
     {
-      "id": "s768eef8e",
+      "id": "s95981e0e",
       "section": "business_tech",
-      "title": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
+      "title": "AI疑慮再起!美股收黑 道瓊重挫逾1500點、台積電ADR大跌5%",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂。",
-      "source": "自由財經",
-      "url": "https://ec.ltn.com.tw/article/breakingnews/5669552",
-      "publishedAt": "2026-12-11T05:21:22+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6689628/xl/660a05c638b677960a532205e01e5210.jpg",
+      "summary": "華爾街主要股票指數週四(12/10)重挫,人工智慧(AI)相關類股賣壓加劇,主因是市場再度憂心融資問題,且最新通膨數據也未能緩解市場對美國可能進一步升息的疑慮。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE%E5%86%8D%E8%B5%B7-%E7%BE%8E%E8%82%A1%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E9%87%8D%E6%8C%AB%E9%80%BE1500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%A4%A7%E8%B7%8C5-232926728.html",
+      "publishedAt": "2026-12-11T07:29:26+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/6845c38334d5f9f6a4cee7d52ceb47b062e8d55323bd826a6e488919bf750fe3/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fzh-tw%2Ftaisounds_com_380%2F1b26446c0ab2ba0fcc6fc7f789250130.jpg_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 96,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 35,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 3,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
+        "技術與算力突破",
+        "公共治理與結構轉型"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "道瓊下跌3.13%,收49,149點;標普500跌2.91%,收7,047點;那斯達克跌3.03%,收23,334點。",
+          "metric": "23334點",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "資料中心設備供應商開拓重工Caterpillar(CAT-US)下跌7.8%,拖累道瓊;AI雲端業者CoreWeave(Crwv-US)跌6.4%,Nebius(Nbis-US)跌9.9%。",
+          "metric": "6.4%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "由於對AI發展和通膨的疑慮加深,週四華爾街股市暴跌,道瓊工業指數大跌1586.58點、3.13%,失守5萬點大關,創下自11月5日以來的最大單日跌幅。",
+          "metric": "1586.58點",
+          "confirmed_by": [
+            "自由財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "AI疑慮再起!美股收黑 道瓊重挫逾1500點、台積電ADR大跌5%",
+          "angle": "利率匯率與總經政策",
+          "focus": "華爾街主要股票指數週四(12/10)重挫,人工智慧(AI)相關類股賣壓加劇,主因是市場再度憂心融資問題,且最新通膨數據也未能緩解市場對美國可能進一步升息的疑慮。",
+          "excerpt": "華爾街主要股票指數週四(12/10)重挫,人工智慧(AI)相關類股賣壓加劇,主因是市場再度憂心融資問題,且最新通膨數據也未能緩解市場對美國可能進一步升息的疑慮。",
+          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE%E5%86%8D%E8%B5%B7-%E7%BE%8E%E8%82%A1%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E9%87%8D%E6%8C%AB%E9%80%BE1500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%A4%A7%E8%B7%8C5-232926728.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "美股收盤/道瓊重挫近1,600點AI融資疑慮升高",
+          "angle": "資本預算與財報配置",
+          "focus": "美股10日重挫,三大指數收低約3%。",
+          "excerpt": "美股10日重挫,三大指數收低約3%。",
+          "url": "https://news.cnyes.com/news/id/6689869",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "美股收盤》AI疑慮再起!道瓊暴跌1586點 台積電ADR跌近5%",
+          "angle": "利率匯率與總經政策",
+          "focus": "由於對AI發展和通膨的疑慮加深,週四華爾街股市暴跌,道瓊工業指數大跌1586.58點、3.13%,失守5萬點大關,創下自11月5日以來的最大單日跌幅。",
+          "excerpt": "由於對AI發展和通膨的疑慮加深,週四華爾街股市暴跌,道瓊工業指數大跌1586.58點、3.13%,失守5萬點大關,創下自11月5日以來的最大單日跌幅。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5669558",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "道瓊下跌3.13%,收49,149點;標普500跌2.91%,收7,047點;那斯達克跌3.03%,收23,334點。",
+          "metric": "23334點",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "資料中心設備供應商開拓重工Caterpillar(CAT-US)下跌7.8%,拖累道瓊;AI雲端業者CoreWeave(Crwv-US)跌6.4%,Nebius(Nbis-US)跌9.9%。",
+          "metric": "6.4%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "由於對AI發展和通膨的疑慮加深,週四華爾街股市暴跌,道瓊工業指數大跌1586.58點、3.13%,失守5萬點大關,創下自11月5日以來的最大單日跌幅。",
+          "metric": "1586.58點",
+          "confirmed_by": [
+            "自由財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "AI疑慮再起!美股收黑 道瓊重挫逾1500點、台積電ADR大跌5%",
+          "angle": "利率匯率與總經政策",
+          "focus": "華爾街主要股票指數週四(12/10)重挫,人工智慧(AI)相關類股賣壓加劇,主因是市場再度憂心融資問題,且最新通膨數據也未能緩解市場對美國可能進一步升息的疑慮。",
+          "excerpt": "華爾街主要股票指數週四(12/10)重挫,人工智慧(AI)相關類股賣壓加劇,主因是市場再度憂心融資問題,且最新通膨數據也未能緩解市場對美國可能進一步升息的疑慮。",
+          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE%E5%86%8D%E8%B5%B7-%E7%BE%8E%E8%82%A1%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E9%87%8D%E6%8C%AB%E9%80%BE1500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%A4%A7%E8%B7%8C5-232926728.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "美股收盤/道瓊重挫近1,600點AI融資疑慮升高",
+          "angle": "資本預算與財報配置",
+          "focus": "美股10日重挫,三大指數收低約3%。",
+          "excerpt": "美股10日重挫,三大指數收低約3%。",
+          "url": "https://news.cnyes.com/news/id/6689869",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "美股收盤》AI疑慮再起!道瓊暴跌1586點 台積電ADR跌近5%",
+          "angle": "利率匯率與總經政策",
+          "focus": "由於對AI發展和通膨的疑慮加深,週四華爾街股市暴跌,道瓊工業指數大跌1586.58點、3.13%,失守5萬點大關,創下自11月5日以來的最大單日跌幅。",
+          "excerpt": "由於對AI發展和通膨的疑慮加深,週四華爾街股市暴跌,道瓊工業指數大跌1586.58點、3.13%,失守5萬點大關,創下自11月5日以來的最大單日跌幅。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5669558",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE%E5%86%8D%E8%B5%B7-%E7%BE%8E%E8%82%A1%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E9%87%8D%E6%8C%AB%E9%80%BE1500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%A4%A7%E8%B7%8C5-232926728.html",
+          "headline": "AI疑慮再起!美股收黑 道瓊重挫逾1500點、台積電ADR大跌5%",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE%E5%86%8D%E8%B5%B7-%E7%BE%8E%E8%82%A1%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E9%87%8D%E6%8C%AB%E9%80%BE1500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%A4%A7%E8%B7%8C5-232926090.html",
+          "headline": "AI疑慮再起!美股收黑 道瓊重挫逾1500點、台積電ADR大跌5%",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/ai%E6%81%90%E7%8F%BE%E8%B3%87%E9%87%91%E7%BC%BA%E5%8F%A3-fed%E9%87%8B%E9%B7%B9%E6%B4%BE%E8%A8%8A%E8%99%9F-%E9%81%93%E7%93%8A%E9%87%8D%E6%8C%AB1586%E9%BB%9E-%E7%BE%8E%E8%82%A1%E4%B8%83%E5%B7%A8%E9%A0%AD%E5%85%A8%E6%94%B6%E9%BB%91-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%91%94%E8%BF%915-231500718.html",
+          "headline": "AI恐現資金缺口、Fed釋鷹派訊號!道瓊重挫1586點、美股七巨頭全收黑 台積電ADR摔近5%",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6689869",
+          "headline": "美股收盤/道瓊重挫近1,600點AI融資疑慮升高",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5669558",
+          "headline": "美股收盤》AI疑慮再起!道瓊暴跌1586點 台積電ADR跌近5%",
+          "lang": "zh"
+        }
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sb6d09470",
+      "section": "business_tech",
+      "title": "馬斯克示警:AI資料中心債務危機已現",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "人工智慧(AI)基礎建設投資熱潮浮現警訊!英國新興AI雲端服務商「Nscale」因為融資問題,暫停一處美國的大型資料中心建設計畫,引發市場對於AI產業債務風險的關注。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E9%A6%AC%E6%96%AF%E5%85%8B%E7%A4%BA%E8%AD%A6-ai%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%82%B5%E5%8B%99%E5%8D%B1%E6%A9%9F%E5%B7%B2%E7%8F%BE-004219296.html",
+      "publishedAt": "2026-12-11T09:00:12+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6689990/xl/c4692f06af33c0c42d00a9f405460999.jpg",
       "imageCredit": "鉅亨網 Anue",
       "score": 95,
       "scoreBreakdown": {
@@ -3526,114 +3634,252 @@
         "data": 20,
         "durability": 6
       },
-      "mediaCount": 4,
+      "mediaCount": 3,
       "impactCategories": [
-        "利率與法規政策",
-        "公共治理與結構轉型"
+        "供應鏈與整併",
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "中東油輪遇襲風險升高,布蘭特漲0.5%至90.18美元,WTI跌0.12%至81.91美元。",
-          "metric": "81.91美元",
+          "text": "人工智慧(AI)基礎建設投資熱潮浮現警訊!",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "EIA:美國原油庫存增240萬桶至4億2460萬桶,連5周增加;產量升至日1421.5萬桶新高。",
-          "metric": "1421.5萬",
+          "text": "英國新興AI雲端服務商「Nscale」因為融資問題,暫停一處美國的大型資料中心建設計畫,引發市場對於AI產業債務風險的關注。",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "IEA估2026年Q4供過於求,中國2026年需求恐降8%,Fed升息也推升美元壓抑油價。",
-          "metric": "8%",
+          "text": "初次上稿12-10 23:35 更新時間12-11 07:30 〔財經頻道/綜合報導〕人工智慧(AI)基礎設施投資熱潮浮現警訊!",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
-          "angle": "產業動態與市場焦點",
-          "focus": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂",
-          "excerpt": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂",
-          "url": "https://money.udn.com/money/story/5599/9933445",
-          "lang": "zh"
-        },
-        {
           "media": "鉅亨網 Anue",
-          "headline": "〈能源盤後〉中東油輪遇襲支撐油價!布蘭特站回90美元 供應過剩仍壓抑漲勢",
-          "angle": "利率匯率與總經政策",
-          "focus": "中東油輪遇襲風險升高,布蘭特漲0.5%至90.18美元,WTI跌0.12%至81.91美元。",
-          "excerpt": "中東油輪遇襲風險升高,布蘭特漲0.5%至90.18美元,WTI跌0.12%至81.91美元。",
-          "url": "https://news.cnyes.com/news/id/6689628",
+          "headline": "二度示警!馬斯克:連Meta發債融資都變難 AI資料中心債務危機已經到來",
+          "angle": "先進技術與算力規格",
+          "focus": "馬斯克警告AI領域債務危機已至,稱無獨立實質收入、非投資級企業融資前景更黯淡 Nscale因關鍵信貸未落地,暫停西維吉尼亞州資料中心建設,最高450億美元Anthropic算力合作蒙陰影 Meta長債自零飆至809億美元……",
+          "excerpt": "馬斯克警告AI領域債務危機已至,稱無獨立實質收入、非投資級企業融資前景更黯淡 Nscale因關鍵信貸未落地,暫停西維吉尼亞州資料中心建設,最高450億美元Anthropic算力合作蒙陰影 Meta長債自零飆至809億美元……",
+          "url": "https://news.cnyes.com/news/id/6689990",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "headline": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "馬斯克示警:AI資料中心債務危機已現",
           "angle": "產業動態與市場焦點",
-          "focus": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂。",
-          "excerpt": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂。",
-          "url": "https://www.cna.com.tw/news/afe/202612110013.aspx",
+          "focus": "人工智慧(AI)基礎建設投資熱潮浮現警訊!",
+          "excerpt": "人工智慧(AI)基礎建設投資熱潮浮現警訊!",
+          "url": "https://tw.news.yahoo.com/%E9%A6%AC%E6%96%AF%E5%85%8B%E7%A4%BA%E8%AD%A6-ai%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%82%B5%E5%8B%99%E5%8D%B1%E6%A9%9F%E5%B7%B2%E7%8F%BE-004219296.html",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "不妙?馬斯克示警AI債務危機「已經來了」 這類業者增資幾乎無望",
+          "angle": "產業動態與市場焦點",
+          "focus": "初次上稿12-10 23:35 更新時間12-11 07:30 〔財經頻道/綜合報導〕人工智慧(AI)基礎設施投資熱潮浮現警訊!",
+          "excerpt": "初次上稿12-10 23:35 更新時間12-11 07:30 〔財經頻道/綜合報導〕人工智慧(AI)基礎設施投資熱潮浮現警訊!",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5669518",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "中東油輪遇襲風險升高,布蘭特漲0.5%至90.18美元,WTI跌0.12%至81.91美元。",
-          "metric": "81.91美元",
+          "text": "人工智慧(AI)基礎建設投資熱潮浮現警訊!",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "EIA:美國原油庫存增240萬桶至4億2460萬桶,連5周增加;產量升至日1421.5萬桶新高。",
-          "metric": "1421.5萬",
+          "text": "英國新興AI雲端服務商「Nscale」因為融資問題,暫停一處美國的大型資料中心建設計畫,引發市場對於AI產業債務風險的關注。",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "IEA估2026年Q4供過於求,中國2026年需求恐降8%,Fed升息也推升美元壓抑油價。",
-          "metric": "8%",
+          "text": "初次上稿12-10 23:35 更新時間12-11 07:30 〔財經頻道/綜合報導〕人工智慧(AI)基礎設施投資熱潮浮現警訊!",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "二度示警!馬斯克:連Meta發債融資都變難 AI資料中心債務危機已經到來",
+          "angle": "先進技術與算力規格",
+          "focus": "馬斯克警告AI領域債務危機已至,稱無獨立實質收入、非投資級企業融資前景更黯淡 Nscale因關鍵信貸未落地,暫停西維吉尼亞州資料中心建設,最高450億美元Anthropic算力合作蒙陰影 Meta長債自零飆至809億美元……",
+          "excerpt": "馬斯克警告AI領域債務危機已至,稱無獨立實質收入、非投資級企業融資前景更黯淡 Nscale因關鍵信貸未落地,暫停西維吉尼亞州資料中心建設,最高450億美元Anthropic算力合作蒙陰影 Meta長債自零飆至809億美元……",
+          "url": "https://news.cnyes.com/news/id/6689990",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "馬斯克示警:AI資料中心債務危機已現",
+          "angle": "產業動態與市場焦點",
+          "focus": "人工智慧(AI)基礎建設投資熱潮浮現警訊!",
+          "excerpt": "人工智慧(AI)基礎建設投資熱潮浮現警訊!",
+          "url": "https://tw.news.yahoo.com/%E9%A6%AC%E6%96%AF%E5%85%8B%E7%A4%BA%E8%AD%A6-ai%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%82%B5%E5%8B%99%E5%8D%B1%E6%A9%9F%E5%B7%B2%E7%8F%BE-004219296.html",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "不妙?馬斯克示警AI債務危機「已經來了」 這類業者增資幾乎無望",
+          "angle": "產業動態與市場焦點",
+          "focus": "初次上稿12-10 23:35 更新時間12-11 07:30 〔財經頻道/綜合報導〕人工智慧(AI)基礎設施投資熱潮浮現警訊!",
+          "excerpt": "初次上稿12-10 23:35 更新時間12-11 07:30 〔財經頻道/綜合報導〕人工智慧(AI)基礎設施投資熱潮浮現警訊!",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5669518",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6689990",
+          "headline": "二度示警!馬斯克:連Meta發債融資都變難 AI資料中心債務危機已經到來",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E9%A6%AC%E6%96%AF%E5%85%8B%E7%A4%BA%E8%AD%A6-ai%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E5%82%B5%E5%8B%99%E5%8D%B1%E6%A9%9F%E5%B7%B2%E7%8F%BE-004219296.html",
+          "headline": "馬斯克示警:AI資料中心債務危機已現",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5669518",
+          "headline": "不妙?馬斯克示警AI債務危機「已經來了」 這類業者增資幾乎無望",
+          "lang": "zh"
+        }
+      ],
+      "rank": 2
+    },
+    {
+      "id": "s1501d5a8",
+      "section": "business_tech",
+      "title": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。該公司先前預期第4季營收將呈現強勁季增態勢,且全年美元營收成長幅度將超越先前設定的高個位數百分比。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6715%E5%84%84%E5%89%B5%E9%AB%98-%E4%BB%8A%E5%B9%B4%E7%BE%8E%E5%85%83%E6%A5%AD%E7%B8%BE%E5%A2%9E%E5%B9%85%E5%8F%AF%E6%9C%9B%E5%84%AA%E6%96%BC%E9%A0%90%E6%9C%9F-224606626.html",
+      "publishedAt": "2026-12-11T08:47:15+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/10/35601274.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=854&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 93,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 35,
+        "data": 20,
+        "durability": 8
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "聯發科進入資料中心AI加速器客製化晶片首度放量期,在Google TPU大單的加持下,11月營收715.05億元,月增29.95%,年增52.48%,並創單月的歷史新高,累積今年前11月營收5959.21億元,年增9.40%。",
+          "metric": "5959.21億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "該公司明年在客製化晶片的佈局已經進入收割期,公司自估今年第四季資料中心首款AI加速器本季可以達到25億美元營收,2027年達到約160億美元,此外,第二個AI加速器客製化晶片專案開發順利,目標2028年第一季量產。",
+          "metric": "160億美元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
+          "metric": "715.05億元",
+          "confirmed_by": [
+            "經濟日報",
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
+          "angle": "資本預算與財報配置",
+          "focus": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
+          "excerpt": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
+          "url": "https://money.udn.com/money/story/11162/9933172",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "Google 客製化晶片助攻,聯發科11月營收715.05億元、創新高",
+          "angle": "先進技術與算力規格",
+          "focus": "聯發科(2454)受惠於AI趨勢,在Google 客製化晶片業務的力挺下,11月營收創單月歷史新高,展望後續,法人圈估,其2026年營收有機會超越財測目標的年增高個位數,而明年成長動能更可觀。",
+          "excerpt": "聯發科(2454)受惠於AI趨勢,在Google 客製化晶片業務的力挺下,11月營收創單月歷史新高,展望後續,法人圈估,其2026年營收有機會超越財測目標的年增高個位數,而明年成長動能更可觀。",
+          "url": "https://tw.stock.yahoo.com/news/google-asic%E5%8A%A9%E6%94%BB-%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6715-05%E5%84%84%E5%85%83-%E5%89%B5%E6%96%B0%E9%AB%98-004715024.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "聯發科進入資料中心AI加速器客製化晶片首度放量期,在Google TPU大單的加持下,11月營收715.05億元,月增29.95%,年增52.48%,並創單月的歷史新高,累積今年前11月營收5959.21億元,年增9.40%。",
+          "metric": "5959.21億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "該公司明年在客製化晶片的佈局已經進入收割期,公司自估今年第四季資料中心首款AI加速器本季可以達到25億美元營收,2027年達到約160億美元,此外,第二個AI加速器客製化晶片專案開發順利,目標2028年第一季量產。",
+          "metric": "160億美元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
+          "metric": "715.05億元",
+          "confirmed_by": [
+            "經濟日報",
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
-          "angle": "產業動態與市場焦點",
-          "focus": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂",
-          "excerpt": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂",
-          "url": "https://money.udn.com/money/story/5599/9933445",
+          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
+          "angle": "資本預算與財報配置",
+          "focus": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
+          "excerpt": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
+          "url": "https://money.udn.com/money/story/11162/9933172",
           "lang": "zh"
         },
         {
-          "media": "鉅亨網 Anue",
-          "headline": "〈能源盤後〉中東油輪遇襲支撐油價!布蘭特站回90美元 供應過剩仍壓抑漲勢",
-          "angle": "利率匯率與總經政策",
-          "focus": "中東油輪遇襲風險升高,布蘭特漲0.5%至90.18美元,WTI跌0.12%至81.91美元。",
-          "excerpt": "中東油輪遇襲風險升高,布蘭特漲0.5%至90.18美元,WTI跌0.12%至81.91美元。",
-          "url": "https://news.cnyes.com/news/id/6689628",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
-          "angle": "產業動態與市場焦點",
-          "focus": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂。",
-          "excerpt": "國際基準布倫特原油價格今天小幅收高,主因市場對中東油輪遇襲的疑慮,大致抵銷了供應增加帶來的擔憂。",
-          "url": "https://www.cna.com.tw/news/afe/202612110013.aspx",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "Google 客製化晶片助攻,聯發科11月營收715.05億元、創新高",
+          "angle": "先進技術與算力規格",
+          "focus": "聯發科(2454)受惠於AI趨勢,在Google 客製化晶片業務的力挺下,11月營收創單月歷史新高,展望後續,法人圈估,其2026年營收有機會超越財測目標的年增高個位數,而明年成長動能更可觀。",
+          "excerpt": "聯發科(2454)受惠於AI趨勢,在Google 客製化晶片業務的力挺下,11月營收創單月歷史新高,展望後續,法人圈估,其2026年營收有機會超越財測目標的年增高個位數,而明年成長動能更可觀。",
+          "url": "https://tw.stock.yahoo.com/news/google-asic%E5%8A%A9%E6%94%BB-%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6715-05%E5%84%84%E5%85%83-%E5%89%B5%E6%96%B0%E9%AB%98-004715024.html",
           "lang": "zh"
         }
       ],
@@ -3641,30 +3887,24 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9933445",
-          "headline": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
+          "url": "https://money.udn.com/money/story/11162/9933172",
+          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
           "lang": "zh"
         },
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6689628",
-          "headline": "〈能源盤後〉中東油輪遇襲支撐油價!布蘭特站回90美元 供應過剩仍壓抑漲勢",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/google-asic%E5%8A%A9%E6%94%BB-%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6715-05%E5%84%84%E5%85%83-%E5%89%B5%E6%96%B0%E9%AB%98-004715024.html",
+          "headline": "Google 客製化晶片助攻,聯發科11月營收715.05億元、創新高",
           "lang": "zh"
         },
         {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612110013.aspx",
-          "headline": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5669552",
-          "headline": "中東油輪遇襲抵銷供應過剩疑慮 布倫特油價小漲",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6715%E5%84%84%E5%89%B5%E9%AB%98-%E4%BB%8A%E5%B9%B4%E7%BE%8E%E5%85%83%E6%A5%AD%E7%B8%BE%E5%A2%9E%E5%B9%85%E5%8F%AF%E6%9C%9B%E5%84%AA%E6%96%BC%E9%A0%90%E6%9C%9F-224606626.html",
+          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
           "lang": "zh"
         }
       ],
-      "rank": 1
+      "rank": 3
     },
     {
       "id": "s54762a07",
@@ -3793,7 +4033,114 @@
           "lang": "zh"
         }
       ],
-      "rank": 2
+      "rank": 4
+    },
+    {
+      "id": "sc275ef3f",
+      "section": "business_tech",
+      "title": "IBM估量子業務十年內年營收有望達300億美元",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "<img src=\"http://storage.uanalyze.com.tw/article/55/covers/20261211043746260.jpg\" alt=\"IBM資料照。Reuters Pictures\" /><p>IBM(IBM-US)10日在量子運算投資人活動公布商業化展望,估計未來十年內,量子業務的年營收有望達300億美元。這項估算以IBM的技術進度和委託波士頓顧問公司(BCG)進行的產業研究為基礎。</p> <p>較近的目標是2030年,IBM預估屆時量子業務規模接近50億美元。依公司定義,這項指標是量子業務簽約額扣除已認列營收,不是2030年營收財測,也並非目前手上的訂單。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6689911",
+      "publishedAt": "2026-12-11T08:00:14+08:00",
+      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 92,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 35,
+        "data": 20,
+        "durability": 10
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "IBM表示,目前約有350家客戶及合作機構使用其量子運算系統。",
+          "metric": "350家",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "較近的目標是2030年,IBM預估屆時量子業務規模接近50億美元。",
+          "metric": "50億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "IBM今年5月已宣布,未來五年將投入逾100億美元發展量子運算,涵蓋研發、設備與擴產。",
+          "metric": "100億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "IBM估量子業務十年內年營收有望達300億美元",
+          "angle": "先進技術與算力規格",
+          "focus": "IBM(IBM-US)10日在量子運算投資人活動公布商業化展望,估計未來十年內,量子業務的年營收有望達300億美元。",
+          "excerpt": "IBM(IBM-US)10日在量子運算投資人活動公布商業化展望,估計未來十年內,量子業務的年營收有望達300億美元。",
+          "url": "https://news.cnyes.com/news/id/6689911",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "IBM表示,目前約有350家客戶及合作機構使用其量子運算系統。",
+          "metric": "350家",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "較近的目標是2030年,IBM預估屆時量子業務規模接近50億美元。",
+          "metric": "50億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "IBM今年5月已宣布,未來五年將投入逾100億美元發展量子運算,涵蓋研發、設備與擴產。",
+          "metric": "100億美元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "IBM估量子業務十年內年營收有望達300億美元",
+          "angle": "先進技術與算力規格",
+          "focus": "IBM(IBM-US)10日在量子運算投資人活動公布商業化展望,估計未來十年內,量子業務的年營收有望達300億美元。",
+          "excerpt": "IBM(IBM-US)10日在量子運算投資人活動公布商業化展望,估計未來十年內,量子業務的年營收有望達300億美元。",
+          "url": "https://news.cnyes.com/news/id/6689911",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6689911",
+          "headline": "IBM估量子業務十年內年營收有望達300億美元",
+          "lang": "zh"
+        }
+      ],
+      "rank": 5
     },
     {
       "id": "sfd3f4a89",
@@ -3833,8 +4180,8 @@
           "text": "美股週四全面大跌,道瓊跌1,586.58點、費半重挫4.69%;輝達跌5.46%,台積電ADR跌4.73%。",
           "metric": "1586.58點",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
@@ -3878,8 +4225,8 @@
           "text": "美股週四全面大跌,道瓊跌1,586.58點、費半重挫4.69%;輝達跌5.46%,台積電ADR跌4.73%。",
           "metric": "1586.58點",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
@@ -3931,19 +4278,19 @@
           "lang": "zh"
         }
       ],
-      "rank": 3
+      "rank": 6
     },
     {
-      "id": "s1501d5a8",
+      "id": "sfac28da5",
       "section": "business_tech",
-      "title": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
+      "title": "日股開盤/日經早盤跌3%晶片股領跌",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。該公司先前預期第4季營收將呈現強勁季增態勢,且全年美元營收成長幅度將超越先前設定的高個位數百分比。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6715%E5%84%84%E5%89%B5%E9%AB%98-%E4%BB%8A%E5%B9%B4%E7%BE%8E%E5%85%83%E6%A5%AD%E7%B8%BE%E5%A2%9E%E5%B9%85%E5%8F%AF%E6%9C%9B%E5%84%AA%E6%96%BC%E9%A0%90%E6%9C%9F-224606626.html",
-      "publishedAt": "2026-12-11T06:46:06+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/10/35601274.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=854&sl=W&fw=1050&exp=3600",
+      "summary": "<img src=\"http://storage.uanalyze.com.tw/article/55/covers/20261211083321809.jpg\" alt=\"東京證券交易所資料照。Reuters/TPG\" /><p>日本股市11日開低,AI類股賣壓從美股延燒至東京。台北時間上午8時17分,日經225指數下跌3%,報58,062點;東證股價指數下跌2.1%。</p> <p>半導體股跌幅居前。鎧俠Kioxia(285A-JP)下跌6.6%,半導體測試設備商愛德萬Advantest(6857-JP)下跌4.2%,東京威力科創Tokyo Electron(8035-JP)跌4.1%。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6690012",
+      "publishedAt": "2026-12-11T09:00:38+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/11/35601847.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=854&sl=W&fw=1050&exp=3600",
       "imageCredit": "經濟日報",
       "score": 91,
       "scoreBreakdown": {
@@ -3954,85 +4301,95 @@
       },
       "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
+        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "metric": "715.05億元",
+          "text": "台北時間上午8時17分,日經225指數下跌3%,報58,062點;東證股價指數下跌2.1%。",
+          "metric": "58062點",
           "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "該公司先前預期第4季營收將呈現強勁季增態勢,且全年美元營收成長幅度將超越先前設定的高個位數百分比。",
-          "metric": "4季",
+          "text": "美股前一交易日三大指數均跌約3%,費城半導體指數跌4.7%,輝達NVIDIA(Nvda-US)下跌5.5%。",
+          "metric": "4.7%",
           "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "鎧俠Kioxia(285A-JP)下跌6.6%,半導體測試設備商愛德萬Advantest(6857-JP)下跌4.2%,東京威力科創Tokyo Electron(8035-JP)跌4.1%。",
+          "metric": "4.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "經濟日報",
-          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
-          "angle": "資本預算與財報配置",
-          "focus": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "excerpt": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "url": "https://money.udn.com/money/story/11162/9933172",
+          "headline": "AI 融資、升息疑慮夾擊 韓股重挫4.9% 日股跌3.4% 晶片股領跌",
+          "angle": "利率匯率與總經政策",
+          "focus": "韓日股市周五早盤跟隨美股走低,AI建設融資成本上升,加上聯準會(Fed)可能繼續升息,拖累科技股。",
+          "excerpt": "韓日股市周五早盤跟隨美股走低,AI建設融資成本上升,加上聯準會(Fed)可能繼續升息,拖累科技股。",
+          "url": "https://money.udn.com/money/story/5599/9933588",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
-          "angle": "資本預算與財報配置",
-          "focus": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "excerpt": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6715%E5%84%84%E5%89%B5%E9%AB%98-%E4%BB%8A%E5%B9%B4%E7%BE%8E%E5%85%83%E6%A5%AD%E7%B8%BE%E5%A2%9E%E5%B9%85%E5%8F%AF%E6%9C%9B%E5%84%AA%E6%96%BC%E9%A0%90%E6%9C%9F-224606626.html",
+          "media": "鉅亨網 Anue",
+          "headline": "日股開盤/日經早盤跌3%晶片股領跌",
+          "angle": "先進技術與算力規格",
+          "focus": "日本股市11日開低,AI類股賣壓從美股延燒至東京。",
+          "excerpt": "日本股市11日開低,AI類股賣壓從美股延燒至東京。",
+          "url": "https://news.cnyes.com/news/id/6690012",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "metric": "715.05億元",
+          "text": "台北時間上午8時17分,日經225指數下跌3%,報58,062點;東證股價指數下跌2.1%。",
+          "metric": "58062點",
           "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
           ]
         },
         {
-          "text": "該公司先前預期第4季營收將呈現強勁季增態勢,且全年美元營收成長幅度將超越先前設定的高個位數百分比。",
-          "metric": "4季",
+          "text": "美股前一交易日三大指數均跌約3%,費城半導體指數跌4.7%,輝達NVIDIA(Nvda-US)下跌5.5%。",
+          "metric": "4.7%",
           "confirmed_by": [
-            "經濟日報",
-            "工商時報 / Yahoo 財經"
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "鎧俠Kioxia(285A-JP)下跌6.6%,半導體測試設備商愛德萬Advantest(6857-JP)下跌4.2%,東京威力科創Tokyo Electron(8035-JP)跌4.1%。",
+          "metric": "4.1%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
-          "angle": "資本預算與財報配置",
-          "focus": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "excerpt": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "url": "https://money.udn.com/money/story/11162/9933172",
+          "headline": "AI 融資、升息疑慮夾擊 韓股重挫4.9% 日股跌3.4% 晶片股領跌",
+          "angle": "利率匯率與總經政策",
+          "focus": "韓日股市周五早盤跟隨美股走低,AI建設融資成本上升,加上聯準會(Fed)可能繼續升息,拖累科技股。",
+          "excerpt": "韓日股市周五早盤跟隨美股走低,AI建設融資成本上升,加上聯準會(Fed)可能繼續升息,拖累科技股。",
+          "url": "https://money.udn.com/money/story/5599/9933588",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
-          "angle": "資本預算與財報配置",
-          "focus": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "excerpt": "晶片大廠聯發科昨(10)日公布11月營收,在資料中心AI加速器特殊應用IC(Asic)出貨放量助攻下,單月業績達715.05億元,月增近三成,創單月歷史新高紀錄。",
-          "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6715%E5%84%84%E5%89%B5%E9%AB%98-%E4%BB%8A%E5%B9%B4%E7%BE%8E%E5%85%83%E6%A5%AD%E7%B8%BE%E5%A2%9E%E5%B9%85%E5%8F%AF%E6%9C%9B%E5%84%AA%E6%96%BC%E9%A0%90%E6%9C%9F-224606626.html",
+          "media": "鉅亨網 Anue",
+          "headline": "日股開盤/日經早盤跌3%晶片股領跌",
+          "angle": "先進技術與算力規格",
+          "focus": "日本股市11日開低,AI類股賣壓從美股延燒至東京。",
+          "excerpt": "日本股市11日開低,AI類股賣壓從美股延燒至東京。",
+          "url": "https://news.cnyes.com/news/id/6690012",
           "lang": "zh"
         }
       ],
@@ -4040,34 +4397,158 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/11162/9933172",
-          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
+          "url": "https://money.udn.com/money/story/5599/9933588",
+          "headline": "AI 融資、升息疑慮夾擊 韓股重挫4.9% 日股跌3.4% 晶片股領跌",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6715%E5%84%84%E5%89%B5%E9%AB%98-%E4%BB%8A%E5%B9%B4%E7%BE%8E%E5%85%83%E6%A5%AD%E7%B8%BE%E5%A2%9E%E5%B9%85%E5%8F%AF%E6%9C%9B%E5%84%AA%E6%96%BC%E9%A0%90%E6%9C%9F-224606626.html",
-          "headline": "聯發科上月營收715億創高 今年美元業績增幅可望優於預期",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/ai%E5%8A%A0%E9%80%9F%E5%99%A8%E5%A4%A7%E5%B9%85%E6%94%BE%E9%87%8F%E5%87%BA%E8%B2%A8-%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E6%9A%B4%E5%A2%9E52-48-%E5%89%B5%E4%BB%8A%E5%B9%B4%E5%96%AE%E6%9C%88%E6%96%B0%E9%AB%98-12%E6%9C%88%E6%9C%89%E6%9C%9B%E6%8C%91%E6%88%B0950%E5%84%84%E5%85%83-124500679.html",
-          "headline": "AI加速器大幅放量出貨!聯發科11月營收暴增52.48%、創今年單月新高 12月有望挑戰950億元",
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6690012",
+          "headline": "日股開盤/日經早盤跌3%晶片股領跌",
           "lang": "zh"
         }
       ],
-      "rank": 4
+      "rank": 7
     },
     {
-      "id": "s942bf0a8",
-      "section": "deep",
-      "title": "美聯準會宣布升息一碼 盼通膨降回2%目標水準",
+      "id": "s785be1c2",
+      "section": "business_tech",
+      "title": "科技股領跌美股引爆避險買盤,美國公債價格週四走揚",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "美國聯準會升息1碼,並暗示明(2027)年可能再升息2碼。美股費半指數反倒大漲超過3%,也激勵今(10)日亞股反彈。台股開高一度大漲將近千點,不過尾盤收斂,終場上漲246點,收在38880點。匯市方面,新台幣兌美元則連2日站上33元。有學者分析,國內通膨壓力未減,加上台美利差擴大,下週央行跟進升息的可能性不低。",
-      "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/839522",
+      "summary": "美國公債價格週四上揚,收復美國消費者物價指數(CPI)數據公佈後的失地,科技股領跌美股推動避險買盤。根據債券交易報價,2年期公債價格上揚,殖利率下跌3.77個個基點,報4.7523%;5年期公債價格上漲,殖利率下滑3.94個個基點,報4.7584%。10年期公債價格揚升,殖利率下滑4.01個個基點,報4.9112%;30年期公債價格上升,殖利率下跌3.95個個基點,報5.2838%。人工智慧(AI)相關擔憂再度浮現,科技類股領跌美股。美股現貨市場開盤前,美國消費者價格指數(CPI)數據強化了市場對聯準會明年至少升息兩次、每次25個個基點的預期,美債短天期領跌。30年期公債拍賣得標殖利率高於發行前交易水準,市場反應不大。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%B7%8C%E7%BE%8E%E8%82%A1%E5%BC%95%E7%88%86%E9%81%BF%E9%9A%AA%E8%B2%B7%E7%9B%A4-%E7%BE%8E%E5%9C%8B%E5%85%AC%E5%82%B5%E5%83%B9%E6%A0%BC%E9%80%B1%E5%9B%9B%E8%B5%B0%E6%8F%9A-002746522.html",
+      "publishedAt": "2026-12-11T08:27:46+08:00",
+      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 91,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 35,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "利率與法規政策",
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "10年期公債價格揚升,殖利率下滑4.01個個個基點,報4.9112%;30年期公債價格上升,殖利率下跌3.95個個個基點,報5.2838%。",
+          "metric": "4.9112%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "根據債券交易報價,2年期公債價格上揚,殖利率下跌3.77個個個基點,報4.7523%;5年期公債價格上漲,殖利率下滑3.94個個個基點,報4.7584%。",
+          "metric": "4.7523%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "歐股10日下跌,泛歐STOXX 600指數收跌1.3%,報647.81點。",
+          "metric": "647.81點",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "科技股領跌美股引爆避險買盤,美國公債價格週四走揚",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國公債價格週四上揚,收復美國消費者物價指數(CPI)數據公佈後的失地,科技股領跌美股推動避險買盤。",
+          "excerpt": "美國公債價格週四上揚,收復美國消費者物價指數(CPI)數據公佈後的失地,科技股領跌美股推動避險買盤。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%B7%8C%E7%BE%8E%E8%82%A1%E5%BC%95%E7%88%86%E9%81%BF%E9%9A%AA%E8%B2%B7%E7%9B%A4-%E7%BE%8E%E5%9C%8B%E5%85%AC%E5%82%B5%E5%83%B9%E6%A0%BC%E9%80%B1%E5%9B%9B%E8%B5%B0%E6%8F%9A-002746522.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "歐股收盤/Stoxx 600跌1.3%化工、科技股領跌",
+          "angle": "利率匯率與總經政策",
+          "focus": "歐股10日下跌,泛歐STOXX 600指數收跌1.3%,報647.81點。",
+          "excerpt": "歐股10日下跌,泛歐STOXX 600指數收跌1.3%,報647.81點。",
+          "url": "https://news.cnyes.com/news/id/6689741",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "10年期公債價格揚升,殖利率下滑4.01個個個基點,報4.9112%;30年期公債價格上升,殖利率下跌3.95個個個基點,報5.2838%。",
+          "metric": "4.9112%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "根據債券交易報價,2年期公債價格上揚,殖利率下跌3.77個個個基點,報4.7523%;5年期公債價格上漲,殖利率下滑3.94個個個基點,報4.7584%。",
+          "metric": "4.7523%",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "歐股10日下跌,泛歐STOXX 600指數收跌1.3%,報647.81點。",
+          "metric": "647.81點",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "科技股領跌美股引爆避險買盤,美國公債價格週四走揚",
+          "angle": "利率匯率與總經政策",
+          "focus": "美國公債價格週四上揚,收復美國消費者物價指數(CPI)數據公佈後的失地,科技股領跌美股推動避險買盤。",
+          "excerpt": "美國公債價格週四上揚,收復美國消費者物價指數(CPI)數據公佈後的失地,科技股領跌美股推動避險買盤。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%B7%8C%E7%BE%8E%E8%82%A1%E5%BC%95%E7%88%86%E9%81%BF%E9%9A%AA%E8%B2%B7%E7%9B%A4-%E7%BE%8E%E5%9C%8B%E5%85%AC%E5%82%B5%E5%83%B9%E6%A0%BC%E9%80%B1%E5%9B%9B%E8%B5%B0%E6%8F%9A-002746522.html",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "歐股收盤/Stoxx 600跌1.3%化工、科技股領跌",
+          "angle": "利率匯率與總經政策",
+          "focus": "歐股10日下跌,泛歐STOXX 600指數收跌1.3%,報647.81點。",
+          "excerpt": "歐股10日下跌,泛歐STOXX 600指數收跌1.3%,報647.81點。",
+          "url": "https://news.cnyes.com/news/id/6689741",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E8%B7%8C%E7%BE%8E%E8%82%A1%E5%BC%95%E7%88%86%E9%81%BF%E9%9A%AA%E8%B2%B7%E7%9B%A4-%E7%BE%8E%E5%9C%8B%E5%85%AC%E5%82%B5%E5%83%B9%E6%A0%BC%E9%80%B1%E5%9B%9B%E8%B5%B0%E6%8F%9A-002746522.html",
+          "headline": "科技股領跌美股引爆避險買盤,美國公債價格週四走揚",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6689741",
+          "headline": "歐股收盤/Stoxx 600跌1.3%化工、科技股領跌",
+          "lang": "zh"
+        }
+      ],
+      "rank": 8
+    },
+    {
+      "id": "sed67d1cf",
+      "section": "deep",
+      "title": "〈貴金屬盤後〉通膨降溫未能打消升息疑慮 金價挫3.3%逾一個月最大跌幅",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "黃金跌逾3%,現貨報每盎司3,709.57美元,創10月30日以來最大跌幅。 美國11月CPI月減0.1%,但通膨仍高;Fed周三升息1碼並暗示明年續升息,市場憂利率維持高檔。 美元回升至數月高點附近壓抑金價;TD Securities稱明年年底利率轉向寬鬆後,金價或再朝5,000美元邁進。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6688217",
       "publishedAt": "2026-12-11T06:47:54+08:00",
       "imageUrl": "https://cimg.cnyes.cool/prod/news/6688217/xl/c08fd90db2897b29d8e1fe02f1352542.jpg",
       "imageCredit": "鉅亨網 Anue",
@@ -4183,800 +4664,244 @@
           "url": "https://news.pts.org.tw/article/839522",
           "headline": "美聯準會宣布升息一碼 盼通膨降回2%目標水準",
           "lang": "zh"
-        },
-        {
-          "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/839429",
-          "headline": "台美利差擴大、物價走高 學者估央行將升息抗通膨",
-          "lang": "zh"
-        }
-      ],
-      "rank": 5
-    },
-    {
-      "id": "sdb3af6e0",
-      "section": "business_tech",
-      "title": "AI疑慮與升息預期夾擊 美股收盤盡墨道瓊跌逾1500點",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "華爾街主要指數今天大幅收低,主因市場再度擔憂融資問題,使得人工智慧(AI)類股賣壓加劇,同時最新通膨數據也未能有效緩解市場對美國進一步升息的憂慮。",
-      "source": "自由財經",
-      "url": "https://ec.ltn.com.tw/article/breakingnews/5669556",
-      "publishedAt": "2026-12-11T05:53:56+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6689850/xl/05bc08b335d66ae2db7c8935c619e28c.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 28,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 5,
-      "impactCategories": [
-        "利率與法規政策"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "道瓊重挫逾1,500點、標普500跌2.9%、那指跌3%;科技股與負債沉重的AI企業承壓。",
-          "metric": "1500點",
-          "confirmed_by": [
-            "經濟日報",
-            "中央社 CNA",
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經",
-            "自由財經"
-          ]
-        },
-        {
-          "text": "CPI月減0.1%、年增3.7%仍偏高;馬斯克稱債務危機已來,川普批Fed摧毀美國經濟。",
-          "metric": "0.1%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "AI疑慮與升息預期夾擊 美股收盤盡墨道瓊跌逾1500點",
-          "angle": "利率匯率與總經政策",
-          "focus": "華爾街主要指數今天大幅收低,主因市場再度擔憂融資問題…",
-          "excerpt": "華爾街主要指數今天大幅收低,主因市場再度擔憂融資問題…",
-          "url": "https://money.udn.com/money/story/123398/9933451",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "Fed如何重創美股?升息訊號引爆賣壓 道瓊暴跌1500點",
-          "angle": "利率匯率與總經政策",
-          "focus": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "excerpt": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "url": "https://news.cnyes.com/news/id/6689850",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "Fed如何重創美股?升息訊號引爆賣壓 道瓊暴跌1500點",
-          "angle": "利率匯率與總經政策",
-          "focus": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "excerpt": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "url": "https://tw.stock.yahoo.com/news/fed%E5%A6%82%E4%BD%95%E9%87%8D%E5%89%B5%E7%BE%8E%E8%82%A1-%E5%8D%87%E6%81%AF%E8%A8%8A%E8%99%9F%E5%BC%95%E7%88%86%E8%B3%A3%E5%A3%93-%E9%81%93%E7%93%8A%E6%9A%B4%E8%B7%8C1500%E9%BB%9E-215356356.html",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "道瓊重挫逾1,500點、標普500跌2.9%、那指跌3%;科技股與負債沉重的AI企業承壓。",
-          "metric": "1500點",
-          "confirmed_by": [
-            "經濟日報",
-            "中央社 CNA",
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經",
-            "自由財經"
-          ]
-        },
-        {
-          "text": "CPI月減0.1%、年增3.7%仍偏高;馬斯克稱債務危機已來,川普批Fed摧毀美國經濟。",
-          "metric": "0.1%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "AI疑慮與升息預期夾擊 美股收盤盡墨道瓊跌逾1500點",
-          "angle": "利率匯率與總經政策",
-          "focus": "華爾街主要指數今天大幅收低,主因市場再度擔憂融資問題…",
-          "excerpt": "華爾街主要指數今天大幅收低,主因市場再度擔憂融資問題…",
-          "url": "https://money.udn.com/money/story/123398/9933451",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "Fed如何重創美股?升息訊號引爆賣壓 道瓊暴跌1500點",
-          "angle": "利率匯率與總經政策",
-          "focus": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "excerpt": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "url": "https://news.cnyes.com/news/id/6689850",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "Fed如何重創美股?升息訊號引爆賣壓 道瓊暴跌1500點",
-          "angle": "利率匯率與總經政策",
-          "focus": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "excerpt": "Fed升息25個個個基點,官員暗示明年可能再升息2至3次,市場憂心升息循環未結束。",
-          "url": "https://tw.stock.yahoo.com/news/fed%E5%A6%82%E4%BD%95%E9%87%8D%E5%89%B5%E7%BE%8E%E8%82%A1-%E5%8D%87%E6%81%AF%E8%A8%8A%E8%99%9F%E5%BC%95%E7%88%86%E8%B3%A3%E5%A3%93-%E9%81%93%E7%93%8A%E6%9A%B4%E8%B7%8C1500%E9%BB%9E-215356356.html",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/123398/9933451",
-          "headline": "AI疑慮與升息預期夾擊 美股收盤盡墨道瓊跌逾1500點",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6689850",
-          "headline": "Fed如何重創美股?升息訊號引爆賣壓 道瓊暴跌1500點",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/fed%E5%A6%82%E4%BD%95%E9%87%8D%E5%89%B5%E7%BE%8E%E8%82%A1-%E5%8D%87%E6%81%AF%E8%A8%8A%E8%99%9F%E5%BC%95%E7%88%86%E8%B3%A3%E5%A3%93-%E9%81%93%E7%93%8A%E6%9A%B4%E8%B7%8C1500%E9%BB%9E-215356356.html",
-          "headline": "Fed如何重創美股?升息訊號引爆賣壓 道瓊暴跌1500點",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE%E8%88%87%E5%8D%87%E6%81%AF%E9%A0%90%E6%9C%9F%E5%A4%BE%E6%93%8A-%E7%BE%8E%E8%82%A1%E6%94%B6%E7%9B%A4%E7%9B%A1%E5%A2%A8%E9%81%93%E7%93%8A%E8%B7%8C%E9%80%BE1500%E9%BB%9E-212820896.html",
-          "headline": "AI疑慮與升息預期夾擊 美股收盤盡墨道瓊跌逾1500點",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612110015.aspx",
-          "headline": "AI疑慮與升息預期夾擊 美股收盤盡墨道瓊跌逾1500點",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5669556",
-          "headline": "AI疑慮與升息預期夾擊 美股收盤盡墨道瓊跌逾1500點",
-          "lang": "zh"
-        }
-      ],
-      "rank": 6
-    },
-    {
-      "id": "seff730c5",
-      "section": "business_tech",
-      "title": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E9%80%9A%E8%86%A8%E6%95%B8%E6%93%9A%E5%BC%B7%E5%8C%96%E8%81%AF%E6%BA%96%E6%9C%83%E5%86%8D%E5%BA%A6%E5%8D%87%E6%81%AF%E9%A0%90%E6%9C%9F-%E6%AD%90%E8%82%A1%E6%94%B6%E9%BB%91-172855420.html",
-      "publishedAt": "2026-12-11T07:11:27+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 28,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 4,
-      "impactCategories": [
-        "利率與法規政策"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "由24支成分股組成的KBW銀行股指數週四下跌3.0%,收盤較8月中旬高點下跌逾21%,為去年「解放日」市場動盪以來首次進入熊市。",
-          "metric": "3.0%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美國政府稍早公布資料顯示,11月消費者物價指數(CPI)年比攀升3.7%、月減0.1%,最新通膨數據加劇市場對於聯準會(Fed)之後再升息的預期,美國股市主要指數今天開盤挫跌。",
-          "metric": "0.1%",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "摩根大通、高盛集團、花旗集團、摩根士丹利、富國和美國銀行均下跌至少2%。",
-          "metric": "2%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "KBW銀行股指數週四重挫3.0%,首次進入熊市,通膨數據鞏固升息預期",
-          "angle": "利率匯率與總經政策",
-          "focus": "外電報導指出,美國大型銀行股進入熊市,此前通膨數據強化了市場對聯準會進一步升息及金融條件收緊的預期。",
-          "excerpt": "外電報導指出,美國大型銀行股進入熊市,此前通膨數據強化了市場對聯準會進一步升息及金融條件收緊的預期。",
-          "url": "https://tw.stock.yahoo.com/news/kbw%E9%8A%80%E8%A1%8C%E8%82%A1%E6%8C%87%E6%95%B8%E9%80%B1%E5%9B%9B%E9%87%8D%E6%8C%AB3-0-%E9%A6%96%E6%AC%A1%E9%80%B2%E5%85%A5%E7%86%8A%E5%B8%82-%E9%80%9A%E8%86%A8%E6%95%B8%E6%93%9A%E9%9E%8F%E5%9B%BA%E5%8D%87%E6%81%AF%E9%A0%90%E6%9C%9F-231127084.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "excerpt": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "url": "https://www.cna.com.tw/news/afe/202612110005.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "excerpt": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5669540",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "由24支成分股組成的KBW銀行股指數週四下跌3.0%,收盤較8月中旬高點下跌逾21%,為去年「解放日」市場動盪以來首次進入熊市。",
-          "metric": "3.0%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美國政府稍早公布資料顯示,11月消費者物價指數(CPI)年比攀升3.7%、月減0.1%,最新通膨數據加劇市場對於聯準會(Fed)之後再升息的預期,美國股市主要指數今天開盤挫跌。",
-          "metric": "0.1%",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "摩根大通、高盛集團、花旗集團、摩根士丹利、富國和美國銀行均下跌至少2%。",
-          "metric": "2%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "KBW銀行股指數週四重挫3.0%,首次進入熊市,通膨數據鞏固升息預期",
-          "angle": "利率匯率與總經政策",
-          "focus": "外電報導指出,美國大型銀行股進入熊市,此前通膨數據強化了市場對聯準會進一步升息及金融條件收緊的預期。",
-          "excerpt": "外電報導指出,美國大型銀行股進入熊市,此前通膨數據強化了市場對聯準會進一步升息及金融條件收緊的預期。",
-          "url": "https://tw.stock.yahoo.com/news/kbw%E9%8A%80%E8%A1%8C%E8%82%A1%E6%8C%87%E6%95%B8%E9%80%B1%E5%9B%9B%E9%87%8D%E6%8C%AB3-0-%E9%A6%96%E6%AC%A1%E9%80%B2%E5%85%A5%E7%86%8A%E5%B8%82-%E9%80%9A%E8%86%A8%E6%95%B8%E6%93%9A%E9%9E%8F%E5%9B%BA%E5%8D%87%E6%81%AF%E9%A0%90%E6%9C%9F-231127084.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "excerpt": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "url": "https://www.cna.com.tw/news/afe/202612110005.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "excerpt": "美國通膨數據強化市場對聯邦準備理事會(Fed)進一步升息的預期,而升息恐危及全球最大經濟體美國的經濟成長,股市今天應聲重挫,歐洲3大股市都收黑。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5669540",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/kbw%E9%8A%80%E8%A1%8C%E8%82%A1%E6%8C%87%E6%95%B8%E9%80%B1%E5%9B%9B%E9%87%8D%E6%8C%AB3-0-%E9%A6%96%E6%AC%A1%E9%80%B2%E5%85%A5%E7%86%8A%E5%B8%82-%E9%80%9A%E8%86%A8%E6%95%B8%E6%93%9A%E9%9E%8F%E5%9B%BA%E5%8D%87%E6%81%AF%E9%A0%90%E6%9C%9F-231127084.html",
-          "headline": "KBW銀行股指數週四重挫3.0%,首次進入熊市,通膨數據鞏固升息預期",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E9%80%9A%E8%86%A8%E6%95%B8%E6%93%9A%E5%BC%B7%E5%8C%96%E8%81%AF%E6%BA%96%E6%9C%83%E5%86%8D%E5%BA%A6%E5%8D%87%E6%81%AF%E9%A0%90%E6%9C%9F-%E6%AD%90%E8%82%A1%E6%94%B6%E9%BB%91-172855420.html",
-          "headline": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612110005.aspx",
-          "headline": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612100363.aspx",
-          "headline": "美國通膨數據再引發升息預期 華爾街股市開低",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5669540",
-          "headline": "美通膨數據強化聯準會再度升息預期 歐股收黑",
-          "lang": "zh"
-        },
-        {
-          "media": "WSJ 華爾街日報",
-          "url": "https://www.wsj.com/livecoverage/stock-market-cpi-report-inflation-12-10-2026?mod=rss_markets_main",
-          "headline": "今日股市：CPI 數據鞏固聯準會升息預期後股市下滑",
-          "lang": "zh"
-        }
-      ],
-      "rank": 7
-    },
-    {
-      "id": "sd3d6c109",
-      "section": "business_tech",
-      "title": "美股收盤/AI 資金警報響!道瓊重挫1,586點 費半大跌4.7%",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "美國股市周四重挫,通膨居高不下,加上AI資料中心融資受阻、輝達(Nvidia)風波未歇,引發市場對升息及AI投資回報的疑慮,三大指數收盤都下跌約3%。費城半導體指數重挫4.7%。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/123398/9933482",
-      "publishedAt": "2026-12-11T06:27:17+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/11/35601716.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=1600&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 33,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "利率與法規政策",
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "美國股市周四重挫,通膨居高不下,加上AI資料中心融資受阻、輝達(Nvidia)風波未歇,引發市場對升息及AI投資回報的疑慮,三大指數收盤都下跌約3%。",
-          "metric": "3%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "市場擔憂企業融資問題,加上美國公布的11月消費者物價指數年增3.7%符合預期,仍難消弭升息疑慮,導致AI概念股賣壓湧現。",
-          "metric": "3.7%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股四大指數全面重挫,道瓊工業指數狂瀉超過1500點,標普500、那斯達克及費城半導體指數跌幅皆逾百分之三,投資人對經濟前景轉趨保守。",
-          "metric": "1500點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "美股收盤/AI 資金警報響!道瓊重挫1,586點 費半大跌4.7%",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國股市周四重挫,通膨居高不下,加上AI資料中心融資受阻、輝達(Nvidia)風波未歇,引發市場對升息及AI投資回報的疑慮,三大指數收盤都下跌約3%。",
-          "excerpt": "美國股市周四重挫,通膨居高不下,加上AI資料中心融資受阻、輝達(Nvidia)風波未歇,引發市場對升息及AI投資回報的疑慮,三大指數收盤都下跌約3%。",
-          "url": "https://money.udn.com/money/story/123398/9933482",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "AI疑慮!美股4大指數全收黑 道瓊狂洩逾1586點、費半大跌4.6%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "市場擔憂企業融資問題,加上美國公布的11月消費者物價指數年增3.7%符合預期,仍難消弭升息疑慮,導致AI概念股賣壓湧現。",
-          "excerpt": "市場擔憂企業融資問題,加上美國公布的11月消費者物價指數年增3.7%符合預期,仍難消弭升息疑慮,導致AI概念股賣壓湧現。",
-          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE-%E7%BE%8E%E8%82%A14%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E7%8B%82%E6%B4%A9%E9%80%BE1586%E9%BB%9E-%E8%B2%BB%E5%8D%8A%E5%A4%A7%E8%B7%8C4-6-220500764.html",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "美國股市周四重挫,通膨居高不下,加上AI資料中心融資受阻、輝達(Nvidia)風波未歇,引發市場對升息及AI投資回報的疑慮,三大指數收盤都下跌約3%。",
-          "metric": "3%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "市場擔憂企業融資問題,加上美國公布的11月消費者物價指數年增3.7%符合預期,仍難消弭升息疑慮,導致AI概念股賣壓湧現。",
-          "metric": "3.7%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "美股四大指數全面重挫,道瓊工業指數狂瀉超過1500點,標普500、那斯達克及費城半導體指數跌幅皆逾百分之三,投資人對經濟前景轉趨保守。",
-          "metric": "1500點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "美股收盤/AI 資金警報響!道瓊重挫1,586點 費半大跌4.7%",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國股市周四重挫,通膨居高不下,加上AI資料中心融資受阻、輝達(Nvidia)風波未歇,引發市場對升息及AI投資回報的疑慮,三大指數收盤都下跌約3%。",
-          "excerpt": "美國股市周四重挫,通膨居高不下,加上AI資料中心融資受阻、輝達(Nvidia)風波未歇,引發市場對升息及AI投資回報的疑慮,三大指數收盤都下跌約3%。",
-          "url": "https://money.udn.com/money/story/123398/9933482",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "AI疑慮!美股4大指數全收黑 道瓊狂洩逾1586點、費半大跌4.6%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "市場擔憂企業融資問題,加上美國公布的11月消費者物價指數年增3.7%符合預期,仍難消弭升息疑慮,導致AI概念股賣壓湧現。",
-          "excerpt": "市場擔憂企業融資問題,加上美國公布的11月消費者物價指數年增3.7%符合預期,仍難消弭升息疑慮,導致AI概念股賣壓湧現。",
-          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE-%E7%BE%8E%E8%82%A14%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E7%8B%82%E6%B4%A9%E9%80%BE1586%E9%BB%9E-%E8%B2%BB%E5%8D%8A%E5%A4%A7%E8%B7%8C4-6-220500764.html",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/123398/9933482",
-          "headline": "美股收盤/AI 資金警報響!道瓊重挫1,586點 費半大跌4.7%",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/ai%E7%96%91%E6%85%AE-%E7%BE%8E%E8%82%A14%E5%A4%A7%E6%8C%87%E6%95%B8%E5%85%A8%E6%94%B6%E9%BB%91-%E9%81%93%E7%93%8A%E7%8B%82%E6%B4%A9%E9%80%BE1586%E9%BB%9E-%E8%B2%BB%E5%8D%8A%E5%A4%A7%E8%B7%8C4-6-220500764.html",
-          "headline": "AI疑慮!美股4大指數全收黑 道瓊狂洩逾1586點、費半大跌4.6%",
-          "lang": "zh"
-        }
-      ],
-      "rank": 8
-    },
-    {
-      "id": "s33d40581",
-      "section": "business_tech",
-      "title": "融資卡關!AI雲端商Nscale資料中心停工 衝擊工程、發電與散熱供應鏈",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "Nscale因建設資金未到位,分階段暫停美國西維吉尼亞州Monarch資料中心工程。 Monarch園區投資逾690億美元,Anthropic承諾2033年前支付近450億美元算力租用。 Nscale稱2027年Q1完成融資後復工;停工已拖累同業股價,凸顯AI基建融資壓力。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6689826",
-      "publishedAt": "2026-12-11T05:47:34+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6689826/xl/32bbfae275e4732edcc5d5487c280aff.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
-        "data": 20,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "Monarch園區投資逾690億美元,Anthropic承諾2033年前支付近450億美元算力租用。",
-          "metric": "450億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "Nscale因建設資金未到位,分階段暫停美國西維吉尼亞州Monarch資料中心工程。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "Nscale稱2027年Q1完成融資後復工;停工已拖累同業股價,凸顯AI基建融資壓力。",
-          "metric": "2027年",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "融資卡關!AI雲端商Nscale資料中心停工 衝擊工程、發電與散熱供應鏈",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "Nscale因建設資金未到位,分階段暫停美國西維吉尼亞州Monarch資料中心工程。",
-          "excerpt": "Nscale因建設資金未到位,分階段暫停美國西維吉尼亞州Monarch資料中心工程。",
-          "url": "https://news.cnyes.com/news/id/6689826",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "Monarch園區投資逾690億美元,Anthropic承諾2033年前支付近450億美元算力租用。",
-          "metric": "450億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "Nscale因建設資金未到位,分階段暫停美國西維吉尼亞州Monarch資料中心工程。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "Nscale稱2027年Q1完成融資後復工;停工已拖累同業股價,凸顯AI基建融資壓力。",
-          "metric": "2027年",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "融資卡關!AI雲端商Nscale資料中心停工 衝擊工程、發電與散熱供應鏈",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "Nscale因建設資金未到位,分階段暫停美國西維吉尼亞州Monarch資料中心工程。",
-          "excerpt": "Nscale因建設資金未到位,分階段暫停美國西維吉尼亞州Monarch資料中心工程。",
-          "url": "https://news.cnyes.com/news/id/6689826",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6689826",
-          "headline": "融資卡關!AI雲端商Nscale資料中心停工 衝擊工程、發電與散熱供應鏈",
-          "lang": "zh"
         }
       ],
       "rank": 9
     },
     {
-      "id": "sb4879903",
+      "id": "s6d7c6140",
       "section": "business_tech",
-      "title": "法國EDF拍板建6座核反應爐總投資估千億歐元",
+      "title": "年增 103%!力積電 11 月營收站上 83 億元,續刷新高",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6689775/o/6d1e3228a20f25d88fa9e9a3d72a6240.jpg\" alt=\"核電資料照。Reuters\" /><p>法國電力公司EDF 10日對首批六座新一代核反應爐作出最終投資決定,將在三處廠址興建,總成本估約1,000億歐元。決策拍板後,EDF得以正式下設備訂單、發包並加快工程準備。</p> <p>法國北部的龐利(Penly)與格拉沃利訥(Gravelines)已展開前期工程,第三處廠址位於法國東部比熱(Bugey)。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6689775",
-      "publishedAt": "2026-12-11T02:30:05+08:00",
-      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 88,
+      "summary": "力積電公告 11 月合併營收 83.11 億元,月增 3.5%、年增 103.1%,受惠記憶體及邏輯晶片代工需求強勁,加上漲價效益,再寫單月新高;今年累計至 11 月合併營收 685.44 億元,年增 61.4%。",
+      "source": "TechNews 科技新報",
+      "url": "https://technews.tw/2026/12/11/psmc-2026-november-revenue/",
+      "publishedAt": "2026-12-11T08:58:18+08:00",
+      "imageUrl": "https://img.technews.tw/wp-content/uploads/2024/07/16151947/S__8593431_0.jpg",
+      "imageCredit": "TechNews 科技新報",
+      "score": 90,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
+        "resonance": 30,
+        "impact": 34,
         "data": 20,
         "durability": 6
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "利率與法規政策",
-        "供應鏈與整併",
-        "公共治理與結構轉型"
+        "財報與資本配置",
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "法國政府也提供為期40年的電價保障,約每MWh 100歐元,並分攤部分超支風險。",
-          "metric": "40年",
+          "text": "〔記者林薏茹/台北報導〕受惠客戶需求升溫,銷售量提升,加上價格調漲,晶圓代工廠力積電(6770)昨公告11月合併營收83.11億元,月增3.5%、年增103.11%,連2個月站上80億元大關,也是連續第3個月改寫新高;前11月累計營收685.44億元,年增61.43%。",
+          "metric": "685.44億元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經",
+            "TechNews 科技新報"
           ]
         },
         {
-          "text": "法國電力公司EDF 10日對首批六座新一代核反應爐作出最終投資決定,將在三處廠址興建,總成本估約1,000億歐元。",
-          "metric": "1000億",
+          "text": "力積電公告 11 月合併營收 83.11 億元,月增 3.5%、年增 103.1%,受惠記憶體及邏輯晶片代工需求強勁,加上漲價效益,再寫單月新高;今年累計至 11 月合併營收 685.44 億元,年增 61.4%。",
+          "metric": "685.44億元",
           "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "EDF預計2029年在龐利澆置首批核島混凝土,並已簽下約120億歐元的土木工程框架合約,由包括法國營造商Eiffage在內的五家公司組成聯盟承接。",
-          "metric": "120億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經",
+            "TechNews 科技新報"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "法國EDF拍板建6座核反應爐總投資估千億歐元",
-          "angle": "先進技術與算力規格",
-          "focus": "法國電力公司EDF 10日對首批六座新一代核反應爐作出最終投資決定,將在三處廠址興建,總成本估約1,000億歐元。",
-          "excerpt": "法國電力公司EDF 10日對首批六座新一代核反應爐作出最終投資決定,將在三處廠址興建,總成本估約1,000億歐元。",
-          "url": "https://news.cnyes.com/news/id/6689775",
+          "media": "TechNews 科技新報",
+          "headline": "年增 103%!力積電 11 月營收站上 83 億元,續刷新高",
+          "angle": "資本預算與財報配置",
+          "focus": "力積電公告 11 月合併營收 83.11 億元,月增 3.5%、年增 103.1%,受惠記憶體及邏輯晶片代工需求強勁,加上漲價效益,再寫單月新高;今年累計至 11 月合併營收 685.44 億元,年增 61.4%。",
+          "excerpt": "力積電公告 11 月合併營收 83.11 億元,月增 3.5%、年增 103.1%,受惠記憶體及邏輯晶片代工需求強勁,加上漲價效益,再寫單月新高;今年累計至 11 月合併營收 685.44 億元,年增 61.4%。",
+          "url": "https://technews.tw/2026/12/11/psmc-2026-november-revenue/",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "力積電11月營收83億元 再創新高",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "〔記者林薏茹/台北報導〕受惠客戶需求升溫,銷售量提升,加上價格調漲,晶圓代工廠力積電(6770)昨公告11月合併營收83.11億元,月增3.5%、年增103.11%,連2個月站上80億元大關,也是連續第3個月改寫新高;前11月累計營收685.44億元,年增61.43%。",
+          "excerpt": "〔記者林薏茹/台北報導〕受惠客戶需求升溫,銷售量提升,加上價格調漲,晶圓代工廠力積電(6770)昨公告11月合併營收83.11億元,月增3.5%、年增103.11%,連2個月站上80億元大關,也是連續第3個月改寫新高;前11月累計營收685.44億元,年增61.43%。",
+          "url": "https://ec.ltn.com.tw/article/paper/1781807",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "法國政府也提供為期40年的電價保障,約每MWh 100歐元,並分攤部分超支風險。",
-          "metric": "40年",
+          "text": "〔記者林薏茹/台北報導〕受惠客戶需求升溫,銷售量提升,加上價格調漲,晶圓代工廠力積電(6770)昨公告11月合併營收83.11億元,月增3.5%、年增103.11%,連2個月站上80億元大關,也是連續第3個月改寫新高;前11月累計營收685.44億元,年增61.43%。",
+          "metric": "685.44億元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經",
+            "TechNews 科技新報"
           ]
         },
         {
-          "text": "法國電力公司EDF 10日對首批六座新一代核反應爐作出最終投資決定,將在三處廠址興建,總成本估約1,000億歐元。",
-          "metric": "1000億",
+          "text": "力積電公告 11 月合併營收 83.11 億元,月增 3.5%、年增 103.1%,受惠記憶體及邏輯晶片代工需求強勁,加上漲價效益,再寫單月新高;今年累計至 11 月合併營收 685.44 億元,年增 61.4%。",
+          "metric": "685.44億元",
           "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "EDF預計2029年在龐利澆置首批核島混凝土,並已簽下約120億歐元的土木工程框架合約,由包括法國營造商Eiffage在內的五家公司組成聯盟承接。",
-          "metric": "120億",
-          "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經",
+            "TechNews 科技新報"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "法國EDF拍板建6座核反應爐總投資估千億歐元",
-          "angle": "先進技術與算力規格",
-          "focus": "法國電力公司EDF 10日對首批六座新一代核反應爐作出最終投資決定,將在三處廠址興建,總成本估約1,000億歐元。",
-          "excerpt": "法國電力公司EDF 10日對首批六座新一代核反應爐作出最終投資決定,將在三處廠址興建,總成本估約1,000億歐元。",
-          "url": "https://news.cnyes.com/news/id/6689775",
+          "media": "TechNews 科技新報",
+          "headline": "年增 103%!力積電 11 月營收站上 83 億元,續刷新高",
+          "angle": "資本預算與財報配置",
+          "focus": "力積電公告 11 月合併營收 83.11 億元,月增 3.5%、年增 103.1%,受惠記憶體及邏輯晶片代工需求強勁,加上漲價效益,再寫單月新高;今年累計至 11 月合併營收 685.44 億元,年增 61.4%。",
+          "excerpt": "力積電公告 11 月合併營收 83.11 億元,月增 3.5%、年增 103.1%,受惠記憶體及邏輯晶片代工需求強勁,加上漲價效益,再寫單月新高;今年累計至 11 月合併營收 685.44 億元,年增 61.4%。",
+          "url": "https://technews.tw/2026/12/11/psmc-2026-november-revenue/",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "headline": "力積電11月營收83億元 再創新高",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "〔記者林薏茹/台北報導〕受惠客戶需求升溫,銷售量提升,加上價格調漲,晶圓代工廠力積電(6770)昨公告11月合併營收83.11億元,月增3.5%、年增103.11%,連2個月站上80億元大關,也是連續第3個月改寫新高;前11月累計營收685.44億元,年增61.43%。",
+          "excerpt": "〔記者林薏茹/台北報導〕受惠客戶需求升溫,銷售量提升,加上價格調漲,晶圓代工廠力積電(6770)昨公告11月合併營收83.11億元,月增3.5%、年增103.11%,連2個月站上80億元大關,也是連續第3個月改寫新高;前11月累計營收685.44億元,年增61.43%。",
+          "url": "https://ec.ltn.com.tw/article/paper/1781807",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6689775",
-          "headline": "法國EDF拍板建6座核反應爐總投資估千億歐元",
+          "media": "TechNews 科技新報",
+          "url": "https://technews.tw/2026/12/11/psmc-2026-november-revenue/",
+          "headline": "年增 103%!力積電 11 月營收站上 83 億元,續刷新高",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/paper/1781807",
+          "headline": "力積電11月營收83億元 再創新高",
           "lang": "zh"
         }
       ],
       "rank": 10
     },
     {
-      "id": "s0706c887",
+      "id": "sc33e3844",
       "section": "business_tech",
-      "title": "美股收盤/道瓊重挫近1,600點AI融資疑慮升高",
+      "title": "美股遭血洗!華爾街市值蒸發1.5兆美元 輝達跌至11月低點",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<img src=\"https://cimg.cnyes.cool/prod/news/6689869/o/dbd90070ff5fcbab0300e69385846b04.jpg\" alt=\"紐約證券交易所資料照。Reuters/TPG\" /><p>美股10日重挫,三大指數收低約3%。AI資料中心融資延宕引發賣壓,加上最新通膨數據未能緩解市場對聯準會再升息的預期,道瓊工業指數下跌1,587點,創11月5日以來最大單日跌幅。</p> <p>道瓊下跌3.13%,收49,149點;標普500跌2.91%,收7,047點;那斯達克跌3.03%,收23,334點。標普500的11大類股全數下跌,原物料類股跌3.9%,資訊科技類股跌3.8%。",
+      "summary": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。 11月CPI核心通膨率仍為2.9%,市場預期進一步升息可能性續存,VIX上漲逾3點。 標普500市值蒸發逾1.5兆美元;輝達跌最多,蘋果、Alphabet、台積電、微軟、亞馬遜市值也縮水。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6689869",
-      "publishedAt": "2026-12-11T06:00:33+08:00",
-      "imageUrl": "https://news.cnyes.com/assets/images/og-image.png",
+      "url": "https://news.cnyes.com/news/id/6689851",
+      "publishedAt": "2026-12-11T07:11:22+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6689851/xl/9ec377baa73728fc280de71ff5eff775.jpg",
       "imageCredit": "鉅亨網 Anue",
-      "score": 88,
+      "score": 90,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
+        "resonance": 30,
+        "impact": 34,
         "data": 20,
         "durability": 6
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
         "財報與資本配置",
-        "利率與法規政策",
-        "技術與算力突破",
-        "公共治理與結構轉型"
+        "利率與法規政策"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "道瓊下跌3.13%,收49,149點;標普500跌2.91%,收7,047點;那斯達克跌3.03%,收23,334點。",
-          "metric": "23334點",
+          "text": "11月CPI核心通膨率仍為2.9%,市場預期進一步升息可能性續存,VIX上漲逾3點。",
+          "metric": "2.9%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "資料中心設備供應商開拓重工Caterpillar(CAT-US)下跌7.8%,拖累道瓊;AI雲端業者CoreWeave(Crwv-US)跌6.4%,Nebius(Nbis-US)跌9.9%。",
-          "metric": "6.4%",
+          "text": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "metric": "1500點",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "標普500的11大類股全數下跌,原物料類股跌3.9%,資訊科技類股跌3.8%。",
-          "metric": "3.8%",
+          "text": "標普500市值蒸發逾1.5兆美元;輝達跌最多,蘋果、Alphabet、台積電、微軟、亞馬遜市值也縮水。",
+          "metric": "1.5兆",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "美股收盤/道瓊重挫近1,600點AI融資疑慮升高",
+          "headline": "美股遭血洗!華爾街市值蒸發1.5兆美元 輝達跌至11月低點",
+          "angle": "市場定價與外資籌碼",
+          "focus": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "excerpt": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "url": "https://news.cnyes.com/news/id/6689851",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美股遭血洗!華爾街市值蒸發1.5兆美元 輝達跌至11月低點",
           "angle": "利率匯率與總經政策",
-          "focus": "美股10日重挫,三大指數收低約3%。",
-          "excerpt": "美股10日重挫,三大指數收低約3%。",
-          "url": "https://news.cnyes.com/news/id/6689869",
+          "focus": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "excerpt": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E9%81%AD%E8%A1%80%E6%B4%97-%E8%8F%AF%E7%88%BE%E8%A1%97%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC1-5%E5%85%86%E7%BE%8E%E5%85%83-%E8%BC%9D%E9%81%94%E8%B7%8C%E8%87%B311%E6%9C%88%E4%BD%8E%E9%BB%9E-231122156.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "道瓊下跌3.13%,收49,149點;標普500跌2.91%,收7,047點;那斯達克跌3.03%,收23,334點。",
-          "metric": "23334點",
+          "text": "11月CPI核心通膨率仍為2.9%,市場預期進一步升息可能性續存,VIX上漲逾3點。",
+          "metric": "2.9%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "資料中心設備供應商開拓重工Caterpillar(CAT-US)下跌7.8%,拖累道瓊;AI雲端業者CoreWeave(Crwv-US)跌6.4%,Nebius(Nbis-US)跌9.9%。",
-          "metric": "6.4%",
+          "text": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "metric": "1500點",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "標普500的11大類股全數下跌,原物料類股跌3.9%,資訊科技類股跌3.8%。",
-          "metric": "3.8%",
+          "text": "標普500市值蒸發逾1.5兆美元;輝達跌最多,蘋果、Alphabet、台積電、微軟、亞馬遜市值也縮水。",
+          "metric": "1.5兆",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "美股收盤/道瓊重挫近1,600點AI融資疑慮升高",
+          "headline": "美股遭血洗!華爾街市值蒸發1.5兆美元 輝達跌至11月低點",
+          "angle": "市場定價與外資籌碼",
+          "focus": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "excerpt": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "url": "https://news.cnyes.com/news/id/6689851",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美股遭血洗!華爾街市值蒸發1.5兆美元 輝達跌至11月低點",
           "angle": "利率匯率與總經政策",
-          "focus": "美股10日重挫,三大指數收低約3%。",
-          "excerpt": "美股10日重挫,三大指數收低約3%。",
-          "url": "https://news.cnyes.com/news/id/6689869",
+          "focus": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "excerpt": "Fed再升息後,美股全面承壓,道瓊跌逾1,500點、標普500跌近3%,那指同步走低。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E9%81%AD%E8%A1%80%E6%B4%97-%E8%8F%AF%E7%88%BE%E8%A1%97%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC1-5%E5%85%86%E7%BE%8E%E5%85%83-%E8%BC%9D%E9%81%94%E8%B7%8C%E8%87%B311%E6%9C%88%E4%BD%8E%E9%BB%9E-231122156.html",
           "lang": "zh"
         }
       ],
@@ -4984,167 +4909,104 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6689869",
-          "headline": "美股收盤/道瓊重挫近1,600點AI融資疑慮升高",
+          "url": "https://news.cnyes.com/news/id/6689851",
+          "headline": "美股遭血洗!華爾街市值蒸發1.5兆美元 輝達跌至11月低點",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E9%81%AD%E8%A1%80%E6%B4%97-%E8%8F%AF%E7%88%BE%E8%A1%97%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC1-5%E5%85%86%E7%BE%8E%E5%85%83-%E8%BC%9D%E9%81%94%E8%B7%8C%E8%87%B311%E6%9C%88%E4%BD%8E%E9%BB%9E-231122156.html",
+          "headline": "美股遭血洗!華爾街市值蒸發1.5兆美元 輝達跌至11月低點",
           "lang": "zh"
         }
       ],
       "rank": 11
     },
     {
-      "id": "s566a593c",
-      "section": "business_tech",
-      "title": "輝達點名有台廠涉及違規 市場憂有未爆彈?業者自清「不是我」",
+      "id": "sc579542b",
+      "section": "deep",
+      "title": "梁傑財案開庭13歲嫌裁定免出庭 川普籲修法重判未成年重罪犯",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "輝達在提交的10-Q季報中點名,「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款,市場憂心台廠埋有「未爆彈」,與輝達有伺服器業務往來的代工與品牌廠昨(10)日異口同聲自清「不是我」。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E9%BB%9E%E5%90%8D%E6%9C%89%E5%8F%B0%E5%BB%A0%E6%B6%89%E5%8F%8A%E9%81%95%E8%A6%8F-%E5%B8%82%E5%A0%B4%E6%86%82%E6%9C%89%E6%9C%AA%E7%88%86%E5%BD%88-%E6%A5%AD%E8%80%85%E8%87%AA%E6%B8%85-%E4%B8%8D%E6%98%AF%E6%88%91-224512838.html",
-      "publishedAt": "2026-12-11T06:45:12+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/08/35593540.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 87,
+      "summary": "紐約華裔廚師梁傑財遇害案,布魯克林家事法庭10日針對其中兩名未成年被告開庭,法官不僅免除13歲被告到庭,更駁回將他轉入封閉式拘留所的請求,引爆場外數百名抗議民眾怒火。美國總統川普10日證實,他已為此案致電中國國家主席習近平,將合力促成梁傑財的中國親屬赴美奔喪,川普更呼籲必須修法,重判未成年重犯終身監禁。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/839567",
+      "publishedAt": "2026-12-11T08:32:29+08:00",
+      "imageUrl": "https://news-data.pts.org.tw/media/304562/conversions/uhBOGbitQvTs0Z24krzXSfNdZ0uajhLEkHY3xHVL-og_jpg.jpg",
+      "imageCredit": "公視新聞網",
+      "score": 83,
       "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 34,
-        "data": 12,
-        "durability": 6
+        "resonance": 30,
+        "impact": 28,
+        "data": 15,
+        "durability": 10
       },
-      "mediaCount": 3,
+      "mediaCount": 1,
       "impactCategories": [
-        "財報與資本配置",
-        "技術與算力突破"
+        "利率與法規政策"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "輝達在提交的10-Q季報中點名,「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款,市場憂心台廠埋有「未爆彈」,與輝達有伺服器業務往來的代工與品牌廠昨(10)日異口同聲自清「不是我」。",
+          "text": "美國總統川普10日證實,他已為此案致電中國國家主席習近平,將合力促成梁傑財的中國親屬赴美奔喪,川普更呼籲必須修法,重判未成年重犯終身監禁。",
           "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         },
         {
-          "text": "〔記者高嘉和/綜合報導〕輝達(Nvidia)在美東時間十二月九日壓線補交二〇二七財年第三季10-Q季報,首度曝光涉及台灣業務的合規警訊,坦言若查出違規恐面臨重大罰款。",
+          "text": "紐約華裔廚師梁傑財遇害案,布魯克林家事法庭10日針對其中兩名未成年被告開庭,法官不僅免除13歲被告到庭,更駁回將他轉入封閉式拘留所的請求,引爆場外數百名抗議民眾怒火。",
           "metric": "",
           "confirmed_by": [
-            "自由財經"
-          ]
-        },
-        {
-          "text": "輝達(Nvidia)9日在最後期限前提交10-Q季報,整體財報數字未變,並提及來自台灣的營收占比穩定維持約四分之一,且高度集中於五大代工廠,但增列近7,000字的風險因素,同時表示「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "輝達點名有台廠涉及違規 10-Q 季報增列近7,000字風險因素",
-          "angle": "資本預算與財報配置",
-          "focus": "輝達(Nvidia)9日在最後期限前提交10-Q季報,整體財報數字未變,並提及來自台灣的營收占比穩定維持約四分之一,且高度集中於五大代工廠,但增列近7,000字的風險因素,同時表示「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款。",
-          "excerpt": "輝達(Nvidia)9日在最後期限前提交10-Q季報,整體財報數字未變,並提及來自台灣的營收占比穩定維持約四分之一,且高度集中於五大代工廠,但增列近7,000字的風險因素,同時表示「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款。",
-          "url": "https://money.udn.com/money/story/5612/9933242",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達點名有台廠涉及違規 市場憂有未爆彈?業者自清「不是我」",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達在提交的10-Q季報中點名,「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款,市場憂心台廠埋有「未爆彈」,與輝達有伺服器業務往來的代工與品牌廠昨(10)日異口同聲自清「不是我」。",
-          "excerpt": "輝達在提交的10-Q季報中點名,「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款,市場憂心台廠埋有「未爆彈」,與輝達有伺服器業務往來的代工與品牌廠昨(10)日異口同聲自清「不是我」。",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E9%BB%9E%E5%90%8D%E6%9C%89%E5%8F%B0%E5%BB%A0%E6%B6%89%E5%8F%8A%E9%81%95%E8%A6%8F-%E5%B8%82%E5%A0%B4%E6%86%82%E6%9C%89%E6%9C%AA%E7%88%86%E5%BD%88-%E6%A5%AD%E8%80%85%E8%87%AA%E6%B8%85-%E4%B8%8D%E6%98%AF%E6%88%91-224512838.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "輝達財報飄「台味」 單一客戶涉及違規",
-          "angle": "資本預算與財報配置",
-          "focus": "〔記者高嘉和/綜合報導〕輝達(Nvidia)在美東時間十二月九日壓線補交二〇二七財年第三季10-Q季報,首度曝光涉及台灣業務的合規警訊,坦言若查出違規恐面臨重大罰款。",
-          "excerpt": "〔記者高嘉和/綜合報導〕輝達(Nvidia)在美東時間十二月九日壓線補交二〇二七財年第三季10-Q季報,首度曝光涉及台灣業務的合規警訊,坦言若查出違規恐面臨重大罰款。",
-          "url": "https://ec.ltn.com.tw/article/paper/1781773",
+          "media": "公視新聞網",
+          "headline": "梁傑財案開庭13歲嫌裁定免出庭 川普籲修法重判未成年重罪犯",
+          "angle": "產業動態與市場焦點",
+          "focus": "紐約華裔廚師梁傑財遇害案,布魯克林家事法庭10日針對其中兩名未成年被告開庭,法官不僅免除13歲被告到庭,更駁回將他轉入封閉式拘留所的請求,引爆場外數百名抗議民眾怒火。",
+          "excerpt": "紐約華裔廚師梁傑財遇害案,布魯克林家事法庭10日針對其中兩名未成年被告開庭,法官不僅免除13歲被告到庭,更駁回將他轉入封閉式拘留所的請求,引爆場外數百名抗議民眾怒火。",
+          "url": "https://news.pts.org.tw/article/839567",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "輝達在提交的10-Q季報中點名,「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款,市場憂心台廠埋有「未爆彈」,與輝達有伺服器業務往來的代工與品牌廠昨(10)日異口同聲自清「不是我」。",
+          "text": "美國總統川普10日證實,他已為此案致電中國國家主席習近平,將合力促成梁傑財的中國親屬赴美奔喪,川普更呼籲必須修法,重判未成年重犯終身監禁。",
           "metric": "",
           "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         },
         {
-          "text": "〔記者高嘉和/綜合報導〕輝達(Nvidia)在美東時間十二月九日壓線補交二〇二七財年第三季10-Q季報,首度曝光涉及台灣業務的合規警訊,坦言若查出違規恐面臨重大罰款。",
+          "text": "紐約華裔廚師梁傑財遇害案,布魯克林家事法庭10日針對其中兩名未成年被告開庭,法官不僅免除13歲被告到庭,更駁回將他轉入封閉式拘留所的請求,引爆場外數百名抗議民眾怒火。",
           "metric": "",
           "confirmed_by": [
-            "自由財經"
-          ]
-        },
-        {
-          "text": "輝達(Nvidia)9日在最後期限前提交10-Q季報,整體財報數字未變,並提及來自台灣的營收占比穩定維持約四分之一,且高度集中於五大代工廠,但增列近7,000字的風險因素,同時表示「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
+            "公視新聞網"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "輝達點名有台廠涉及違規 10-Q 季報增列近7,000字風險因素",
-          "angle": "資本預算與財報配置",
-          "focus": "輝達(Nvidia)9日在最後期限前提交10-Q季報,整體財報數字未變,並提及來自台灣的營收占比穩定維持約四分之一,且高度集中於五大代工廠,但增列近7,000字的風險因素,同時表示「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款。",
-          "excerpt": "輝達(Nvidia)9日在最後期限前提交10-Q季報,整體財報數字未變,並提及來自台灣的營收占比穩定維持約四分之一,且高度集中於五大代工廠,但增列近7,000字的風險因素,同時表示「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款。",
-          "url": "https://money.udn.com/money/story/5612/9933242",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達點名有台廠涉及違規 市場憂有未爆彈?業者自清「不是我」",
-          "angle": "先進技術與算力規格",
-          "focus": "輝達在提交的10-Q季報中點名,「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款,市場憂心台廠埋有「未爆彈」,與輝達有伺服器業務往來的代工與品牌廠昨(10)日異口同聲自清「不是我」。",
-          "excerpt": "輝達在提交的10-Q季報中點名,「合理可能」因在台灣向一家客戶交付晶片,面臨「重大」罰款,市場憂心台廠埋有「未爆彈」,與輝達有伺服器業務往來的代工與品牌廠昨(10)日異口同聲自清「不是我」。",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E9%BB%9E%E5%90%8D%E6%9C%89%E5%8F%B0%E5%BB%A0%E6%B6%89%E5%8F%8A%E9%81%95%E8%A6%8F-%E5%B8%82%E5%A0%B4%E6%86%82%E6%9C%89%E6%9C%AA%E7%88%86%E5%BD%88-%E6%A5%AD%E8%80%85%E8%87%AA%E6%B8%85-%E4%B8%8D%E6%98%AF%E6%88%91-224512838.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "輝達財報飄「台味」 單一客戶涉及違規",
-          "angle": "資本預算與財報配置",
-          "focus": "〔記者高嘉和/綜合報導〕輝達(Nvidia)在美東時間十二月九日壓線補交二〇二七財年第三季10-Q季報,首度曝光涉及台灣業務的合規警訊,坦言若查出違規恐面臨重大罰款。",
-          "excerpt": "〔記者高嘉和/綜合報導〕輝達(Nvidia)在美東時間十二月九日壓線補交二〇二七財年第三季10-Q季報,首度曝光涉及台灣業務的合規警訊,坦言若查出違規恐面臨重大罰款。",
-          "url": "https://ec.ltn.com.tw/article/paper/1781773",
+          "media": "公視新聞網",
+          "headline": "梁傑財案開庭13歲嫌裁定免出庭 川普籲修法重判未成年重罪犯",
+          "angle": "產業動態與市場焦點",
+          "focus": "紐約華裔廚師梁傑財遇害案,布魯克林家事法庭10日針對其中兩名未成年被告開庭,法官不僅免除13歲被告到庭,更駁回將他轉入封閉式拘留所的請求,引爆場外數百名抗議民眾怒火。",
+          "excerpt": "紐約華裔廚師梁傑財遇害案,布魯克林家事法庭10日針對其中兩名未成年被告開庭,法官不僅免除13歲被告到庭,更駁回將他轉入封閉式拘留所的請求,引爆場外數百名抗議民眾怒火。",
+          "url": "https://news.pts.org.tw/article/839567",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9933242",
-          "headline": "輝達點名有台廠涉及違規 10-Q 季報增列近7,000字風險因素",
-          "lang": "zh"
-        },
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9933166",
-          "headline": "輝達點名有台廠涉及違規 市場憂有未爆彈?業者自清「不是我」",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E9%BB%9E%E5%90%8D%E6%9C%89%E5%8F%B0%E5%BB%A0%E6%B6%89%E5%8F%8A%E9%81%95%E8%A6%8F-%E5%B8%82%E5%A0%B4%E6%86%82%E6%9C%89%E6%9C%AA%E7%88%86%E5%BD%88-%E6%A5%AD%E8%80%85%E8%87%AA%E6%B8%85-%E4%B8%8D%E6%98%AF%E6%88%91-224512838.html",
-          "headline": "輝達點名有台廠涉及違規 市場憂有未爆彈?業者自清「不是我」",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/paper/1781773",
-          "headline": "輝達財報飄「台味」 單一客戶涉及違規",
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839567",
+          "headline": "梁傑財案開庭13歲嫌裁定免出庭 川普籲修法重判未成年重罪犯",
           "lang": "zh"
         }
       ],
@@ -5152,11 +5014,11 @@
     }
   ],
   "stats": {
-    "clusters": 355,
+    "clusters": 366,
     "passed": 12,
-    "totalQualified": 95,
-    "below_threshold": 260,
-    "articlesAnalysed": 474
+    "totalQualified": 88,
+    "below_threshold": 278,
+    "articlesAnalysed": 465
   },
   "sourcesStatus": [
     {
@@ -5165,7 +5027,7 @@
       "group": "business",
       "section": "產業與科技",
       "ok": true,
-      "count": 78,
+      "count": 77,
       "error": null
     },
     {
@@ -5174,7 +5036,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 86,
+      "count": 84,
       "error": null
     },
     {
@@ -5192,7 +5054,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 196,
+      "count": 195,
       "error": null
     },
     {
@@ -5210,7 +5072,7 @@
       "group": "business",
       "section": "財經政策與產業",
       "ok": true,
-      "count": 39,
+      "count": 38,
       "error": null
     },
     {
@@ -5219,7 +5081,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 56,
+      "count": 58,
       "error": null
     },
     {
@@ -5228,7 +5090,7 @@
       "group": "business",
       "section": "Finance & Markets",
       "ok": true,
-      "count": 19,
+      "count": 20,
       "error": null
     },
     {
@@ -5237,7 +5099,7 @@
       "group": "tech",
       "section": "科技與半導體供應鏈",
       "ok": true,
-      "count": 39,
+      "count": 40,
       "error": null
     },
     {
