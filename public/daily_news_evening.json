@@ -7,8 +7,8 @@
     "name": "晚報版",
     "scheduledTime": "16:00"
   },
-  "generatedAt": "2026-12-12T16:00:21+08:00",
-  "updatedAt": "2026-12-12 16:00",
+  "generatedAt": "2026-12-12T21:31:04+08:00",
+  "updatedAt": "2026-12-12 21:31",
   "date": "2026-12-12",
   "weekday": "星期六",
   "dataMode": "live",
@@ -131,7 +131,6 @@
         "changePct": -6.06,
         "asOf": "2026-12-12",
         "history": [
-          83.98,
           80.17,
           82.05,
           83.68,
@@ -145,6 +144,7 @@
           82.29,
           82.01,
           81.91,
+          77.2,
           76.95
         ],
         "source": "CNBC Market Data"
@@ -163,7 +163,6 @@
         "changePct": 0.2,
         "asOf": "2026-12-12",
         "history": [
-          3515.4,
           3651.4,
           3561.9,
           3535.8,
@@ -177,6 +176,7 @@
           3797.1,
           3801.8,
           3745.8,
+          3743.7,
           3753.4
         ],
         "source": "CNBC Market Data"
@@ -321,7 +321,6 @@
         "changePct": -6.06,
         "asOf": "2026-12-12",
         "history": [
-          83.98,
           80.17,
           82.05,
           83.68,
@@ -335,6 +334,7 @@
           82.29,
           82.01,
           81.91,
+          77.2,
           76.95
         ],
         "source": "CNBC Market Data"
@@ -353,7 +353,6 @@
         "changePct": 0.2,
         "asOf": "2026-12-12",
         "history": [
-          3515.4,
           3651.4,
           3561.9,
           3535.8,
@@ -367,6 +366,7 @@
           3797.1,
           3801.8,
           3745.8,
+          3743.7,
           3753.4
         ],
         "source": "CNBC Market Data"
@@ -1803,7 +1803,6 @@
       "changePct": -6.06,
       "asOf": "2026-12-12",
       "history": [
-        83.98,
         80.17,
         82.05,
         83.68,
@@ -1817,6 +1816,7 @@
         82.29,
         82.01,
         81.91,
+        77.2,
         76.95
       ],
       "source": "CNBC Market Data"
@@ -1835,7 +1835,6 @@
       "changePct": 0.2,
       "asOf": "2026-12-12",
       "history": [
-        3515.4,
         3651.4,
         3561.9,
         3535.8,
@@ -1849,6 +1848,7 @@
         3797.1,
         3801.8,
         3745.8,
+        3743.7,
         3753.4
       ],
       "source": "CNBC Market Data"
@@ -3501,295 +3501,411 @@
     ]
   },
   "leadIds": [
-    "saf79b842",
-    "sbd80407c"
+    "s28eec243",
+    "s1a90365b"
   ],
   "stories": [
     {
-      "id": "saf79b842",
+      "id": "s28eec243",
       "section": "business_tech",
-      "title": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
+      "title": "輝達AI晶片「只租不賣」韓國好緊張!憂記憶體訂單添變數",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。「華爾街日報」(The Wall Street Journal)檢視的數據顯示,這家ChatGPT開發商從消費者訂閱到企業銷售無一不落後,企業產品第4季內部營收目標更落後42%。此外,包括開發者平台GitHub、交易公司Jane Street以及AI市集OpenRouter等主要客戶,花在OpenAI技術上的支出也大幅下滑。今年稍早實施的降價措施也拖慢了營收成長。相關文件顯示,OpenAI也難以提高大型廣告商的支出。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/openai%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%BE%E4%B9%8E%E5%85%A8%E7%B7%9A%E8%90%BD%E5%BE%8C%E7%9B%AE%E6%A8%99-%E5%AF%84%E6%9C%9B%E6%96%B0%E6%A8%A1%E5%9E%8B%E6%95%91%E7%81%AB-071257887.html",
-      "publishedAt": "2026-12-12T15:12:57+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/webphotos/WebOg/600/20261212/1199x629_33342797808.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 95,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 34,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 3,
-      "impactCategories": [
-        "財報與資本配置",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "「華爾街日報」(The Wall Street Journal)檢視的數據顯示,這家ChatGPT開發商從消費者訂閱到企業銷售無一不落後,企業產品第4季內部營收目標更落後42%。",
-          "metric": "42%",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "今年稍早實施的降價措施也拖慢了營收成長。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "相關文件顯示,OpenAI也難以提高大型廣告商的支出。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
-          "angle": "資本預算與財報配置",
-          "focus": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "excerpt": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "url": "https://tw.stock.yahoo.com/news/openai%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%BE%E4%B9%8E%E5%85%A8%E7%B7%9A%E8%90%BD%E5%BE%8C%E7%9B%AE%E6%A8%99-%E5%AF%84%E6%9C%9B%E6%96%B0%E6%A8%A1%E5%9E%8B%E6%95%91%E7%81%AB-071257887.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
-          "angle": "資本預算與財報配置",
-          "focus": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "excerpt": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "OpenAI成長神話遇逆風!企業產品營收落後目標42%",
-          "angle": "先進技術與算力規格",
-          "focus": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
-          "excerpt": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
-          "url": "https://news.cnyes.com/news/id/6691534",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "「華爾街日報」(The Wall Street Journal)檢視的數據顯示,這家ChatGPT開發商從消費者訂閱到企業銷售無一不落後,企業產品第4季內部營收目標更落後42%。",
-          "metric": "42%",
-          "confirmed_by": [
-            "鉅亨網 Anue",
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "今年稍早實施的降價措施也拖慢了營收成長。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "相關文件顯示,OpenAI也難以提高大型廣告商的支出。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
-          "angle": "資本預算與財報配置",
-          "focus": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "excerpt": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "url": "https://tw.stock.yahoo.com/news/openai%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%BE%E4%B9%8E%E5%85%A8%E7%B7%9A%E8%90%BD%E5%BE%8C%E7%9B%AE%E6%A8%99-%E5%AF%84%E6%9C%9B%E6%96%B0%E6%A8%A1%E5%9E%8B%E6%95%91%E7%81%AB-071257887.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
-          "angle": "資本預算與財報配置",
-          "focus": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "excerpt": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "OpenAI成長神話遇逆風!企業產品營收落後目標42%",
-          "angle": "先進技術與算力規格",
-          "focus": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
-          "excerpt": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
-          "url": "https://news.cnyes.com/news/id/6691534",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/openai%E4%B8%8A%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%BE%E4%B9%8E%E5%85%A8%E7%B7%9A%E8%90%BD%E5%BE%8C%E7%9B%AE%E6%A8%99-%E5%AF%84%E6%9C%9B%E6%96%B0%E6%A8%A1%E5%9E%8B%E6%95%91%E7%81%AB-071257887.html",
-          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
-          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6691534",
-          "headline": "OpenAI成長神話遇逆風!企業產品營收落後目標42%",
-          "lang": "zh"
-        }
-      ],
-      "rank": 1
-    },
-    {
-      "id": "sbd80407c",
-      "section": "deep",
-      "title": "AI疑慮再起、Fed升息預期 台股1天暴跌2065點",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "〔記者卓怡君/台北報導〕黑色星期五!美國通膨數字居高不下,激化明年升息預期,AI雲端業者Nscale因融資受阻,暫停Anthropic相關資料中心建設,引發市場對AI資本支出及投資回報的疑慮,拖累美股全面重挫;此外,輝達更改商業模式,AI晶片由售轉租,進一步打擊AI概念股前景…",
+      "summary": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
       "source": "自由財經",
-      "url": "https://ec.ltn.com.tw/article/paper/1781932",
-      "publishedAt": "2026-12-12T05:30:00+08:00",
-      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/12/12/96.jpg",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5670989",
+      "publishedAt": "2026-12-12T17:17:39+08:00",
+      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/12/12/php6tNmTH.jpg",
       "imageCredit": "自由財經",
-      "score": 95,
+      "score": 93,
       "scoreBreakdown": {
-        "resonance": 32,
+        "resonance": 30,
         "impact": 35,
-        "data": 18,
-        "durability": 10
+        "data": 20,
+        "durability": 8
       },
       "mediaCount": 2,
       "impactCategories": [
         "財報與資本配置",
-        "利率與法規政策",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "台股今(11)日重挫2065點,創史上第6大收盤跌點,台積電大跌100元;新台幣也貶值8.8分,收在33.096元,呈現股匯雙殺。",
-          "metric": "33.096元",
+          "text": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "metric": "2.43%",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "專家認為,短期內市場恐慌情緒仍難以消化。",
-          "metric": "",
+          "text": "摩爾投顧分析師江國中指出,市場盛傳的營收大減70%存在計算盲點,若拉長至4年,相關業務的累計營收甚至可能增加20%。",
+          "metric": "20%",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "獲得輝達支持的英國AI雲端業者Nscale,因融資卡關,研擬暫停美國資料中心建設,引發市場對AI產業的資金疑慮,加上美國聯準會釋出可能再升息的訊號,拖累美、亞股市重挫。",
-          "metric": "",
+          "text": "不過,輝達股價週五晚間回神,收漲1.56%至127.53美元。",
+          "metric": "127.53美元",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "自由財經",
-          "headline": "AI疑慮再起、Fed升息預期 台股1天暴跌2065點",
-          "angle": "利率匯率與總經政策",
-          "focus": "〔記者卓怡君/台北報導〕黑色星期五!",
-          "excerpt": "〔記者卓怡君/台北報導〕黑色星期五!",
-          "url": "https://ec.ltn.com.tw/article/paper/1781932",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達只租不賣、營收恐暴減70%?分析師拆解「數字陷阱」:4年累計收入反增2成 更大隱憂曝光",
+          "angle": "資本預算與財報配置",
+          "focus": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "excerpt": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E7%87%9F%E6%94%B6%E6%81%90%E6%9A%B4%E6%B8%9B70-%E5%88%86%E6%9E%90%E5%B8%AB%E6%8B%86%E8%A7%A3-%E6%95%B8%E5%AD%97%E9%99%B7%E9%98%B1-4%E5%B9%B4%E7%B4%AF%E8%A8%88%E6%94%B6%E5%85%A5%E5%8F%8D%E5%A2%9E2%E6%88%90-083632001.html",
           "lang": "zh"
         },
         {
-          "media": "公視新聞網",
-          "headline": "AI融資疑慮、Fed升息隱憂 台股收盤跌2065點史上第6大",
-          "angle": "利率匯率與總經政策",
-          "focus": "獲得輝達支持的英國AI雲端業者Nscale,因融資卡關,研擬暫停美國資料中心建設,引發市場對AI產業的資金疑慮,加上美國聯準會釋出可能再升息的訊號,拖累美、亞股市重挫。",
-          "excerpt": "獲得輝達支持的英國AI雲端業者Nscale,因融資卡關,研擬暫停美國資料中心建設,引發市場對AI產業的資金疑慮,加上美國聯準會釋出可能再升息的訊號,拖累美、亞股市重挫。",
-          "url": "https://news.pts.org.tw/article/839719",
+          "media": "自由財經",
+          "headline": "輝達AI晶片「只租不賣」韓國好緊張!憂記憶體訂單添變數",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
+          "excerpt": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5670989",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "台股今(11)日重挫2065點,創史上第6大收盤跌點,台積電大跌100元;新台幣也貶值8.8分,收在33.096元,呈現股匯雙殺。",
-          "metric": "33.096元",
+          "text": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "metric": "2.43%",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "專家認為,短期內市場恐慌情緒仍難以消化。",
-          "metric": "",
+          "text": "摩爾投顧分析師江國中指出,市場盛傳的營收大減70%存在計算盲點,若拉長至4年,相關業務的累計營收甚至可能增加20%。",
+          "metric": "20%",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "獲得輝達支持的英國AI雲端業者Nscale,因融資卡關,研擬暫停美國資料中心建設,引發市場對AI產業的資金疑慮,加上美國聯準會釋出可能再升息的訊號,拖累美、亞股市重挫。",
-          "metric": "",
+          "text": "不過,輝達股價週五晚間回神,收漲1.56%至127.53美元。",
+          "metric": "127.53美元",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "自由財經",
-          "headline": "AI疑慮再起、Fed升息預期 台股1天暴跌2065點",
-          "angle": "利率匯率與總經政策",
-          "focus": "〔記者卓怡君/台北報導〕黑色星期五!",
-          "excerpt": "〔記者卓怡君/台北報導〕黑色星期五!",
-          "url": "https://ec.ltn.com.tw/article/paper/1781932",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "輝達只租不賣、營收恐暴減70%?分析師拆解「數字陷阱」:4年累計收入反增2成 更大隱憂曝光",
+          "angle": "資本預算與財報配置",
+          "focus": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "excerpt": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E7%87%9F%E6%94%B6%E6%81%90%E6%9A%B4%E6%B8%9B70-%E5%88%86%E6%9E%90%E5%B8%AB%E6%8B%86%E8%A7%A3-%E6%95%B8%E5%AD%97%E9%99%B7%E9%98%B1-4%E5%B9%B4%E7%B4%AF%E8%A8%88%E6%94%B6%E5%85%A5%E5%8F%8D%E5%A2%9E2%E6%88%90-083632001.html",
           "lang": "zh"
         },
         {
-          "media": "公視新聞網",
-          "headline": "AI融資疑慮、Fed升息隱憂 台股收盤跌2065點史上第6大",
-          "angle": "利率匯率與總經政策",
-          "focus": "獲得輝達支持的英國AI雲端業者Nscale,因融資卡關,研擬暫停美國資料中心建設,引發市場對AI產業的資金疑慮,加上美國聯準會釋出可能再升息的訊號,拖累美、亞股市重挫。",
-          "excerpt": "獲得輝達支持的英國AI雲端業者Nscale,因融資卡關,研擬暫停美國資料中心建設,引發市場對AI產業的資金疑慮,加上美國聯準會釋出可能再升息的訊號,拖累美、亞股市重挫。",
-          "url": "https://news.pts.org.tw/article/839719",
+          "media": "自由財經",
+          "headline": "輝達AI晶片「只租不賣」韓國好緊張!憂記憶體訂單添變數",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
+          "excerpt": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5670989",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E7%87%9F%E6%94%B6%E6%81%90%E6%9A%B4%E6%B8%9B70-%E5%88%86%E6%9E%90%E5%B8%AB%E6%8B%86%E8%A7%A3-%E6%95%B8%E5%AD%97%E9%99%B7%E9%98%B1-4%E5%B9%B4%E7%B4%AF%E8%A8%88%E6%94%B6%E5%85%A5%E5%8F%8D%E5%A2%9E2%E6%88%90-083632001.html",
+          "headline": "輝達只租不賣、營收恐暴減70%?分析師拆解「數字陷阱」:4年累計收入反增2成 更大隱憂曝光",
+          "lang": "zh"
+        },
+        {
           "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/paper/1781932",
-          "headline": "AI疑慮再起、Fed升息預期 台股1天暴跌2065點",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5670989",
+          "headline": "輝達AI晶片「只租不賣」韓國好緊張!憂記憶體訂單添變數",
+          "lang": "zh"
+        },
+        {
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5670954",
+          "headline": "輝達AI晶片「只租不賣」代價浮現!美券商狠砍目標價26%、下修獲利預測",
+          "lang": "zh"
+        }
+      ],
+      "rank": 1
+    },
+    {
+      "id": "s1a90365b",
+      "section": "deep",
+      "title": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。另外,財政部週五公布11月稅收統計,其中,因台股走勢震盪,11月證交稅實徵淨額511億元,連續5個月下滑,但較上年同期增加181億元,寫下歷年同月新高。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/839756",
+      "publishedAt": "2026-12-12T13:23:47+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/94f7ddf9a0a515083b61c71e744fff5edc6c9807fbb3f8fe5831128457bd7ef3/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fnews_pts_org_tw_599%2F888f640fb9a25820710da9c88eea6db5_up.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 92,
+      "scoreBreakdown": {
+        "resonance": 32,
+        "impact": 30,
+        "data": 20,
+        "durability": 10
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "metric": "4149點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "另外,財政部週五公布11月稅收統計,其中,因台股走勢震盪,11月證交稅實徵淨額511億元,連續5個月下滑,但較上年同期增加181億元,寫下歷年同月新高。",
+          "metric": "181億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "angle": "利率匯率與總經政策",
+          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
           "lang": "zh"
         },
         {
           "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/839719",
-          "headline": "AI融資疑慮、Fed升息隱憂 台股收盤跌2065點史上第6大",
+          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "angle": "市場定價與外資籌碼",
+          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "url": "https://news.pts.org.tw/article/839756",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "metric": "4149點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "另外,財政部週五公布11月稅收統計,其中,因台股走勢震盪,11月證交稅實徵淨額511億元,連續5個月下滑,但較上年同期增加181億元,寫下歷年同月新高。",
+          "metric": "181億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經",
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "angle": "利率匯率與總經政策",
+          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
+          "lang": "zh"
+        },
+        {
+          "media": "公視新聞網",
+          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "angle": "市場定價與外資籌碼",
+          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
+          "url": "https://news.pts.org.tw/article/839756",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
+          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "lang": "zh"
+        },
+        {
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839756",
+          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
           "lang": "zh"
         }
       ],
       "rank": 2
+    },
+    {
+      "id": "sfe072c0b",
+      "section": "business_tech",
+      "title": "華為昇騰AI產品出貨突破百萬 估未來五年銷售增至10倍",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。 徐直軍稱華為今年業務規模將突破人民幣1兆元,創歷史新高,整體優於預期。 華為指供應不足仍是瓶頸,並稱中國半導體技術短期難追上全球,鴻蒙未來兩年或受記憶體漲價與需求疲弱影響。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6691631",
+      "publishedAt": "2026-12-12T17:30:06+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6691631/xl/87756fe22b210e938bfb966be574b8e2.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 92,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 34,
+        "data": 20,
+        "durability": 8
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "metric": "100萬",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "徐直軍稱華為今年業務規模將突破人民幣1兆元,創歷史新高,整體優於預期。",
+          "metric": "1兆元",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "華為指供應不足仍是瓶頸,並稱中國半導體技術短期難追上全球,鴻蒙未來兩年或受記憶體漲價與需求疲弱影響。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "華為昇騰AI產品出貨突破百萬 估未來五年銷售增至10倍",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "excerpt": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "url": "https://news.cnyes.com/news/id/6691631",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "華為昇騰AI產品出貨突破百萬 估未來五年銷售增至10倍",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "excerpt": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%8F%AF%E7%82%BA%E6%98%87%E9%A8%B0ai%E7%94%A2%E5%93%81%E5%87%BA%E8%B2%A8%E7%AA%81%E7%A0%B4%E7%99%BE%E8%90%AC-%E4%BC%B0%E6%9C%AA%E4%BE%86%E4%BA%94%E5%B9%B4%E9%8A%B7%E5%94%AE%E5%A2%9E%E8%87%B310%E5%80%8D-093006684.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "metric": "100萬",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "徐直軍稱華為今年業務規模將突破人民幣1兆元,創歷史新高,整體優於預期。",
+          "metric": "1兆元",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "華為指供應不足仍是瓶頸,並稱中國半導體技術短期難追上全球,鴻蒙未來兩年或受記憶體漲價與需求疲弱影響。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "華為昇騰AI產品出貨突破百萬 估未來五年銷售增至10倍",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "excerpt": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "url": "https://news.cnyes.com/news/id/6691631",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "華為昇騰AI產品出貨突破百萬 估未來五年銷售增至10倍",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "excerpt": "華為稱2026年昇騰AI運算產品出貨量將破100萬,未來五年銷售可增至目前10倍。",
+          "url": "https://tw.stock.yahoo.com/news/%E8%8F%AF%E7%82%BA%E6%98%87%E9%A8%B0ai%E7%94%A2%E5%93%81%E5%87%BA%E8%B2%A8%E7%AA%81%E7%A0%B4%E7%99%BE%E8%90%AC-%E4%BC%B0%E6%9C%AA%E4%BE%86%E4%BA%94%E5%B9%B4%E9%8A%B7%E5%94%AE%E5%A2%9E%E8%87%B310%E5%80%8D-093006684.html",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6691631",
+          "headline": "華為昇騰AI產品出貨突破百萬 估未來五年銷售增至10倍",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E8%8F%AF%E7%82%BA%E6%98%87%E9%A8%B0ai%E7%94%A2%E5%93%81%E5%87%BA%E8%B2%A8%E7%AA%81%E7%A0%B4%E7%99%BE%E8%90%AC-%E4%BC%B0%E6%9C%AA%E4%BE%86%E4%BA%94%E5%B9%B4%E9%8A%B7%E5%94%AE%E5%A2%9E%E8%87%B310%E5%80%8D-093006684.html",
+          "headline": "華為昇騰AI產品出貨突破百萬 估未來五年銷售增至10倍",
+          "lang": "zh"
+        }
+      ],
+      "rank": 3
     },
     {
       "id": "sf28c0731",
@@ -3894,7 +4010,108 @@
           "lang": "zh"
         }
       ],
-      "rank": 3
+      "rank": 4
+    },
+    {
+      "id": "s77289757",
+      "section": "business_tech",
+      "title": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
+      "source": "中央社 CNA",
+      "url": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
+      "publishedAt": "2026-12-12T11:14:46+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/webphotos/WebOg/600/20261212/1199x629_33342797808.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 90,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 34,
+        "data": 20,
+        "durability": 6
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
+          "metric": "4季",
+          "confirmed_by": [
+            "中央社 CNA"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "中央社 CNA",
+          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
+          "angle": "資本預算與財報配置",
+          "focus": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
+          "excerpt": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
+          "url": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "OpenAI成長神話遇逆風!企業產品營收落後目標42%",
+          "angle": "先進技術與算力規格",
+          "focus": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
+          "excerpt": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
+          "url": "https://news.cnyes.com/news/id/6691534",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
+          "metric": "4季",
+          "confirmed_by": [
+            "中央社 CNA"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "中央社 CNA",
+          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
+          "angle": "資本預算與財報配置",
+          "focus": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
+          "excerpt": "「華爾街日報」報導,OpenAI上月幾乎所有業務部門的第4季營收都落後目標,凸顯近期推出的模型表現平平,已重創這家人工智慧(AI)新創公司雄心勃勃的成長計畫。",
+          "url": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "OpenAI成長神話遇逆風!企業產品營收落後目標42%",
+          "angle": "先進技術與算力規格",
+          "focus": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
+          "excerpt": "OpenAI 11月營收僅月增3%,多數業務進度落後內部Q4目標 GPT-6.2 Astra推出近兩週後,GitHub、Jane Street、OpenRouter支出較前代低95% OpenAI急推GPT-6.3 Astra並在約7,500億美元算力承諾下,營收成長壓力升高",
+          "url": "https://news.cnyes.com/news/id/6691534",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
+          "headline": "OpenAI上月營收幾乎全線落後目標 寄望新模型救火",
+          "lang": "zh"
+        },
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6691534",
+          "headline": "OpenAI成長神話遇逆風!企業產品營收落後目標42%",
+          "lang": "zh"
+        }
+      ],
+      "rank": 5
     },
     {
       "id": "s577c8dcb",
@@ -4023,53 +4240,51 @@
           "lang": "zh"
         }
       ],
-      "rank": 4
+      "rank": 6
     },
     {
-      "id": "s1a90365b",
-      "section": "deep",
-      "title": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+      "id": "s62be1f4b",
+      "section": "business_tech",
+      "title": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。而有分析師表示,如果接下來外資期貨空單能減少,加上國安基金一旦確定擴大規模,則有助市場信心恢復,加權指數可望反攻,重返4萬點。",
-      "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/839756",
-      "publishedAt": "2026-12-12T13:23:47+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/94f7ddf9a0a515083b61c71e744fff5edc6c9807fbb3f8fe5831128457bd7ef3/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fnews_pts_org_tw_599%2F888f640fb9a25820710da9c88eea6db5_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
+      "summary": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
+      "publishedAt": "2026-12-12T20:50:00+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/12/35606058.jpg&M=1&s=Y&x=0&y=0&sw=460&sh=449&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
       "score": 90,
       "scoreBreakdown": {
-        "resonance": 32,
-        "impact": 30,
-        "data": 18,
-        "durability": 10
+        "resonance": 30,
+        "impact": 34,
+        "data": 20,
+        "durability": 6
       },
       "mediaCount": 2,
       "impactCategories": [
         "財報與資本配置",
-        "利率與法規政策"
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "metric": "4149點",
+          "text": "成交日均量最高的是主動中信台灣收益(00406A)高達84.3萬張,其次群益臺灣加權正2(00685L),有59萬張,第三名是元大台灣50正2(00631L),有53.2萬張。",
+          "metric": "53.2萬",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
+            "經濟日報"
           ]
         },
         {
-          "text": "而有分析師表示,如果接下來外資期貨空單能減少,加上國安基金一旦確定擴大規模,則有助市場信心恢復,加權指數可望反攻,重返4萬點。",
-          "metric": "4萬",
+          "text": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
+          "metric": "10.1%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
+            "經濟日報"
           ]
         },
         {
-          "text": "金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。",
-          "metric": "",
+          "text": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
+          "metric": "4149.07點",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
           ]
@@ -4077,45 +4292,43 @@
       ],
       "media_perspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "media": "經濟日報",
+          "headline": "本周ETF成交前十名 這檔主動式ETF日均84.3萬張居冠!這檔正2爆59萬張",
           "angle": "市場定價與外資籌碼",
-          "focus": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "excerpt": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
+          "focus": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
+          "excerpt": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
+          "url": "https://money.udn.com/money/story/5618/9936294",
           "lang": "zh"
         },
         {
-          "media": "公視新聞網",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "angle": "利率匯率與總經政策",
-          "focus": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "excerpt": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "url": "https://news.pts.org.tw/article/839756",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
+          "angle": "產業動態與市場焦點",
+          "focus": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
+          "excerpt": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "metric": "4149點",
+          "text": "成交日均量最高的是主動中信台灣收益(00406A)高達84.3萬張,其次群益臺灣加權正2(00685L),有59萬張,第三名是元大台灣50正2(00631L),有53.2萬張。",
+          "metric": "53.2萬",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
+            "經濟日報"
           ]
         },
         {
-          "text": "而有分析師表示,如果接下來外資期貨空單能減少,加上國安基金一旦確定擴大規模,則有助市場信心恢復,加權指數可望反攻,重返4萬點。",
-          "metric": "4萬",
+          "text": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
+          "metric": "10.1%",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
+            "經濟日報"
           ]
         },
         {
-          "text": "金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。",
-          "metric": "",
+          "text": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
+          "metric": "4149.07點",
           "confirmed_by": [
             "工商時報 / Yahoo 財經"
           ]
@@ -4123,40 +4336,40 @@
       ],
       "mediaPerspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "media": "經濟日報",
+          "headline": "本周ETF成交前十名 這檔主動式ETF日均84.3萬張居冠!這檔正2爆59萬張",
           "angle": "市場定價與外資籌碼",
-          "focus": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "excerpt": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
+          "focus": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
+          "excerpt": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
+          "url": "https://money.udn.com/money/story/5618/9936294",
           "lang": "zh"
         },
         {
-          "media": "公視新聞網",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "angle": "利率匯率與總經政策",
-          "focus": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "excerpt": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創下單週第2大跌點,上市公司總市值較上週蒸發了超過13兆。",
-          "url": "https://news.pts.org.tw/article/839756",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
+          "angle": "產業動態與市場焦點",
+          "focus": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
+          "excerpt": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5618/9936294",
+          "headline": "本周ETF成交前十名 這檔主動式ETF日均84.3萬張居冠!這檔正2爆59萬張",
           "lang": "zh"
         },
         {
-          "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/839756",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
+          "headline": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
           "lang": "zh"
         }
       ],
-      "rank": 5
+      "rank": 7
     },
     {
       "id": "s7d9ad703",
@@ -4262,360 +4475,115 @@
           "lang": "zh"
         }
       ],
-      "rank": 6
+      "rank": 8
     },
     {
-      "id": "sced455c3",
+      "id": "s6997cd77",
       "section": "business_tech",
-      "title": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
+      "title": "華為營收將破5兆 昇騰未來5年有望成長10倍",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。印度經濟時報(Economic Times)報導,受到美國簽證政策緊縮、科技業裁員潮等不確定性的影響,今年印度專業人士返鄉工作的人數料將創下紀錄。截至目前,2026年已有1萬5100名印度專業人士返鄉工作,比2025年約9700人增加56%,且這些人當中,有大部分是擁有15年以上工作經驗的高階或資深專業人士。分析指出,造成這個現象的原因,主要來自簽證問題導致的不確定性,另外包括裁員、家庭因素、印度正在增加的就業機會等。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E7%B0%BD%E8%AD%89%E6%94%BF%E7%AD%96%E7%B7%8A%E7%B8%AE-%E5%8D%B0%E5%BA%A6%E4%BA%BA%E6%89%8D%E8%BF%94%E9%84%89%E8%96%AA%E8%B3%87%E6%81%90%E8%B7%8C%E4%B8%8D%E5%B0%91-071151960.html",
-      "publishedAt": "2026-12-12T15:11:51+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261212/2000x1124_wmkn_93393923317099_0.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 89,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 28,
-        "data": 18,
-        "durability": 8
-      },
-      "mediaCount": 3,
-      "impactCategories": [
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "截至目前,2026年已有1萬5100名印度專業人士返鄉工作,比2025年約9700人增加56%,且這些人當中,有大部分是擁有15年以上工作經驗的高階或資深專業人士。",
-          "metric": "15年",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "metric": "40%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "分析指出,造成這個現象的原因,主要來自簽證問題導致的不確定性,另外包括裁員、家庭因素、印度正在增加的就業機會等。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "angle": "政策法規與公共治理",
-          "focus": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作……",
-          "excerpt": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作……",
-          "url": "https://money.udn.com/money/story/5599/9936247",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "angle": "政策法規與公共治理",
-          "focus": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "excerpt": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E7%B0%BD%E8%AD%89%E6%94%BF%E7%AD%96%E7%B7%8A%E7%B8%AE-%E5%8D%B0%E5%BA%A6%E4%BA%BA%E6%89%8D%E8%BF%94%E9%84%89%E8%96%AA%E8%B3%87%E6%81%90%E8%B7%8C%E4%B8%8D%E5%B0%91-071151960.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "angle": "政策法規與公共治理",
-          "focus": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "excerpt": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "截至目前,2026年已有1萬5100名印度專業人士返鄉工作,比2025年約9700人增加56%,且這些人當中,有大部分是擁有15年以上工作經驗的高階或資深專業人士。",
-          "metric": "15年",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "metric": "40%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "分析指出,造成這個現象的原因,主要來自簽證問題導致的不確定性,另外包括裁員、家庭因素、印度正在增加的就業機會等。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "angle": "政策法規與公共治理",
-          "focus": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作……",
-          "excerpt": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作……",
-          "url": "https://money.udn.com/money/story/5599/9936247",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "angle": "政策法規與公共治理",
-          "focus": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "excerpt": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E7%B0%BD%E8%AD%89%E6%94%BF%E7%AD%96%E7%B7%8A%E7%B8%AE-%E5%8D%B0%E5%BA%A6%E4%BA%BA%E6%89%8D%E8%BF%94%E9%84%89%E8%96%AA%E8%B3%87%E6%81%90%E8%B7%8C%E4%B8%8D%E5%B0%91-071151960.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "angle": "政策法規與公共治理",
-          "focus": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "excerpt": "受美國簽證政策緊縮影響,印度預料2026年將有逾1萬5000名專業人士返鄉工作,但返國後要找到適合的工作並不容易,且即使能從事相同的工作,薪水甚至可能比在美國工作時最多減少40%。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9936247",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E7%B0%BD%E8%AD%89%E6%94%BF%E7%AD%96%E7%B7%8A%E7%B8%AE-%E5%8D%B0%E5%BA%A6%E4%BA%BA%E6%89%8D%E8%BF%94%E9%84%89%E8%96%AA%E8%B3%87%E6%81%90%E8%B7%8C%E4%B8%8D%E5%B0%91-071151960.html",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
-          "headline": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
-          "lang": "zh"
-        }
-      ],
-      "rank": 7
-    },
-    {
-      "id": "sfdae32ad",
-      "section": "business_tech",
-      "title": "才獲美銀力挺 輝達報告為CoreWeave潑冷水",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "輝達10-Q警告新雲端夥伴恐面臨融資延遲、土地與電力挑戰,若未售出承諾算力,輝達同意買下容量 CoreWeave完成近95億美元融資;美銀重申買進、目標價140美元 分析師稱CoreWeave2026年資本支出370億至390億美元,2027年交付能力將比需求更決定勝負",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6690959",
-      "publishedAt": "2026-12-12T08:40:03+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6690959/xl/097235eb23fa532ffa48f23c75e21733.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 88,
+      "summary": "12日早上,華為官方「心聲社區」刊登高層最新講話。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5604/9936339",
+      "publishedAt": "2026-12-12T16:01:30+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/12/35605751.jpg&M=1&s=Y&x=0&y=0&sw=1000&sh=667&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 90,
       "scoreBreakdown": {
         "resonance": 27,
-        "impact": 33,
+        "impact": 35,
         "data": 20,
         "durability": 8
       },
       "mediaCount": 1,
       "impactCategories": [
         "財報與資本配置",
-        "技術與算力突破",
-        "公共治理與結構轉型"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "輝達10-Q警告新雲端夥伴恐面臨融資延遲、土地與電力挑戰,若未售出承諾算力,輝達同意買下容量 CoreWeave完成近95億美元融資;美銀重申買進、目標價140美元 分析師稱CoreWeave2026年資本支出370億至390億美元,2027年交付能力將比需求更決定勝負",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "才獲美銀力挺 輝達報告為CoreWeave潑冷水",
-          "angle": "資本預算與財報配置",
-          "focus": "輝達10-Q警告新雲端夥伴恐面臨融資延遲、土地與電力挑戰,若未售出承諾算力,輝達同意買下容量 CoreWeave完成近95億美元融資;美銀重申買進、目標價140美元 分析師稱CoreWeave2026年資本支出370億至390億美元,2027年交付能力將比需求更決定勝負",
-          "excerpt": "輝達10-Q警告新雲端夥伴恐面臨融資延遲、土地與電力挑戰,若未售出承諾算力,輝達同意買下容量 CoreWeave完成近95億美元融資;美銀重申買進、目標價140美元 分析師稱CoreWeave2026年資本支出370億至390億美元,2027年交付能力將比需求更決定勝負",
-          "url": "https://news.cnyes.com/news/id/6690959",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "輝達10-Q警告新雲端夥伴恐面臨融資延遲、土地與電力挑戰,若未售出承諾算力,輝達同意買下容量 CoreWeave完成近95億美元融資;美銀重申買進、目標價140美元 分析師稱CoreWeave2026年資本支出370億至390億美元,2027年交付能力將比需求更決定勝負",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "才獲美銀力挺 輝達報告為CoreWeave潑冷水",
-          "angle": "資本預算與財報配置",
-          "focus": "輝達10-Q警告新雲端夥伴恐面臨融資延遲、土地與電力挑戰,若未售出承諾算力,輝達同意買下容量 CoreWeave完成近95億美元融資;美銀重申買進、目標價140美元 分析師稱CoreWeave2026年資本支出370億至390億美元,2027年交付能力將比需求更決定勝負",
-          "excerpt": "輝達10-Q警告新雲端夥伴恐面臨融資延遲、土地與電力挑戰,若未售出承諾算力,輝達同意買下容量 CoreWeave完成近95億美元融資;美銀重申買進、目標價140美元 分析師稱CoreWeave2026年資本支出370億至390億美元,2027年交付能力將比需求更決定勝負",
-          "url": "https://news.cnyes.com/news/id/6690959",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6690959",
-          "headline": "才獲美銀力挺 輝達報告為CoreWeave潑冷水",
-          "lang": "zh"
-        }
-      ],
-      "rank": 8
-    },
-    {
-      "id": "se0aced76",
-      "section": "business_tech",
-      "title": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E6%8E%A8%E8%96%A6%E4%B8%8B%E6%94%B6%E8%B3%BCskyvault-%E8%BB%9F%E9%8A%80%E6%86%82%E8%88%87%E9%BB%83%E6%A8%82%E6%9C%89%E9%97%9C%E5%8F%88%E6%80%A5%E5%94%AE-073504287.html",
-      "publishedAt": "2026-12-12T15:35:04+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 87,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 34,
-        "data": 12,
-        "durability": 6
-      },
-      "mediaCount": 3,
-      "impactCategories": [
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice Huang)有關聯,隨即迅速賣掉這家公司。",
+          "text": "他並指出,2026年昇騰出貨量突破百萬,未來5年,昇騰晶片可望取得10倍成長。",
+          "metric": "10倍",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "12日早上,華為官方「心聲社區」刊登高層最新講話。",
           "metric": "",
           "confirmed_by": [
-            "中央社 CNA"
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "大陸科創板日報報導,華為輪值董事長徐直軍今天在「2026全球核心供應夥伴大會」上表示,今年公司經營穩健,規模有望突破歷史最高值,超過一兆人民幣,整體好於預期。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "經濟日報",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-          "angle": "產業動態與市場焦點",
-          "focus": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後………",
-          "excerpt": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後………",
-          "url": "https://money.udn.com/money/story/5599/9936310",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-          "angle": "產業動態與市場焦點",
-          "focus": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice",
-          "excerpt": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice",
-          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E6%8E%A8%E8%96%A6%E4%B8%8B%E6%94%B6%E8%B3%BCskyvault-%E8%BB%9F%E9%8A%80%E6%86%82%E8%88%87%E9%BB%83%E6%A8%82%E6%9C%89%E9%97%9C%E5%8F%88%E6%80%A5%E5%94%AE-073504287.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-          "angle": "產業動態與市場焦點",
-          "focus": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice Huang)有關聯,隨即迅速賣掉這家公司。",
-          "excerpt": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice Huang)有關聯,隨即迅速賣掉這家公司。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120104.aspx",
+          "headline": "華為營收將破5兆 昇騰未來5年有望成長10倍",
+          "angle": "資本預算與財報配置",
+          "focus": "12日早上,華為官方「心聲社區」刊登高層最新講話。",
+          "excerpt": "12日早上,華為官方「心聲社區」刊登高層最新講話。",
+          "url": "https://money.udn.com/money/story/5604/9936339",
           "lang": "zh"
         }
       ],
-      "unverified_notice": "多家媒體（中央社 CNA、工商時報 / Yahoo 財經、經濟日報）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice Huang)有關聯,隨即迅速賣掉這家公司。",
+          "text": "他並指出,2026年昇騰出貨量突破百萬,未來5年,昇騰晶片可望取得10倍成長。",
+          "metric": "10倍",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "12日早上,華為官方「心聲社區」刊登高層最新講話。",
           "metric": "",
           "confirmed_by": [
-            "中央社 CNA"
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "大陸科創板日報報導,華為輪值董事長徐直軍今天在「2026全球核心供應夥伴大會」上表示,今年公司經營穩健,規模有望突破歷史最高值,超過一兆人民幣,整體好於預期。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-          "angle": "產業動態與市場焦點",
-          "focus": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後………",
-          "excerpt": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後………",
-          "url": "https://money.udn.com/money/story/5599/9936310",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-          "angle": "產業動態與市場焦點",
-          "focus": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice",
-          "excerpt": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice",
-          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E6%8E%A8%E8%96%A6%E4%B8%8B%E6%94%B6%E8%B3%BCskyvault-%E8%BB%9F%E9%8A%80%E6%86%82%E8%88%87%E9%BB%83%E6%A8%82%E6%9C%89%E9%97%9C%E5%8F%88%E6%80%A5%E5%94%AE-073504287.html",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-          "angle": "產業動態與市場焦點",
-          "focus": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice Huang)有關聯,隨即迅速賣掉這家公司。",
-          "excerpt": "「華爾街日報」報導,知情人士透露,軟體銀行(SoftBank)收購資料中心新創SkyVault後,因擔憂可能與Megaspeed前主管黃樂(Alice Huang)有關聯,隨即迅速賣掉這家公司。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120104.aspx",
+          "headline": "華為營收將破5兆 昇騰未來5年有望成長10倍",
+          "angle": "資本預算與財報配置",
+          "focus": "12日早上,華為官方「心聲社區」刊登高層最新講話。",
+          "excerpt": "12日早上,華為官方「心聲社區」刊登高層最新講話。",
+          "url": "https://money.udn.com/money/story/5604/9936339",
           "lang": "zh"
         }
       ],
-      "unverifiedNotice": "多家媒體（中央社 CNA、工商時報 / Yahoo 財經、經濟日報）均引述未具名消息源，閱讀時請留意官方後續正式公告。",
+      "unverifiedNotice": "",
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9936310",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
+          "url": "https://money.udn.com/money/story/5604/9936339",
+          "headline": "華為營收將破5兆 昇騰未來5年有望成長10倍",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E6%8E%A8%E8%96%A6%E4%B8%8B%E6%94%B6%E8%B3%BCskyvault-%E8%BB%9F%E9%8A%80%E6%86%82%E8%88%87%E9%BB%83%E6%A8%82%E6%9C%89%E9%97%9C%E5%8F%88%E6%80%A5%E5%94%AE-073504287.html",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612120104.aspx",
-          "headline": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5603/9936131",
+          "headline": "徐直軍:華為今年銷售規模將超人民幣一兆元;昇騰未來5年10倍成長",
           "lang": "zh"
         }
       ],
@@ -4832,97 +4800,104 @@
       "rank": 11
     },
     {
-      "id": "s6d3516e4",
-      "section": "business_tech",
-      "title": "飆股幕後》投信拉抬 王者回歸 浩鼎12月大漲6成",
+      "id": "s06e491e0",
+      "section": "deep",
+      "title": "張勝煇、周文毅獲頒宏道獎 棒球傳奇郭泰源得終身成就獎",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "記者陳永吉/特稿 曾經是國內第一家市值突破30億美元的生技公司—台灣浩鼎(4174),過去3個月股價上演「王者回歸」戲碼,從約26元起漲,昨天最高來到漲停109.5元,3個月飆漲3.2倍、光12月就大漲61%,是台股重挫下的異數。",
-      "source": "自由財經",
-      "url": "https://ec.ltn.com.tw/article/paper/1781937",
-      "publishedAt": "2026-12-12T05:30:00+08:00",
-      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/12/12/101.jpg",
-      "imageCredit": "自由財經",
-      "score": 87,
+      "summary": "為了致敬長期為台灣體育發展付出的體育工作者,第9屆宏道獎今(12)日頒獎。總統賴清德、運動部長李洋親臨現場。最佳運科實踐獎頒給基層田徑教練張勝煇,最佳選手照護貢獻獎是周文毅醫師,終身成就獎則是頒給有「東方特快車」稱號的棒球傳奇郭泰源。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/839748",
+      "publishedAt": "2026-12-12T13:21:21+08:00",
+      "imageUrl": "https://news-data.pts.org.tw/media/304714/conversions/EBefLCt8hHi8ZEzTNMCBVBH03F26VtA9ua4F3Fkh-og_jpg.jpg",
+      "imageCredit": "公視新聞網",
+      "score": 83,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
-        "data": 20,
-        "durability": 6
+        "resonance": 30,
+        "impact": 28,
+        "data": 15,
+        "durability": 10
       },
       "mediaCount": 1,
       "impactCategories": [
-        "財報與資本配置",
-        "技術與算力突破"
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "記者陳永吉/特稿 曾經是國內第一家市值突破30億美元的生技公司—台灣浩鼎(4174),過去3個月股價上演「王者回歸」戲碼,從約26元起漲,昨天最高來到漲停109.5元,3個月飆漲3.2倍、光12月就大漲61%,是台股重挫下的異數。",
-          "metric": "109.5元",
+          "text": "為了致敬長期為台灣體育發展付出的體育工作者,第9屆宏道獎今(12)日頒獎。",
+          "metric": "",
           "confirmed_by": [
-            "自由財經"
+            "公視新聞網"
           ]
         },
         {
-          "text": "記者歐宇祥/特稿 近日台灣與全球資安事故層出不窮,儘管讓資安產業疲於奔命,但也帶來大量商機。",
+          "text": "最佳運科實踐獎頒給基層田徑教練張勝煇,最佳選手照護貢獻獎是周文毅醫師,終身成就獎則是頒給有「東方特快車」稱號的棒球傳奇郭泰源。",
           "metric": "",
           "confirmed_by": [
-            "自由財經"
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "總統賴清德、運動部長李洋親臨現場。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "自由財經",
-          "headline": "飆股幕後》投信拉抬 王者回歸 浩鼎12月大漲6成",
-          "angle": "市場定價與外資籌碼",
-          "focus": "記者陳永吉/特稿 曾經是國內第一家市值突破30億美元的生技公司—台灣浩鼎(4174),過去3個月股價上演「王者回歸」戲碼,從約26元起漲,昨天最高來到漲停109.5元,3個月飆漲3.2倍、光12月就大漲61%,是台股重挫下的異數。",
-          "excerpt": "記者陳永吉/特稿 曾經是國內第一家市值突破30億美元的生技公司—台灣浩鼎(4174),過去3個月股價上演「王者回歸」戲碼,從約26元起漲,昨天最高來到漲停109.5元,3個月飆漲3.2倍、光12月就大漲61%,是台股重挫下的異數。",
-          "url": "https://ec.ltn.com.tw/article/paper/1781937",
+          "media": "公視新聞網",
+          "headline": "張勝煇、周文毅獲頒宏道獎 棒球傳奇郭泰源得終身成就獎",
+          "angle": "產業動態與市場焦點",
+          "focus": "為了致敬長期為台灣體育發展付出的體育工作者,第9屆宏道獎今(12)日頒獎。",
+          "excerpt": "為了致敬長期為台灣體育發展付出的體育工作者,第9屆宏道獎今(12)日頒獎。",
+          "url": "https://news.pts.org.tw/article/839748",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "記者陳永吉/特稿 曾經是國內第一家市值突破30億美元的生技公司—台灣浩鼎(4174),過去3個月股價上演「王者回歸」戲碼,從約26元起漲,昨天最高來到漲停109.5元,3個月飆漲3.2倍、光12月就大漲61%,是台股重挫下的異數。",
-          "metric": "109.5元",
+          "text": "為了致敬長期為台灣體育發展付出的體育工作者,第9屆宏道獎今(12)日頒獎。",
+          "metric": "",
           "confirmed_by": [
-            "自由財經"
+            "公視新聞網"
           ]
         },
         {
-          "text": "記者歐宇祥/特稿 近日台灣與全球資安事故層出不窮,儘管讓資安產業疲於奔命,但也帶來大量商機。",
+          "text": "最佳運科實踐獎頒給基層田徑教練張勝煇,最佳選手照護貢獻獎是周文毅醫師,終身成就獎則是頒給有「東方特快車」稱號的棒球傳奇郭泰源。",
           "metric": "",
           "confirmed_by": [
-            "自由財經"
+            "公視新聞網"
+          ]
+        },
+        {
+          "text": "總統賴清德、運動部長李洋親臨現場。",
+          "metric": "",
+          "confirmed_by": [
+            "公視新聞網"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "自由財經",
-          "headline": "飆股幕後》投信拉抬 王者回歸 浩鼎12月大漲6成",
-          "angle": "市場定價與外資籌碼",
-          "focus": "記者陳永吉/特稿 曾經是國內第一家市值突破30億美元的生技公司—台灣浩鼎(4174),過去3個月股價上演「王者回歸」戲碼,從約26元起漲,昨天最高來到漲停109.5元,3個月飆漲3.2倍、光12月就大漲61%,是台股重挫下的異數。",
-          "excerpt": "記者陳永吉/特稿 曾經是國內第一家市值突破30億美元的生技公司—台灣浩鼎(4174),過去3個月股價上演「王者回歸」戲碼,從約26元起漲,昨天最高來到漲停109.5元,3個月飆漲3.2倍、光12月就大漲61%,是台股重挫下的異數。",
-          "url": "https://ec.ltn.com.tw/article/paper/1781937",
+          "media": "公視新聞網",
+          "headline": "張勝煇、周文毅獲頒宏道獎 棒球傳奇郭泰源得終身成就獎",
+          "angle": "產業動態與市場焦點",
+          "focus": "為了致敬長期為台灣體育發展付出的體育工作者,第9屆宏道獎今(12)日頒獎。",
+          "excerpt": "為了致敬長期為台灣體育發展付出的體育工作者,第9屆宏道獎今(12)日頒獎。",
+          "url": "https://news.pts.org.tw/article/839748",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/paper/1781937",
-          "headline": "飆股幕後》投信拉抬 王者回歸 浩鼎12月大漲6成",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/paper/1781936",
-          "headline": "飆股幕後》資安事件頻傳 中華資安近月大漲9成",
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/839748",
+          "headline": "張勝煇、周文毅獲頒宏道獎 棒球傳奇郭泰源得終身成就獎",
           "lang": "zh"
         }
       ],
@@ -4930,11 +4905,11 @@
     }
   ],
   "stats": {
-    "clusters": 340,
+    "clusters": 313,
     "passed": 12,
-    "totalQualified": 63,
-    "below_threshold": 277,
-    "articlesAnalysed": 420
+    "totalQualified": 52,
+    "below_threshold": 261,
+    "articlesAnalysed": 399
   },
   "sourcesStatus": [
     {
@@ -4943,7 +4918,7 @@
       "group": "business",
       "section": "產業與科技",
       "ok": true,
-      "count": 64,
+      "count": 70,
       "error": null
     },
     {
@@ -4952,7 +4927,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 81,
+      "count": 65,
       "error": null
     },
     {
@@ -4970,7 +4945,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 190,
+      "count": 189,
       "error": null
     },
     {
@@ -4979,7 +4954,7 @@
       "group": "business",
       "section": "產經與財經政策",
       "ok": true,
-      "count": 36,
+      "count": 39,
       "error": null
     },
     {
@@ -4988,7 +4963,7 @@
       "group": "business",
       "section": "財經政策與產業",
       "ok": true,
-      "count": 39,
+      "count": 37,
       "error": null
     },
     {
@@ -4997,7 +4972,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 54,
+      "count": 39,
       "error": null
     },
     {
@@ -5015,7 +4990,7 @@
       "group": "tech",
       "section": "科技與半導體供應鏈",
       "ok": true,
-      "count": 31,
+      "count": 23,
       "error": null
     },
     {
@@ -5041,8 +5016,8 @@
       "name": "報導者",
       "group": "deep",
       "section": "深度調查報導",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 1,
       "error": null
     },
     {
@@ -5051,7 +5026,7 @@
       "group": "deep",
       "section": "PNN 議題中心",
       "ok": true,
-      "count": 23,
+      "count": 19,
       "error": null
     }
   ]
