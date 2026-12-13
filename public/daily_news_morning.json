@@ -7,8 +7,8 @@
     "name": "晨報版",
     "scheduledTime": "07:30"
   },
-  "generatedAt": "2026-12-13T09:15:26+08:00",
-  "updatedAt": "2026-12-13 09:15",
+  "generatedAt": "2026-12-13T12:31:09+08:00",
+  "updatedAt": "2026-12-13 12:31",
   "date": "2026-12-13",
   "weekday": "星期日",
   "dataMode": "live",
@@ -3513,152 +3513,10 @@
     ]
   },
   "leadIds": [
-    "sb6fd630a",
-    "s8e09d574"
+    "s8e09d574",
+    "s0bfc91cc"
   ],
   "stories": [
-    {
-      "id": "sb6fd630a",
-      "section": "business_tech",
-      "title": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布…",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
-      "publishedAt": "2026-12-13T07:50:00+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/269d7621ef70e9dad5fb96b84fd21fa7634981e1e77a1579d79663661502ce1a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fftnn_com_tw_939%2F60b2300a7eea3339aaf0108179e3decc.jpg_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 93,
-      "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 35,
-        "data": 20,
-        "durability": 8
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
-          "metric": "2.43%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "摩爾投顧分析師江國中指出,市場盛傳的營收大減70%存在計算盲點,若拉長至4年,相關業務的累計營收甚至可能增加20%。",
-          "metric": "20%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "不過,輝達股價週五晚間回神,收漲1.56%至127.53美元。",
-          "metric": "127.53美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
-          "angle": "資本預算與財報配置",
-          "focus": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
-          "excerpt": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "輝達AI晶片「只租不賣」韓國好緊張!憂記憶體訂單添變數",
-          "angle": "先進技術與算力規格",
-          "focus": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
-          "excerpt": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5670989",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
-          "metric": "2.43%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "摩爾投顧分析師江國中指出,市場盛傳的營收大減70%存在計算盲點,若拉長至4年,相關業務的累計營收甚至可能增加20%。",
-          "metric": "20%",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        },
-        {
-          "text": "不過,輝達股價週五晚間回神,收漲1.56%至127.53美元。",
-          "metric": "127.53美元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
-          "angle": "資本預算與財報配置",
-          "focus": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
-          "excerpt": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "輝達AI晶片「只租不賣」韓國好緊張!憂記憶體訂單添變數",
-          "angle": "先進技術與算力規格",
-          "focus": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
-          "excerpt": "〔財經頻道/綜合報導〕輝達為防堵AI晶片走私祭出「只租不賣」新策略,韓國記憶體產業也繃緊神經。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5670989",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
-          "headline": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E7%87%9F%E6%94%B6%E6%81%90%E6%9A%B4%E6%B8%9B70-%E5%88%86%E6%9E%90%E5%B8%AB%E6%8B%86%E8%A7%A3-%E6%95%B8%E5%AD%97%E9%99%B7%E9%98%B1-4%E5%B9%B4%E7%B4%AF%E8%A8%88%E6%94%B6%E5%85%A5%E5%8F%8D%E5%A2%9E2%E6%88%90-083632001.html",
-          "headline": "輝達只租不賣、營收恐暴減70%?分析師拆解「數字陷阱」:4年累計收入反增2成 更大隱憂曝光",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5670989",
-          "headline": "輝達AI晶片「只租不賣」韓國好緊張!憂記憶體訂單添變數",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5670954",
-          "headline": "輝達AI晶片「只租不賣」代價浮現!美券商狠砍目標價26%、下修獲利預測",
-          "lang": "zh"
-        }
-      ],
-      "rank": 1
-    },
     {
       "id": "s8e09d574",
       "section": "business_tech",
@@ -3787,6 +3645,159 @@
           "lang": "zh"
         }
       ],
+      "rank": 1
+    },
+    {
+      "id": "s0bfc91cc",
+      "section": "business_tech",
+      "title": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9936993",
+      "publishedAt": "2026-12-13T10:00:29+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261213/1200x1200_wmky_623054928743_202403200206000000.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 91,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 34,
+        "data": 12,
+        "durability": 10
+      },
+      "mediaCount": 3,
+      "impactCategories": [
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "除了長期和玻璃基板廠打交道的面板雙虎群創(3481)、友達(2409)及觸控面板廠宸鴻(3673)相繼投入外,光學鏡頭廠大立光(3008)也積極開發送樣,並自今年6月底以來已8度公告取得台中土地與廠房,累計投入約新台幣94億元,加速布局CPO新事業。",
+          "metric": "94億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(Tgv)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "excerpt": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "url": "https://money.udn.com/money/story/5612/9936993",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "angle": "先進技術與算力規格",
+          "focus": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(Tgv)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "excerpt": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(Tgv)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%89%B9%E5%8C%96%E5%BB%A0%E6%99%B6%E5%91%88%E6%93%B4%E5%A4%A7%E6%87%89%E7%94%A8-%E4%BB%A5%E6%B0%A3%E9%AB%94%E8%9D%95%E5%88%BB%E6%90%B6%E6%94%BB%E5%85%88%E9%80%B2%E5%B0%81%E8%A3%9D%E5%95%86%E6%A9%9F-014853895.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "excerpt": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "url": "https://www.cna.com.tw/news/afe/202612130028.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "除了長期和玻璃基板廠打交道的面板雙虎群創(3481)、友達(2409)及觸控面板廠宸鴻(3673)相繼投入外,光學鏡頭廠大立光(3008)也積極開發送樣,並自今年6月底以來已8度公告取得台中土地與廠房,累計投入約新台幣94億元,加速布局CPO新事業。",
+          "metric": "94億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "metric": "",
+          "confirmed_by": [
+            "經濟日報"
+          ]
+        },
+        {
+          "text": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(Tgv)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "metric": "",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "excerpt": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "url": "https://money.udn.com/money/story/5612/9936993",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "angle": "先進技術與算力規格",
+          "focus": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(Tgv)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "excerpt": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(Tgv)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "url": "https://tw.stock.yahoo.com/news/%E7%89%B9%E5%8C%96%E5%BB%A0%E6%99%B6%E5%91%88%E6%93%B4%E5%A4%A7%E6%87%89%E7%94%A8-%E4%BB%A5%E6%B0%A3%E9%AB%94%E8%9D%95%E5%88%BB%E6%90%B6%E6%94%BB%E5%85%88%E9%80%B2%E5%B0%81%E8%A3%9D%E5%95%86%E6%A9%9F-014853895.html",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "excerpt": "人工智慧產業中長期發展趨勢明確,先進封裝玻璃鑽孔(TGV)技術成為台廠尋求跨域半導體供應鏈、搶攻AI商機的熱門選擇。",
+          "url": "https://www.cna.com.tw/news/afe/202612130028.aspx",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9936993",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E7%89%B9%E5%8C%96%E5%BB%A0%E6%99%B6%E5%91%88%E6%93%B4%E5%A4%A7%E6%87%89%E7%94%A8-%E4%BB%A5%E6%B0%A3%E9%AB%94%E8%9D%95%E5%88%BB%E6%90%B6%E6%94%BB%E5%85%88%E9%80%B2%E5%B0%81%E8%A3%9D%E5%95%86%E6%A9%9F-014853895.html",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/afe/202612130028.aspx",
+          "headline": "特化廠晶呈擴大應用 以氣體蝕刻搶攻先進封裝商機",
+          "lang": "zh"
+        }
+      ],
       "rank": 2
     },
     {
@@ -3801,14 +3812,14 @@
       "publishedAt": "2026-12-13T08:30:10+08:00",
       "imageUrl": "https://cimg.cnyes.cool/prod/news/6691309/xl/82dbd7a2792dc65c209b40c068f5a511.jpg",
       "imageCredit": "鉅亨網 Anue",
-      "score": 88,
+      "score": 91,
       "scoreBreakdown": {
-        "resonance": 27,
+        "resonance": 30,
         "impact": 35,
         "data": 18,
         "durability": 8
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
         "財報與資本配置",
         "利率與法規政策",
@@ -3833,6 +3844,15 @@
           "excerpt": "NSA加速推動商用國家安全演算法套件2.0與後量子密碼標準,全球網通設備將升級量子安全架構 NSA時程:2026年起設備須支援後量子密碼,2027年新採購須符合規範,2030年底前汰除不支援設備 智邦、啟碁、中磊、合勤控、立端、普萊德已布局,ASP與毛利率可望提升,帶動換機潮",
           "url": "https://news.cnyes.com/news/id/6691309",
           "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美國資安推進後量子密碼 集邦點名智邦、中磊、合勤控等臺系網通廠受惠升級潮",
+          "angle": "先進技術與算力規格",
+          "focus": "NSA加速推動商用國家安全演算法套件2.0與後量子密碼標準,全球網通設備將升級量子安全架構 NSA時程:2026年起設備須支援後量子密碼,2027年新採購須符合規範,2030年底前汰除不支援設備 智邦、啟碁、中磊、合勤控、立端、普萊德已布局,ASP與毛利率可望提升,帶動換機潮",
+          "excerpt": "NSA加速推動商用國家安全演算法套件2.0與後量子密碼標準,全球網通設備將升級量子安全架構 NSA時程:2026年起設備須支援後量子密碼,2027年新採購須符合規範,2030年底前汰除不支援設備 智邦、啟碁、中磊、合勤控、立端、普萊德已布局,ASP與毛利率可望提升,帶動換機潮",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E8%B3%87%E5%AE%89%E6%8E%A8%E9%80%B2%E5%BE%8C%E9%87%8F%E5%AD%90%E5%AF%86%E7%A2%BC-%E9%9B%86%E9%82%A6%E9%BB%9E%E5%90%8D%E6%99%BA%E9%82%A6-%E4%B8%AD%E7%A3%8A-%E5%90%88%E5%8B%A4%E6%8E%A7%E7%AD%89%E8%87%BA%E7%B3%BB%E7%B6%B2%E9%80%9A%E5%BB%A0%E5%8F%97%E6%83%A0%E5%8D%87%E7%B4%9A%E6%BD%AE-003010003.html",
+          "lang": "zh"
         }
       ],
       "unverified_notice": "",
@@ -3854,6 +3874,15 @@
           "excerpt": "NSA加速推動商用國家安全演算法套件2.0與後量子密碼標準,全球網通設備將升級量子安全架構 NSA時程:2026年起設備須支援後量子密碼,2027年新採購須符合規範,2030年底前汰除不支援設備 智邦、啟碁、中磊、合勤控、立端、普萊德已布局,ASP與毛利率可望提升,帶動換機潮",
           "url": "https://news.cnyes.com/news/id/6691309",
           "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美國資安推進後量子密碼 集邦點名智邦、中磊、合勤控等臺系網通廠受惠升級潮",
+          "angle": "先進技術與算力規格",
+          "focus": "NSA加速推動商用國家安全演算法套件2.0與後量子密碼標準,全球網通設備將升級量子安全架構 NSA時程:2026年起設備須支援後量子密碼,2027年新採購須符合規範,2030年底前汰除不支援設備 智邦、啟碁、中磊、合勤控、立端、普萊德已布局,ASP與毛利率可望提升,帶動換機潮",
+          "excerpt": "NSA加速推動商用國家安全演算法套件2.0與後量子密碼標準,全球網通設備將升級量子安全架構 NSA時程:2026年起設備須支援後量子密碼,2027年新採購須符合規範,2030年底前汰除不支援設備 智邦、啟碁、中磊、合勤控、立端、普萊德已布局,ASP與毛利率可望提升,帶動換機潮",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E8%B3%87%E5%AE%89%E6%8E%A8%E9%80%B2%E5%BE%8C%E9%87%8F%E5%AD%90%E5%AF%86%E7%A2%BC-%E9%9B%86%E9%82%A6%E9%BB%9E%E5%90%8D%E6%99%BA%E9%82%A6-%E4%B8%AD%E7%A3%8A-%E5%90%88%E5%8B%A4%E6%8E%A7%E7%AD%89%E8%87%BA%E7%B3%BB%E7%B6%B2%E9%80%9A%E5%BB%A0%E5%8F%97%E6%83%A0%E5%8D%87%E7%B4%9A%E6%BD%AE-003010003.html",
+          "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
@@ -3863,9 +3892,253 @@
           "url": "https://news.cnyes.com/news/id/6691309",
           "headline": "美國資安推進後量子密碼 集邦點名智邦、中磊、合勤控等臺系網通廠受惠升級潮",
           "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E8%B3%87%E5%AE%89%E6%8E%A8%E9%80%B2%E5%BE%8C%E9%87%8F%E5%AD%90%E5%AF%86%E7%A2%BC-%E9%9B%86%E9%82%A6%E9%BB%9E%E5%90%8D%E6%99%BA%E9%82%A6-%E4%B8%AD%E7%A3%8A-%E5%90%88%E5%8B%A4%E6%8E%A7%E7%AD%89%E8%87%BA%E7%B3%BB%E7%B6%B2%E9%80%9A%E5%BB%A0%E5%8F%97%E6%83%A0%E5%8D%87%E7%B4%9A%E6%BD%AE-003010003.html",
+          "headline": "美國資安推進後量子密碼 集邦點名智邦、中磊、合勤控等臺系網通廠受惠升級潮",
+          "lang": "zh"
         }
       ],
       "rank": 3
+    },
+    {
+      "id": "s635b6f58",
+      "section": "business_tech",
+      "title": "PCB鑽針需求高張 繼尖點後凱崴也擬籌資因應資本支出",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "凱崴擬發行1.2萬張現增股籌資,支應產能擴充與資本支出。 凱崴今年上半年鑽針月產能2000萬支,下半年看2500萬支,2027年拚4000萬支。 凱崴前三季營收17.22億元、每股純益0.38元;尖點前三季每股純益6.18元,資本支出及擴產持續。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6692004",
+      "publishedAt": "2026-12-13T11:22:26+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6692004/xl/a25234c0b958cd014a78241f9b65c47d.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 91,
+      "scoreBreakdown": {
+        "resonance": 27,
+        "impact": 34,
+        "data": 20,
+        "durability": 10
+      },
+      "mediaCount": 1,
+      "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "凱崴今年上半年鑽針月產能2000萬支,下半年看2500萬支,2027年拚4000萬支。",
+          "metric": "2000萬",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "凱崴前三季營收17.22億元、每股純益0.38元;尖點前三季每股純益6.18元,資本支出及擴產持續。",
+          "metric": "17.22億元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "凱崴擬發行1.2萬張現增股籌資,支應產能擴充與資本支出。",
+          "metric": "1.2萬",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "PCB鑽針需求高張 繼尖點後凱崴也擬籌資因應資本支出",
+          "angle": "資本預算與財報配置",
+          "focus": "凱崴擬發行1.2萬張現增股籌資,支應產能擴充與資本支出。",
+          "excerpt": "凱崴擬發行1.2萬張現增股籌資,支應產能擴充與資本支出。",
+          "url": "https://news.cnyes.com/news/id/6692004",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "凱崴今年上半年鑽針月產能2000萬支,下半年看2500萬支,2027年拚4000萬支。",
+          "metric": "2000萬",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "凱崴前三季營收17.22億元、每股純益0.38元;尖點前三季每股純益6.18元,資本支出及擴產持續。",
+          "metric": "17.22億元",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "凱崴擬發行1.2萬張現增股籌資,支應產能擴充與資本支出。",
+          "metric": "1.2萬",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "PCB鑽針需求高張 繼尖點後凱崴也擬籌資因應資本支出",
+          "angle": "資本預算與財報配置",
+          "focus": "凱崴擬發行1.2萬張現增股籌資,支應產能擴充與資本支出。",
+          "excerpt": "凱崴擬發行1.2萬張現增股籌資,支應產能擴充與資本支出。",
+          "url": "https://news.cnyes.com/news/id/6692004",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6692004",
+          "headline": "PCB鑽針需求高張 繼尖點後凱崴也擬籌資因應資本支出",
+          "lang": "zh"
+        }
+      ],
+      "rank": 4
+    },
+    {
+      "id": "sc9af683c",
+      "section": "business_tech",
+      "title": "台股急跌洗籌碼、本益比低於十年均線 法人看2027年AI應用變現成多空分水嶺",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "<p>近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。安聯台灣大壩基金經理人蕭惠中指出,台股與美股科技股連動性高,近期國際風險偏好降溫、美元走強、外資買盤動能不足,加上年底部分投資人選擇獲利了結,導致大盤承接力道相對薄弱、波動明顯加劇。</p> <p>面對市場震盪,玉山金滿意基金經理人郭明玉分析,本波台股修正幅度雖大,但融資餘額已明顯下降,且融資減幅相對大盤跌幅更為顯著,顯示短線投機資金正在退場,籌碼正經歷一波快速清洗,結構有機會逐步改善並朝中長期資金集中。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6692007",
+      "publishedAt": "2026-12-13T11:26:01+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6692007/xl/497f508efeb2f6bbdf6cad0fe074d385.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 89,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 35,
+        "data": 14,
+        "durability": 10
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
+        "供應鏈與整併",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "市場普遍關注這波修正究竟反映AI產業基本面轉弱,抑或僅為資金與評價面的重新調整?",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "蕭惠中進一步指出,2027年將是觀察AI能否由基礎建設擴張邁向應用商業化的關鍵階段。",
+          "metric": "2027年",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "郭明玉也認為,近期AI相關族群股價下跌,較偏向市場風險溢價上升引發的評價修正,而非產業長期成長趨勢逆轉。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "台股急跌洗籌碼、本益比低於十年均線 法人看2027年AI應用變現成多空分水嶺",
+          "angle": "市場定價與外資籌碼",
+          "focus": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "excerpt": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "url": "https://news.cnyes.com/news/id/6692007",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股急跌洗籌碼、本益比低於十年均線 法人看2027年AI應用變現成多空分水嶺",
+          "angle": "利率匯率與總經政策",
+          "focus": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "excerpt": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%80%A5%E8%B7%8C%E6%B4%97%E7%B1%8C%E7%A2%BC-%E6%9C%AC%E7%9B%8A%E6%AF%94%E4%BD%8E%E6%96%BC%E5%8D%81%E5%B9%B4%E5%9D%87%E7%B7%9A-%E6%B3%95%E4%BA%BA%E7%9C%8B2027%E5%B9%B4ai%E6%87%89%E7%94%A8%E8%AE%8A%E7%8F%BE%E6%88%90%E5%A4%9A%E7%A9%BA%E5%88%86%E6%B0%B4%E5%B6%BA-032601229.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "市場普遍關注這波修正究竟反映AI產業基本面轉弱,抑或僅為資金與評價面的重新調整?",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "蕭惠中進一步指出,2027年將是觀察AI能否由基礎建設擴張邁向應用商業化的關鍵階段。",
+          "metric": "2027年",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "郭明玉也認為,近期AI相關族群股價下跌,較偏向市場風險溢價上升引發的評價修正,而非產業長期成長趨勢逆轉。",
+          "metric": "",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "台股急跌洗籌碼、本益比低於十年均線 法人看2027年AI應用變現成多空分水嶺",
+          "angle": "市場定價與外資籌碼",
+          "focus": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "excerpt": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "url": "https://news.cnyes.com/news/id/6692007",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "台股急跌洗籌碼、本益比低於十年均線 法人看2027年AI應用變現成多空分水嶺",
+          "angle": "利率匯率與總經政策",
+          "focus": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "excerpt": "近期台股受美債殖利率走升、美國通膨壓力,以及市場提前反映2027年美國聯準會可能升息至少兩碼的預期衝擊,加上AI資料中心融資風險與晶片出口管制等不確定因素干擾,使科技股成為這波市場調整的主要焦點。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%80%A5%E8%B7%8C%E6%B4%97%E7%B1%8C%E7%A2%BC-%E6%9C%AC%E7%9B%8A%E6%AF%94%E4%BD%8E%E6%96%BC%E5%8D%81%E5%B9%B4%E5%9D%87%E7%B7%9A-%E6%B3%95%E4%BA%BA%E7%9C%8B2027%E5%B9%B4ai%E6%87%89%E7%94%A8%E8%AE%8A%E7%8F%BE%E6%88%90%E5%A4%9A%E7%A9%BA%E5%88%86%E6%B0%B4%E5%B6%BA-032601229.html",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6692007",
+          "headline": "台股急跌洗籌碼、本益比低於十年均線 法人看2027年AI應用變現成多空分水嶺",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%80%A5%E8%B7%8C%E6%B4%97%E7%B1%8C%E7%A2%BC-%E6%9C%AC%E7%9B%8A%E6%AF%94%E4%BD%8E%E6%96%BC%E5%8D%81%E5%B9%B4%E5%9D%87%E7%B7%9A-%E6%B3%95%E4%BA%BA%E7%9C%8B2027%E5%B9%B4ai%E6%87%89%E7%94%A8%E8%AE%8A%E7%8F%BE%E6%88%90%E5%A4%9A%E7%A9%BA%E5%88%86%E6%B0%B4%E5%B6%BA-032601229.html",
+          "headline": "台股急跌洗籌碼、本益比低於十年均線 法人看2027年AI應用變現成多空分水嶺",
+          "lang": "zh"
+        }
+      ],
+      "rank": 5
     },
     {
       "id": "s2133da38",
@@ -3957,118 +4230,100 @@
           "lang": "zh"
         }
       ],
-      "rank": 4
+      "rank": 6
     },
     {
-      "id": "s9acf6b47",
+      "id": "sb6fd630a",
       "section": "business_tech",
-      "title": "美國啟動電池國安調查 中國恐迎新一輪關稅",
+      "title": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "美國總統川普(DonaldTrump)與中國國家主席習近平即將在20國集團(G20)峰會期間再度會晤,美方卻在會前祭出新動作。",
+      "summary": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布…",
       "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%9C%8B%E5%95%9F%E5%8B%95%E9%9B%BB%E6%B1%A0%E5%9C%8B%E5%AE%89%E8%AA%BF%E6%9F%A5-%E4%B8%AD%E5%9C%8B%E6%81%90%E8%BF%8E%E6%96%B0-%E8%BC%AA%E9%97%9C%E7%A8%85-232948041.html",
-      "publishedAt": "2026-12-13T07:29:48+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/22c316d3952d6a20c68beece11ced04643fb7fa314fa3a050f33d838267cf7f5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fnownews.com%2F8f8e35bc932ce1da1eb02d3a4f42cbf4_up.jpg",
+      "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
+      "publishedAt": "2026-12-13T07:50:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/269d7621ef70e9dad5fb96b84fd21fa7634981e1e77a1579d79663661502ce1a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fftnn_com_tw_939%2F60b2300a7eea3339aaf0108179e3decc.jpg_up.jpg",
       "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 85,
+      "score": 88,
       "scoreBreakdown": {
-        "resonance": 30,
+        "resonance": 27,
         "impact": 35,
-        "data": 10,
-        "durability": 10
+        "data": 18,
+        "durability": 8
       },
-      "mediaCount": 2,
+      "mediaCount": 1,
       "impactCategories": [
-        "利率與法規政策",
+        "財報與資本配置",
         "供應鏈與整併",
-        "公共治理與結構轉型"
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "中國占全球電池產量約80%,寧德時代等受關注;若關稅提高,全球供應鏈與美國能源業者將面臨變數。",
-          "metric": "80%",
+          "text": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "metric": "2.43%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "調查涵蓋正極、負極、電解液、電池芯、逆變器等,並檢視外國供應鏈、出口限制與供應依賴風險。",
-          "metric": "",
+          "text": "摩爾投顧分析師江國中指出,市場盛傳的營收大減70%存在計算盲點,若拉長至4年,相關業務的累計營收甚至可能增加20%。",
+          "metric": "20%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "美國商務部依Section 232啟動電池、高性能儲能系統及相關零組件國安調查,未來可能成為加徵關稅依據。",
-          "metric": "",
+          "text": "不過,輝達股價週五晚間回神,收漲1.56%至127.53美元。",
+          "metric": "127.53美元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "美國啟動電池國安調查 中國恐迎新一輪關稅",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國總統川普(DonaldTrump)與中國國家主席習近平即將在20國集團(G20)峰會期間再度會晤,美方卻在會前祭出新動作。",
-          "excerpt": "美國總統川普(DonaldTrump)與中國國家主席習近平即將在20國集團(G20)峰會期間再度會晤,美方卻在會前祭出新動作。",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%9C%8B%E5%95%9F%E5%8B%95%E9%9B%BB%E6%B1%A0%E5%9C%8B%E5%AE%89%E8%AA%BF%E6%9F%A5-%E4%B8%AD%E5%9C%8B%E6%81%90%E8%BF%8E%E6%96%B0-%E8%BC%AA%E9%97%9C%E7%A8%85-232948041.html",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "中國電池市占高達8成成箭靶!美國啟動232調查 關稅戰再擴大",
-          "angle": "深度調查與結構剖析",
-          "focus": "美國商務部依Section 232啟動電池、高性能儲能系統及相關零組件國安調查,未來可能成為加徵關稅依據。",
-          "excerpt": "美國商務部依Section 232啟動電池、高性能儲能系統及相關零組件國安調查,未來可能成為加徵關稅依據。",
-          "url": "https://news.cnyes.com/news/id/6691478",
+          "headline": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
+          "angle": "資本預算與財報配置",
+          "focus": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
+          "excerpt": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "中國占全球電池產量約80%,寧德時代等受關注;若關稅提高,全球供應鏈與美國能源業者將面臨變數。",
-          "metric": "80%",
+          "text": "輝達(Nvidia)擬改變AI設備銷售模式,市場憂心營收認列及AI供應鏈訂單受到衝擊,台股週五(11日)重挫2,065點,台積電(2330)、廣達(2382)、緯創(3231)、緯穎(6669)分別下跌4.74%、2.43%、4.79%、5.41%。",
+          "metric": "2.43%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "調查涵蓋正極、負極、電解液、電池芯、逆變器等,並檢視外國供應鏈、出口限制與供應依賴風險。",
-          "metric": "",
+          "text": "摩爾投顧分析師江國中指出,市場盛傳的營收大減70%存在計算盲點,若拉長至4年,相關業務的累計營收甚至可能增加20%。",
+          "metric": "20%",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "美國商務部依Section 232啟動電池、高性能儲能系統及相關零組件國安調查,未來可能成為加徵關稅依據。",
-          "metric": "",
+          "text": "不過,輝達股價週五晚間回神,收漲1.56%至127.53美元。",
+          "metric": "127.53美元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "美國啟動電池國安調查 中國恐迎新一輪關稅",
-          "angle": "利率匯率與總經政策",
-          "focus": "美國總統川普(DonaldTrump)與中國國家主席習近平即將在20國集團(G20)峰會期間再度會晤,美方卻在會前祭出新動作。",
-          "excerpt": "美國總統川普(DonaldTrump)與中國國家主席習近平即將在20國集團(G20)峰會期間再度會晤,美方卻在會前祭出新動作。",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%9C%8B%E5%95%9F%E5%8B%95%E9%9B%BB%E6%B1%A0%E5%9C%8B%E5%AE%89%E8%AA%BF%E6%9F%A5-%E4%B8%AD%E5%9C%8B%E6%81%90%E8%BF%8E%E6%96%B0-%E8%BC%AA%E9%97%9C%E7%A8%85-232948041.html",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "中國電池市占高達8成成箭靶!美國啟動232調查 關稅戰再擴大",
-          "angle": "深度調查與結構剖析",
-          "focus": "美國商務部依Section 232啟動電池、高性能儲能系統及相關零組件國安調查,未來可能成為加徵關稅依據。",
-          "excerpt": "美國商務部依Section 232啟動電池、高性能儲能系統及相關零組件國安調查,未來可能成為加徵關稅依據。",
-          "url": "https://news.cnyes.com/news/id/6691478",
+          "headline": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
+          "angle": "資本預算與財報配置",
+          "focus": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
+          "excerpt": "為防止先進AI晶片遭非法轉運至中國,輝達(Nvidia)執行長黃仁勳10日宣布……",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
           "lang": "zh"
         }
       ],
@@ -4076,18 +4331,154 @@
       "sources": [
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%9C%8B%E5%95%9F%E5%8B%95%E9%9B%BB%E6%B1%A0%E5%9C%8B%E5%AE%89%E8%AA%BF%E6%9F%A5-%E4%B8%AD%E5%9C%8B%E6%81%90%E8%BF%8E%E6%96%B0-%E8%BC%AA%E9%97%9C%E7%A8%85-232948041.html",
-          "headline": "美國啟動電池國安調查 中國恐迎新一輪關稅",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E6%81%90%E8%A1%9D%E6%93%8A%E7%87%9F%E6%94%B6-%E8%8F%AF%E7%88%BE%E8%A1%97%E6%8F%AD%E8%A8%AD%E5%82%99%E6%8A%98%E8%88%8A%E9%9A%B1%E6%86%82-%E5%88%86%E6%9E%90%E5%B8%AB-235000070.html",
+          "headline": "輝達「只租不賣」恐衝擊營收!華爾街揭設備折舊隱憂 分析師:客戶想買房而不是住飯店",
           "lang": "zh"
         },
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6691478",
-          "headline": "中國電池市占高達8成成箭靶!美國啟動232調查 關稅戰再擴大",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%8F%AA%E7%A7%9F%E4%B8%8D%E8%B3%A3-%E7%87%9F%E6%94%B6%E6%81%90%E6%9A%B4%E6%B8%9B70-%E5%88%86%E6%9E%90%E5%B8%AB%E6%8B%86%E8%A7%A3-%E6%95%B8%E5%AD%97%E9%99%B7%E9%98%B1-4%E5%B9%B4%E7%B4%AF%E8%A8%88%E6%94%B6%E5%85%A5%E5%8F%8D%E5%A2%9E2%E6%88%90-083632001.html",
+          "headline": "輝達只租不賣、營收恐暴減70%?分析師拆解「數字陷阱」:4年累計收入反增2成 更大隱憂曝光",
           "lang": "zh"
         }
       ],
-      "rank": 5
+      "rank": 7
+    },
+    {
+      "id": "s24640b90",
+      "section": "business_tech",
+      "title": "AI記憶體毛利率衝上90%恐難持續?SemiAnalysis示警需求降溫、客戶已在削減採購量",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。 美光第四季行動與客戶端、資料中心部門毛利率皆升至90%,12月17日將公布下次財報。 Kindig認為科技股回檔是AI股下一階段前的洗盤,AI估值已降至2022年熱潮以來最低。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6691577",
+      "publishedAt": "2026-12-13T10:10:03+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6691577/xl/c0f884bb8405308360f7b578547f8635.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 85,
+      "scoreBreakdown": {
+        "resonance": 30,
+        "impact": 35,
+        "data": 14,
+        "durability": 6
+      },
+      "mediaCount": 2,
+      "impactCategories": [
+        "財報與資本配置",
+        "利率與法規政策",
+        "技術與算力突破"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "美光第四季行動與客戶端、資料中心部門毛利率皆升至90%,12月17日將公布下次財報。",
+          "metric": "90%",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "metric": "90%",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "Kindig認為科技股回檔是AI股下一階段前的洗盤,AI估值已降至2022年熱潮以來最低。",
+          "metric": "2022年",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "AI記憶體毛利率衝上90%恐難持續?SemiAnalysis示警需求降溫、客戶已在削減採購量",
+          "angle": "資本預算與財報配置",
+          "focus": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "excerpt": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "url": "https://news.cnyes.com/news/id/6691577",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "AI記憶體毛利率衝上90%恐難持續?SemiAnalysis示警需求降溫、客戶已在削減採購量",
+          "angle": "利率匯率與總經政策",
+          "focus": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "excerpt": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "url": "https://tw.stock.yahoo.com/news/ai%E8%A8%98%E6%86%B6%E9%AB%94%E6%AF%9B%E5%88%A9%E7%8E%87%E8%A1%9D%E4%B8%8A90-%E6%81%90%E9%9B%A3%E6%8C%81%E7%BA%8C-semianalysis%E7%A4%BA%E8%AD%A6%E9%9C%80%E6%B1%82%E9%99%8D%E6%BA%AB-%E5%AE%A2%E6%88%B6%E5%B7%B2%E5%9C%A8%E5%89%8A%E6%B8%9B%E6%8E%A1%E8%B3%BC%E9%87%8F-021003164.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "美光第四季行動與客戶端、資料中心部門毛利率皆升至90%,12月17日將公布下次財報。",
+          "metric": "90%",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "metric": "90%",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "Kindig認為科技股回檔是AI股下一階段前的洗盤,AI估值已降至2022年熱潮以來最低。",
+          "metric": "2022年",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "鉅亨網 Anue",
+          "headline": "AI記憶體毛利率衝上90%恐難持續?SemiAnalysis示警需求降溫、客戶已在削減採購量",
+          "angle": "資本預算與財報配置",
+          "focus": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "excerpt": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "url": "https://news.cnyes.com/news/id/6691577",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "AI記憶體毛利率衝上90%恐難持續?SemiAnalysis示警需求降溫、客戶已在削減採購量",
+          "angle": "利率匯率與總經政策",
+          "focus": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "excerpt": "SemiAnalysis稱記憶體毛利率衝90%難久,客戶已減少採購,價格若續高恐壓抑需求。",
+          "url": "https://tw.stock.yahoo.com/news/ai%E8%A8%98%E6%86%B6%E9%AB%94%E6%AF%9B%E5%88%A9%E7%8E%87%E8%A1%9D%E4%B8%8A90-%E6%81%90%E9%9B%A3%E6%8C%81%E7%BA%8C-semianalysis%E7%A4%BA%E8%AD%A6%E9%9C%80%E6%B1%82%E9%99%8D%E6%BA%AB-%E5%AE%A2%E6%88%B6%E5%B7%B2%E5%9C%A8%E5%89%8A%E6%B8%9B%E6%8E%A1%E8%B3%BC%E9%87%8F-021003164.html",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6691577",
+          "headline": "AI記憶體毛利率衝上90%恐難持續?SemiAnalysis示警需求降溫、客戶已在削減採購量",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/ai%E8%A8%98%E6%86%B6%E9%AB%94%E6%AF%9B%E5%88%A9%E7%8E%87%E8%A1%9D%E4%B8%8A90-%E6%81%90%E9%9B%A3%E6%8C%81%E7%BA%8C-semianalysis%E7%A4%BA%E8%AD%A6%E9%9C%80%E6%B1%82%E9%99%8D%E6%BA%AB-%E5%AE%A2%E6%88%B6%E5%B7%B2%E5%9C%A8%E5%89%8A%E6%B8%9B%E6%8E%A1%E8%B3%BC%E9%87%8F-021003164.html",
+          "headline": "AI記憶體毛利率衝上90%恐難持續?SemiAnalysis示警需求降溫、客戶已在削減採購量",
+          "lang": "zh"
+        }
+      ],
+      "rank": 8
     },
     {
       "id": "s323fea18",
@@ -4164,7 +4555,7 @@
           "lang": "zh"
         }
       ],
-      "rank": 6
+      "rank": 9
     },
     {
       "id": "sdfbb856f",
@@ -4176,8 +4567,8 @@
       "source": "工商時報 / Yahoo 財經",
       "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%95%86%E5%8B%99%E9%83%A8%E9%95%B7%E7%9B%A7%E7%89%B9%E5%B0%BC%E5%85%8B%E5%82%99%E6%88%B0%E8%81%BD%E8%AD%89-%E5%8F%8D%E6%8C%87%E8%B2%9D%E6%A3%AE%E7%89%B9%E6%87%89%E7%82%BA%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87%E5%A4%96%E6%B5%81%E8%B2%A0%E8%B2%AC-071149051.html",
       "publishedAt": "2026-12-13T05:30:00+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/6b4e0c991514c607ebfeb1a1f12093ac8d5b4d51f2c1de2e32622867a93a95ce/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fstormmediagroup.com%2F2b0d364488821d62c272bd18e40cee94_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6691604/xl/fee2dd472f472e4e1d2467bf5bf6f31b.jpg",
+      "imageCredit": "鉅亨網 Anue",
       "score": 83,
       "scoreBreakdown": {
         "resonance": 35,
@@ -4310,20 +4701,8 @@
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%82%BA%E4%BB%80%E9%BA%BC%E7%BE%8E%E5%95%86%E5%8B%99%E9%83%A8%E9%81%AD%E6%8E%A7%E6%B2%92%E7%A9%8D%E6%A5%B5%E8%AA%BF%E6%9F%A5%E7%B7%A9%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87%E8%B5%B0%E7%A7%81-cbs-%E5%9B%A0%E7%82%BA%E9%BB%83%E4%BB%81%E5%8B%B3%E8%88%87%E5%B7%9D%E6%99%AE%E5%8F%8B%E5%A5%BD-050500920.html",
-          "headline": "為什麼美商務部遭控沒積極調查緩輝達晶片走私?CBS:因為黃仁勳與川普友好",
-          "lang": "zh"
-        },
-        {
           "media": "鉅亨網 Anue",
           "url": "https://news.cnyes.com/news/id/6691604",
-          "headline": "輝達調查燒向川普政府!國會追查盧特尼克、盧比歐等高層",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E8%AA%BF%E6%9F%A5%E7%87%92%E5%90%91%E5%B7%9D%E6%99%AE%E6%94%BF%E5%BA%9C-%E5%9C%8B%E6%9C%83%E8%BF%BD%E6%9F%A5%E7%9B%A7%E7%89%B9%E5%B0%BC%E5%85%8B-%E7%9B%A7%E6%AF%94%E6%AD%90%E7%AD%89%E9%AB%98%E5%B1%A4-044007793.html",
           "headline": "輝達調查燒向川普政府!國會追查盧特尼克、盧比歐等高層",
           "lang": "zh"
         },
@@ -4334,7 +4713,165 @@
           "lang": "zh"
         }
       ],
-      "rank": 7
+      "rank": 10
+    },
+    {
+      "id": "s93a37e41",
+      "section": "business_tech",
+      "title": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+      "titleOriginal": null,
+      "lang": "zh",
+      "summary": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。由於美國費城半導體指數強彈逾4%、台積電ADR上漲2.07%,法人認為,台股短線有機會跌深反彈,仍待市場信心及量能回流助攻。",
+      "source": "中央社 CNA",
+      "url": "https://www.cna.com.tw/news/afe/202612130029.aspx",
+      "publishedAt": "2026-12-13T10:00:44+08:00",
+      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261213/2000x1333_wmky_6676524007935_202611240075000000.jpg",
+      "imageCredit": "中央社 CNA",
+      "score": 83,
+      "scoreBreakdown": {
+        "resonance": 35,
+        "impact": 24,
+        "data": 18,
+        "durability": 6
+      },
+      "mediaCount": 3,
+      "impactCategories": [
+        "利率與法規政策"
+      ],
+      "isStrategicTopic": false,
+      "core_facts": [
+        {
+          "text": "美國道瓊工業指數上週五下跌154.71點或0.31%,收在48993.88點;標準普爾500指數上漲19.6點或0.28%,收在7066.17點;以科技股為主的那斯達克指數上漲253.62點或1.09%,收在23587.96點;費城半導體指數上漲372.895點或4.24%,收在9167.840點。",
+          "metric": "23587.96點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "台股上市融資餘額為4238.24億元,單日減少95.79億元;上櫃融資餘額約1316億元,單日減少26.2億元,合計上市櫃單日減少121.99億元。",
+          "metric": "4238.24億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "台股上週五收盤為36814.39點,單週下跌4149.07點,跌幅10.13%。",
+          "metric": "36814.39點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "media_perspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "angle": "利率匯率與總經政策",
+          "focus": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "excerpt": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "url": "https://money.udn.com/money/story/5612/9936995",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "angle": "利率匯率與總經政策",
+          "focus": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "excerpt": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "url": "https://www.cna.com.tw/news/afe/202612130029.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "angle": "利率匯率與總經政策",
+          "focus": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "excerpt": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E8%B5%B0%E6%8F%9A%E5%8A%A9%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E6%B3%95%E4%BA%BA-%E5%89%8D%E6%B3%A2%E4%BD%8E%E9%BB%9E%E4%B8%8D%E5%AE%9C%E8%B7%8C%E7%A0%B4%E5%BE%85%E9%87%8F%E8%83%BD%E5%9B%9E%E6%B5%81-015416248.html",
+          "lang": "zh"
+        }
+      ],
+      "unverified_notice": "",
+      "coreFacts": [
+        {
+          "text": "美國道瓊工業指數上週五下跌154.71點或0.31%,收在48993.88點;標準普爾500指數上漲19.6點或0.28%,收在7066.17點;以科技股為主的那斯達克指數上漲253.62點或1.09%,收在23587.96點;費城半導體指數上漲372.895點或4.24%,收在9167.840點。",
+          "metric": "23587.96點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "台股上市融資餘額為4238.24億元,單日減少95.79億元;上櫃融資餘額約1316億元,單日減少26.2億元,合計上市櫃單日減少121.99億元。",
+          "metric": "4238.24億元",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "台股上週五收盤為36814.39點,單週下跌4149.07點,跌幅10.13%。",
+          "metric": "36814.39點",
+          "confirmed_by": [
+            "工商時報 / Yahoo 財經"
+          ]
+        }
+      ],
+      "mediaPerspectives": [
+        {
+          "media": "經濟日報",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "angle": "利率匯率與總經政策",
+          "focus": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "excerpt": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "url": "https://money.udn.com/money/story/5612/9936995",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "angle": "利率匯率與總經政策",
+          "focus": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "excerpt": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "url": "https://www.cna.com.tw/news/afe/202612130029.aspx",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "angle": "利率匯率與總經政策",
+          "focus": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "excerpt": "在美國聯準會(Fed)升息、人工智慧(AI)業者融資成本升高及美國加強出口管制力道下,台股上週下跌10.13%。",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E8%B5%B0%E6%8F%9A%E5%8A%A9%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E6%B3%95%E4%BA%BA-%E5%89%8D%E6%B3%A2%E4%BD%8E%E9%BB%9E%E4%B8%8D%E5%AE%9C%E8%B7%8C%E7%A0%B4%E5%BE%85%E9%87%8F%E8%83%BD%E5%9B%9E%E6%B5%81-015416248.html",
+          "lang": "zh"
+        }
+      ],
+      "unverifiedNotice": "",
+      "sources": [
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9936995",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "lang": "zh"
+        },
+        {
+          "media": "中央社 CNA",
+          "url": "https://www.cna.com.tw/news/afe/202612130029.aspx",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E8%B5%B0%E6%8F%9A%E5%8A%A9%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E6%B3%95%E4%BA%BA-%E5%89%8D%E6%B3%A2%E4%BD%8E%E9%BB%9E%E4%B8%8D%E5%AE%9C%E8%B7%8C%E7%A0%B4%E5%BE%85%E9%87%8F%E8%83%BD%E5%9B%9E%E6%B5%81-015416248.html",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E8%B5%B0%E6%8F%9A%E5%8A%A9%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E6%B3%95%E4%BA%BA-%E5%89%8D%E6%B3%A2%E4%BD%8E%E9%BB%9E%E4%B8%8D%E5%AE%9C%E8%B7%8C%E7%A0%B4%E5%BE%85%E9%87%8F%E8%83%BD%E5%9B%9E%E6%B5%81-015400037.html",
+          "headline": "美股走揚助台股反彈 法人:前波低點不宜跌破待量能回流",
+          "lang": "zh"
+        }
+      ],
+      "rank": 11
     },
     {
       "id": "s28a85c5d",
@@ -4411,632 +4948,15 @@
           "lang": "zh"
         }
       ],
-      "rank": 8
-    },
-    {
-      "id": "s2438007b",
-      "section": "business_tech",
-      "title": "傳OpenAI硬體裝置延至2027年亮相",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "美國財星雜誌(Fortune)今天報導,人工智慧(AI)新創公司OpenAI將延至2027年推出其消費性硬體裝置,而非如原先計畫於2026年首度公開亮相。",
-      "source": "中央社 CNA",
-      "url": "https://www.cna.com.tw/news/aopl/202612120123.aspx",
-      "publishedAt": "2026-12-13T02:21:28+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 81,
-      "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 24,
-        "data": 14,
-        "durability": 8
-      },
-      "mediaCount": 3,
-      "impactCategories": [
-        "財報與資本配置"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "財星雜誌11日報導,OpenAI打算2027年才會發表自家消費者硬體裝置,一改原訂2026年首度亮相的計畫。",
-          "metric": "2026年",
-          "confirmed_by": [
-            "經濟日報",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "OpenAI首款消費級硬體公開亮相時程傳延至2027年,原定今年展示計畫取消。",
-          "metric": "2027年",
-          "confirmed_by": [
-            "經濟日報",
-            "鉅亨網 Anue",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "該產品由OpenAI與前蘋果設計師艾夫合作開發,為可攜式、無螢幕裝置,主打家庭AI陪伴。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "OpenAI 消費者硬體裝置 延後亮相",
-          "angle": "產業動態與市場焦點",
-          "focus": "財星雜誌11日報導,OpenAI打算2027年才會發表自家消費者硬體裝置,一改原訂2026年首度亮相的計畫。",
-          "excerpt": "財星雜誌11日報導,OpenAI打算2027年才會發表自家消費者硬體裝置,一改原訂2026年首度亮相的計畫。",
-          "url": "https://money.udn.com/money/story/123398/9936699",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "傳OpenAI硬體裝置延至2027年亮相",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國財星雜誌(Fortune)今天報導,人工智慧(AI)新創公司OpenAI將延至2027年推出其消費性硬體裝置,而非如原先計畫於2026年首度公開亮相。",
-          "excerpt": "美國財星雜誌(Fortune)今天報導,人工智慧(AI)新創公司OpenAI將延至2027年推出其消費性硬體裝置,而非如原先計畫於2026年首度公開亮相。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120123.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "OpenAI硬體布局要再等等!首款無螢幕AI裝置延至2027年公開",
-          "angle": "資本預算與財報配置",
-          "focus": "OpenAI首款消費級硬體公開亮相時程傳延至2027年,原定今年展示計畫取消。",
-          "excerpt": "OpenAI首款消費級硬體公開亮相時程傳延至2027年,原定今年展示計畫取消。",
-          "url": "https://news.cnyes.com/news/id/6691559",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "財星雜誌11日報導,OpenAI打算2027年才會發表自家消費者硬體裝置,一改原訂2026年首度亮相的計畫。",
-          "metric": "2026年",
-          "confirmed_by": [
-            "經濟日報",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "OpenAI首款消費級硬體公開亮相時程傳延至2027年,原定今年展示計畫取消。",
-          "metric": "2027年",
-          "confirmed_by": [
-            "經濟日報",
-            "鉅亨網 Anue",
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "該產品由OpenAI與前蘋果設計師艾夫合作開發,為可攜式、無螢幕裝置,主打家庭AI陪伴。",
-          "metric": "",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "OpenAI 消費者硬體裝置 延後亮相",
-          "angle": "產業動態與市場焦點",
-          "focus": "財星雜誌11日報導,OpenAI打算2027年才會發表自家消費者硬體裝置,一改原訂2026年首度亮相的計畫。",
-          "excerpt": "財星雜誌11日報導,OpenAI打算2027年才會發表自家消費者硬體裝置,一改原訂2026年首度亮相的計畫。",
-          "url": "https://money.udn.com/money/story/123398/9936699",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "傳OpenAI硬體裝置延至2027年亮相",
-          "angle": "產業動態與市場焦點",
-          "focus": "美國財星雜誌(Fortune)今天報導,人工智慧(AI)新創公司OpenAI將延至2027年推出其消費性硬體裝置,而非如原先計畫於2026年首度公開亮相。",
-          "excerpt": "美國財星雜誌(Fortune)今天報導,人工智慧(AI)新創公司OpenAI將延至2027年推出其消費性硬體裝置,而非如原先計畫於2026年首度公開亮相。",
-          "url": "https://www.cna.com.tw/news/aopl/202612120123.aspx",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "headline": "OpenAI硬體布局要再等等!首款無螢幕AI裝置延至2027年公開",
-          "angle": "資本預算與財報配置",
-          "focus": "OpenAI首款消費級硬體公開亮相時程傳延至2027年,原定今年展示計畫取消。",
-          "excerpt": "OpenAI首款消費級硬體公開亮相時程傳延至2027年,原定今年展示計畫取消。",
-          "url": "https://news.cnyes.com/news/id/6691559",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/123398/9936699",
-          "headline": "OpenAI 消費者硬體裝置 延後亮相",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612120123.aspx",
-          "headline": "傳OpenAI硬體裝置延至2027年亮相",
-          "lang": "zh"
-        },
-        {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6691559",
-          "headline": "OpenAI硬體布局要再等等!首款無螢幕AI裝置延至2027年公開",
-          "lang": "zh"
-        }
-      ],
-      "rank": 9
-    },
-    {
-      "id": "s7a6bc094",
-      "section": "business_tech",
-      "title": "雍智、光環、先進光法說上秀 法人關注AI訂單需求、新世代產品布局情況",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "IC測試載板廠雍智、光通訊廠光環及光學鏡頭廠先進光本周將陸續召開法說會,由於AI需求當前出現諸多雜音,目前雍智、光環及先進光都各擁AI客戶訂單,因此本次法說會法人將會關注後續AI訂單需求,以及新世代產品訂單是否能如期放量。",
-      "source": "經濟日報",
-      "url": "https://money.udn.com/money/story/5612/9936605",
-      "publishedAt": "2026-12-13T01:07:33+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/13/35606885.jpg&M=1&s=Y&x=0&y=0&sw=1019&sh=654&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 81,
-      "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
-        "data": 12,
-        "durability": 8
-      },
-      "mediaCount": 1,
-      "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "IC測試載板廠雍智、光通訊廠光環及光學鏡頭廠先進光本周將陸續召開法說會,由於AI需求當前出現諸多雜音,目前雍智、光環及先進光都各擁AI客戶訂單,因此本次法說會法人將會關注後續AI訂單需求,以及新世代產品訂單是否能如期放量。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "雍智、光環、先進光法說上秀 法人關注AI訂單需求、新世代產品布局情況",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "IC測試載板廠雍智、光通訊廠光環及光學鏡頭廠先進光本周將陸續召開法說會,由於AI需求當前出現諸多雜音,目前雍智、光環及先進光都各擁AI客戶訂單,因此本次法說會法人將會關注後續AI訂單需求,以及新世代產品訂單是否能如期放量。",
-          "excerpt": "IC測試載板廠雍智、光通訊廠光環及光學鏡頭廠先進光本周將陸續召開法說會,由於AI需求當前出現諸多雜音,目前雍智、光環及先進光都各擁AI客戶訂單,因此本次法說會法人將會關注後續AI訂單需求,以及新世代產品訂單是否能如期放量。",
-          "url": "https://money.udn.com/money/story/5612/9936605",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "IC測試載板廠雍智、光通訊廠光環及光學鏡頭廠先進光本周將陸續召開法說會,由於AI需求當前出現諸多雜音,目前雍智、光環及先進光都各擁AI客戶訂單,因此本次法說會法人將會關注後續AI訂單需求,以及新世代產品訂單是否能如期放量。",
-          "metric": "",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "雍智、光環、先進光法說上秀 法人關注AI訂單需求、新世代產品布局情況",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "IC測試載板廠雍智、光通訊廠光環及光學鏡頭廠先進光本周將陸續召開法說會,由於AI需求當前出現諸多雜音,目前雍智、光環及先進光都各擁AI客戶訂單,因此本次法說會法人將會關注後續AI訂單需求,以及新世代產品訂單是否能如期放量。",
-          "excerpt": "IC測試載板廠雍智、光通訊廠光環及光學鏡頭廠先進光本周將陸續召開法說會,由於AI需求當前出現諸多雜音,目前雍智、光環及先進光都各擁AI客戶訂單,因此本次法說會法人將會關注後續AI訂單需求,以及新世代產品訂單是否能如期放量。",
-          "url": "https://money.udn.com/money/story/5612/9936605",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9936605",
-          "headline": "雍智、光環、先進光法說上秀 法人關注AI訂單需求、新世代產品布局情況",
-          "lang": "zh"
-        }
-      ],
-      "rank": 10
-    },
-    {
-      "id": "s71272bfb",
-      "section": "business_tech",
-      "title": "請辭獲准後發表演說 比利時總理籲正視財政整頓",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示,若沒有勇氣更進一步推動公共財政的整頓,比利時將面臨失去自主做出政治抉擇的風險;如果這種趨勢無法扭轉,利息支出將在未來幾年內扼殺整個社會。",
-      "source": "中央社 CNA",
-      "url": "https://www.cna.com.tw/news/aopl/202612130013.aspx",
-      "publishedAt": "2026-12-13T08:21:26+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
-      "imageCredit": "中央社 CNA",
-      "score": 80,
-      "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 28,
-        "data": 12,
-        "durability": 10
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "利率與法規政策"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "比利時王室表示,總理德威弗(Bart De Wever)推動政府削減開支的新預算案談判破局後,今天向國王菲力普(King Philippe)請辭獲准。",
-          "metric": "",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示,若沒有勇氣更進一步推動公共財政的整頓,比利時將面臨失去自主做出政治抉擇的風險;如果這種趨勢無法扭轉,利息支出將在未來幾年內扼殺整個社會。",
-          "metric": "",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "請辭獲准後發表演說 比利時總理籲正視財政整頓",
-          "angle": "產業動態與市場焦點",
-          "focus": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示……",
-          "excerpt": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示……",
-          "url": "https://money.udn.com/money/story/5599/9936913",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "請辭獲准後發表演說 比利時總理籲正視財政整頓",
-          "angle": "產業動態與市場焦點",
-          "focus": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示,若沒有勇氣更進一步推動公共財政的整頓,比利時將面臨失去自主做出政治抉擇的風險;如果這種趨勢無法扭轉,利息支出將在未來幾年內扼殺整個社會。",
-          "excerpt": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示,若沒有勇氣更進一步推動公共財政的整頓,比利時將面臨失去自主做出政治抉擇的風險;如果這種趨勢無法扭轉,利息支出將在未來幾年內扼殺整個社會。",
-          "url": "https://www.cna.com.tw/news/aopl/202612130013.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "比利時王室表示,總理德威弗(Bart De Wever)推動政府削減開支的新預算案談判破局後,今天向國王菲力普(King Philippe)請辭獲准。",
-          "metric": "",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        },
-        {
-          "text": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示,若沒有勇氣更進一步推動公共財政的整頓,比利時將面臨失去自主做出政治抉擇的風險;如果這種趨勢無法扭轉,利息支出將在未來幾年內扼殺整個社會。",
-          "metric": "",
-          "confirmed_by": [
-            "中央社 CNA"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "請辭獲准後發表演說 比利時總理籲正視財政整頓",
-          "angle": "產業動態與市場焦點",
-          "focus": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示……",
-          "excerpt": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示……",
-          "url": "https://money.udn.com/money/story/5599/9936913",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "headline": "請辭獲准後發表演說 比利時總理籲正視財政整頓",
-          "angle": "產業動態與市場焦點",
-          "focus": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示,若沒有勇氣更進一步推動公共財政的整頓,比利時將面臨失去自主做出政治抉擇的風險;如果這種趨勢無法扭轉,利息支出將在未來幾年內扼殺整個社會。",
-          "excerpt": "因政府預算協商破局而請辭獲准的比利時總理德威弗於12日晚間發表演說表示,若沒有勇氣更進一步推動公共財政的整頓,比利時將面臨失去自主做出政治抉擇的風險;如果這種趨勢無法扭轉,利息支出將在未來幾年內扼殺整個社會。",
-          "url": "https://www.cna.com.tw/news/aopl/202612130013.aspx",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9936913",
-          "headline": "請辭獲准後發表演說 比利時總理籲正視財政整頓",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612130013.aspx",
-          "headline": "請辭獲准後發表演說 比利時總理籲正視財政整頓",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/aopl/202612120191.aspx",
-          "headline": "預算案談判破局 比利時總理向國王請辭獲准",
-          "lang": "zh"
-        }
-      ],
-      "rank": 11
-    },
-    {
-      "id": "s1a90365b",
-      "section": "deep",
-      "title": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。另外,財政部週五公布11月稅收統計,其中,因台股走勢震盪,11月證交稅實徵淨額511億元,連續5個月下滑,但較上年同期增加181億元,寫下歷年同月新高。",
-      "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/839756",
-      "publishedAt": "2026-12-12T13:23:47+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/94f7ddf9a0a515083b61c71e744fff5edc6c9807fbb3f8fe5831128457bd7ef3/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fnews_pts_org_tw_599%2F888f640fb9a25820710da9c88eea6db5_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 92,
-      "scoreBreakdown": {
-        "resonance": 32,
-        "impact": 30,
-        "data": 20,
-        "durability": 10
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "財報與資本配置",
-        "利率與法規政策"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "metric": "4149點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
-          ]
-        },
-        {
-          "text": "另外,財政部週五公布11月稅收統計,其中,因台股走勢震盪,11月證交稅實徵淨額511億元,連續5個月下滑,但較上年同期增加181億元,寫下歷年同月新高。",
-          "metric": "181億元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
-          ]
-        },
-        {
-          "text": "金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "angle": "利率匯率與總經政策",
-          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
-          "lang": "zh"
-        },
-        {
-          "media": "公視新聞網",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "angle": "市場定價與外資籌碼",
-          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "url": "https://news.pts.org.tw/article/839756",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "metric": "4149點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
-          ]
-        },
-        {
-          "text": "另外,財政部週五公布11月稅收統計,其中,因台股走勢震盪,11月證交稅實徵淨額511億元,連續5個月下滑,但較上年同期增加181億元,寫下歷年同月新高。",
-          "metric": "181億元",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "公視新聞網"
-          ]
-        },
-        {
-          "text": "金管會表示,台股跌幅仍介於亞洲主要股市區間內,不是單一市場的異常波動。",
-          "metric": "",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "angle": "利率匯率與總經政策",
-          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
-          "lang": "zh"
-        },
-        {
-          "media": "公視新聞網",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "angle": "市場定價與外資籌碼",
-          "focus": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "excerpt": "因美國聯準會利率動向、和AI基礎建設融資疑慮等因素,本週台股累計重挫4149點,創單週第2大跌點,上市公司總市值,較上週蒸發超過13兆。",
-          "url": "https://news.pts.org.tw/article/839756",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9C%AC%E9%80%B1%E7%B4%AF%E8%A8%88%E9%87%8D%E6%8C%AB4149%E9%BB%9E-%E9%87%91%E7%AE%A1%E6%9C%83-%E9%9D%9E%E5%96%AE-%E5%B8%82%E5%A0%B4%E7%95%B0%E5%B8%B8%E6%B3%A2%E5%8B%95-044450434.html",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "lang": "zh"
-        },
-        {
-          "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/839756",
-          "headline": "台股本週累計重挫4149點 金管會:非單一市場異常波動",
-          "lang": "zh"
-        }
-      ],
       "rank": 12
-    },
-    {
-      "id": "s62be1f4b",
-      "section": "business_tech",
-      "title": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
-      "titleOriginal": null,
-      "lang": "zh",
-      "summary": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
-      "publishedAt": "2026-12-12T20:50:00+08:00",
-      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/04/35580740.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=845&sl=W&fw=1050&exp=3600",
-      "imageCredit": "經濟日報",
-      "score": 90,
-      "scoreBreakdown": {
-        "resonance": 30,
-        "impact": 34,
-        "data": 20,
-        "durability": 6
-      },
-      "mediaCount": 2,
-      "impactCategories": [
-        "財報與資本配置",
-        "技術與算力突破"
-      ],
-      "isStrategicTopic": false,
-      "core_facts": [
-        {
-          "text": "成交日均量最高的是主動中信台灣收益(00406A)高達84.3萬張,其次群益臺灣加權正2(00685L),有59萬張,第三名是元大台灣50正2(00631L),有53.2萬張。",
-          "metric": "53.2萬",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
-          "metric": "10.1%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
-          "metric": "4149.07點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "media_perspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "本周ETF成交前十名 這檔主動式ETF日均84.3萬張居冠!這檔正2爆59萬張",
-          "angle": "市場定價與外資籌碼",
-          "focus": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
-          "excerpt": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
-          "url": "https://money.udn.com/money/story/5618/9936294",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
-          "angle": "產業動態與市場焦點",
-          "focus": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
-          "excerpt": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
-          "lang": "zh"
-        }
-      ],
-      "unverified_notice": "",
-      "coreFacts": [
-        {
-          "text": "成交日均量最高的是主動中信台灣收益(00406A)高達84.3萬張,其次群益臺灣加權正2(00685L),有59萬張,第三名是元大台灣50正2(00631L),有53.2萬張。",
-          "metric": "53.2萬",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
-          "metric": "10.1%",
-          "confirmed_by": [
-            "經濟日報"
-          ]
-        },
-        {
-          "text": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
-          "metric": "4149.07點",
-          "confirmed_by": [
-            "工商時報 / Yahoo 財經"
-          ]
-        }
-      ],
-      "mediaPerspectives": [
-        {
-          "media": "經濟日報",
-          "headline": "本周ETF成交前十名 這檔主動式ETF日均84.3萬張居冠!這檔正2爆59萬張",
-          "angle": "市場定價與外資籌碼",
-          "focus": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
-          "excerpt": "本周台股重挫4,149點、跌幅10.1%,不過ETF成交仍相當熱絡,而且成日均量前十強主動式ETF就占了四檔,另外槓桿、反向ETF共有三檔進榜,市值型ETF有兩檔。",
-          "url": "https://money.udn.com/money/story/5618/9936294",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
-          "angle": "產業動態與市場焦點",
-          "focus": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
-          "excerpt": "實習記者藍彥欣/綜合報導台股本周重挫4149.07點、跌幅達10.13%,ETF交易仍相當熱絡。",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
-          "lang": "zh"
-        }
-      ],
-      "unverifiedNotice": "",
-      "sources": [
-        {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5618/9936294",
-          "headline": "本周ETF成交前十名 這檔主動式ETF日均84.3萬張居冠!這檔正2爆59萬張",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E9%80%BE1%E6%88%90-%E9%80%99%E6%AA%94%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E6%97%A5%E5%9D%87%E7%88%86%E9%87%8F84-3%E8%90%AC%E5%BC%B5-%E5%85%A9%E6%AA%94%E6%AD%A32%E6%88%90%E4%BA%A4%E9%87%8F%E7%AA%81%E7%A0%B450%E8%90%AC%E5%BC%B5-125000044.html",
-          "headline": "台股重挫逾1成!這檔主動式ETF日均爆量84.3萬張 兩檔正2成交量突破50萬張",
-          "lang": "zh"
-        }
-      ],
-      "rank": 13
     }
   ],
   "stats": {
-    "clusters": 297,
-    "passed": 13,
-    "totalQualified": 43,
-    "below_threshold": 254,
-    "articlesAnalysed": 366
+    "clusters": 284,
+    "passed": 12,
+    "totalQualified": 41,
+    "below_threshold": 243,
+    "articlesAnalysed": 357
   },
   "sourcesStatus": [
     {
@@ -5054,7 +4974,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 61,
+      "count": 53,
       "error": null
     },
     {
@@ -5072,7 +4992,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 188,
+      "count": 186,
       "error": null
     },
     {
@@ -5081,7 +5001,7 @@
       "group": "business",
       "section": "產經與財經政策",
       "ok": true,
-      "count": 34,
+      "count": 37,
       "error": null
     },
     {
@@ -5090,7 +5010,7 @@
       "group": "business",
       "section": "財經政策與產業",
       "ok": true,
-      "count": 36,
+      "count": 38,
       "error": null
     },
     {
@@ -5099,7 +5019,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 11,
+      "count": 14,
       "error": null
     },
     {
@@ -5117,7 +5037,7 @@
       "group": "tech",
       "section": "科技與半導體供應鏈",
       "ok": true,
-      "count": 21,
+      "count": 20,
       "error": null
     },
     {
@@ -5153,7 +5073,7 @@
       "group": "deep",
       "section": "PNN 議題中心",
       "ok": true,
-      "count": 19,
+      "count": 20,
       "error": null
     }
   ]
