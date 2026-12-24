@@ -164,10 +164,15 @@ SOURCES: list[SourceSpec] = [
         [FeedSpec("https://www.ithome.com.tw/rss", "企業科技、雲端與資安")],
         max_age_h=24, priority=4,
     ),
+    SourceSpec(
+        "techorange", "科技報橘", "tech", "zh", "https://buzzorange.com/techorange",
+        [FeedSpec("https://buzzorange.com/techorange/feed/", "AI 應用與數位轉型")],
+        max_age_h=24, priority=4,
+    ),
     # 深度社會、財經趨勢與公共議題
     SourceSpec(
-        "cw", "天下雜誌", "deep", "zh", "https://www.cw.com.tw",
-        [FeedSpec("https://www.cw.com.tw/RSS/cw_content.xml", "總經趨勢與深度專題")],
+        "tnl", "關鍵評論網", "deep", "zh", "https://www.thenewslens.com",
+        [FeedSpec("https://feeds.feedburner.com/TheNewsLens", "國際政經與深度評論")],
         max_age_h=24, priority=3,
     ),
     SourceSpec(
@@ -187,6 +192,7 @@ ALL_KNOWN_SPECS = list(SOURCES) + [
     SourceSpec("bloomberg", "Bloomberg", "business", "en", "https://www.bloomberg.com", [], priority=6),
     SourceSpec("reuters", "Reuters", "business", "en", "https://www.reuters.com", [], priority=8),
     SourceSpec("bnext", "數位時代", "tech", "zh", "https://www.bnext.com.tw", [], priority=5),
+    SourceSpec("cw", "天下雜誌", "deep", "zh", "https://www.cw.com.tw", [], priority=3),
 ]
 SOURCE_BY_ID = {s.id: s for s in ALL_KNOWN_SPECS}
 
@@ -482,16 +488,19 @@ def trim_complete_summary(text: str, max_len: int = 900) -> str:
 def parse_date(raw: str | None) -> datetime | None:
     if not raw:
         return None
-    raw = raw.strip()
+    cleaned = re.sub(r"\s+", " ", raw.strip())
+    dt: datetime | None = None
     try:
-        dt = parsedate_to_datetime(raw)
+        dt = parsedate_to_datetime(cleaned)
     except (TypeError, ValueError):
         try:
-            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            dt = datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
         except ValueError:
             return None
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        # 台灣媒體（如 iThome）常省略時區偏移，直接採 Asia/Taipei 避免誤加 8 小時成為未來時間
+        has_utc_hint = bool(re.search(r"(?:GMT|UTC|Z)$", cleaned, re.I))
+        dt = dt.replace(tzinfo=timezone.utc if has_utc_hint else TZ)
     return dt.astimezone(TZ)
 
 
@@ -1052,8 +1061,16 @@ def core_facts(arts: list[Article]) -> list[dict]:
 
 def perspectives(arts: list[Article]) -> list[dict]:
     by_source: dict[str, Article] = {}
+    seen_titles: set[str] = set()
     for a in sorted(arts, key=lambda x: x.source.priority):
-        by_source.setdefault(a.source.id, a)
+        norm_title = re.sub(r"[\s\W_]+", "", a.title).lower()
+        if norm_title and norm_title in seen_titles:
+            continue
+        if a.source.id in by_source:
+            continue
+        by_source[a.source.id] = a
+        if norm_title:
+            seen_titles.add(norm_title)
     out: list[dict] = []
     used_angles: set[str] = set()
     for a in list(by_source.values())[:3]:
@@ -1430,7 +1447,8 @@ def fetch_tpex_index() -> dict | None:
 
 
 def fetch_ndc_signal(args: argparse.Namespace) -> dict:
-    """取得台灣景氣對策信號最新指標（支援手動覆寫與公開新聞動態提取）。"""
+    """取得台灣景氣對策信號最新指標（支援手動覆寫與最新財經報導動態提取月份／分數／燈號）。"""
+    hist_base = [34, 35, 34, 36, 38, 37, 39, 39, 41, 40]
     base = {
         "id": "ndc",
         "symbol": "NDC",
@@ -1439,43 +1457,92 @@ def fetch_ndc_signal(args: argparse.Namespace) -> dict:
         "label": "台灣景氣燈號",
         "unit": "分",
         "digits": 0,
-        "history": [32, 34, 35, 34, 36, 38, 37, 39, 39, 41],
-        "change": 2,
-        "changePct": 5.13,
+        "history": hist_base,
+        "change": -1,
+        "changePct": -2.44,
         "source": "國家發展委員會",
     }
     if args.ndc_score is not None:
+        prev_v = hist_base[-2] if len(hist_base) >= 2 else 40
+        chg = args.ndc_score - prev_v
+        pct = round((chg / prev_v) * 100, 2) if prev_v else 0.0
         return {
             **base,
             "status": "ok",
             "value": args.ndc_score,
+            "change": chg,
+            "changePct": pct,
+            "history": (hist_base[:-1] + [args.ndc_score])[-10:],
             "light": args.ndc_light or "紅燈",
-            "asOf": args.ndc_month or "2026-09",
+            "asOf": args.ndc_month or "2026-10",
         }
     try:
         q = urllib.parse.quote("國發會 景氣燈號 分")
         url = f"https://news.google.com/rss/search?q={q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
         data, _, charset = http_get(url, timeout=8)
-        xml_txt = decode(data, charset)
-        score_m = re.search(r"(\d{2})\s*分", xml_txt)
-        light_m = re.search(r"(紅燈|黃紅燈|綠燈|黃藍燈|藍燈|連\d+紅|連十紅)", xml_txt)
-        score_val = int(score_m.group(1)) if score_m and 15 <= int(score_m.group(1)) <= 45 else 41
-        light_str = "紅燈（連10紅）" if (light_m and "紅" in light_m.group(1)) else (light_m.group(1) if light_m else "紅燈")
+        root = ET.fromstring(decode(data, charset))
+        rows: list[tuple[datetime, str]] = []
+        for it in root.findall(".//item"):
+            pub = parse_date(it.findtext("pubDate")) or datetime(2020, 1, 1, tzinfo=TZ)
+            txt = f"{it.findtext('title') or ''} {it.findtext('description') or ''}"
+            rows.append((pub, txt))
+        rows.sort(key=lambda x: x[0], reverse=True)
+
+        score_val = 40
+        light_str = "紅燈（連11紅）"
+        as_of = "2026-10"
+        found_score = False
+        found_light = False
+        found_month = False
+        for pub, txt in rows[:8]:
+            if not found_score:
+                sm = re.search(r"([1-4]\d)\s*分", txt)
+                if sm and 15 <= int(sm.group(1)) <= 45:
+                    score_val = int(sm.group(1))
+                    found_score = True
+            if not found_light:
+                streak = re.search(r"(連\d{1,2}紅|連[十十一二三四五六七八九]+紅)", txt)
+                lm = re.search(r"(黃紅燈|黃藍燈|紅燈|綠燈|藍燈)", txt)
+                if streak:
+                    light_str = f"紅燈（{streak.group(1)}）"
+                    found_light = True
+                elif lm:
+                    light_str = lm.group(1)
+                    found_light = True
+            if not found_month:
+                mm = re.search(r"(1[0-2]|[1-9])\s*月(?:景氣|續亮|再閃|亮)", txt)
+                if mm:
+                    m_num = int(mm.group(1))
+                    yr = pub.year if m_num <= pub.month else pub.year - 1
+                    as_of = f"{yr}-{m_num:02d}"
+                    found_month = True
+            if found_score and found_light and found_month:
+                break
+
+        hist = list(hist_base)
+        if hist[-1] != score_val:
+            hist = (hist + [score_val])[-10:]
+        prev_v = hist[-2] if len(hist) >= 2 else score_val
+        chg = score_val - prev_v
+        pct = round((chg / prev_v) * 100, 2) if prev_v else 0.0
         return {
             **base,
             "status": "ok",
             "value": score_val,
+            "change": chg,
+            "changePct": pct,
+            "history": hist,
             "light": light_str,
-            "asOf": "2026-09",
+            "asOf": as_of,
         }
     except Exception as exc:  # noqa: BLE001
         log.debug("動態提取景氣燈號失敗，採用最近期公報值：%s", exc)
         return {
             **base,
             "status": "ok",
-            "value": 41,
-            "light": "紅燈（連10紅）",
-            "asOf": "2026-09",
+            "value": 40,
+            "light": "紅燈（連11紅）",
+            "asOf": "2026-10",
         }
 
 
@@ -2267,7 +2334,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         pts = [float(x) for x in (history or [])]
         if len(pts) < 2:
             return ""
-        w, h, pad = 72, 24, 2.5
+        w, h, pad = 56, 20, 2.0
         mn, mx = min(pts), max(pts)
         span = (mx - mn) or 1.0
         coords = []
@@ -2284,7 +2351,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc_attr(label)} 近期走勢">'
             f'<title>{esc_attr(label)} 近期走勢（最低 {mn}，最高 {mx}）</title>'
             f'<polyline fill="none" stroke="{stroke}" stroke-width="1.5" points="{" ".join(coords)}" />'
-            f'<circle cx="{lx}" cy="{ly}" r="2.2" fill="{stroke}" />'
+            f'<circle cx="{lx}" cy="{ly}" r="2.0" fill="{stroke}" />'
             f'</svg>'
         )
 
@@ -2307,8 +2374,10 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         mkt_attr = f' data-market="{esc_attr(mkt)}"' if mkt else ""
         return f"""<article class="{esc_attr(cell_class)}"{mkt_attr}>
           <div class="macro-cell__main">
-            <p class="market-cell__name">{esc(item["label"])}</p>
-            {sym_html}
+            <div class="macro-cell__title-row">
+              <p class="market-cell__name">{esc(item["label"])}</p>
+              {sym_html}
+            </div>
             <div class="macro-cell__value-row">
               <span class="macro-cell__value">{esc_attr(val_str)}</span>
               {unit_html}
@@ -2344,14 +2413,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     def render_fact_ledger(story: dict) -> str:
         cells = []
         for idx, f in enumerate((story.get("core_facts") or [])[:3]):
-            metric = f.get("metric") or f"查核事實 0{idx+1}"
+            metric = f.get("metric") or f"核心事實 0{idx+1}"
             confirmed = "、".join(f.get("confirmed_by") or [story.get("source", "")])
             cells.append(f"""<div class="fact-ledger-figure__cell">
           <dt>交叉核實：{esc(confirmed)}</dt>
           <dd>{esc(metric)}</dd>
         </div>""")
-        return f"""<div class="fact-ledger-figure" role="group" aria-label="核心數據查核帳本（原始報導無提供 og:image 首圖）">
-      <p class="fact-ledger-figure__title">關鍵數據帳本（原始來源未附 og:image，依規範標記為 null 並呈現查核指標）</p>
+        return f"""<div class="fact-ledger-figure" role="group" aria-label="核心數據摘要">
+      <p class="fact-ledger-figure__title">核心數據摘要</p>
       <dl class="fact-ledger-figure__grid">{''.join(cells)}</dl>
     </div>"""
 
@@ -2362,7 +2431,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         sources = story.get("sources") or []
         drawer_id = f"drawer-{story['id']}"
         facts_li = "".join(
-            f'<li>{esc(f["text"])}<span class="core-facts-list__sources">［確認媒體：{esc("、".join(f.get("confirmed_by") or []))}］</span></li>'
+            f'<li>{esc(f["text"])}<span class="core-facts-list__sources">［{esc("、".join(f.get("confirmed_by") or []))}］</span></li>'
             for f in facts
         )
         persp_li = "".join(
@@ -2377,38 +2446,38 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             for p in perspectives
         )
         src_li = "".join(
-            f'<li><span><strong>{esc(s["media"])}</strong>：{esc(s["headline"])}</span><a href="{esc_attr(s["url"])}" target="_blank" rel="noopener noreferrer">開啟原始報導</a></li>'
+            f'<li><span><strong>{esc(s["media"])}</strong>：{esc(s["headline"])}</span><a href="{esc_attr(s["url"])}" target="_blank" rel="noopener noreferrer">閱讀原文</a></li>'
             for s in sources
         )
         unv_html = (
-            f'<div class="unverified-callout" role="note"><strong>單一消息源查核警示：</strong>{esc(story["unverified_notice"])}</div>'
+            f'<div class="unverified-callout unverified-callout--warn" role="note"><strong>單一消息源提示：</strong>{esc(story["unverified_notice"])}</div>'
             if story.get("unverified_notice") else ""
         )
         return f"""<div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="{esc_attr(story['id'])}" aria-expanded="false" aria-controls="{esc_attr(drawer_id)}">
-        <span>事實查核明細（{len(sources)} 家出處）</span>
+        <span>檢視事實查核與原始出處（{len(sources)} 家）</span>
         <span data-toggle-label>展開</span>
       </button>
       <div id="{esc_attr(drawer_id)}" class="factcheck-drawer" data-open="false">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度重要性評分拆解">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
               <div><dt>跨媒體共鳴 (35%)</dt><dd>{esc(sb.get("resonance", 0))} / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>{esc(sb.get("impact", 0))} / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>{esc(sb.get("data", 0))} / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>{esc(sb.get("durability", 0))} / 10</dd></div>
             </dl>
             <div class="core-facts-box">
-              <h4>各家一致確認之客觀事實 (core_facts)</h4>
+              <h4>核心核實事實</h4>
               <ul class="core-facts-list">{facts_li}</ul>
             </div>
             <div class="source-links-block">
-              <h5>各家媒體切入視角對比 (media_perspectives)</h5>
+              <h5>媒體視角對照</h5>
               <ul class="perspective-list">{persp_li}</ul>
             </div>
             {unv_html}
             <div class="source-links-block">
-              <h5>原始報導出處超連結</h5>
+              <h5>原始報導連結</h5>
               <ul class="source-links-list">{src_li}</ul>
             </div>
           </div>
@@ -2417,17 +2486,17 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     </div>"""
 
     def render_lead(story: dict, idx: int) -> str:
-        sec_label = "深度專題與社會學習" if story.get("section") == "deep" else "商業與科技供應鏈"
+        sec_label = "深度專題" if story.get("section") == "deep" else "商業與科技"
         if story.get("imageUrl"):
             credit = story.get("imageCredit") or story.get("source") or "原始媒體"
             media_html = f"""<figure class="lead-story__media">
               <img src="{esc_attr(story['imageUrl'])}" alt="{esc_attr(story['title'])}" loading="eager" decoding="async" data-fallback-story="{esc_attr(story['id'])}" />
-              <figcaption>新聞原生首圖（提取自原始網頁 meta og:image，來源：{esc(credit)}）</figcaption>
+              <figcaption>圖／{esc(credit)}</figcaption>
             </figure>"""
         else:
             media_html = render_fact_ledger(story)
         facts_li = "".join(
-            f'<li>{esc(f["text"])}<span class="core-facts-list__sources">［核實：{esc("、".join(f.get("confirmed_by") or []))}］</span></li>'
+            f'<li>{esc(f["text"])}<span class="core-facts-list__sources">［{esc("、".join(f.get("confirmed_by") or []))}］</span></li>'
             for f in (story.get("core_facts") or [])
         )
         persp = story.get("media_perspectives") or []
@@ -2443,33 +2512,33 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             for p in persp
         )
         unv_box = (
-            f'<div class="unverified-callout" role="note"><strong>查核警示：</strong>{esc(story["unverified_notice"])}</div>'
+            f'<div class="unverified-callout unverified-callout--warn" role="note"><strong>單源提示：</strong>{esc(story["unverified_notice"])}</div>'
             if story.get("unverified_notice")
-            else '<div class="unverified-callout" role="note"><strong>查核狀態：</strong>本則頭條所有核心數據均經 2 家以上具名媒體或官方公開公報交叉確認，無單一匿名消息源。</div>'
+            else '<div class="unverified-callout" role="note"><strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。</div>'
         )
         return f"""<article class="lead-story" data-story-id="{esc_attr(story['id'])}">
           <div class="lead-story__primary">
             <h3 class="lead-story__headline"><a href="{esc_attr(story['url'])}" target="_blank" rel="noopener noreferrer">{esc(story['title'])}</a></h3>
             <div class="story-meta">
-              <span class="story-meta__item story-meta__score">重要性評分 {esc(story['score'])} 分</span>
-              <span class="story-meta__item">跨媒體共鳴 {esc(story['mediaCount'])} 家</span>
-              <span class="story-meta__item">領銜報導：{esc(story['source'])}</span>
-              <span class="story-meta__item">分類：{esc(sec_label)}</span>
+              <span class="story-meta__item story-meta__score">重要性 {esc(story['score'])}</span>
+              <span class="story-meta__item">{esc(story['mediaCount'])} 家報導</span>
+              <span class="story-meta__item">{esc(story['source'])}</span>
+              <span class="story-meta__item">{esc(sec_label)}</span>
               <time class="story-meta__item" datetime="{esc_attr(story.get('publishedAt') or '')}">{esc(fmt_time(story.get('publishedAt')))}</time>
             </div>
             {media_html}
             <p class="lead-story__summary">{esc(story['summary'])}</p>
             <div class="core-facts-box">
-              <h4>跨媒體一致確認之核心事實</h4>
+              <h4>關鍵事實</h4>
               <ul class="core-facts-list">{facts_li}</ul>
             </div>
             {render_drawer(story)}
           </div>
-          <aside class="perspective-panel" aria-label="頭條 {idx + 1} 媒體多方視角對照框">
+          <aside class="perspective-panel" aria-label="頭條 {idx + 1} 媒體視角對照">
             <div>
               <div class="perspective-panel__head">
-                <h4>媒體多方視角對照框</h4>
-                <p class="perspective-panel__sub">對比 {len(persp)} 家白名單媒體之報導切入點與側重差異</p>
+                <h4>媒體視角對照</h4>
+                <p class="perspective-panel__sub">對比 {len(persp)} 家媒體報導重點</p>
               </div>
               <ul class="perspective-list">{persp_li}</ul>
             </div>
@@ -2489,14 +2558,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         else:
             body = f'<p class="story-card__summary">{esc(story["summary"])}</p>'
         unv = (
-            f'<div class="unverified-callout" role="note"><strong>單一消息源警示：</strong>{esc(story["unverified_notice"])}</div>'
+            f'<div class="unverified-callout unverified-callout--warn" role="note"><strong>單源提示：</strong>{esc(story["unverified_notice"])}</div>'
             if story.get("unverified_notice") else ""
         )
         return f"""<article class="{cls}" data-story-id="{esc_attr(story['id'])}">
           <h3 class="story-card__headline"><a href="{esc_attr(story['url'])}" target="_blank" rel="noopener noreferrer">{esc(story['title'])}</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score">評分 {esc(story['score'])} 分</span>
-            <span class="story-meta__item">{esc(story['mediaCount'])} 家共鳴</span>
+            <span class="story-meta__item story-meta__score">重要性 {esc(story['score'])}</span>
+            <span class="story-meta__item">{esc(story['mediaCount'])} 家報導</span>
             <span class="story-meta__item">{esc(story['source'])}</span>
             <time class="story-meta__item" datetime="{esc_attr(story.get('publishedAt') or '')}">{esc(fmt_time(story.get('publishedAt')))}</time>
           </div>
@@ -2541,24 +2610,24 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             for ep in (brief.get("recent") or [])[:3]
         )
         chapters_block = (
-            f'<div class="yutinghao-block"><h4>本集時間軸重點跳轉</h4><ul class="yutinghao-chapter-list">{chap_li}</ul></div>'
+            f'<div class="yutinghao-block"><h4>時間軸重點跳轉</h4><ul class="yutinghao-chapter-list">{chap_li}</ul></div>'
             if chap_li
             else ""
         )
         recent_block = (
-            f'<div class="yutinghao-block"><h4>近期財經皓角節目存檔</h4><ul class="yutinghao-recent-list">{rec_li}</ul></div>'
+            f'<details class="yutinghao-archive"><summary>近期節目存檔（{min(3, len(brief.get("recent") or []))} 集）</summary><ul class="yutinghao-recent-list">{rec_li}</ul></details>'
             if rec_li
             else ""
         )
-        return f"""<section id="yutinghao-section" class="macro-section yutinghao-section" aria-labelledby="yutinghao-heading">
+        return f"""<section id="yutinghao-section" class="yutinghao-section" aria-labelledby="yutinghao-heading">
         <div class="macro-section__head">
-          <h2 id="yutinghao-heading">游庭皓的財經皓角｜晨間直播與重點分析</h2>
-          <p class="macro-section__note">{esc(brief.get('programName', '早晨財經速解讀（平日 08:30 直播）'))}，提供節目直播大綱、章節時間軸與直播頻道直達連結</p>
+          <h2 id="yutinghao-heading">游庭皓的財經皓角｜早晨財經速解讀</h2>
+          <p class="macro-section__note">{esc(brief.get('programName', '平日 08:30 至 09:00 直播'))}</p>
         </div>
         <div class="yutinghao-grid">
           <article class="yutinghao-lead">
             <h3><a href="{esc_attr(latest['url'])}" target="_blank" rel="noopener noreferrer">{esc(latest['title'])}</a></h3>
-            <p class="yutinghao-meta">發布時間：{esc_attr(latest.get('publishedAt', ''))} ｜ 頻道：{esc(brief.get('channelName', '游庭皓的財經皓角'))}</p>
+            <p class="yutinghao-meta">發布：{esc_attr(latest.get('publishedAt', ''))} ｜ {esc(brief.get('channelName', '游庭皓的財經皓角'))}</p>
             {outline_html}
             <ul class="yutinghao-summary">{pts_li}</ul>
             <div class="yutinghao-actions">
@@ -2582,13 +2651,13 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kyle’s News｜現代商業與深度時事新聞（{esc_attr(payload['edition']['label'])}）</title>
-  <meta name="description" content="Kyle’s News：靜態資料驅動之台灣正體中文高價值商業、科技供應鏈、台灣主權基金與游庭皓財經皓角分析儀表板，嚴選重要性 80 分以上跨媒體核實報導。" />
+  <meta name="description" content="Kyle’s News：現代商業、科技供應鏈與深度財經時事報版，嚴選高價值結構性報導與全球總經指標。" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261122" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=20261122" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261122" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Source+Serif+4:opsz,wght@8..60,600..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./base.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -2598,61 +2667,51 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
   <div class="page-frame">
     <header class="masthead" role="banner">
-      <div class="masthead__top">
-        <div class="masthead__identity">
-          <h1>Kyle’s News</h1>
-          <p class="masthead__sub">嚴選經濟日報、鉅亨網 Anue、工商時報、中央社、自由財經、WSJ、CNBC、TechNews 與天下／報導者，彙整 12 則以上高價值結構性報導</p>
+      <div class="masthead__utility">
+        <div class="masthead__dateline">
+          <span id="masthead-date">{esc(payload['date'])} {esc(payload['weekday'])}（更新：{esc(payload['updatedAt'])}）</span>
+          <span id="masthead-edition" class="masthead__edition-tag">{esc(payload['edition']['label'])}</span>
         </div>
-        <dl class="masthead__ledger" aria-label="出刊版號與資料管線狀態">
-          <div class="masthead__ledger-item">
-            <dt>當前版號</dt>
-            <dd id="masthead-edition">{esc(payload['edition']['label'])}</dd>
+        <div class="search-tools">
+          <div class="search-field">
+            <label for="news-search">檢索</label>
+            <input id="news-search" type="search" placeholder="台積電、主權基金、GTA…" autocomplete="off" />
           </div>
-          <div class="masthead__ledger-item">
-            <dt>出刊日期與時間</dt>
-            <dd id="masthead-date">{esc(payload['date'])} {esc(payload['weekday'])}（更新：{esc(payload['updatedAt'])}）</dd>
+          <div class="edition-switch" role="group" aria-label="切換晨報與晚報版號">
+            <button type="button" class="edition-btn" data-edition-switch="morning" aria-pressed="{ 'true' if payload['edition']['key'] == 'morning' else 'false' }">晨報 07:30</button>
+            <button type="button" class="edition-btn" data-edition-switch="evening" aria-pressed="{ 'true' if payload['edition']['key'] == 'evening' else 'false' }">晚報 16:00</button>
           </div>
-          <div class="masthead__ledger-item">
-            <dt>重要性漏斗統計</dt>
-            <dd id="masthead-stats">入選 {esc(payload['stats']['passed'])} 則（&gt;={esc(payload['threshold'])} 分）／ 掃描 {esc(payload['stats']['articlesAnalysed'])} 篇</dd>
-          </div>
-        </dl>
+        </div>
+      </div>
+
+      <div class="masthead__brand">
+        <h1>Kyle’s News</h1>
+        <p class="masthead__sub">嚴選經濟日報、鉅亨網 Anue、工商時報、中央社、自由財經、WSJ、CNBC、TechNews 與天下／報導者，彙整 12 則以上高價值結構性報導</p>
       </div>
 
       <div class="masthead__controls">
         <nav class="filter-nav" aria-label="新聞版面分類篩選">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
-            全部高價值新聞<span class="filter-btn__count">({cnt_all})</span>
+            全部頭條<span class="filter-btn__count">({cnt_all})</span>
           </button>
           <button type="button" class="filter-btn" data-filter="business_tech" aria-pressed="false">
-            商業與科技供應鏈<span class="filter-btn__count">({cnt_biz})</span>
+            商業與科技<span class="filter-btn__count">({cnt_biz})</span>
           </button>
           <button type="button" class="filter-btn" data-filter="deep" aria-pressed="false">
-            深度專題與社會學習<span class="filter-btn__count">({cnt_deep})</span>
+            深度專題<span class="filter-btn__count">({cnt_deep})</span>
           </button>
           <button type="button" class="filter-btn" data-filter="unverified" aria-pressed="false">
-            含單一消息源警示<span class="filter-btn__count">({cnt_unv})</span>
+            單源提示<span class="filter-btn__count">({cnt_unv})</span>
           </button>
         </nav>
-
-        <div class="search-tools">
-          <div class="search-field">
-            <label for="news-search">關鍵字檢索</label>
-            <input id="news-search" type="search" placeholder="搜尋台積電、主權基金、GTA…" autocomplete="off" />
-          </div>
-          <div class="edition-switch" role="group" aria-label="切換晨報與晚報版號">
-            <button type="button" class="edition-btn" data-edition-switch="morning" aria-pressed="{ 'true' if payload['edition']['key'] == 'morning' else 'false' }">晨報版 07:30</button>
-            <button type="button" class="edition-btn" data-edition-switch="evening" aria-pressed="{ 'true' if payload['edition']['key'] == 'evening' else 'false' }">晚報版 16:00</button>
-          </div>
-        </div>
       </div>
     </header>
 
     <main id="main-content">
       <section class="macro-section" aria-labelledby="macro-heading">
         <div class="macro-section__head">
-          <h2 id="macro-heading">總經、恐慌指數與商品期貨列（Macro &amp; Commodities）</h2>
-          <p class="macro-section__note">涵蓋美國 10 年期公債殖利率、<abbr>VIX</abbr> 恐慌指數、美元指數 (<abbr>DXY</abbr>)、<abbr>WTI</abbr> 原油期貨、紐約黃金期貨與國家發展委員會台灣景氣對策信號</p>
+          <h2 id="macro-heading">全球總經、恐慌指數與原物料行情</h2>
+          <p class="macro-section__note">美國 10 年期公債、<abbr>VIX</abbr> 恐慌指數、美元指數 (<abbr>DXY</abbr>)、<abbr>WTI</abbr> 原油、黃金期貨與台灣景氣燈號</p>
         </div>
         <div id="macro-grid" class="macro-grid">
           {render_macro_cells(payload['macro'])}
@@ -2684,19 +2743,19 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
       <section id="error-state" class="state-banner" hidden aria-labelledby="error-heading">
         <h3 id="error-heading">資料讀取異常</h3>
-        <p data-error-msg>無法載入新聞資料檔，請確認 public/daily_news.json 是否存在。</p>
+        <p data-error-msg>暫時無法載入新聞資料，請稍後重新整理頁面。</p>
       </section>
 
       <section id="empty-state" class="state-banner" hidden aria-labelledby="empty-heading">
-        <h3 id="empty-heading">無符合目前篩選條件之高價值新聞</h3>
-        <p>目前關鍵字或分類下沒有符合條件的報導，請重設篩選條件以檢視完整晨晚報內容。</p>
-        <button type="button" class="filter-btn" data-reset-filters>重設所有篩選條件</button>
+        <h3 id="empty-heading">無符合條件之報導</h3>
+        <p>目前分類或檢索字詞下沒有相符的新聞，請重設篩選以瀏覽本期完整內容。</p>
+        <button type="button" class="yutinghao-btn" data-reset-filters>顯示全部頭條</button>
       </section>
 
       <section id="lead-section" class="news-section" aria-labelledby="lead-heading">
         <div class="section-header">
-          <h2 id="lead-heading">今日深度雙頭條</h2>
-          <p class="section-header__desc">左側呈現原生新聞首圖、標題與跨媒體一致確認之核心事實；右側直列各家媒體報導切入視角對照</p>
+          <h2 id="lead-heading">今日焦點頭條</h2>
+          <p class="section-header__desc">左側呈現核心摘要與核實事實，右側並陳跨媒體報導視角</p>
         </div>
         <div id="lead-stories-container" class="lead-stack">
           {"".join(render_lead(s, i) for i, s in enumerate(leads))}
@@ -2707,7 +2766,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         <section class="column-block" aria-labelledby="biz-heading">
           <div class="section-header">
             <h2 id="biz-heading">商業與科技供應鏈</h2>
-            <p class="section-header__desc">財報結構、資本支出、算力基建與全球利率匯率定價</p>
+            <p class="section-header__desc">財報動態、資本支出、算力基建與總經定價</p>
           </div>
           <div id="biz-stories-container" class="story-grid">
             {"".join(render_secondary(s, False) for s in biz_stories)}
@@ -2716,8 +2775,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
         <section class="column-block" aria-labelledby="deep-heading">
           <div class="section-header">
-            <h2 id="deep-heading">深度專題與社會學習</h2>
-            <p class="section-header__desc">能源轉型、高齡照護制度、公共治理與長期結構調查</p>
+            <h2 id="deep-heading">深度專題與公共議題</h2>
+            <p class="section-header__desc">產業結構轉型、能源政策與深度調查</p>
           </div>
           <div id="deep-stories-container" class="story-grid">
             {"".join(render_secondary(s, True) for s in deep_stories)}
@@ -2728,15 +2787,15 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
     <footer class="colophon" role="contentinfo">
       <div>
-        <h2>白名單媒體來源與即時連線狀態</h2>
-        <p>Kyle’s News 嚴選抓取商業總經與科技平台（經濟日報、鉅亨網 Anue、工商時報 / Yahoo 財經、中央社 CNA、自由財經、WSJ、CNBC、TechNews 科技新報、iThome、鉅亨網專題追蹤：GTA 經濟與台灣主權／國發基金）及深度專題（天下雜誌、報導者、公視新聞網 PNN），排除一切政論八卦與瑣碎社會案件。</p>
+        <h2>媒體來源與即時收錄狀態</h2>
+        <p id="masthead-stats" class="colophon__telemetry">本期收錄 {esc(payload['stats']['passed'])} 則報導（&gt;={esc(payload['threshold'])} 分）｜ 即時掃描 {esc(payload['stats']['articlesAnalysed'])} 篇來源文章</p>
         <ul id="source-status-list" class="source-status-list">
           {src_status_html}
         </ul>
       </div>
       <div>
-        <h2>四維度重要性評分與事實查核方法論</h2>
-        <p>每起新聞事件依「跨媒體共鳴度 35%」、「實質結構影響 35%（扣除公關稿與主觀口水）」、「數據事實密度 20%」與「時效持久度 10%」進行量化評分，僅保留總分 80 分以上之報導。首圖嚴格提取原始網頁 head 區段之「og:image」屬性，若無原生新聞圖則標記為 null 並以關鍵數據查核帳本呈現，絕不採用無關圖庫或假圖。</p>
+        <h2>編採評分與查核原則</h2>
+        <p>Kyle’s News 依「跨媒體共鳴 35%」、「實質結構影響 35%」、「數據事實密度 20%」與「時效持久度 10%」量化篩選 24 小時內高價值報導，嚴格排除八卦與瑣碎社會案件；涉及單一匿名引述之內容皆主動標示提示。</p>
       </div>
     </footer>
   </div>

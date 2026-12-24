@@ -1,8 +1,15 @@
 name: 每日新聞抓取與 GitHub Pages 自動部署
 
 on:
-  # 已全面改由 Cloudflare Workers 準點呼叫 workflow_dispatch API 觸發（每日 5 次，零排隊延遲）；
-  # 移除 GitHub 原生 schedule 以徹底避免 4～8 小時排隊誤時。
+  # 主排程由 Cloudflare Workers 每日 5 次準點呼叫 workflow_dispatch API（零排隊延遲）；
+  # 同步保留 2 組離峰 GitHub 原生 schedule 作為「零過期自動兜底備援」：
+  # 只要距離上次更新小於 4.5 小時就會自動略過（不重跑、不發重複通知）；
+  # 若外部 Token 到期或 Cloudflare 異常導致超過 4.5 小時未更新，立即自動接手補跑並告警！
+  schedule:
+    # UTC 01:17 -> 台灣時間 09:17 晨報安全兜底
+    - cron: '17 1 * * *'
+    # UTC 09:43 -> 台灣時間 17:43 晚報安全兜底
+    - cron: '43 9 * * *'
   workflow_dispatch:
     inputs:
       edition:
@@ -39,13 +46,14 @@ jobs:
     outputs:
       should_deploy: ${{ steps.guard.outputs.should_run }}
       edition_label: ${{ steps.guard.outputs.edition_label }}
+      is_fallback: ${{ steps.guard.outputs.is_fallback }}
     steps:
       - name: 簽出專案原始碼
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: 檢查是否需要執行更新（防重複備援機制）
+      - name: 檢查是否需要執行更新（防重複與過期兜底機制）
         id: guard
         env:
           TZ: 'Asia/Taipei'
@@ -59,27 +67,36 @@ jobs:
 
           event = os.environ.get("GITHUB_EVENT_NAME", "")
           inp = os.environ.get("INPUT_EDITION", "auto")
-          now = datetime.now(ZoneInfo("Asia/Taipei"))
-          today = now.strftime("%Y-%m-%d")
+          tz = ZoneInfo("Asia/Taipei")
+          now = datetime.now(tz)
           ed = inp if inp in ("morning", "evening") else ("morning" if 5 <= now.hour < 13 else "evening")
           ed_label = "晨報版 07:30" if ed == "morning" else "晚報版 16:00"
 
           should_run = True
+          is_fallback = False
           if event == "schedule":
-              target = f"public/daily_news_{ed}.json"
+              target = "public/daily_news.json"
+              age_hours = 999.0
               if os.path.exists(target):
                   try:
                       data = json.load(open(target, encoding="utf-8"))
-                      updated = str(data.get("updatedAt", ""))
-                      if updated.startswith(today):
-                          should_run = False
-                          print(f"::notice::今日 {today} {ed_label} 已於 {updated} 更新完成，離峰備援排程自動略過。")
+                      gen = str(data.get("generatedAt", ""))
+                      if gen:
+                          last_dt = datetime.fromisoformat(gen).astimezone(tz)
+                          age_hours = (now - last_dt).total_seconds() / 3600.0
                   except Exception:
-                      should_run = True
+                      age_hours = 999.0
+              if age_hours < 4.5:
+                  should_run = False
+                  print(f"::notice::距上次更新僅 {age_hours:.1f} 小時（< 4.5h），Cloudflare 準點排程正常運作中，兜底備援略過。")
+              else:
+                  is_fallback = True
+                  print(f"::warning::距上次更新已達 {age_hours:.1f} 小時，啟動 GitHub 零過期兜底補跑（請檢查 Cloudflare Token）。")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               f.write(f"should_run={'true' if should_run else 'false'}\n")
               f.write(f"edition_label={ed_label}\n")
+              f.write(f"is_fallback={'true' if is_fallback else 'false'}\n")
           PY
 
       - name: 設定 Python 3.11 環境
@@ -148,12 +165,35 @@ jobs:
         env:
           TZ: 'Asia/Taipei'
           EDITION_LABEL: ${{ needs.update-and-build.outputs.edition_label }}
+          IS_FALLBACK: ${{ needs.update-and-build.outputs.is_fallback }}
         run: |
           DEPLOY_TIME=$(date '+%H:%M')
+          if [ "$IS_FALLBACK" = "true" ]; then
+            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 準點排程超過 4.5 小時未觸發，請檢查 GitHub Token 是否到期。"
+          else
+            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已更新並部署完畢，點擊直接查看最新 12 則頭條與財經皓角重點！"
+          fi
           curl -4 -fsS --retry 2 --max-time 10 \
             -H "Title: Dashboard Updated" \
             -H "Priority: default" \
             -H "Tags: white_check_mark,newspaper" \
             -H "Click: https://yikai02.github.io/news-dashboard/" \
-            -d "Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已更新並部署完畢，點擊直接查看最新 12 則頭條與財經皓角重點！" \
+            -d "$MSG" \
+            "https://ntfy.sh/kyle-anti-0910"
+
+  notify-failure:
+    name: 建置異常即時告警
+    if: failure()
+    needs: [update-and-build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: 發送失敗警示至 ntfy
+        continue-on-error: true
+        run: |
+          curl -4 -fsS --retry 2 --max-time 10 \
+            -H "Title: Kyles News Build Failed" \
+            -H "Priority: high" \
+            -H "Tags: warning,rotating_light" \
+            -H "Click: https://github.com/yikai02/news-dashboard/actions" \
+            -d "Kyle's News 雲端自動更新執行失敗（Run #${{ github.run_number }}），請點擊檢視 GitHub Actions 日誌。" \
             "https://ntfy.sh/kyle-anti-0910"

@@ -46,9 +46,9 @@
       ? history.map(Number).filter((n) => Number.isFinite(n))
       : [];
     if (pts.length < 2) return "";
-    const w = 72;
-    const h = 24;
-    const pad = 2.5;
+    const w = 56;
+    const h = 20;
+    const pad = 2.0;
     const min = Math.min(...pts);
     const max = Math.max(...pts);
     const span = max - min || 1;
@@ -69,7 +69,7 @@
     return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${escapeHtml(label)} 近期走勢">
       <title>${escapeHtml(label)} 近期走勢（最低 ${min}，最高 ${max}）</title>
       <polyline fill="none" stroke="${strokeVar}" stroke-width="1.5" points="${coords.join(" ")}" />
-      <circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${strokeVar}" />
+      <circle cx="${last[0]}" cy="${last[1]}" r="2.0" fill="${strokeVar}" />
     </svg>`;
   }
 
@@ -91,8 +91,10 @@
     const spark = buildSparklineSvg(item.history, item.label, chg >= 0, item.market);
     return `<article class="${escapeHtml(cellClass)}"${marketAttr}>
       <div class="macro-cell__main">
-        <p class="market-cell__name">${escapeHtml(item.label)}</p>
-        ${symbolHtml}
+        <div class="macro-cell__title-row">
+          <p class="market-cell__name">${escapeHtml(item.label)}</p>
+          ${symbolHtml}
+        </div>
         <div class="macro-cell__value-row">
           <span class="macro-cell__value">${escapeHtml(valStr)}</span>
           ${item.unit ? `<span class="macro-cell__unit">${escapeHtml(item.unit)}</span>` : ""}
@@ -216,13 +218,13 @@
       .join("");
 
     sec.innerHTML = `<div class="macro-section__head">
-      <h2 id="yutinghao-heading">游庭皓的財經皓角｜晨間直播與重點分析</h2>
-      <p class="macro-section__note">${escapeHtml(brief.programName || "早晨財經速解讀（平日 08:30 直播）")}，提供節目直播大綱、章節時間軸與直播頻道直達連結</p>
+      <h2 id="yutinghao-heading">游庭皓的財經皓角｜早晨財經速解讀</h2>
+      <p class="macro-section__note">${escapeHtml(brief.programName || "平日 08:30 至 09:00 直播")}</p>
     </div>
     <div class="yutinghao-grid">
       <article class="yutinghao-lead">
         <h3><a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(latest.title)}</a></h3>
-        <p class="yutinghao-meta">發布時間：${escapeHtml(latest.publishedAt || "")} ｜ 頻道：${escapeHtml(brief.channelName || "游庭皓的財經皓角")}</p>
+        <p class="yutinghao-meta">發布：${escapeHtml(latest.publishedAt || "")} ｜ ${escapeHtml(brief.channelName || "游庭皓的財經皓角")}</p>
         ${outlineHtml}
         <ul class="yutinghao-summary">${ptsHtml}</ul>
         <div class="yutinghao-actions">
@@ -232,8 +234,8 @@
         </div>
       </article>
       <aside class="yutinghao-chapters" aria-label="財經皓角章節與近期節目">
-        ${chapHtml ? `<div class="yutinghao-block"><h4>本集時間軸重點跳轉</h4><ul class="yutinghao-chapter-list">${chapHtml}</ul></div>` : ""}
-        ${recHtml ? `<div class="yutinghao-block"><h4>近期財經皓角節目存檔</h4><ul class="yutinghao-recent-list">${recHtml}</ul></div>` : ""}
+        ${chapHtml ? `<div class="yutinghao-block"><h4>時間軸重點跳轉</h4><ul class="yutinghao-chapter-list">${chapHtml}</ul></div>` : ""}
+        ${recHtml ? `<details class="yutinghao-archive"><summary>近期節目存檔（${Math.min(3, (brief.recent || []).length)} 集）</summary><ul class="yutinghao-recent-list">${recHtml}</ul></details>` : ""}
       </aside>
     </div>`;
   }
@@ -241,15 +243,15 @@
   function renderFactLedgerFigure(story) {
     const facts = Array.isArray(story.core_facts) ? story.core_facts : [];
     const cells = facts.slice(0, 3).map((f, idx) => {
-      const metric = f.metric ? f.metric : `查核事實 0${idx + 1}`;
+      const metric = f.metric ? f.metric : `核心事實 0${idx + 1}`;
       const confirmed = Array.isArray(f.confirmed_by) ? f.confirmed_by.join("、") : story.source;
       return `<div class="fact-ledger-figure__cell">
         <dt>交叉核實：${escapeHtml(confirmed)}</dt>
         <dd>${escapeHtml(metric)}</dd>
       </div>`;
     });
-    return `<div class="fact-ledger-figure" role="group" aria-label="核心數據查核帳本（原始報導無提供 og:image 首圖）">
-      <p class="fact-ledger-figure__title">關鍵數據帳本（原始來源未附 og:image，依規範標記為 null 並呈現查核指標）</p>
+    return `<div class="fact-ledger-figure" role="group" aria-label="核心數據摘要">
+      <p class="fact-ledger-figure__title">核心數據摘要</p>
       <dl class="fact-ledger-figure__grid">${cells.join("")}</dl>
     </div>`;
   }
@@ -261,7 +263,7 @@
     const credit = story.imageCredit || story.source || "原始媒體";
     return `<figure class="lead-story__media">
       <img src="${escapeHtml(story.imageUrl)}" alt="${escapeHtml(story.title)}" loading="eager" decoding="async" data-fallback-story="${escapeHtml(story.id)}" />
-      <figcaption>新聞原生首圖（提取自原始網頁 meta og:image，來源：${escapeHtml(credit)}）</figcaption>
+      <figcaption>圖／${escapeHtml(credit)}</figcaption>
     </figure>`;
   }
 
@@ -274,13 +276,13 @@
 
     return `<div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="${escapeHtml(story.id)}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${escapeHtml(drawerId)}">
-        <span>事實查核明細（${sources.length} 家出處）</span>
+        <span>檢視事實查核與原始出處（${sources.length} 家）</span>
         <span data-toggle-label>${isOpen ? "收合" : "展開"}</span>
       </button>
       <div id="${escapeHtml(drawerId)}" class="factcheck-drawer" data-open="${isOpen ? "true" : "false"}">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度重要性評分拆解">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
               <div>
                 <dt>跨媒體共鳴 (35%)</dt>
                 <dd>${escapeHtml(sb.resonance ?? 0)} / 35</dd>
@@ -301,13 +303,13 @@
             ${
               facts.length
                 ? `<div class="core-facts-box">
-                    <h4>各家一致確認之客觀事實 (core_facts)</h4>
+                    <h4>核心核實事實</h4>
                     <ul class="core-facts-list">
                       ${facts
                         .map(
                           (f) => `<li>
                             ${escapeHtml(f.text)}
-                            <span class="core-facts-list__sources">［確認媒體：${escapeHtml((f.confirmed_by || []).join("、"))}］</span>
+                            <span class="core-facts-list__sources">［${escapeHtml((f.confirmed_by || []).join("、"))}］</span>
                           </li>`
                         )
                         .join("")}
@@ -318,7 +320,7 @@
             ${
               perspectives.length
                 ? `<div class="source-links-block">
-                    <h5>各家媒體切入視角對比 (media_perspectives)</h5>
+                    <h5>媒體視角對照</h5>
                     <ul class="perspective-list">
                       ${perspectives
                         .map(
@@ -340,19 +342,19 @@
             }
             ${
               story.unverified_notice
-                ? `<div class="unverified-callout" role="note">
-                    <strong>單一消息源查核警示：</strong>${escapeHtml(story.unverified_notice)}
+                ? `<div class="unverified-callout unverified-callout--warn" role="note">
+                    <strong>單一消息源提示：</strong>${escapeHtml(story.unverified_notice)}
                   </div>`
                 : ""
             }
             <div class="source-links-block">
-              <h5>原始報導出處超連結</h5>
+              <h5>原始報導連結</h5>
               <ul class="source-links-list">
                 ${sources
                   .map(
                     (s) => `<li>
                       <span><strong>${escapeHtml(s.media)}</strong>：${escapeHtml(s.headline)}</span>
-                      <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">開啟原始報導</a>
+                      <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">閱讀原文</a>
                     </li>`
                   )
                   .join("")}
@@ -368,7 +370,7 @@
     const facts = Array.isArray(story.core_facts) ? story.core_facts : [];
     const perspectives = Array.isArray(story.media_perspectives) ? story.media_perspectives : [];
     const isOpen = state.expandedIds.has(story.id);
-    const sectionLabel = story.section === "deep" ? "深度專題與社會學習" : "商業與科技供應鏈";
+    const sectionLabel = story.section === "deep" ? "深度專題" : "商業與科技";
 
     return `<article class="lead-story" data-story-id="${escapeHtml(story.id)}">
       <div class="lead-story__primary">
@@ -376,22 +378,22 @@
           <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(story.title)}</a>
         </h3>
         <div class="story-meta">
-          <span class="story-meta__item story-meta__score">重要性評分 ${escapeHtml(story.score)} 分</span>
-          <span class="story-meta__item">跨媒體共鳴 ${escapeHtml(story.mediaCount)} 家</span>
-          <span class="story-meta__item">領銜報導：${escapeHtml(story.source)}</span>
-          <span class="story-meta__item">分類：${escapeHtml(sectionLabel)}</span>
+          <span class="story-meta__item story-meta__score">重要性 ${escapeHtml(story.score)}</span>
+          <span class="story-meta__item">${escapeHtml(story.mediaCount)} 家報導</span>
+          <span class="story-meta__item">${escapeHtml(story.source)}</span>
+          <span class="story-meta__item">${escapeHtml(sectionLabel)}</span>
           <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
         </div>
         ${renderLeadMedia(story)}
         <p class="lead-story__summary">${escapeHtml(story.summary)}</p>
         <div class="core-facts-box">
-          <h4>跨媒體一致確認之核心事實</h4>
+          <h4>關鍵事實</h4>
           <ul class="core-facts-list">
             ${facts
               .map(
                 (f) => `<li>
                   ${escapeHtml(f.text)}
-                  <span class="core-facts-list__sources">［核實：${escapeHtml((f.confirmed_by || []).join("、"))}］</span>
+                  <span class="core-facts-list__sources">［${escapeHtml((f.confirmed_by || []).join("、"))}］</span>
                 </li>`
               )
               .join("")}
@@ -399,11 +401,11 @@
         </div>
         ${renderFactcheckDrawer(story, isOpen)}
       </div>
-      <aside class="perspective-panel" aria-label="頭條 ${idx + 1} 媒體多方視角對照框">
+      <aside class="perspective-panel" aria-label="頭條 ${idx + 1} 媒體視角對照">
         <div>
           <div class="perspective-panel__head">
-            <h4>媒體多方視角對照框</h4>
-            <p class="perspective-panel__sub">對比 ${escapeHtml(perspectives.length)} 家白名單媒體之報導切入點與側重差異</p>
+            <h4>媒體視角對照</h4>
+            <p class="perspective-panel__sub">對比 ${escapeHtml(perspectives.length)} 家媒體報導重點</p>
           </div>
           <ul class="perspective-list">
             ${perspectives
@@ -424,11 +426,11 @@
         </div>
         ${
           story.unverified_notice
-            ? `<div class="unverified-callout" role="note">
-                <strong>查核警示：</strong>${escapeHtml(story.unverified_notice)}
+            ? `<div class="unverified-callout unverified-callout--warn" role="note">
+                <strong>單源提示：</strong>${escapeHtml(story.unverified_notice)}
               </div>`
             : `<div class="unverified-callout" role="note">
-                <strong>查核狀態：</strong>本則頭條所有核心數據均經 2 家以上具名媒體或官方公開公報交叉確認，無單一匿名消息源。
+                <strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。
               </div>`
         }
       </aside>
@@ -454,16 +456,16 @@
         <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(story.title)}</a>
       </h3>
       <div class="story-meta">
-        <span class="story-meta__item story-meta__score">評分 ${escapeHtml(story.score)} 分</span>
-        <span class="story-meta__item">${escapeHtml(story.mediaCount)} 家共鳴</span>
+        <span class="story-meta__item story-meta__score">重要性 ${escapeHtml(story.score)}</span>
+        <span class="story-meta__item">${escapeHtml(story.mediaCount)} 家報導</span>
         <span class="story-meta__item">${escapeHtml(story.source)}</span>
         <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
       </div>
       ${bodyHtml}
       ${
         story.unverified_notice
-          ? `<div class="unverified-callout" role="note">
-              <strong>單一消息源警示：</strong>${escapeHtml(story.unverified_notice)}
+          ? `<div class="unverified-callout unverified-callout--warn" role="note">
+              <strong>單源提示：</strong>${escapeHtml(story.unverified_notice)}
             </div>`
           : ""
       }
@@ -508,7 +510,7 @@
       dateNode.textContent = `${payload.date || ""} ${payload.weekday || ""}（更新：${payload.updatedAt || ""}）`;
     }
     if (statsNode && payload.stats) {
-      statsNode.textContent = `入選 ${payload.stats.passed} 則（>=${payload.threshold || 80} 分）／ 掃描 ${payload.stats.articlesAnalysed} 篇`;
+      statsNode.textContent = `本期收錄 ${payload.stats.passed} 則報導（>=${payload.threshold || 80} 分）｜ 即時掃描 ${payload.stats.articlesAnalysed} 篇來源文章`;
     }
 
     document.querySelectorAll("[data-edition-switch]").forEach((btn) => {
