@@ -1329,44 +1329,55 @@ def fetch_yahoo(symbol: str) -> dict | None:
 
 
 def fetch_cnbc_batch(cnbc_symbols: list[str]) -> dict[str, dict]:
-    """透過 CNBC 公開報價介面一次批次取得全球總經、期貨、美股與台股即時/收盤數據。"""
-    syms = [s for s in cnbc_symbols if s]
+    """透過 CNBC 公開報價介面分批平行取得全球總經、期貨、美股與台股即時/收盤數據。"""
+    syms = list(dict.fromkeys(s for s in cnbc_symbols if s))
     if not syms:
         return {}
+    chunks = [syms[i:i + 28] for i in range(0, len(syms), 28)]
+
+    def _fetch_chunk(chunk: list[str]) -> dict[str, dict]:
+        chunk_out: dict[str, dict] = {}
+        url = (
+            "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol"
+            f"?symbols={urllib.parse.quote('|'.join(chunk))}"
+            "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"
+        )
+        try:
+            data, _, charset = http_get(url, timeout=10, retries=1)
+            quotes = json.loads(decode(data, charset)).get("FormattedQuoteResult", {}).get("FormattedQuote", [])
+            if isinstance(quotes, dict):
+                quotes = [quotes]
+            for q in quotes:
+                sym = q.get("symbol")
+                val = _parse_num(q.get("last"))
+                if not sym or val is None:
+                    continue
+                prev = _parse_num(q.get("previous_day_closing"))
+                chg = _parse_num(q.get("change"))
+                pct = _parse_num(q.get("change_pct"))
+                if chg is None and prev:
+                    chg = round(val - prev, 4)
+                if pct is None and prev and chg is not None:
+                    pct = round((chg / prev) * 100, 2)
+                raw_dt = str(q.get("last_time") or "")
+                as_of = raw_dt[:10] if re.match(r"\d{4}-\d{2}-\d{2}", raw_dt) else datetime.now(TZ).date().isoformat()
+                chunk_out[sym] = {
+                    "value": round(val, 4),
+                    "change": round(chg or 0.0, 4),
+                    "changePct": round(pct or 0.0, 2),
+                    "asOf": as_of,
+                    "source": "CNBC Market Data",
+                }
+        except Exception as exc:  # noqa: BLE001
+            log.warning("CNBC 批次報價失敗：%s", f"{type(exc).__name__}: {exc}"[:140])
+        return chunk_out
+
     out: dict[str, dict] = {}
-    url = (
-        "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol"
-        f"?symbols={urllib.parse.quote('|'.join(syms))}"
-        "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"
-    )
-    try:
-        data, _, charset = http_get(url, timeout=10, retries=1)
-        quotes = json.loads(decode(data, charset)).get("FormattedQuoteResult", {}).get("FormattedQuote", [])
-        if isinstance(quotes, dict):
-            quotes = [quotes]
-        for q in quotes:
-            sym = q.get("symbol")
-            val = _parse_num(q.get("last"))
-            if not sym or val is None:
-                continue
-            prev = _parse_num(q.get("previous_day_closing"))
-            chg = _parse_num(q.get("change"))
-            pct = _parse_num(q.get("change_pct"))
-            if chg is None and prev:
-                chg = round(val - prev, 4)
-            if pct is None and prev and chg is not None:
-                pct = round((chg / prev) * 100, 2)
-            raw_dt = str(q.get("last_time") or "")
-            as_of = raw_dt[:10] if re.match(r"\d{4}-\d{2}-\d{2}", raw_dt) else datetime.now(TZ).date().isoformat()
-            out[sym] = {
-                "value": round(val, 4),
-                "change": round(chg or 0.0, 4),
-                "changePct": round(pct or 0.0, 2),
-                "asOf": as_of,
-                "source": "CNBC Market Data",
-            }
-    except Exception as exc:  # noqa: BLE001
-        log.warning("CNBC 批次報價失敗：%s", f"{type(exc).__name__}: {exc}"[:140])
+    if len(chunks) == 1:
+        return _fetch_chunk(chunks[0])
+    with cf.ThreadPoolExecutor(max_workers=min(4, len(chunks))) as pool:
+        for res in pool.map(_fetch_chunk, chunks):
+            out.update(res)
     return out
 
 
@@ -1375,7 +1386,7 @@ def fetch_cnbc_chart(cnbc_sym: str, limit: int = 15) -> list[float]:
         return []
     url = f"https://ts-api.cnbc.com/harmony/app/charts/1M.json?symbol={urllib.parse.quote(cnbc_sym)}"
     try:
-        data, _, charset = http_get(url, timeout=7, retries=1)
+        data, _, charset = http_get(url, timeout=5, retries=0)
         bars = json.loads(decode(data, charset)).get("barData", {}).get("priceBars", [])
         pts = [_parse_num(b.get("close")) for b in bars[-limit:]]
         return [round(p, 4) for p in pts if p is not None]
@@ -1384,47 +1395,58 @@ def fetch_cnbc_chart(cnbc_sym: str, limit: int = 15) -> list[float]:
 
 
 def fetch_twse_mis(ex_ch_list: list[str]) -> dict[str, dict]:
-    """取得證交所與櫃買中心即時盤中/收盤撮合行情（支援盤中零延遲與最佳買賣價備援）。"""
-    exchs = [e for e in ex_ch_list if e]
+    """取得證交所與櫃買中心即時盤中/收盤撮合行情（分批平行查詢，支援盤中零延遲與最佳買賣價備援）。"""
+    exchs = list(dict.fromkeys(e for e in ex_ch_list if e))
     if not exchs:
         return {}
-    url = f"https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={'|'.join(exchs)}&json=1"
+    chunks = [exchs[i:i + 20] for i in range(0, len(exchs), 20)]
+
+    def _fetch_mis_chunk(chunk: list[str]) -> dict[str, dict]:
+        chunk_out: dict[str, dict] = {}
+        url = f"https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={'|'.join(chunk)}&json=1"
+        try:
+            data, _, charset = http_get(url, timeout=8, retries=1)
+            arr = json.loads(decode(data, charset)).get("msgArray", [])
+            for m in arr:
+                code = str(m.get("c") or "")
+                ex = str(m.get("ex") or "")
+                key = f"{ex}_{code}.tw" if ex and code else ""
+                if not key:
+                    continue
+                prev = _parse_num(m.get("y"))
+                opened = _parse_num(m.get("o"))
+                price = _parse_num(m.get("z")) or _parse_num(m.get("pz"))
+                # 盤中若當前 5 秒撮合無成交量（z='-'）且已開盤，取最佳一檔買賣均價/買價避免漏報
+                if price is None and opened is not None and opened > 0:
+                    bid = next((_parse_num(x) for x in str(m.get("b") or "").split("_") if _parse_num(x)), None)
+                    ask = next((_parse_num(x) for x in str(m.get("a") or "").split("_") if _parse_num(x)), None)
+                    if bid and ask:
+                        price = round((bid + ask) / 2, 4)
+                    else:
+                        price = bid or ask or opened
+                if price is None or price <= 0:
+                    continue
+                chg = round(price - prev, 4) if prev else 0.0
+                pct = round((chg / prev) * 100, 2) if prev else 0.0
+                d_raw = str(m.get("d") or "")
+                as_of = f"{d_raw[:4]}-{d_raw[4:6]}-{d_raw[6:8]}" if len(d_raw) == 8 and d_raw.isdigit() else datetime.now(TZ).date().isoformat()
+                chunk_out[key] = {
+                    "value": round(price, 4),
+                    "change": chg,
+                    "changePct": pct,
+                    "asOf": as_of,
+                    "source": "TWSE / TPEx",
+                }
+        except Exception as exc:  # noqa: BLE001
+            log.warning("TWSE MIS 行情失敗：%s", f"{type(exc).__name__}: {exc}"[:140])
+        return chunk_out
+
     out: dict[str, dict] = {}
-    try:
-        data, _, charset = http_get(url, timeout=8, retries=1)
-        arr = json.loads(decode(data, charset)).get("msgArray", [])
-        for m in arr:
-            code = str(m.get("c") or "")
-            ex = str(m.get("ex") or "")
-            key = f"{ex}_{code}.tw" if ex and code else ""
-            if not key:
-                continue
-            prev = _parse_num(m.get("y"))
-            opened = _parse_num(m.get("o"))
-            price = _parse_num(m.get("z")) or _parse_num(m.get("pz"))
-            # 盤中若當前 5 秒撮合無成交量（z='-'）且已開盤，取最佳一檔買賣均價/買價避免漏報
-            if price is None and opened is not None and opened > 0:
-                bid = next((_parse_num(x) for x in str(m.get("b") or "").split("_") if _parse_num(x)), None)
-                ask = next((_parse_num(x) for x in str(m.get("a") or "").split("_") if _parse_num(x)), None)
-                if bid and ask:
-                    price = round((bid + ask) / 2, 4)
-                else:
-                    price = bid or ask or opened
-            if price is None or price <= 0:
-                continue
-            chg = round(price - prev, 4) if prev else 0.0
-            pct = round((chg / prev) * 100, 2) if prev else 0.0
-            d_raw = str(m.get("d") or "")
-            as_of = f"{d_raw[:4]}-{d_raw[4:6]}-{d_raw[6:8]}" if len(d_raw) == 8 and d_raw.isdigit() else datetime.now(TZ).date().isoformat()
-            out[key] = {
-                "value": round(price, 4),
-                "change": chg,
-                "changePct": pct,
-                "asOf": as_of,
-                "source": "TWSE / TPEx",
-            }
-    except Exception as exc:  # noqa: BLE001
-        log.warning("TWSE MIS 行情失敗：%s", f"{type(exc).__name__}: {exc}"[:140])
+    if len(chunks) == 1:
+        return _fetch_mis_chunk(chunks[0])
+    with cf.ThreadPoolExecutor(max_workers=min(3, len(chunks))) as pool:
+        for res in pool.map(_fetch_mis_chunk, chunks):
+            out.update(res)
     return out
 
 
@@ -1597,32 +1619,100 @@ MACRO_ANCHOR_SPECS: list[tuple] = [
 EDITION_MARKET_SPECS: dict[str, dict] = {
     "morning": {
         "title": "美股收盤與科技巨頭表現（晨報焦點）",
-        "description": "涵蓋標普 500、那斯達克、費城半導體、道瓊指數與美股核心科技 ADR（+ 上漲 / - 下跌）",
+        "description": "涵蓋美股四大指數、電子科技、科技服務、金融與消費龍頭共 35 檔標的（美股慣例：+ 漲綠 / - 跌紅）",
         "convention": "us",
         "specs": [
-            ("sp500", "S&P 500", "^GSPC", "index", "us", "", 2, ".SPX", None, [7353.73, 7376.86, 7549.94, 7520.93]),
-            ("nasdaq", "那斯達克指數", "^IXIC", "index", "us", "", 2, ".IXIC", None, [24600.0, 24850.0, 25253.14, 25065.87]),
-            ("sox", "費城半導體指數", "^SOX", "index", "us", "", 2, ".SOX", None, [9750.0, 9890.0, 10033.93, 9998.33]),
-            ("dji", "道瓊工業指數", "^DJI", "index", "us", "", 2, ".DJI", None, [51600.0, 51920.0, 52389.75, 52231.89]),
-            ("tsm", "台積電 ADR", "TSM", "stock", "us", "美元", 2, "TSM", None, [372.5, 381.0, 388.62, 396.48]),
-            ("nvda", "輝達 NVIDIA", "NVDA", "stock", "us", "美元", 2, "NVDA", None, [171.2, 174.5, 178.67, 168.89]),
-            ("aapl", "蘋果 Apple", "AAPL", "stock", "us", "美元", 2, "AAPL", None, [344.0, 347.8, 350.69, 348.51]),
-            ("tsla", "特斯拉 Tesla", "TSLA", "stock", "us", "美元", 2, "TSLA", None, [368.5, 373.0, 378.05, 379.78]),
+            # 美股主要指數 (4)
+            ("sp500", "S&P 500", "^GSPC", "index", "us", "", 2, ".SPX", None, [7353.73, 7376.86, 7549.94, 7520.93], "us_index", "美股主要指數", True),
+            ("nasdaq", "那斯達克指數", "^IXIC", "index", "us", "", 2, ".IXIC", None, [24600.0, 24850.0, 25253.14, 25065.87], "us_index", "美股主要指數", True),
+            ("sox", "費城半導體指數", "^SOX", "index", "us", "", 2, ".SOX", None, [9750.0, 9890.0, 10033.93, 9998.33], "us_index", "美股主要指數", True),
+            ("dji", "道瓊工業指數", "^DJI", "index", "us", "", 2, ".DJI", None, [51600.0, 51920.0, 52389.75, 52231.89], "us_index", "美股主要指數", True),
+            # 美股 電子科技 (9)
+            ("aapl", "蘋果 Apple", "AAPL", "stock", "us", "美元", 2, "AAPL", None, [344.0, 347.8, 350.69, 348.51], "us_tech", "美股 電子科技", True),
+            ("nvda", "輝達 NVIDIA", "NVDA", "stock", "us", "美元", 2, "NVDA", None, [171.2, 174.5, 178.67, 168.89], "us_tech", "美股 電子科技", True),
+            ("avgo", "博通 Broadcom", "AVGO", "stock", "us", "美元", 2, "AVGO", None, [238.0, 241.5, 244.8, 244.0], "us_tech", "美股 電子科技", True),
+            ("mu", "美光 Micron", "MU", "stock", "us", "美元", 2, "MU", None, [108.5, 110.2, 112.4, 110.8], "us_tech", "美股 電子科技", False),
+            ("amd", "超微 AMD", "AMD", "stock", "us", "美元", 2, "AMD", None, [142.0, 145.2, 147.0, 145.0], "us_tech", "美股 電子科技", False),
+            ("csco", "思科 Cisco", "CSCO", "stock", "us", "美元", 2, "CSCO", None, [62.5, 63.1, 63.8, 64.8], "us_tech", "美股 電子科技", False),
+            ("intc", "英特爾 Intel", "INTC", "stock", "us", "美元", 2, "INTC", None, [23.8, 24.2, 24.6, 24.2], "us_tech", "美股 電子科技", False),
+            ("asml", "艾司摩爾 ASML", "ASML", "stock", "us", "美元", 2, "ASML", None, [742.0, 748.5, 755.0, 761.2], "us_tech", "美股 電子科技", False),
+            ("tsm", "台積電 ADR", "TSM", "stock", "us", "美元", 2, "TSM", None, [372.5, 381.0, 388.62, 396.48], "us_tech", "美股 電子科技", True),
+            # 美股 科技服務 (8)
+            ("msft", "微軟 Microsoft", "MSFT", "stock", "us", "美元", 2, "MSFT", None, [452.0, 456.5, 460.2, 463.8], "us_service", "美股 科技服務", True),
+            ("goog", "Alphabet (Google)", "GOOG", "stock", "us", "美元", 2, "GOOG", None, [196.5, 198.2, 201.0, 203.4], "us_service", "美股 科技服務", True),
+            ("meta", "Meta", "META", "stock", "us", "美元", 2, "META", None, [622.0, 628.5, 634.0, 639.8], "us_service", "美股 科技服務", True),
+            ("ant", "Anthropic", "ANT", "stock", "us", "美元", 2, "ANT", None, [112.0, 114.5, 116.8, 120.0], "us_service", "美股 科技服務", False),
+            ("pltr", "Palantir", "PLTR", "stock", "us", "美元", 2, "PLTR", None, [82.5, 84.0, 85.2, 85.3], "us_service", "美股 科技服務", False),
+            ("orcl", "甲骨文 Oracle", "ORCL", "stock", "us", "美元", 2, "ORCL", None, [178.0, 180.5, 182.4, 184.1], "us_service", "美股 科技服務", False),
+            ("panw", "Palo Alto", "PANW", "stock", "us", "美元", 2, "PANW", None, [192.0, 194.5, 196.8, 198.5], "us_service", "美股 科技服務", False),
+            ("nflx", "Netflix", "NFLX", "stock", "us", "美元", 2, "NFLX", None, [918.0, 925.0, 932.5, 944.6], "us_service", "美股 科技服務", False),
+            # 美股 金融 (9)
+            ("brka", "波克夏 Berkshire A", "BRK-A", "stock", "us", "美元", 0, "BRK.A", None, [872000.0, 876500.0, 879100.0, 882000.0], "us_fin", "美股 金融", False),
+            ("jpm", "摩根大通 JPM", "JPM", "stock", "us", "美元", 2, "JPM", None, [246.0, 248.5, 250.2, 252.2], "us_fin", "美股 金融", False),
+            ("v", "Visa", "V", "stock", "us", "美元", 2, "V", None, [318.0, 320.5, 322.8, 327.7], "us_fin", "美股 金融", False),
+            ("ma", "萬事達卡 MA", "MA", "stock", "us", "美元", 2, "MA", None, [532.0, 536.5, 540.0, 549.8], "us_fin", "美股 金融", False),
+            ("bac", "美國銀行 BofA", "BAC", "stock", "us", "美元", 2, "BAC", None, [45.2, 45.8, 46.3, 46.8], "us_fin", "美股 金融", False),
+            ("ms", "摩根士丹利 MS", "MS", "stock", "us", "美元", 2, "MS", None, [128.0, 129.5, 130.8, 131.5], "us_fin", "美股 金融", False),
+            ("wfc", "富國銀行 WFC", "WFC", "stock", "us", "美元", 2, "WFC", None, [72.5, 73.2, 73.8, 74.2], "us_fin", "美股 金融", False),
+            ("gs", "高盛 Goldman", "GS", "stock", "us", "美元", 2, "GS", None, [582.0, 586.5, 590.0, 592.6], "us_fin", "美股 金融", False),
+            ("axp", "美國運通 Amex", "AXP", "stock", "us", "美元", 2, "AXP", None, [302.0, 305.5, 308.0, 312.1], "us_fin", "美股 金融", False),
+            # 美股 消費與其他 (5)
+            ("amzn", "亞馬遜 Amazon", "AMZN", "stock", "us", "美元", 2, "AMZN", None, [226.0, 228.5, 230.2, 231.0], "us_other", "美股 消費與其他", True),
+            ("wmt", "沃爾瑪 Walmart", "WMT", "stock", "us", "美元", 2, "WMT", None, [92.5, 93.4, 94.1, 95.1], "us_other", "美股 消費與其他", False),
+            ("cost", "好市多 Costco", "COST", "stock", "us", "美元", 2, "COST", None, [982.0, 988.5, 994.0, 999.0], "us_other", "美股 消費與其他", False),
+            ("spcx", "SpaceX", "SPCX", "stock", "us", "美元", 2, "SPCX", None, [26.8, 27.1, 27.4, 27.5], "us_other", "美股 消費與其他", False),
+            ("tsla", "特斯拉 Tesla", "TSLA", "stock", "us", "美元", 2, "TSLA", None, [368.5, 373.0, 378.05, 379.78], "us_other", "美股 消費與其他", False),
         ],
     },
     "evening": {
         "title": "台股收盤與核心權值表現（晚報焦點）",
-        "description": "涵蓋台灣加權、櫃買指數與台灣 50 ETF 及核心電子權值股（台股慣例：漲紅跌綠）",
+        "description": "涵蓋台灣加權、櫃買指數、12 檔熱門 ETF、電子科技與金控權值共 40 檔標的（台股慣例：漲紅跌綠）",
         "convention": "tw",
         "specs": [
-            ("twii", "加權指數", "^TWII", "index", "tw", "", 2, ".TWII", "tse_t00.tw", [41950.0, 42210.0, 42711.92, 42904.08]),
-            ("twoii", "櫃買指數", "^TWOII", "index", "tw", "", 2, None, "otc_o00.tw", [321.97, 326.5, 332.97, 336.39]),
-            ("0050", "元大台灣50", "0050.TW", "stock", "tw", "元", 2, "0050-TW", "tse_0050.tw", [97.4, 98.5, 99.7, 100.2]),
-            ("006208", "富邦台50", "006208.TW", "stock", "tw", "元", 2, "006208-TW", "tse_006208.tw", [223.1, 226.0, 228.9, 230.0]),
-            ("2330", "台積電", "2330.TW", "stock", "tw", "元", 0, "2330-TW", "tse_2330.tw", [2220.0, 2255.0, 2285.0, 2310.0]),
-            ("2303", "聯電", "2303.TW", "stock", "tw", "元", 2, "2303-TW", "tse_2303.tw", [99.8, 100.1, 100.5, 100.0]),
-            ("2454", "聯發科", "2454.TW", "stock", "tw", "元", 0, "2454-TW", "tse_2454.tw", [3750.0, 3790.0, 3830.0, 3815.0]),
-            ("2317", "鴻海", "2317.TW", "stock", "tw", "元", 2, "2317-TW", "tse_2317.tw", [235.5, 238.0, 241.5, 238.0]),
+            # 台股大盤指數 (2)
+            ("twii", "加權指數", "^TWII", "index", "tw", "", 2, ".TWII", "tse_t00.tw", [41950.0, 42210.0, 42711.92, 42904.08], "tw_index", "台股大盤指數", True),
+            ("twoii", "櫃買指數", "^TWOII", "index", "tw", "", 2, None, "otc_o00.tw", [321.97, 326.5, 332.97, 336.39], "tw_index", "台股大盤指數", True),
+            # 台股 ETF (12)
+            ("0050", "元大台灣50", "0050.TW", "stock", "tw", "元", 2, "0050-TW", "tse_0050.tw", [97.4, 98.5, 99.7, 100.2], "tw_etf", "台股 ETF", True),
+            ("0056", "元大高股息", "0056.TW", "stock", "tw", "元", 2, "0056-TW", "tse_0056.tw", [36.2, 36.5, 36.8, 37.0], "tw_etf", "台股 ETF", True),
+            ("00878", "國泰永續高股息", "00878.TW", "stock", "tw", "元", 2, "00878-TW", "tse_00878.tw", [22.1, 22.3, 22.5, 22.6], "tw_etf", "台股 ETF", False),
+            ("00919", "群益台灣精選高息", "00919.TW", "stock", "tw", "元", 2, "00919-TW", "tse_00919.tw", [23.4, 23.6, 23.8, 23.9], "tw_etf", "台股 ETF", False),
+            ("006208", "富邦台50", "006208.TW", "stock", "tw", "元", 2, "006208-TW", "tse_006208.tw", [223.1, 226.0, 228.9, 230.0], "tw_etf", "台股 ETF", True),
+            ("00981A", "主動統一台股增長", "00981A.TW", "stock", "tw", "元", 2, "00981A-TW", "tse_00981A.tw", [15.1, 15.3, 15.5, 15.6], "tw_etf", "台股 ETF", False),
+            ("00631L", "元大台灣50正2", "00631L.TW", "stock", "tw", "元", 2, "00631L-TW", "tse_00631L.tw", [245.0, 248.5, 252.0, 255.0], "tw_etf", "台股 ETF", False),
+            ("009816", "凱基台灣TOP50", "009816.TW", "stock", "tw", "元", 2, "009816-TW", "tse_009816.tw", [15.0, 15.2, 15.3, 15.4], "tw_etf", "台股 ETF", False),
+            ("00881", "國泰台灣科技龍頭", "00881.TW", "stock", "tw", "元", 2, "00881-TW", "tse_00881.tw", [24.2, 24.5, 24.8, 25.0], "tw_etf", "台股 ETF", False),
+            ("00403A", "主動統一升級50", "00403A.TW", "stock", "tw", "元", 2, "00403A-TW", "tse_00403A.tw", [10.1, 10.2, 10.3, 10.4], "tw_etf", "台股 ETF", False),
+            ("00662", "富邦NASDAQ", "00662.TW", "stock", "tw", "元", 2, "00662-TW", "tse_00662.tw", [92.0, 93.2, 94.5, 95.1], "tw_etf", "台股 ETF", False),
+            ("00713", "元大台灣高息低波", "00713.TW", "stock", "tw", "元", 2, "00713-TW", "tse_00713.tw", [54.2, 54.6, 55.0, 55.3], "tw_etf", "台股 ETF", False),
+            # 台股 電子科技 (15)
+            ("2330", "台積電", "2330.TW", "stock", "tw", "元", 0, "2330-TW", "tse_2330.tw", [2220.0, 2255.0, 2285.0, 2310.0], "tw_tech", "台股 電子科技", True),
+            ("2454", "聯發科", "2454.TW", "stock", "tw", "元", 0, "2454-TW", "tse_2454.tw", [3750.0, 3790.0, 3830.0, 3815.0], "tw_tech", "台股 電子科技", True),
+            ("2317", "鴻海", "2317.TW", "stock", "tw", "元", 2, "2317-TW", "tse_2317.tw", [235.5, 238.0, 241.5, 238.0], "tw_tech", "台股 電子科技", True),
+            ("2308", "台達電", "2308.TW", "stock", "tw", "元", 0, "2308-TW", "tse_2308.tw", [418.0, 422.0, 426.0, 430.0], "tw_tech", "台股 電子科技", True),
+            ("2327", "國巨*", "2327.TW", "stock", "tw", "元", 2, "2327-TW", "tse_2327.tw", [138.0, 140.0, 141.5, 143.0], "tw_tech", "台股 電子科技", False),
+            ("3711", "日月光投控", "3711.TW", "stock", "tw", "元", 0, "3711-TW", "tse_3711.tw", [168.0, 170.0, 172.0, 174.0], "tw_tech", "台股 電子科技", False),
+            ("2303", "聯電", "2303.TW", "stock", "tw", "元", 2, "2303-TW", "tse_2303.tw", [99.8, 100.1, 100.5, 100.0], "tw_tech", "台股 電子科技", False),
+            ("2382", "廣達", "2382.TW", "stock", "tw", "元", 2, "2382-TW", "tse_2382.tw", [288.0, 292.0, 295.5, 298.0], "tw_tech", "台股 電子科技", False),
+            ("2408", "南亞科", "2408.TW", "stock", "tw", "元", 2, "2408-TW", "tse_2408.tw", [42.0, 42.8, 43.5, 44.1], "tw_tech", "台股 電子科技", False),
+            ("3017", "奇鋐", "3017.TW", "stock", "tw", "元", 0, "3017-TW", "tse_3017.tw", [615.0, 622.0, 630.0, 638.0], "tw_tech", "台股 電子科技", False),
+            ("3037", "欣興", "3037.TW", "stock", "tw", "元", 0, "3037-TW", "tse_3037.tw", [152.0, 155.0, 158.0, 160.0], "tw_tech", "台股 電子科技", False),
+            ("2345", "智邦", "2345.TW", "stock", "tw", "元", 0, "2345-TW", "tse_2345.tw", [710.0, 720.0, 728.0, 735.0], "tw_tech", "台股 電子科技", False),
+            ("2357", "華碩", "2357.TW", "stock", "tw", "元", 0, "2357-TW", "tse_2357.tw", [612.0, 618.0, 624.0, 630.0], "tw_tech", "台股 電子科技", False),
+            ("3653", "健策", "3653.TW", "stock", "tw", "元", 0, "3653-TW", "tse_3653.tw", [1380.0, 1400.0, 1420.0, 1435.0], "tw_tech", "台股 電子科技", False),
+            ("3008", "大立光", "3008.TW", "stock", "tw", "元", 0, "3008-TW", "tse_3008.tw", [2580.0, 2610.0, 2640.0, 2665.0], "tw_tech", "台股 電子科技", False),
+            # 台股 金融 (11)
+            ("2881", "富邦金", "2881.TW", "stock", "tw", "元", 2, "2881-TW", "tse_2881.tw", [90.2, 91.0, 91.8, 92.4], "tw_fin", "台股 金融", True),
+            ("2882", "國泰金", "2882.TW", "stock", "tw", "元", 2, "2882-TW", "tse_2882.tw", [68.0, 68.5, 69.0, 69.4], "tw_fin", "台股 金融", False),
+            ("2891", "中信金", "2891.TW", "stock", "tw", "元", 2, "2891-TW", "tse_2891.tw", [39.1, 39.4, 39.8, 40.1], "tw_fin", "台股 金融", False),
+            ("2887", "台新新光金", "2887.TW", "stock", "tw", "元", 2, "2887-TW", "tse_2887.tw", [17.4, 17.6, 17.8, 17.9], "tw_fin", "台股 金融", False),
+            ("2884", "玉山金", "2884.TW", "stock", "tw", "元", 2, "2884-TW", "tse_2884.tw", [28.2, 28.5, 28.7, 28.9], "tw_fin", "台股 金融", False),
+            ("2880", "華南金", "2880.TW", "stock", "tw", "元", 2, "2880-TW", "tse_2880.tw", [26.8, 27.0, 27.2, 27.4], "tw_fin", "台股 金融", False),
+            ("2890", "永豐金", "2890.TW", "stock", "tw", "元", 2, "2890-TW", "tse_2890.tw", [23.1, 23.3, 23.5, 23.7], "tw_fin", "台股 金融", False),
+            ("2885", "元大金", "2885.TW", "stock", "tw", "元", 2, "2885-TW", "tse_2885.tw", [34.0, 34.3, 34.6, 34.8], "tw_fin", "台股 金融", False),
+            ("2886", "兆豐金", "2886.TW", "stock", "tw", "元", 2, "2886-TW", "tse_2886.tw", [39.5, 39.8, 40.0, 40.2], "tw_fin", "台股 金融", False),
+            ("2892", "第一金", "2892.TW", "stock", "tw", "元", 2, "2892-TW", "tse_2892.tw", [27.5, 27.7, 27.9, 28.1], "tw_fin", "台股 金融", False),
+            ("2883", "凱基金", "2883.TW", "stock", "tw", "元", 2, "2883-TW", "tse_2883.tw", [17.8, 18.0, 18.2, 18.3], "tw_fin", "台股 金融", False),
         ],
     },
 }
@@ -1637,9 +1727,26 @@ def _build_market_item(
     tpex_data: dict | None,
     yahoo_data: dict[str, dict | None],
     sample_only: bool,
+    hist_cache: dict[str, list[float]] | None = None,
 ) -> dict:
-    key, label, symbol, group, market, unit, digits, cnbc_sym, twse_exch, fallback_hist = spec
-    meta = {"id": key, "label": label, "symbol": symbol, "group": group, "market": market, "unit": unit, "digits": digits}
+    key, label, symbol, group, market, unit, digits, cnbc_sym, twse_exch, fallback_hist = spec[:10]
+    category = spec[10] if len(spec) > 10 else ("macro" if group == "macro" else group)
+    category_label = spec[11] if len(spec) > 11 else (
+        "全球總經與商品" if group == "macro" else ("主要指數" if group == "index" else "重點標的")
+    )
+    featured = bool(spec[12]) if len(spec) > 12 else True
+    meta = {
+        "id": key,
+        "label": label,
+        "symbol": symbol,
+        "group": group,
+        "market": market,
+        "unit": unit,
+        "digits": digits,
+        "category": category,
+        "categoryLabel": category_label,
+        "featured": featured,
+    }
 
     if sample_only:
         chg = round(fallback_hist[-1] - fallback_hist[-2], 4)
@@ -1676,6 +1783,8 @@ def _build_market_item(
         hist = list(cnbc_charts[cnbc_sym])
     if not hist and symbol == "^TWOII" and tpex_data and tpex_data.get("history"):
         hist = list(tpex_data["history"])
+    if not hist and hist_cache:
+        hist = list(hist_cache.get(key) or hist_cache.get(symbol) or [])
 
     if picked:
         val = float(picked["value"])
@@ -1710,7 +1819,12 @@ def _build_market_item(
     }
 
 
-def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample_only: bool = False) -> dict:
+def collect_macro(
+    args: argparse.Namespace,
+    edition_key: str = "morning",
+    sample_only: bool = False,
+    hist_cache: dict[str, list[float]] | None = None,
+) -> dict:
     """抓取全時段總經與商品期貨（macro_indicators），及晨/晚報動態市場焦點（edition_markets / market_focus）。"""
     all_specs = list(MACRO_ANCHOR_SPECS)
     for ed_cfg in EDITION_MARKET_SPECS.values():
@@ -1724,16 +1838,24 @@ def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample
     yahoo_data: dict[str, dict | None] = {}
 
     ndc_item: dict | None = None
+    cache_map = hist_cache or {}
     if not sample_only:
-        cnbc_syms = [s[7] for s in all_specs if s[7]]
-        twse_exchs = [s[8] for s in all_specs if s[8]]
-        with cf.ThreadPoolExecutor(max_workers=12) as pool:
+        cnbc_syms = list(dict.fromkeys(s[7] for s in all_specs if s[7]))
+        twse_exchs = list(dict.fromkeys(s[8] for s in all_specs if s[8]))
+        chart_syms = list(
+            dict.fromkeys(
+                s[7]
+                for s in all_specs
+                if s[7] and s[0] not in cache_map and s[2] not in cache_map
+            )
+        )
+        with cf.ThreadPoolExecutor(max_workers=20) as pool:
             f_cnbc = pool.submit(fetch_cnbc_batch, cnbc_syms)
             f_twse = pool.submit(fetch_twse_mis, twse_exchs)
             f_tpex = pool.submit(fetch_tpex_index)
             f_twse_day = pool.submit(fetch_twse_openapi_close)
             f_ndc = pool.submit(fetch_ndc_signal, args)
-            chart_futs = {pool.submit(fetch_cnbc_chart, sym): sym for sym in cnbc_syms}
+            chart_futs = {pool.submit(fetch_cnbc_chart, sym): sym for sym in chart_syms}
 
             cnbc_quotes = f_cnbc.result()
             twse_quotes = f_twse.result()
@@ -1746,7 +1868,7 @@ def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample
         # 僅對前兩層（TWSE/TPEx 與 CNBC）皆無數據的少數標的平行補查 Yahoo Finance
         missing_yahoo = []
         for s in all_specs:
-            _k, _l, sym, _g, mkt, _u, _d, c_sym, t_exch, _fh = s
+            _k, _l, sym, _g, mkt, _u, _d, c_sym, t_exch, _fh = s[:10]
             has_tw = mkt == "tw" and (
                 (t_exch and t_exch in twse_quotes)
                 or (sym == "^TWOII" and tpex_data)
@@ -1762,7 +1884,7 @@ def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample
                     yahoo_data[sym] = yfut.result()
 
     macro_indicators = [
-        _build_market_item(s, cnbc_quotes, cnbc_charts, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only)
+        _build_market_item(s, cnbc_quotes, cnbc_charts, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
         for s in MACRO_ANCHOR_SPECS
     ]
     macro_indicators.append(ndc_item if ndc_item is not None else fetch_ndc_signal(args))
@@ -1770,9 +1892,18 @@ def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample
     edition_markets: dict[str, dict] = {}
     for ed_k, ed_cfg in EDITION_MARKET_SPECS.items():
         items_list = [
-            _build_market_item(s, cnbc_quotes, cnbc_charts, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only)
+            _build_market_item(s, cnbc_quotes, cnbc_charts, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
             for s in ed_cfg["specs"]
         ]
+        cats_ordered: list[dict] = []
+        cat_map: dict[str, dict] = {}
+        for x in items_list:
+            ck = x.get("category") or x["group"]
+            if ck not in cat_map:
+                entry = {"key": ck, "label": x.get("categoryLabel") or ck, "items": []}
+                cat_map[ck] = entry
+                cats_ordered.append(entry)
+            cat_map[ck]["items"].append(x)
         edition_markets[ed_k] = {
             "edition": ed_k,
             "title": ed_cfg["title"],
@@ -1780,6 +1911,8 @@ def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample
             "convention": ed_cfg["convention"],
             "indices": [x for x in items_list if x["group"] == "index"],
             "stocks": [x for x in items_list if x["group"] != "index"],
+            "featuredItems": [x for x in items_list if x.get("featured")],
+            "categories": cats_ordered,
             "items": items_list,
         }
 
@@ -2404,10 +2537,11 @@ def resolve_edition(choice: str, now: datetime) -> dict:
 
 
 def load_existing_cache(out_dir: Path) -> dict:
-    """從既有 daily_news*.json 載入外電翻譯快取、首圖快取與有效財經皓角集數，減少重複網路請求。"""
+    """從既有 daily_news*.json 載入外電翻譯快取、首圖快取、走勢快取與有效財經皓角集數，減少重複網路請求。"""
     translations_by_url: dict[str, tuple[str, str]] = {}
     translations_by_orig: dict[str, tuple[str, str]] = {}
     images_by_url: dict[str, str] = {}
+    market_histories: dict[str, list[float]] = {}
     cached_yutinghao: dict | None = None
 
     for fname in ("daily_news.json", "daily_news_morning.json", "daily_news_evening.json"):
@@ -2432,6 +2566,24 @@ def load_existing_cache(out_dir: Path) -> dict:
         ):
             cached_yutinghao = yb
 
+        mkt_items: list[dict] = []
+        mkt_items.extend(data.get("macro_indicators") or [])
+        mkt_items.extend((data.get("macro") or {}).get("items") or [])
+        ed_mkts = data.get("edition_markets") or (data.get("macro") or {}).get("edition_markets") or {}
+        if isinstance(ed_mkts, dict):
+            for grp in ed_mkts.values():
+                if isinstance(grp, dict):
+                    mkt_items.extend(grp.get("items") or [])
+        for it in mkt_items:
+            if not isinstance(it, dict):
+                continue
+            hist = it.get("history")
+            if isinstance(hist, list) and len(hist) >= 5:
+                if it.get("id"):
+                    market_histories.setdefault(str(it["id"]), hist)
+                if it.get("symbol"):
+                    market_histories.setdefault(str(it["symbol"]), hist)
+
         for st in data.get("stories") or []:
             u = st.get("url")
             t = (st.get("title") or "").strip()
@@ -2454,6 +2606,7 @@ def load_existing_cache(out_dir: Path) -> dict:
         "translations_by_url": translations_by_url,
         "translations_by_orig": translations_by_orig,
         "images_by_url": images_by_url,
+        "market_histories": market_histories,
         "yutinghao": cached_yutinghao,
     }
 
@@ -2796,15 +2949,17 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
     def render_market_cell_html(item: dict, cell_class: str) -> str:
         digits = item.get("digits", 2)
-        val_str = f"{float(item['value']):.{digits}f}"
+        num_val = float(item["value"])
+        val_str = f"{num_val:,.0f}" if (digits == 0 and abs(num_val) >= 10000) else f"{num_val:.{digits}f}"
         chg = float(item.get("change", 0))
+        chg_str = f"{chg:,.0f}" if (digits == 0 and abs(chg) >= 10000) else f"{chg:.{digits}f}"
         pct = float(item.get("changePct", 0))
         sign = "+" if chg > 0 else ""
         trend = "up" if chg > 0 else ("down" if chg < 0 else "flat")
         if item.get("light"):
-            delta_txt = f"{item['light']}（{sign}{chg:.{digits}f} {item.get('unit', '')}）"
+            delta_txt = f"{item['light']}（{sign}{chg_str} {item.get('unit', '')}）"
         else:
-            delta_txt = f"{sign}{chg:.{digits}f} ({sign}{pct:.2f}%)"
+            delta_txt = f"{sign}{chg_str} ({sign}{pct:.2f}%)"
         mkt = item.get("market", "us")
         svg = spark_svg(item.get("history", []), item["label"], chg >= 0, mkt)
         sym = item.get("symbol") or ""
@@ -2837,7 +2992,9 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     ed_markets = (payload.get("edition_markets") or (payload.get("macro") or {}).get("edition_markets") or {}).get(ed_key) or {}
     focus_items = payload.get("market_focus") or ed_markets.get("items") or []
     focus_idx = ed_markets.get("indices") or [x for x in focus_items if x.get("group") == "index"]
-    focus_stk = ed_markets.get("stocks") or [x for x in focus_items if x.get("group") != "index"]
+    raw_focus_stk = ed_markets.get("stocks") or [x for x in focus_items if x.get("group") != "index"]
+    featured_stk = [x for x in raw_focus_stk if x.get("featured")]
+    focus_stk = featured_stk if featured_stk else raw_focus_stk[:8]
     focus_title = ed_markets.get("title") or ("台股收盤與核心權值表現（晚報焦點）" if ed_key == "evening" else "美股收盤與科技巨頭表現（晨報焦點）")
     focus_desc = ed_markets.get("description") or (
         "涵蓋台灣加權、櫃買指數與台灣 50 ETF 及核心電子權值股（台股慣例：漲紅跌綠）"
@@ -3226,7 +3383,10 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
       <section id="market-focus-section" class="macro-section market-focus-section" data-market-convention="{ 'tw' if ed_key == 'evening' else 'us' }" aria-labelledby="market-focus-heading">
         <div class="macro-section__head">
           <h2 id="market-focus-heading">{esc(focus_title)}</h2>
-          <p id="market-focus-note" class="macro-section__note">{esc(focus_desc)}</p>
+          <div class="macro-section__head-right">
+            <p id="market-focus-note" class="macro-section__note">{esc(focus_desc)}</p>
+            <button type="button" class="utility-btn" data-open-markets-tab>查看全部 {cnt_markets} 項報價與熱圖 →</button>
+          </div>
         </div>
         <div class="market-ledger-groups">
           <div class="market-ledger-group">
@@ -3384,7 +3544,13 @@ def run(args: argparse.Namespace) -> int:
         existing_cache = load_existing_cache(out_path.parent)
         with cf.ThreadPoolExecutor(max_workers=3) as top_pool:
             fut_live = top_pool.submit(collect_live, now)
-            fut_macro = top_pool.submit(collect_macro, args, edition_key=ed_key, sample_only=False)
+            fut_macro = top_pool.submit(
+                collect_macro,
+                args,
+                edition_key=ed_key,
+                sample_only=False,
+                hist_cache=existing_cache.get("market_histories"),
+            )
             fut_yt = top_pool.submit(fetch_yutinghao_briefing, False, existing_cache.get("yutinghao"))
             live_articles, statuses = fut_live.result()
             macro = fut_macro.result()

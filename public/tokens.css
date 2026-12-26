@@ -19,6 +19,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 3px; --shadow-card: none;
   --tracking-display: -0.02em; --display-weight: 700;
+  --color-heat-up-strong: oklch(44% 0.145 152);
+  --color-heat-up-mid: oklch(54% 0.125 152);
+  --color-heat-up-soft: oklch(64% 0.085 152);
+  --color-heat-down-strong: oklch(46% 0.19 24);
+  --color-heat-down-mid: oklch(56% 0.165 24);
+  --color-heat-down-soft: oklch(66% 0.11 24);
+  --color-heat-flat: oklch(48% 0.012 260);
+  --color-heat-ink: oklch(98% 0.004 88);
 }
 
 :root[data-theme="dark"] {
@@ -36,6 +44,14 @@
   --color-focus: oklch(74% 0.14 155);
   --color-error: oklch(68% 0.185 25);
   --color-success: oklch(70% 0.135 152);
+  --color-heat-up-strong: oklch(42% 0.13 152);
+  --color-heat-up-mid: oklch(34% 0.095 152);
+  --color-heat-up-soft: oklch(26% 0.055 152);
+  --color-heat-down-strong: oklch(44% 0.175 24);
+  --color-heat-down-mid: oklch(35% 0.125 24);
+  --color-heat-down-soft: oklch(27% 0.075 24);
+  --color-heat-flat: oklch(28% 0.012 260);
+  --color-heat-ink: oklch(96% 0.006 88);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -54,5 +70,13 @@
     --color-focus: oklch(74% 0.14 155);
     --color-error: oklch(68% 0.185 25);
     --color-success: oklch(70% 0.135 152);
+    --color-heat-up-strong: oklch(42% 0.13 152);
+    --color-heat-up-mid: oklch(34% 0.095 152);
+    --color-heat-up-soft: oklch(26% 0.055 152);
+    --color-heat-down-strong: oklch(44% 0.175 24);
+    --color-heat-down-mid: oklch(35% 0.125 24);
+    --color-heat-down-soft: oklch(27% 0.075 24);
+    --color-heat-flat: oklch(28% 0.012 260);
+    --color-heat-ink: oklch(96% 0.006 88);
   }
 }
