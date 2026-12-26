@@ -113,6 +113,12 @@ self.addEventListener("fetch", (event) => {
             (isNavigate ? await cache.match("./") : null);
           if (cached) return cached;
           if (isNavigate) return buildOfflineDocumentResponse();
+          if (url.pathname.endsWith(".xml")) {
+            return new Response('<?xml version="1.0" encoding="UTF-8"?><error>offline</error>', {
+              status: 503,
+              headers: { "Content-Type": "application/xml; charset=utf-8" },
+            });
+          }
           return new Response(JSON.stringify({ error: "offline" }), {
             status: 503,
             headers: { "Content-Type": "application/json; charset=utf-8" },

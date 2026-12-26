@@ -558,6 +558,23 @@
         bbtn.textContent = saved ? "★" : "☆";
         bbtn.setAttribute("title", saved ? "取消收藏" : "收藏此篇報導");
       }
+      if (sid && el.tagName === "ARTICLE") {
+        const isDrawerOpen = state.expandedIds.has(sid);
+        const drawer = el.querySelector(".factcheck-drawer");
+        const fcBtn = el.querySelector("button.factcheck-toggle");
+        const fcLbl = fcBtn?.querySelector("[data-toggle-label]");
+        if (drawer) drawer.setAttribute("data-open", isDrawerOpen ? "true" : "false");
+        if (fcBtn) fcBtn.setAttribute("aria-expanded", isDrawerOpen ? "true" : "false");
+        if (fcLbl) fcLbl.textContent = isDrawerOpen ? "收合" : "展開";
+
+        const isPerspOpen = state.expandedPerspectives.has(sid);
+        const pBody = el.querySelector(".perspective-panel__body");
+        const pBtn = el.querySelector("[data-toggle-perspective]");
+        const pLbl = pBtn?.querySelector("[data-toggle-label]");
+        if (pBody) pBody.setAttribute("data-open", isPerspOpen ? "true" : "false");
+        if (pBtn) pBtn.setAttribute("aria-expanded", isPerspOpen ? "true" : "false");
+        if (pLbl) pLbl.textContent = isPerspOpen ? "收合" : "展開";
+      }
     });
     updateSavedFilterButton();
   }
@@ -1016,12 +1033,12 @@
     </figure>`;
   }
 
-  function renderFactcheckDrawer(story, isOpen) {
+  function renderFactcheckDrawer(story, isOpen, idScope = "front") {
     const sb = story.scoreBreakdown || {};
     const facts = Array.isArray(story.core_facts) ? story.core_facts : [];
     const perspectives = Array.isArray(story.media_perspectives) ? story.media_perspectives : [];
     const sources = Array.isArray(story.sources) ? story.sources : [];
-    const drawerId = `drawer-${story.id}`;
+    const drawerId = `drawer-${idScope}-${story.id}`;
 
     return `<div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="${escapeHtml(story.id)}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${escapeHtml(drawerId)}">
@@ -1118,7 +1135,8 @@
   function inferEsgPillar(label) {
     const text = String(label || "").trim();
     if (!text) return "E";
-    if (/^S\b|勞工|人權|職場|社會|多元|DEI|社區|公正轉型|工安/i.test(text)) return "S";
+    if (/^E\b/i.test(text)) return "E";
+    if (/^S\b|勞權|勞工|人權|職場|社會|多元|DEI|社區|公正轉型|工安/i.test(text)) return "S";
     if (/^G\b|IFRS|TCFD|揭露|治理|董事|漂綠|永續金融|綠色債券|法規|合規|確信|評等/i.test(text)) return "G";
     return "E";
   }
@@ -1141,14 +1159,14 @@
       .join("")}</ul>`;
   }
 
-  function renderLeadStory(story, idx) {
+  function renderLeadStory(story, idx, idScope = "lead") {
     const facts = Array.isArray(story.core_facts) ? story.core_facts : [];
     const perspectives = Array.isArray(story.media_perspectives) ? story.media_perspectives : [];
     const isOpen = state.expandedIds.has(story.id);
     const isPerspOpen = state.expandedPerspectives.has(story.id);
     const isEsg = story.section === "esg";
     const sectionLabel = getSectionLabel(story.section);
-    const perspBodyId = `persp-${story.id}`;
+    const perspBodyId = `persp-${idScope}-${story.id}`;
 
     const factsDisclosureHtml = facts.length
       ? `<details class="inline-disclosure">
@@ -1246,7 +1264,7 @@
         ${renderLeadMedia(story)}
         <p class="lead-story__summary">${escapeHtml(story.summary)}</p>
         ${factsDisclosureHtml}
-        ${renderFactcheckDrawer(story, isOpen)}
+        ${renderFactcheckDrawer(story, isOpen, idScope)}
       </div>
       <aside class="perspective-panel" aria-label="頭條 ${idx + 1} ${asideTitle}">
         <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="${escapeHtml(story.id)}" aria-expanded="${isPerspOpen ? "true" : "false"}" aria-controls="${escapeHtml(perspBodyId)}">
@@ -1281,7 +1299,7 @@
     </article>`;
   }
 
-  function renderSecondaryCard(story, sectionHint) {
+  function renderSecondaryCard(story, sectionHint, idScope = "front") {
     const isOpen = state.expandedIds.has(story.id);
     const isSaved = isStorySaved(story.url, story.id);
     const isRead = isStoryRead(story.url, story.id);
@@ -1319,7 +1337,7 @@
             </div>`
           : ""
       }
-      ${renderFactcheckDrawer(story, isOpen)}
+      ${renderFactcheckDrawer(story, isOpen, idScope)}
     </article>`;
   }
 
@@ -2395,7 +2413,7 @@
           pureContainer.innerHTML = savedEntries
             .map((item) => {
               const live = liveByUrl.get(item.url);
-              if (live) return renderSecondaryCard(live, live.section);
+              if (live) return renderSecondaryCard(live, live.section, "saved");
               const secKey = normalizeSectionKey(item.section);
               const isRead = isStoryRead(item.url, item.id);
               return `<article class="${getStoryCardClass(secKey, isRead)}" data-story-id="${escapeHtml(item.id || item.url)}" data-story-url="${escapeHtml(item.url)}" data-section="${escapeHtml(secKey)}">
@@ -2463,7 +2481,7 @@
         leadSection.hidden = false;
         if (leadHeading) leadHeading.textContent = "商業與科技焦點頭條";
         if (renderCache.pureGridKey !== bizTabKey) {
-          leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
+          leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i, "bizlead")).join("");
         }
       }
       if (rest.length > 0 && pureSection && pureContainer) {
@@ -2471,7 +2489,7 @@
         if (pureHeading) pureHeading.textContent = "商業與科技供應鏈報導";
         if (pureDesc) pureDesc.textContent = "財報動態、資本支出、算力基建與總經定價";
         if (renderCache.pureGridKey !== bizTabKey) {
-          pureContainer.innerHTML = rest.map((s) => renderSecondaryCard(s, "business_tech")).join("");
+          pureContainer.innerHTML = rest.map((s) => renderSecondaryCard(s, "business_tech", "pure")).join("");
         }
       }
       if (renderCache.pureGridKey !== bizTabKey) {
@@ -2503,7 +2521,7 @@
         if (pureHeading) pureHeading.textContent = "ESG 與環境永續";
         if (pureDesc) pureDesc.textContent = "氣候風險、碳費與 CBAM、能源轉型、永續揭露（IFRS S1/S2）與公司治理";
         if (renderCache.pureGridKey !== esgTabKey) {
-          pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, "esg")).join("");
+          pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, "esg", "pure")).join("");
           renderCache.pureGridKey = esgTabKey;
           bindImageFallbacks();
         } else {
@@ -2532,7 +2550,7 @@
         if (pureHeading) pureHeading.textContent = "深度專題與公共議題";
         if (pureDesc) pureDesc.textContent = "產業結構轉型、能源政策、地緣政經與深度調查報導";
         if (renderCache.pureGridKey !== deepTabKey) {
-          pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, "deep")).join("");
+          pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, "deep", "pure")).join("");
           renderCache.pureGridKey = deepTabKey;
           bindImageFallbacks();
         } else {
@@ -2583,7 +2601,7 @@
       leadSection.hidden = false;
       if (leadHeading) leadHeading.textContent = "今日焦點頭條";
       if (needsDomRender) {
-        leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
+        leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i, "lead")).join("");
       }
     }
 
@@ -2592,19 +2610,19 @@
       if (bizSection) {
         bizSection.hidden = bizStories.length === 0;
         if (needsDomRender && bizContainer) {
-          bizContainer.innerHTML = bizStories.map((s) => renderSecondaryCard(s, "business_tech")).join("");
+          bizContainer.innerHTML = bizStories.map((s) => renderSecondaryCard(s, "business_tech", "front")).join("");
         }
       }
       if (esgSection) {
         esgSection.hidden = esgStories.length === 0;
         if (needsDomRender && esgContainer) {
-          esgContainer.innerHTML = esgStories.map((s) => renderSecondaryCard(s, "esg")).join("");
+          esgContainer.innerHTML = esgStories.map((s) => renderSecondaryCard(s, "esg", "front")).join("");
         }
       }
       if (deepSection) {
         deepSection.hidden = deepStories.length === 0;
         if (needsDomRender && deepContainer) {
-          deepContainer.innerHTML = deepStories.map((s) => renderSecondaryCard(s, "deep")).join("");
+          deepContainer.innerHTML = deepStories.map((s) => renderSecondaryCard(s, "deep", "front")).join("");
         }
       }
     } else if (secondarySection) {
@@ -2613,12 +2631,12 @@
       if (needsDomRender) {
         if (bizContainer) {
           bizContainer.innerHTML = bizStories.length
-            ? bizStories.map((s) => renderSecondaryCard(s, "business_tech")).join("")
+            ? bizStories.map((s) => renderSecondaryCard(s, "business_tech", "front")).join("")
             : `<div class="state-banner"><h3>商業與科技供應鏈新聞已列於上方雙頭條</h3><p>目前篩選條件下的高分商業與科技報導已於「今日焦點頭條」完整展開。</p></div>`;
         }
         if (deepContainer) {
           deepContainer.innerHTML = deepStories.length
-            ? deepStories.map((s) => renderSecondaryCard(s, "deep")).join("")
+            ? deepStories.map((s) => renderSecondaryCard(s, "deep", "front")).join("")
             : `<div class="state-banner"><h3>無符合篩選條件之深度專題</h3><p>請清除檢索字詞以瀏覽本期完整深度專題。</p></div>`;
         }
       }
@@ -3313,17 +3331,22 @@
       const perspToggle = ev.target.closest("[data-toggle-perspective]");
       if (perspToggle) {
         const sid = perspToggle.getAttribute("data-toggle-perspective");
-        const bodyEl = document.getElementById(`persp-${sid}`);
-        const lbl = perspToggle.querySelector("[data-toggle-label]");
+        if (!sid) return;
         const willOpen = !state.expandedPerspectives.has(sid);
         if (willOpen) {
           state.expandedPerspectives.add(sid);
         } else {
           state.expandedPerspectives.delete(sid);
         }
-        perspToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
-        if (bodyEl) bodyEl.setAttribute("data-open", willOpen ? "true" : "false");
-        if (lbl) lbl.textContent = willOpen ? "收合" : "展開";
+        document.querySelectorAll(`article[data-story-id="${CSS.escape(sid)}"]`).forEach((card) => {
+          const btn = card.querySelector("[data-toggle-perspective]");
+          const bodyEl = card.querySelector(".perspective-panel__body");
+          const lbl = btn?.querySelector("[data-toggle-label]");
+          if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          if (bodyEl) bodyEl.setAttribute("data-open", willOpen ? "true" : "false");
+          if (lbl) lbl.textContent = willOpen ? "收合" : "展開";
+        });
+        scheduleScrollUiSync();
         return;
       }
 
@@ -3417,18 +3440,21 @@
       const toggleBtn = ev.target.closest("[data-toggle-story]");
       if (toggleBtn) {
         const sid = toggleBtn.getAttribute("data-toggle-story");
-        const drawer = document.getElementById(`drawer-${sid}`);
-        const cardToggleBtn = document.querySelector(`button.factcheck-toggle[data-toggle-story="${sid}"]`);
-        const label = cardToggleBtn?.querySelector("[data-toggle-label]");
+        if (!sid) return;
         const willOpen = !state.expandedIds.has(sid);
         if (willOpen) {
           state.expandedIds.add(sid);
         } else {
           state.expandedIds.delete(sid);
         }
-        if (cardToggleBtn) cardToggleBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-        if (drawer) drawer.setAttribute("data-open", willOpen ? "true" : "false");
-        if (label) label.textContent = willOpen ? "收合" : "展開";
+        document.querySelectorAll(`article[data-story-id="${CSS.escape(sid)}"]`).forEach((card) => {
+          const cardToggleBtn = card.querySelector("button.factcheck-toggle");
+          const drawer = card.querySelector(".factcheck-drawer");
+          const label = cardToggleBtn?.querySelector("[data-toggle-label]");
+          if (cardToggleBtn) cardToggleBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          if (drawer) drawer.setAttribute("data-open", willOpen ? "true" : "false");
+          if (label) label.textContent = willOpen ? "收合" : "展開";
+        });
         scheduleScrollUiSync();
         return;
       }
@@ -3555,6 +3581,15 @@
           }
           return;
         }
+      }
+
+      const openModalEl = document.querySelector(".editorial-modal:not([hidden])");
+      if (openModalEl) {
+        if (ev.key === "?" && openModalEl.id === "kbd-modal") {
+          ev.preventDefault();
+          closeAllModals();
+        }
+        return;
       }
 
       if ((ev.key === "Enter" || ev.key === " ") && document.activeElement?.matches?.("[data-toggle-story]:not(button)")) {
