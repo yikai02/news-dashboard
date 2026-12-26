@@ -1381,7 +1381,11 @@ def fetch_cnbc_batch(cnbc_symbols: list[str]) -> dict[str, dict]:
                 pct = _parse_num(q.get("change_pct"))
                 if chg is None and prev:
                     chg = round(val - prev, 4)
-                if pct is None and prev and chg is not None:
+                is_yield = "%" in str(q.get("last") or "")
+                if is_yield and chg is not None:
+                    prev_y = val - chg
+                    pct = round((chg / prev_y) * 100, 2) if prev_y > 0 else 0.0
+                elif pct is None and prev and chg is not None:
                     pct = round((chg / prev) * 100, 2)
                 raw_dt = str(q.get("last_time") or "")
                 as_of = raw_dt[:10] if re.match(r"\d{4}-\d{2}-\d{2}", raw_dt) else datetime.now(TZ).date().isoformat()
@@ -1550,11 +1554,15 @@ def fetch_ndc_signal(args: argparse.Namespace) -> dict:
     base = {
         "id": "ndc",
         "symbol": "NDC",
+        "cnbcSymbol": "",
         "group": "macro",
         "market": "tw",
         "label": "台灣景氣燈號",
         "unit": "分",
         "digits": 0,
+        "category": "macro_risk",
+        "categoryLabel": "風險波動、數位資產與景氣",
+        "featured": True,
         "history": hist_base,
         "change": -1,
         "changePct": -2.44,
@@ -1644,19 +1652,37 @@ def fetch_ndc_signal(args: argparse.Namespace) -> dict:
         }
 
 
-# 格式：(id, label, symbol, group, market, unit, digits, cnbc_symbol, twse_exch, fallback_hist)
+# 格式：(id, label, symbol, group, market, unit, digits, cnbc_symbol, twse_exch, fallback_hist, category, category_label, featured)
 MACRO_ANCHOR_SPECS: list[tuple] = [
-    ("us10y", "US 10Y 殖利率", "^TNX", "macro", "us", "%", 2, "US10Y", None, [4.72, 4.78, 4.81, 4.85, 4.89, 4.86, 4.91, 4.86, 5.00]),
-    ("vix", "VIX 恐慌指數", "^VIX", "macro", "us", "", 2, ".VIX", None, [22.4, 23.8, 25.1, 24.56, 28.44, 35.89]),
-    ("dxy", "美元指數 (DXY)", "DX-Y.NYB", "macro", "us", "", 2, ".DXY", None, [101.8, 102.0, 102.1, 101.9, 102.2, 102.3, 101.65, 102.28]),
-    ("wti", "WTI 原油期貨", "CL=F", "macro", "us", "美元", 2, "@CL.1", None, [83.2, 84.1, 84.6, 85.0, 85.4, 86.1, 86.04, 86.52]),
-    ("gold", "紐約黃金期貨", "GC=F", "macro", "us", "美元", 2, "@GC.1", None, [3950.0, 3972.0, 3990.0, 4010.0, 4022.0, 4030.2, 4035.7]),
+    # 公債殖利率與利率 (4)
+    ("us10y", "US 10Y 殖利率", "^TNX", "macro", "us", "%", 3, "US10Y", None, [4.78, 4.86, 5.011, 5.028], "macro_rates", "公債殖利率與利率", True),
+    ("us2y", "US 2Y 殖利率", "^UST2Y", "macro", "us", "%", 3, "US2Y", None, [4.82, 4.852, 4.865, 4.855], "macro_rates", "公債殖利率與利率", False),
+    ("us30y", "US 30Y 殖利率", "^TYX", "macro", "us", "%", 3, "US30Y", None, [5.38, 5.40, 5.427, 5.432], "macro_rates", "公債殖利率與利率", False),
+    ("jp10y", "日本 10Y 殖利率", "JP10Y", "macro", "us", "%", 3, "JP10Y", None, [2.71, 2.729, 2.729, 2.723], "macro_rates", "公債殖利率與利率", False),
+    # 外匯與主要貨幣 (4)
+    ("dxy", "美元指數 (DXY)", "DX-Y.NYB", "macro", "us", "", 2, ".DXY", None, [106.109, 106.365, 106.064], "macro_fx", "外匯與主要貨幣", True),
+    ("usdtwd", "美元／台幣", "TWD=X", "macro", "us", "元", 3, "TWD=", None, [33.045, 32.995, 32.984], "macro_fx", "外匯與主要貨幣", False),
+    ("usdjpy", "美元／日圓", "JPY=X", "macro", "us", "日圓", 2, "JPY=", None, [161.83, 161.94, 161.92], "macro_fx", "外匯與主要貨幣", False),
+    ("eurusd", "歐元／美元", "EURUSD=X", "macro", "us", "", 4, "EUR=", None, [1.0674, 1.0703, 1.0696], "macro_fx", "外匯與主要貨幣", False),
+    # 能源、貴金屬與大宗原物料 (8)
+    ("wti", "WTI 原油期貨", "CL=F", "macro", "us", "美元", 2, "@CL.1", None, [84.34, 81.29, 80.93, 80.63], "macro_commodities", "能源、貴金屬與大宗原物料", True),
+    ("brent", "布蘭特原油", "BZ=F", "macro", "us", "美元", 2, "@LCO.1", None, [93.90, 90.65, 90.80], "macro_commodities", "能源、貴金屬與大宗原物料", False),
+    ("natgas", "天然氣期貨", "NG=F", "macro", "us", "美元", 3, "@NG.1", None, [3.579, 3.543, 3.444, 3.436], "macro_commodities", "能源、貴金屬與大宗原物料", False),
+    ("gold", "紐約黃金期貨", "GC=F", "macro", "us", "美元", 2, "@GC.1", None, [3607.3, 3618.6, 3646.7, 3651.5], "macro_commodities", "能源、貴金屬與大宗原物料", True),
+    ("silver", "紐約白銀期貨", "SI=F", "macro", "us", "美元", 2, "@SI.1", None, [41.345, 41.807, 42.753, 42.81], "macro_commodities", "能源、貴金屬與大宗原物料", False),
+    ("copper", "紐約期銅 (銅博士)", "HG=F", "macro", "us", "美元/磅", 3, "@HG.1", None, [5.454, 5.472, 5.513], "macro_commodities", "能源、貴金屬與大宗原物料", False),
+    ("corn", "CBOT 玉米期貨", "ZC=F", "macro", "us", "美分", 2, "@C.1", None, [442.75, 447.0, 446.0], "macro_commodities", "能源、貴金屬與大宗原物料", False),
+    ("soybean", "CBOT 黃豆期貨", "ZS=F", "macro", "us", "美分", 2, "@S.1", None, [1266.5, 1284.25, 1276.0], "macro_commodities", "能源、貴金屬與大宗原物料", False),
+    # 風險波動、數位資產與景氣 (3 + NDC = 4)
+    ("vix", "VIX 恐慌指數", "^VIX", "macro", "us", "", 2, ".VIX", None, [17.35, 15.68, 14.82], "macro_risk", "風險波動、數位資產與景氣", True),
+    ("move", "MOVE 美債波動率", "^MOVE", "macro", "us", "", 2, ".MOVE", None, [86.89, 85.05, 82.73], "macro_risk", "風險波動、數位資產與景氣", False),
+    ("btc", "比特幣 (BTC)", "BTC-USD", "macro", "us", "美元", 0, "BTC.CM=", None, [47136.0, 48394.0, 49209.0], "macro_risk", "風險波動、數位資產與景氣", False),
 ]
 
 EDITION_MARKET_SPECS: dict[str, dict] = {
     "morning": {
         "title": "美股收盤與科技巨頭表現（晨報焦點）",
-        "description": "涵蓋美股四大指數、電子科技、科技服務、金融與消費龍頭共 35 檔標的（美股慣例：+ 漲綠 / - 跌紅）",
+        "description": "涵蓋美股四大指數、電子科技、科技服務、金融與消費龍頭（美股慣例：+ 漲綠 / - 跌紅）",
         "convention": "us",
         "specs": [
             # 美股主要指數 (4)
@@ -1703,7 +1729,7 @@ EDITION_MARKET_SPECS: dict[str, dict] = {
     },
     "evening": {
         "title": "台股收盤與核心權值表現（晚報焦點）",
-        "description": "涵蓋台灣加權、櫃買指數、12 檔熱門 ETF、電子科技與金控權值共 40 檔標的（台股慣例：漲紅跌綠）",
+        "description": "涵蓋台灣加權、櫃買指數、熱門 ETF、電子科技與金控權值（台股慣例：漲紅跌綠）",
         "convention": "tw",
         "specs": [
             # 台股大盤指數 (2)
@@ -1835,7 +1861,7 @@ def _build_market_item(
         pct_val = float(picked.get("changePct") or 0.0)
         as_of = picked.get("asOf") or datetime.now(TZ).date().isoformat()
 
-        # 修正 CNBC 在週末或國定假日將部分指數（VIX、DXY、SOX）重置為 UNCH (0.00%) 的問題
+        # 修正 CNBC 在週末或國定假日將部分指數／匯率／原物料重置為 UNCH (0.00%) 的問題
         if picked.get("source") == "CNBC Market Data" and (
             picked.get("isUnch") or (abs(chg_val) < 1e-9 and abs(pct_val) < 1e-9)
         ):
@@ -1843,7 +1869,7 @@ def _build_market_item(
             last_bdate = cnbc_chart_dates.get(cnbc_sym, "") if cnbc_sym else ""
             prev_bar: float | None = None
             if chart_pts:
-                if last_bdate == as_of and len(chart_pts) >= 2:
+                if len(chart_pts) >= 2 and (abs(chart_pts[-1] - val) < 1e-4 or last_bdate == as_of):
                     prev_bar = chart_pts[-2]
                 elif last_bdate and as_of and last_bdate < as_of and len(chart_pts) >= 1:
                     prev_bar = chart_pts[-1]
@@ -1959,6 +1985,16 @@ def collect_macro(
     ]
     macro_indicators.append(ndc_item if ndc_item is not None else fetch_ndc_signal(args))
 
+    macro_cats_ordered: list[dict] = []
+    macro_cat_map: dict[str, dict] = {}
+    for x in macro_indicators:
+        ck = x.get("category") or "macro"
+        if ck not in macro_cat_map:
+            entry = {"key": ck, "label": x.get("categoryLabel") or "全球總經與原物料", "items": []}
+            macro_cat_map[ck] = entry
+            macro_cats_ordered.append(entry)
+        macro_cat_map[ck]["items"].append(x)
+
     edition_markets: dict[str, dict] = {}
     for ed_k, ed_cfg in EDITION_MARKET_SPECS.items():
         items_list = [
@@ -1991,6 +2027,7 @@ def collect_macro(
     return {
         "items": macro_indicators,
         "macro_indicators": macro_indicators,
+        "categories": macro_cats_ordered,
         "market_focus": active_focus,
         "edition_markets": edition_markets,
         "activeEdition": active_key,
@@ -3063,7 +3100,9 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
     def render_macro_cells(macro: dict) -> str:
         items = payload.get("macro_indicators") or macro.get("macro_indicators") or macro.get("items", [])
-        return "\n".join(render_market_cell_html(item, "macro-cell") for item in items)
+        featured = [x for x in items if x.get("featured")]
+        display = featured if featured else items[:6]
+        return "\n".join(render_market_cell_html(item, "macro-cell") for item in display)
 
     ed_key = (payload.get("edition") or {}).get("key", "morning")
     ed_markets = (payload.get("edition_markets") or (payload.get("macro") or {}).get("edition_markets") or {}).get(ed_key) or {}
@@ -3427,21 +3466,11 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
       <div class="masthead__controls">
         <nav class="primary-tabs" aria-label="網站主分區導覽">
-          <button type="button" class="filter-btn" data-tab="all" aria-pressed="true">
-            全部總覽<span class="filter-btn__count">({cnt_all})</span>
-          </button>
-          <button type="button" class="filter-btn" data-tab="markets" aria-pressed="false">
-            市場數據<span class="filter-btn__count">({cnt_markets})</span>
-          </button>
-          <button type="button" class="filter-btn" data-tab="business_tech" aria-pressed="false">
-            商業與科技<span class="filter-btn__count">({cnt_biz})</span>
-          </button>
-          <button type="button" class="filter-btn" data-tab="deep" aria-pressed="false">
-            深度專題<span class="filter-btn__count">({cnt_deep})</span>
-          </button>
-          <button type="button" class="filter-btn" data-tab="archive" aria-pressed="false">
-            歷史歸檔<span id="archive-days-count" class="filter-btn__count">{esc(archive_days_badge)}</span>
-          </button>
+          <button type="button" class="filter-btn" data-tab="all" aria-pressed="true">全部總覽</button>
+          <button type="button" class="filter-btn" data-tab="markets" aria-pressed="false">市場數據</button>
+          <button type="button" class="filter-btn" data-tab="business_tech" aria-pressed="false">商業與科技</button>
+          <button type="button" class="filter-btn" data-tab="deep" aria-pressed="false">深度專題</button>
+          <button type="button" class="filter-btn" data-tab="archive" aria-pressed="false">歷史歸檔</button>
         </nav>
       </div>
     </header>
@@ -3449,8 +3478,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     <main id="main-content">
       <section id="macro-section" class="macro-section" aria-labelledby="macro-heading">
         <div class="macro-section__head">
-          <h2 id="macro-heading">全球總經、恐慌指數與原物料行情</h2>
-          <p class="macro-section__note">美國 10 年期公債、<abbr>VIX</abbr> 恐慌指數、美元指數 (<abbr>DXY</abbr>)、<abbr>WTI</abbr> 原油、黃金期貨與台灣景氣燈號</p>
+          <h2 id="macro-heading">全球總經與原物料焦點</h2>
+          <p class="macro-section__note">美國公債殖利率、美元指數、原油、黃金、<abbr>VIX</abbr> 與台灣景氣燈號</p>
         </div>
         <div id="macro-grid" class="macro-grid">
           {render_macro_cells(payload['macro'])}
@@ -3462,7 +3491,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           <h2 id="market-focus-heading">{esc(focus_title)}</h2>
           <div class="macro-section__head-right">
             <p id="market-focus-note" class="macro-section__note">{esc(focus_desc)}</p>
-            <button type="button" class="utility-btn" data-open-markets-tab>查看全部 {cnt_markets} 項報價與熱圖 →</button>
+            <button type="button" class="utility-btn" data-open-markets-tab>查看全部市場報價與熱圖 →</button>
           </div>
         </div>
         <div class="market-ledger-groups">
@@ -3530,7 +3559,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
       <section id="pure-grid-section" class="news-section" hidden aria-labelledby="pure-grid-heading">
         <div class="section-header">
-          <h2 id="pure-grid-heading">分類專區報導</h2>
+          <h2 id="pure-grid-heading">分類報導</h2>
           <p id="pure-grid-desc" class="section-header__desc"></p>
         </div>
         <div id="pure-grid-container" class="pure-story-grid"></div>
