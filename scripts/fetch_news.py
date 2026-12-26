@@ -299,7 +299,17 @@ TW_TERM_MAP = {
     "债券": "債券",
     "万美元": "萬美元",
     "亿美元": "億美元",
-    "存储": "儲能",
+    "太陽能和存儲": "太陽能與儲能",
+    "太陽能與存儲": "太陽能與儲能",
+    "太阳能和存储": "太陽能與儲能",
+    "電池存儲": "電池儲能",
+    "电池存储": "電池儲能",
+    "能源存儲": "能源儲能",
+    "能源存储": "能源儲能",
+    "電網存儲": "電網儲能",
+    "儲能存儲": "儲能",
+    "存儲": "儲存",
+    "存储": "儲存",
     "计划": "計畫",
     "发展": "發展",
     "经济": "經濟",
@@ -3249,10 +3259,10 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = D
     def _recency_bonus(st: dict) -> float:
         age_h = _age_hours(st)
         if age_h <= 12.0:
-            return 2.0
+            return 1.0
         if age_h <= 24.0:
             return 0.5
-        if st.get("section") in ("esg", "deep") and age_h <= 72.0:
+        if st.get("section") in ("esg", "deep") and age_h <= 96.0:
             return 0.0
         return -2.5
 
@@ -3274,7 +3284,7 @@ def promote_editorial_leads(stories: list[dict], now: datetime) -> list[dict]:
     if len(stories) <= 2:
         return stories
 
-    def _age_bonus(st: dict) -> float:
+    def _age_bonus(st: dict, cap_fresh: float = 2.0) -> float:
         pub = st.get("publishedAt") or ""
         if not pub:
             return 0.0
@@ -3282,10 +3292,10 @@ def promote_editorial_leads(stories: list[dict], now: datetime) -> list[dict]:
             dt = datetime.fromisoformat(pub).astimezone(TZ)
             age_h = max(0.0, (now - dt).total_seconds() / 3600.0)
             if age_h <= 14.0:
-                return 2.0
+                return cap_fresh
             if age_h <= 26.0:
                 return 0.5
-            if st.get("section") in ("esg", "deep") and age_h <= 72.0:
+            if st.get("section") in ("esg", "deep") and age_h <= 96.0:
                 return 0.0
             return -3.0
         except Exception:  # noqa: BLE001
@@ -3298,7 +3308,7 @@ def promote_editorial_leads(stories: list[dict], now: datetime) -> list[dict]:
         high_score_bonus = 2.0 if score >= 85.0 else -3.0
         fact_bonus = 2.0 if len(st.get("core_facts") or []) >= 2 else 0.0
         sum_bonus = 1.0 if len(st.get("summary") or "") >= 95 else -1.0
-        total = score + _age_bonus(st) + img_bonus + src_bonus + high_score_bonus + fact_bonus + sum_bonus
+        total = score + _age_bonus(st, cap_fresh=2.0) + img_bonus + src_bonus + high_score_bonus + fact_bonus + sum_bonus
         return (-total, -score, -int(st.get("mediaCount") or 1), -(1 if st.get("imageUrl") else 0), st.get("title") or "")
 
     lead_sorted = sorted(stories, key=_lead_rank)
@@ -3315,7 +3325,7 @@ def promote_editorial_leads(stories: list[dict], now: datetime) -> list[dict]:
 
     lead_ids = {s["id"] for s in leads}
     rest = [s for s in stories if s["id"] not in lead_ids]
-    rest.sort(key=lambda s: (-(float(s.get("score") or 0) + _age_bonus(s)), -int(s.get("mediaCount") or 0), s.get("title") or ""))
+    rest.sort(key=lambda s: (-(float(s.get("score") or 0) + _age_bonus(s, cap_fresh=1.0)), -int(s.get("mediaCount") or 0), s.get("title") or ""))
     return leads + rest
 
 

@@ -3,7 +3,7 @@ name: 每日新聞抓取與 GitHub Pages 自動部署
 on:
   # 方案 A：主排程由 Cloudflare Worker 每日 4 次保底（08:00、09:45、14:00、20:30），
   # 加上網頁按「↻ 更新」或進站逾 30 分鐘透過 POST /api/refresh 即時觸發 workflow_dispatch；
-  # 同步保留 2 組 GitHub 原生 schedule 作為零過期兜底備援（距離上次更新 < 6.5 小時自動略過）。
+  # 同步保留 2 組 GitHub 原生 schedule 作為零過期兜底備援（上午逾 2 小時／晚間逾 6 小時未更新則自動補跑）。
   schedule:
     # UTC 02:15 -> 台灣時間 10:15 上午安全兜底
     - cron: '15 2 * * *'
@@ -186,7 +186,7 @@ jobs:
           esac
           if [ "$IS_FALLBACK" = "true" ]; then
             PRIORITY="default"
-            MSG="Kyle's News（${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 排程超過 6.5 小時未觸發，請檢查 GitHub Token 是否到期。"
+            MSG="Kyle's News（${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 排程逾時未觸發（上午 >2h／晚間 >6h），請檢查 GitHub Token 是否到期。"
           else
             MSG="Kyle's News（${DEPLOY_TIME} 即時更新）已更新並部署完畢，點擊直接查看最新精選報導與台美市場數據！"
           fi
