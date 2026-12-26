@@ -51,13 +51,20 @@ function jsonResponse(body, status, corsHeaders) {
   });
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function fetchLatestRun(env) {
   const owner = env.GITHUB_OWNER || "yikai02";
   const repo = env.GITHUB_REPO || "news-dashboard";
   const workflow = env.WORKFLOW_FILE || "update_and_deploy.yml";
   const url = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${workflow}/runs?branch=main&per_page=1`;
   try {
-    const resp = await fetch(url, { headers: getGitHubHeaders(env.GITHUB_PAT) });
+    const resp = await fetch(url, {
+      headers: getGitHubHeaders(env.GITHUB_PAT),
+      signal: AbortSignal.timeout(6000),
+    });
     if (!resp.ok) return null;
     const data = await resp.json();
     const runs = Array.isArray(data?.workflow_runs) ? data.workflow_runs : [];
@@ -75,6 +82,7 @@ async function dispatchWorkflow(env, triggerType = "scheduled") {
   return fetch(url, {
     method: "POST",
     headers: getGitHubHeaders(env.GITHUB_PAT),
+    signal: AbortSignal.timeout(8000),
     body: JSON.stringify({
       ref: "main",
       inputs: { trigger: triggerType === "manual" ? "manual" : "scheduled" },
@@ -92,6 +100,7 @@ async function notifyFailure(env, status) {
   try {
     await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         Title: "Kyles News Cron Alert",
         Priority: "high",
@@ -111,12 +120,29 @@ export default {
       await notifyFailure(env, 401);
       throw new Error("Missing GITHUB_PAT secret on Cloudflare Worker");
     }
-    const resp = await dispatchWorkflow(env, "scheduled");
-    if (!resp.ok) {
-      const detail = await resp.text();
-      await notifyFailure(env, resp.status);
-      throw new Error(`GitHub dispatch failed (${resp.status}): ${detail}`);
+    const maxAttempts = 3;
+    let lastStatus = 0;
+    let lastDetail = "";
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const resp = await dispatchWorkflow(env, "scheduled");
+        if (resp.ok) return;
+        lastStatus = resp.status;
+        lastDetail = await resp.text();
+        // 4xx (非 429) 為權限或設定錯誤，直接中止不重試
+        if (resp.status >= 400 && resp.status < 500 && resp.status !== 429) {
+          break;
+        }
+      } catch (err) {
+        lastStatus = 599;
+        lastDetail = err instanceof Error ? err.message : String(err);
+      }
+      if (attempt < maxAttempts) {
+        await sleep(attempt * 1000);
+      }
     }
+    await notifyFailure(env, lastStatus || 502);
+    throw new Error(`GitHub dispatch failed (${lastStatus || 502}): ${lastDetail.slice(0, 240)}`);
   },
 
   async fetch(request, env) {
@@ -184,7 +210,17 @@ export default {
         }
       }
 
-      const resp = await dispatchWorkflow(env, "manual");
+      let resp;
+      try {
+        resp = await dispatchWorkflow(env, "manual");
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : String(err);
+        return jsonResponse(
+          { status: "error", code: 504, message: "雲端觸發連線逾時，請稍後重試", detail: detail.slice(0, 180) },
+          504,
+          cors
+        );
+      }
       if (!resp.ok) {
         const detail = await resp.text();
         return jsonResponse(
