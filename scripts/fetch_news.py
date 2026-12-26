@@ -2514,11 +2514,12 @@ def concise_archive_outline(summary: str, core_facts_list: list[dict] | None = N
     if not raw and core_facts_list:
         raw = str((core_facts_list[0] or {}).get("text") or "").strip()
     text = clean_text(raw)
+    text = re.sub(r"[.…]{2,}", "…", text).strip()
     if not text:
         return "（無摘要，請點擊標題閱讀原始報導）"
     if len(text) <= max_len:
         return text
-    return trim_complete_summary(text, max_len=max_len)
+    return re.sub(r"[.…]{2,}", "…", trim_complete_summary(text, max_len=max_len)).strip()
 
 
 def _normalize_archive_key(title: str, url: str) -> tuple[str, str]:
@@ -3064,6 +3065,20 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         </div>
       </section>"""
 
+    def asset_ver(filename: str) -> str:
+        asset_path = html_path.parent / filename
+        try:
+            if asset_path.exists():
+                return hashlib.sha256(asset_path.read_bytes()).hexdigest()[:8]
+        except Exception:  # noqa: BLE001
+            pass
+        return re.sub(r"\D+", "", str(payload.get("generatedAt") or ""))[:12] or "1"
+
+    v_tokens = asset_ver("tokens.css")
+    v_base = asset_ver("base.css")
+    v_styles = asset_ver("styles.css")
+    v_app = asset_ver("app.js")
+
     embedded_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     archive_days_num = int((payload.get("archiveMeta") or {}).get("totalDays") or 0)
     archive_days_badge = f"({archive_days_num} 天)" if archive_days_num > 0 else ""
@@ -3091,9 +3106,9 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Source+Serif+4:opsz,wght@8..60,600..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./base.css" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./tokens.css?v={v_tokens}" />
+  <link rel="stylesheet" href="./base.css?v={v_base}" />
+  <link rel="stylesheet" href="./styles.css?v={v_styles}" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至主要新聞內容</a>
@@ -3127,7 +3142,6 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
       <div class="masthead__brand">
         <h1>Kyle’s News</h1>
-        <p class="masthead__sub">嚴選經濟日報、鉅亨網 Anue、工商時報、中央社、自由財經、WSJ、CNBC、TechNews 與天下／報導者，彙整 12 則以上高價值結構性報導</p>
       </div>
 
       <div class="masthead__controls">
@@ -3275,7 +3289,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   </div>
 
   <script id="initial-news-data" type="application/json">{embedded_json}</script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v={v_app}" defer></script>
 </body>
 </html>
 """
