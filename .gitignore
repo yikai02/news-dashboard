@@ -27,3 +27,6 @@ Thumbs.db
 # Hallmark & Local logs
 .hallmark/
 *.tmp
+
+# Cloudflare Wrangler
+.wrangler/

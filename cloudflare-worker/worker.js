@@ -1,13 +1,23 @@
 /**
  * Cloudflare Worker Cron Trigger for Kyle's News
- * 準時於台灣時間 07:30、09:15（財經皓角直播後）、12:30、16:00 與 21:30
+ * 準時於台灣時間 07:30、09:15、09:40、10:30~15:30 每小時、16:00、18:00、20:00、21:30、23:30
  * 透過 GitHub workflow_dispatch API 觸發更新，繞過 GitHub Actions 免費排程佇列延遲。
  *
  * 所需環境變數／Secret：
  * - GITHUB_PAT: 僅限 `yikai02/news-dashboard` 且僅需 `Actions: Read and write` 權限的 Fine-grained PAT
  */
-const MORNING_CRONS = new Set(["30 23 * * *", "15 1 * * *", "30 4 * * *"]);
-const ALERT_CRONS = new Set(["30 23 * * *", "0 8 * * *"]);
+function resolveTaiwanEdition(scheduledTime) {
+  const dt = new Date(scheduledTime || Date.now());
+  const twHour = (dt.getUTCHours() + 8) % 24;
+  return twHour >= 5 && twHour < 13 ? "morning" : "evening";
+}
+
+function shouldAlertFailure(scheduledTime, status) {
+  if (status === 401 || status === 403) return true;
+  const dt = new Date(scheduledTime || Date.now());
+  const twHour = (dt.getUTCHours() + 8) % 24;
+  return twHour === 7 || twHour === 9 || twHour === 16;
+}
 
 async function notifyFailure(env, status, detail) {
   const topic = env.NTFY_TOPIC || "kyle-anti-0910";
@@ -33,13 +43,13 @@ async function notifyFailure(env, status, detail) {
 
 export default {
   async scheduled(event, env) {
-    const edition = MORNING_CRONS.has(event.cron) ? "morning" : "evening";
+    const edition = resolveTaiwanEdition(event.scheduledTime);
     const owner = env.GITHUB_OWNER || "yikai02";
     const repo = env.GITHUB_REPO || "news-dashboard";
     const workflow = env.WORKFLOW_FILE || "update_and_deploy.yml";
 
     if (!env.GITHUB_PAT) {
-      if (ALERT_CRONS.has(event.cron)) {
+      if (shouldAlertFailure(event.scheduledTime, 401)) {
         await notifyFailure(env, 401, "Missing GITHUB_PAT");
       }
       throw new Error("Missing GITHUB_PAT secret on Cloudflare Worker");
@@ -63,7 +73,7 @@ export default {
 
     if (!resp.ok) {
       const detail = await resp.text();
-      if (ALERT_CRONS.has(event.cron)) {
+      if (shouldAlertFailure(event.scheduledTime, resp.status)) {
         await notifyFailure(env, resp.status, detail);
       }
       throw new Error(`GitHub dispatch failed (${resp.status}): ${detail}`);

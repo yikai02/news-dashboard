@@ -35,6 +35,7 @@ import json
 import logging
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -53,6 +54,7 @@ TZ = ZoneInfo("Asia/Taipei")
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "public" / "daily_news.json"
 DEFAULT_HTML = ROOT / "public" / "index.html"
+DEFAULT_ARCHIVE = ROOT / "public" / "news_archive.json"
 SCHEMA_VERSION = 1
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 WEEKDAY_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
@@ -417,7 +419,7 @@ def http_get(url: str, timeout: float = 12, max_bytes: int = 3_000_000, retries:
                 return data, resp.geturl(), resp.headers.get_content_charset() or "utf-8"
         except Exception as exc:  # noqa: BLE001
             last = exc
-            time.sleep(0.5 * (attempt + 1))
+            time.sleep(0.25 * (attempt + 1))
     raise last if last else RuntimeError("unknown http error")
 
 
@@ -680,26 +682,45 @@ def is_relevant(a: Article) -> bool:
 def _translate_gtx_single(text: str) -> str:
     if not text or not text.strip():
         return ""
-    q = urllib.parse.quote(text[:900])
+    q = urllib.parse.quote(text[:1100])
     url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q={q}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=8) as resp:
+    with urllib.request.urlopen(req, timeout=5) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         translated = "".join(part[0] for part in (data[0] or []) if part and part[0])
         return normalize_tw_terms(translated.strip())
 
 
-def translate_articles(articles: list[Article]) -> None:
-    """確保所有外電皆轉為台灣正體中文，供跨語言事件分群與前端渲染使用。"""
+def translate_articles(articles: list[Article], cache: dict | None = None) -> None:
+    """確保所有外電皆轉為台灣正體中文，並重用上一輪翻譯快取加速執行。"""
     targets = [a for a in articles if a.source.lang == "en" and not a.translated]
     if not targets:
         return
+
+    tr_by_url = (cache or {}).get("translations_by_url") or {}
+    tr_by_orig = (cache or {}).get("translations_by_orig") or {}
+    reused = 0
+    for a in targets:
+        hit = tr_by_url.get(a.url) or tr_by_orig.get(a.title_orig.strip().lower())
+        if hit and hit[0]:
+            a.title = hit[0]
+            if hit[1]:
+                a.summary = hit[1]
+            a.translated = True
+            reused += 1
+    if reused:
+        log.info("外電翻譯快取命中 %d 篇（跳過重複 API 請求）。", reused)
+
+    pending = [a for a in targets if not a.translated]
+    if not pending:
+        return
+
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key:
         model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for i in range(0, len(targets), 15):
-            batch = targets[i:i + 15]
+
+        def _gemini_batch(batch: list[Article]) -> None:
             payload_items = [{"title": a.title_orig, "summary": a.summary_orig} for a in batch]
             prompt = (
                 "將下列英文財經新聞的標題與摘要翻成台灣正體中文，專有名詞採台灣業界慣用譯名，數字與單位照原文。"
@@ -713,7 +734,7 @@ def translate_articles(articles: list[Article]) -> None:
             try:
                 req = urllib.request.Request(url, data=body, headers={
                     "Content-Type": "application/json", "x-goog-api-key": key, "User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=30) as resp:
+                with urllib.request.urlopen(req, timeout=15) as resp:
                     result = json.load(resp)
                 parsed = json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
                 for a, tr in zip(batch, parsed, strict=False):
@@ -724,14 +745,28 @@ def translate_articles(articles: list[Article]) -> None:
             except Exception as exc:  # noqa: BLE001
                 log.warning("Gemini 翻譯失敗，改用 GTX 備援：%s", exc)
 
-    remaining = [a for a in targets if not a.translated][:45]
+        batches = [pending[i:i + 15] for i in range(0, len(pending), 15)]
+        with cf.ThreadPoolExecutor(max_workers=min(3, len(batches))) as gpool:
+            list(gpool.map(_gemini_batch, batches))
+
+    remaining = [a for a in pending if not a.translated][:45]
     if not remaining:
         return
 
     def _tr_one(art: Article) -> None:
         try:
-            t_zh = _translate_gtx_single(art.title_orig)
-            s_zh = _translate_gtx_single(art.summary_orig) if art.summary_orig else ""
+            if art.summary_orig:
+                combined = f"{art.title_orig}\n[[SEP]]\n{art.summary_orig[:750]}"
+                zh_all = _translate_gtx_single(combined)
+                if "[[SEP]]" in zh_all:
+                    t_zh, s_zh = [p.strip() for p in zh_all.split("[[SEP]]", 1)]
+                else:
+                    lines = [ln.strip() for ln in zh_all.splitlines() if ln.strip()]
+                    t_zh = lines[0] if lines else zh_all
+                    s_zh = " ".join(lines[1:]) if len(lines) > 1 else ""
+            else:
+                t_zh = _translate_gtx_single(art.title_orig)
+                s_zh = ""
             if t_zh:
                 art.title = t_zh
                 art.summary = s_zh
@@ -739,7 +774,7 @@ def translate_articles(articles: list[Article]) -> None:
         except Exception as exc:  # noqa: BLE001
             log.debug("GTX 翻譯單篇失敗：%s", exc)
 
-    with cf.ThreadPoolExecutor(max_workers=8) as pool:
+    with cf.ThreadPoolExecutor(max_workers=12) as pool:
         list(pool.map(_tr_one, remaining))
 
 
@@ -1149,11 +1184,11 @@ def fetch_head_meta(url: str) -> tuple[str | None, str | None]:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
         parser = _HeadMeta()
-        with urllib.request.urlopen(req, timeout=9) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             final = resp.geturl()
             charset = resp.headers.get_content_charset() or "utf-8"
             read = 0
-            while read < 320_000 and not parser.done:
+            while read < 131_072 and not parser.done:
                 chunk = resp.read(16384)
                 if not chunk:
                     break
@@ -1176,13 +1211,16 @@ def fetch_og_image(url: str) -> str | None:
     return img
 
 
-def attach_images(stories: list[dict], story_articles: dict[str, list[Article]]) -> None:
-    """抓取合格新聞群組之網頁 <head>，補全高解析度 og:image 與完整 og:description 內文（消除 RSS 斷句）。"""
+def attach_images(stories: list[dict], story_articles: dict[str, list[Article]], images_cache: dict[str, str] | None = None) -> None:
+    """抓取合格新聞群組之網頁 <head>，補全高解析度 og:image 與完整 og:description 內文（支援快取重用與平行加速）。"""
+    img_cache = images_cache or {}
     jobs: list[tuple[str, Article]] = []
     seen_urls: set[str] = set()
     for sid, arts in story_articles.items():
-        for a in sorted(arts, key=lambda x: x.source.priority):
-            # 針對缺乏圖片，或為台灣媒體且摘要較短/無完整句尾者抓取 <head>
+        top_candidates = sorted(arts, key=lambda x: x.source.priority)[:2]
+        for a in top_candidates:
+            if not a.image and a.url in img_cache and not IMAGE_REJECT_RE.search(img_cache[a.url]):
+                a.image = img_cache[a.url]
             needs_img = not a.image
             needs_desc = a.source.lang == "zh" and (
                 (not a.image and len(a.summary) < 180)
@@ -1194,7 +1232,7 @@ def attach_images(stories: list[dict], story_articles: dict[str, list[Article]])
                 jobs.append((sid, a))
     results: dict[str, tuple[str | None, str | None]] = {}
     if jobs:
-        with cf.ThreadPoolExecutor(max_workers=8) as pool:
+        with cf.ThreadPoolExecutor(max_workers=14) as pool:
             futs = {pool.submit(fetch_head_meta, a.url): a for _, a in jobs}
             for fut in cf.as_completed(futs):
                 a = futs[fut]
@@ -1265,7 +1303,7 @@ def fetch_yahoo(symbol: str) -> dict | None:
     for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
         url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1mo&interval=1d"
         try:
-            data, _, charset = http_get(url, timeout=8, retries=1)
+            data, _, charset = http_get(url, timeout=5, retries=0)
             res = json.loads(decode(data, charset))["chart"]["result"][0]
             ts = res["timestamp"]
             closes = res["indicators"]["quote"][0]["close"]
@@ -1684,24 +1722,27 @@ def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample
     tpex_data: dict | None = None
     yahoo_data: dict[str, dict | None] = {}
 
+    ndc_item: dict | None = None
     if not sample_only:
         cnbc_syms = [s[7] for s in all_specs if s[7]]
         twse_exchs = [s[8] for s in all_specs if s[8]]
-        with cf.ThreadPoolExecutor(max_workers=6) as pool:
+        with cf.ThreadPoolExecutor(max_workers=12) as pool:
             f_cnbc = pool.submit(fetch_cnbc_batch, cnbc_syms)
             f_twse = pool.submit(fetch_twse_mis, twse_exchs)
             f_tpex = pool.submit(fetch_tpex_index)
             f_twse_day = pool.submit(fetch_twse_openapi_close)
+            f_ndc = pool.submit(fetch_ndc_signal, args)
             chart_futs = {pool.submit(fetch_cnbc_chart, sym): sym for sym in cnbc_syms}
 
             cnbc_quotes = f_cnbc.result()
             twse_quotes = f_twse.result()
             tpex_data = f_tpex.result()
             twse_close = f_twse_day.result()
+            ndc_item = f_ndc.result()
             for cfut, sym in chart_futs.items():
                 cnbc_charts[sym] = cfut.result()
 
-        # 僅對前兩層（TWSE/TPEx 與 CNBC）皆無數據的少數標的補查 Yahoo Finance，避免 429 請求風暴
+        # 僅對前兩層（TWSE/TPEx 與 CNBC）皆無數據的少數標的平行補查 Yahoo Finance
         missing_yahoo = []
         for s in all_specs:
             _k, _l, sym, _g, mkt, _u, _d, c_sym, t_exch, _fh = s
@@ -1713,14 +1754,17 @@ def collect_macro(args: argparse.Namespace, edition_key: str = "morning", sample
             has_cnbc = bool(c_sym and c_sym in cnbc_quotes)
             if not has_tw and not has_cnbc:
                 missing_yahoo.append(sym)
-        for sym in missing_yahoo:
-            yahoo_data[sym] = fetch_yahoo(sym)
+        if missing_yahoo:
+            with cf.ThreadPoolExecutor(max_workers=min(6, len(missing_yahoo))) as ypool:
+                yfuts = {ypool.submit(fetch_yahoo, sym): sym for sym in missing_yahoo}
+                for yfut, sym in yfuts.items():
+                    yahoo_data[sym] = yfut.result()
 
     macro_indicators = [
         _build_market_item(s, cnbc_quotes, cnbc_charts, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only)
         for s in MACRO_ANCHOR_SPECS
     ]
-    macro_indicators.append(fetch_ndc_signal(args))
+    macro_indicators.append(ndc_item if ndc_item is not None else fetch_ndc_signal(args))
 
     edition_markets: dict[str, dict] = {}
     for ed_k, ed_cfg in EDITION_MARKET_SPECS.items():
@@ -2026,12 +2070,20 @@ def _build_yutinghao_outline(clean_title: str, chapters: list[dict], desc: str, 
     return outline_intro, summary_points
 
 
-def fetch_yutinghao_briefing(sample_only: bool = False) -> dict:
-    """從游庭皓的財經皓角官方 YouTube RSS 擷取最新節目、正確直播連結、章節時間軸與晨間直播大綱。"""
+def _extract_episode_date_key(title: str, pub_str: str) -> str:
+    m = re.search(r"(\d{4})[/-](\d{1,2})[/-](\d{1,2})", title or "")
+    if m:
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return (pub_str or "")[:10]
+
+
+def fetch_yutinghao_briefing(sample_only: bool = False, cached_brief: dict | None = None) -> dict:
+    """從游庭皓官方 YouTube RSS 與 SoundCloud Podcast RSS 雙源並行擷取最新節目，並保留既有真實集數快取防掉集。"""
     channel_id = "UC0lbAQVpenvfA2QqzsRtL_g"
     channel_url = "https://www.youtube.com/@yutinghaofinance"
     live_url = "https://www.youtube.com/@yutinghaofinance/streams"
     podcast_url = "https://podcasts.apple.com/tw/podcast/%E6%B8%B8%E5%BA%AD%E7%9A%93%E7%9A%84%E8%B2%A1%E7%B6%93%E7%9A%93%E8%A7%92/id1488295306"
+    soundcloud_rss = "https://feeds.soundcloud.com/users/soundcloud:users:735679489/sounds.rss"
     fallback = {
         "channelName": "游庭皓的財經皓角",
         "programName": "早晨財經速解讀（平日 08:30 至 09:00 直播）",
@@ -2056,16 +2108,16 @@ def fetch_yutinghao_briefing(sample_only: bool = False) -> dict:
     if sample_only:
         return fallback
 
-    try:
+    def _fetch_youtube() -> list[dict]:
         rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-        data, _, charset = http_get(rss_url, timeout=8, retries=1)
+        data, _, charset = http_get(rss_url, timeout=6, retries=1)
         root = ET.fromstring(decode(data, charset))
         ns = {
             "a": "http://www.w3.org/2005/Atom",
             "media": "http://search.yahoo.com/mrss/",
             "yt": "http://www.youtube.com/xml/schemas/2015",
         }
-        episodes: list[dict] = []
+        eps: list[dict] = []
         for entry in root.findall("a:entry", ns)[:4]:
             raw_title = (entry.findtext("a:title", "", ns) or "").strip()
             vid = (entry.findtext("yt:videoId", "", ns) or "").strip()
@@ -2096,8 +2148,7 @@ def fetch_yutinghao_briefing(sample_only: bool = False) -> dict:
 
             clean_title = normalize_tw_terms(re.sub(r"【早晨財經速解讀】$", "", raw_title).strip())
             outline_intro, summary_points = _build_yutinghao_outline(clean_title, chapters, desc, pub_str)
-
-            episodes.append({
+            eps.append({
                 "videoId": vid,
                 "title": clean_title or raw_title,
                 "url": url,
@@ -2105,23 +2156,96 @@ def fetch_yutinghao_briefing(sample_only: bool = False) -> dict:
                 "chapters": chapters[:14],
                 "outlineIntro": outline_intro,
                 "summaryPoints": summary_points,
+                "_dateKey": _extract_episode_date_key(clean_title or raw_title, pub_str),
             })
+        return eps
 
-        if not episodes:
-            return fallback
+    def _fetch_soundcloud() -> list[dict]:
+        data, _, charset = http_get(soundcloud_rss, timeout=6, retries=1)
+        root = ET.fromstring(decode(data, charset))
+        eps: list[dict] = []
+        for item in root.findall("./channel/item")[:4]:
+            raw_title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip() or podcast_url
+            pub_dt = parse_date(item.findtext("pubDate"))
+            pub_str = pub_dt.strftime("%Y-%m-%d %H:%M") if pub_dt else ""
+            desc = item.findtext("description") or ""
+            clean_title = normalize_tw_terms(re.sub(r"【早晨財經速解讀】$", "", raw_title).strip())
+            outline_intro, summary_points = _build_yutinghao_outline(clean_title, [], desc, pub_str)
+            eps.append({
+                "videoId": "",
+                "title": clean_title or raw_title,
+                "url": link,
+                "publishedAt": pub_str,
+                "chapters": [],
+                "outlineIntro": outline_intro,
+                "summaryPoints": summary_points,
+                "_dateKey": _extract_episode_date_key(clean_title or raw_title, pub_str),
+            })
+        return eps
+
+    yt_eps: list[dict] = []
+    sc_eps: list[dict] = []
+    with cf.ThreadPoolExecutor(max_workers=2) as bpool:
+        f_yt = bpool.submit(_fetch_youtube)
+        f_sc = bpool.submit(_fetch_soundcloud)
+        try:
+            yt_eps = f_yt.result()
+        except Exception as exc:  # noqa: BLE001
+            log.warning("YouTube RSS 擷取失敗，將啟用 Podcast/快取備援：%s", exc)
+        try:
+            sc_eps = f_sc.result()
+        except Exception as exc:  # noqa: BLE001
+            log.debug("SoundCloud Podcast RSS 擷取失敗：%s", exc)
+
+    chosen: list[dict] = []
+    status_val = "ok"
+    if yt_eps and sc_eps:
+        yt_dk = yt_eps[0].get("_dateKey", "")
+        sc_dk = sc_eps[0].get("_dateKey", "")
+        if sc_dk > yt_dk:
+            # SoundCloud 09:09 已搶先上架當日最新集數，先採用並將 YouTube 集數補進近期存檔
+            chosen = [sc_eps[0]] + yt_eps[:3]
+            status_val = "podcast_lead"
+        else:
+            chosen = yt_eps
+    elif yt_eps:
+        chosen = yt_eps
+    elif sc_eps:
+        chosen = sc_eps
+        status_val = "podcast_backup"
+
+    # 若選用 Podcast 集數，且上一輪快取已有同日期 YouTube 影片連結與時間軸章節，自動合併保留
+    if chosen and cached_brief and isinstance(cached_brief.get("latest"), dict):
+        c_lat = cached_brief["latest"]
+        c_dk = _extract_episode_date_key(c_lat.get("title", ""), c_lat.get("publishedAt", ""))
+        top_dk = chosen[0].get("_dateKey", "")
+        if c_dk and c_dk == top_dk and c_lat.get("videoId") and not chosen[0].get("videoId"):
+            chosen[0]["videoId"] = c_lat["videoId"]
+            chosen[0]["url"] = c_lat.get("url") or chosen[0]["url"]
+            if c_lat.get("chapters") and not chosen[0].get("chapters"):
+                chosen[0]["chapters"] = c_lat["chapters"]
+                oi, sp = _build_yutinghao_outline(chosen[0]["title"], c_lat["chapters"], "", chosen[0]["publishedAt"])
+                chosen[0]["outlineIntro"] = oi
+                chosen[0]["summaryPoints"] = sp
+
+    if chosen:
+        clean_eps = [{k: v for k, v in ep.items() if not k.startswith("_")} for ep in chosen]
         return {
             "channelName": "游庭皓的財經皓角",
             "programName": "早晨財經速解讀（平日 08:30 至 09:00 直播）",
             "channelUrl": channel_url,
             "liveStreamUrl": live_url,
             "podcastUrl": podcast_url,
-            "status": "ok",
-            "latest": episodes[0],
-            "recent": episodes[1:4],
+            "status": status_val,
+            "latest": clean_eps[0],
+            "recent": clean_eps[1:4],
         }
-    except Exception as exc:  # noqa: BLE001
-        log.warning("擷取游庭皓 YouTube RSS 失敗，使用預設備援：%s", exc)
-        return fallback
+
+    if cached_brief and isinstance(cached_brief.get("latest"), dict):
+        log.info("雙源暫時無回應，保留上一輪真實財經皓角集數快取。")
+        return cached_brief
+    return fallback
 
 
 def _pick_representative(arts: list[Article], sec: str) -> Article:
@@ -2252,23 +2376,122 @@ def resolve_edition(choice: str, now: datetime) -> dict:
     if choice in ("morning", "evening"):
         key = choice
     else:
-        # 強制以台灣時間判定：05:00 - 12:59 為晨報版 07:30，13:00 - 04:59 為晚報版 16:00
+        # 強制以台灣時間判定：05:00 - 12:59 為晨報版（美股與早盤），13:00 - 04:59 為晚報版（台股與盤後）
         key = "morning" if 5 <= now.hour < 13 else "evening"
     return {
         "key": key,
-        "label": "晨報版 07:30" if key == "morning" else "晚報版 16:00",
+        "label": "晨報版（美股與早盤）" if key == "morning" else "晚報版（台股與盤後）",
         "name": "晨報版" if key == "morning" else "晚報版",
         "scheduledTime": "07:30" if key == "morning" else "16:00",
     }
 
 
+def load_existing_cache(out_dir: Path) -> dict:
+    """從既有 daily_news*.json 載入外電翻譯快取、首圖快取與有效財經皓角集數，減少重複網路請求。"""
+    translations_by_url: dict[str, tuple[str, str]] = {}
+    translations_by_orig: dict[str, tuple[str, str]] = {}
+    images_by_url: dict[str, str] = {}
+    cached_yutinghao: dict | None = None
+
+    for fname in ("daily_news.json", "daily_news_morning.json", "daily_news_evening.json"):
+        p = out_dir / fname
+        if not p.exists():
+            continue
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if data.get("dataMode") != "live":
+            continue
+
+        yb = data.get("yutinghaoBriefing")
+        if (
+            cached_yutinghao is None
+            and isinstance(yb, dict)
+            and isinstance(yb.get("latest"), dict)
+            and yb["latest"].get("title")
+            and "每日早晨財經速解讀｜市場總覽" not in str(yb["latest"].get("title", ""))
+            and (yb["latest"].get("videoId") or "/streams" not in str(yb["latest"].get("url", "")))
+        ):
+            cached_yutinghao = yb
+
+        for st in data.get("stories") or []:
+            u = st.get("url")
+            t = (st.get("title") or "").strip()
+            s = (st.get("summary") or "").strip()
+            t_orig = (st.get("titleOriginal") or "").strip()
+            if u and st.get("imageUrl"):
+                images_by_url.setdefault(u, st["imageUrl"])
+            if t and (t_orig or st.get("source") in ("WSJ 華爾街日報", "CNBC", "Bloomberg", "Reuters")):
+                if u:
+                    translations_by_url.setdefault(u, (t, s))
+                if t_orig:
+                    translations_by_orig.setdefault(t_orig.lower(), (t, s))
+            for src in st.get("sources") or []:
+                su = src.get("url")
+                sh = (src.get("headline") or "").strip()
+                if su and sh and src.get("media") in ("WSJ 華爾街日報", "CNBC", "Bloomberg", "Reuters"):
+                    translations_by_url.setdefault(su, (sh, ""))
+
+    return {
+        "translations_by_url": translations_by_url,
+        "translations_by_orig": translations_by_orig,
+        "images_by_url": images_by_url,
+        "yutinghao": cached_yutinghao,
+    }
+
+
 def collect_live(now: datetime) -> tuple[list[Article], list[dict]]:
+    """將所有來源子版攤平至單一高併發執行緒池平行抓取，大幅縮短 RSS 等待時間。"""
+    feed_jobs: list[tuple[SourceSpec, FeedSpec]] = [
+        (spec, feed) for spec in SOURCES for feed in spec.feeds
+    ]
+    by_source: dict[str, list[Article]] = {s.id: [] for s in SOURCES}
+    errs_by_source: dict[str, list[str]] = {s.id: [] for s in SOURCES}
+
+    def _fetch_one(spec: SourceSpec, feed: FeedSpec) -> tuple[str, list[Article], str | None]:
+        try:
+            data, _, charset = http_get(feed.url, timeout=6, retries=1)
+            text = decode(data, charset)
+            parsed = parse_cnyes_json(text, spec, feed) if feed.url.startswith("https://api.cnyes.com/") else parse_feed(text, spec, feed)
+            return spec.id, parsed, None
+        except Exception as exc:  # noqa: BLE001
+            msg = f"{type(exc).__name__}: {exc}"[:160]
+            log.warning("來源 %s (%s) 失敗：%s", spec.name, feed.section, msg)
+            return spec.id, [], msg
+
+    with cf.ThreadPoolExecutor(max_workers=min(20, max(4, len(feed_jobs)))) as pool:
+        futs = [pool.submit(_fetch_one, spec, feed) for spec, feed in feed_jobs]
+        for fut in cf.as_completed(futs):
+            sid, items, err = fut.result()
+            by_source[sid].extend(items)
+            if err:
+                errs_by_source[sid].append(err)
+
     articles: list[Article] = []
     statuses: list[dict] = []
-    with cf.ThreadPoolExecutor(max_workers=len(SOURCES)) as pool:
-        for items, status in pool.map(lambda s: fetch_source(s, now), SOURCES):
-            articles.extend(items)
-            statuses.append(status)
+    min_date = (now - timedelta(days=1)).date()
+    for spec in SOURCES:
+        cutoff = now - timedelta(hours=min(spec.max_age_h, 24))
+        kept_src = [
+            a for a in by_source[spec.id]
+            if a.published is not None
+            and a.published >= cutoff
+            and a.published.astimezone(TZ).date() >= min_date
+            and a.published <= now + timedelta(minutes=15)
+        ]
+        articles.extend(kept_src)
+        errs = errs_by_source[spec.id]
+        statuses.append({
+            "id": spec.id,
+            "name": spec.name,
+            "group": spec.group,
+            "section": spec.feeds[0].section if spec.feeds else "",
+            "ok": bool(kept_src),
+            "count": len(kept_src),
+            "error": "; ".join(errs) if errs and not kept_src else None,
+        })
+
     seen: set[str] = set()
     unique: list[Article] = []
     for a in articles:
@@ -2280,6 +2503,204 @@ def collect_live(now: datetime) -> tuple[list[Article], list[dict]]:
     kept = [a for a in unique if is_relevant(a)]
     log.info("即時抓取 %d 則，去重後 %d，通過白名單與題材過濾 %d。", len(articles), len(unique), len(kept))
     return kept, statuses
+
+
+# ---------------------------------------------------------------------------
+# 九之二、永久每日新聞歸檔（標題與精簡大綱）與 Git 歷史回補
+# ---------------------------------------------------------------------------
+def concise_archive_outline(summary: str, core_facts_list: list[dict] | None = None, max_len: int = 115) -> str:
+    """產出供歷史索引瀏覽的 1～2 行精簡大綱，保留完整語意、避免鉅細彌遺。"""
+    raw = (summary or "").strip()
+    if not raw and core_facts_list:
+        raw = str((core_facts_list[0] or {}).get("text") or "").strip()
+    text = clean_text(raw)
+    if not text:
+        return "（無摘要，請點擊標題閱讀原始報導）"
+    if len(text) <= max_len:
+        return text
+    return trim_complete_summary(text, max_len=max_len)
+
+
+def _normalize_archive_key(title: str, url: str) -> tuple[str, str]:
+    clean_u = ""
+    if url:
+        sp = urllib.parse.urlsplit(url.strip())
+        clean_u = f"{sp.netloc.lower()}{sp.path.rstrip('/')}"
+    clean_t = re.sub(r"[\W_]+", "", (title or "").lower())
+    return clean_u, clean_t
+
+
+def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
+    """將單期正式新聞合併進永久歸檔結構（同日合併去重、跨日避免重複洗版）。"""
+    if payload.get("dataMode") != "live":
+        return archive_data
+    date_str = str(payload.get("date") or "")[:10]
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
+        return archive_data
+
+    days_map: dict[str, dict] = {
+        str(d.get("date")): dict(d)
+        for d in (archive_data.get("days") or [])
+        if d.get("date")
+    }
+
+    # 收集早於本日之歷史已歸檔鍵值，避免跨 24h 窗口的同一新聞重複出現在連續兩天
+    seen_earlier_urls: set[str] = set()
+    seen_earlier_titles: set[str] = set()
+    for d_key, d_obj in days_map.items():
+        if d_key < date_str:
+            for it in d_obj.get("items") or []:
+                cu, ct = _normalize_archive_key(it.get("title", ""), it.get("url", ""))
+                if cu:
+                    seen_earlier_urls.add(cu)
+                if ct:
+                    seen_earlier_titles.add(ct)
+
+    existing_day = days_map.get(date_str) or {
+        "date": date_str,
+        "weekday": payload.get("weekday") or "",
+        "items": [],
+    }
+    if not existing_day.get("weekday") and payload.get("weekday"):
+        existing_day["weekday"] = payload["weekday"]
+
+    cur_items: list[dict] = list(existing_day.get("items") or [])
+    by_key: dict[str, dict] = {}
+    for it in cur_items:
+        cu, ct = _normalize_archive_key(it.get("title", ""), it.get("url", ""))
+        k = cu or ct
+        if k:
+            by_key[k] = it
+
+    fresh_candidates: list[dict] = []
+    carryover_candidates: list[dict] = []
+    for st in payload.get("stories") or []:
+        title = clean_text(str(st.get("title") or ""))
+        url = str(st.get("url") or "").strip()
+        if not title or not url:
+            continue
+        cu, ct = _normalize_archive_key(title, url)
+        entry = {
+            "title": title,
+            "outline": concise_archive_outline(str(st.get("summary") or ""), st.get("core_facts") or []),
+            "source": str(st.get("source") or ""),
+            "section": "deep" if st.get("section") == "deep" else "business_tech",
+            "url": url,
+            "score": int(st.get("score") or 0),
+        }
+        if (cu and cu in seen_earlier_urls) or (ct and ct in seen_earlier_titles):
+            carryover_candidates.append(entry)
+        else:
+            fresh_candidates.append(entry)
+
+    # 優先寫入本日新事件；若當日總則數仍不足 5 則才補入跨日延續要聞
+    to_add = list(fresh_candidates)
+    if len(by_key) + len(to_add) < 5:
+        to_add.extend(carryover_candidates[: max(0, 5 - len(by_key) - len(to_add))])
+
+    for entry in to_add:
+        cu, ct = _normalize_archive_key(entry["title"], entry["url"])
+        k = cu or ct
+        if not k:
+            continue
+        prev = by_key.get(k)
+        if not prev:
+            # 額外檢查標題重複（不同媒體 URL 指向完全相同標題）
+            dup = next((v for v in by_key.values() if _normalize_archive_key(v["title"], "")[1] == ct and ct), None)
+            if dup:
+                if entry["score"] > dup.get("score", 0):
+                    dup.update(entry)
+                continue
+            by_key[k] = entry
+        elif entry["score"] > prev.get("score", 0) or len(entry["outline"]) > len(prev.get("outline", "")) + 10:
+            prev["score"] = max(prev.get("score", 0), entry["score"])
+            if len(entry["outline"]) > len(prev.get("outline", "")):
+                prev["outline"] = entry["outline"]
+
+    merged_items = sorted(by_key.values(), key=lambda x: (-int(x.get("score") or 0), x.get("title", "")))[:24]
+    if merged_items:
+        existing_day["items"] = merged_items
+        days_map[date_str] = existing_day
+
+    sorted_days = sorted(days_map.values(), key=lambda d: d["date"], reverse=True)
+    total_items = sum(len(d.get("items") or []) for d in sorted_days)
+    return {
+        "schemaVersion": SCHEMA_VERSION,
+        "updatedAt": payload.get("updatedAt") or datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
+        "totalDays": len(sorted_days),
+        "totalItems": total_items,
+        "days": sorted_days,
+    }
+
+
+def backfill_archive_from_git(archive_path: Path) -> dict:
+    """從 Git 歷史提交回溯補齊過往每日新聞（僅擷取正式 live 紀錄之標題與精簡大綱）。"""
+    archive_data: dict = {"schemaVersion": SCHEMA_VERSION, "updatedAt": "", "totalDays": 0, "totalItems": 0, "days": []}
+    if archive_path.exists():
+        try:
+            archive_data = json.loads(archive_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            pass
+
+    target_files = ["public/daily_news.json", "public/daily_news_morning.json", "public/daily_news_evening.json"]
+    try:
+        proc = subprocess.run(
+            ["git", "log", "--reverse", "--format=%H", "--", *target_files],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        shas = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+    except Exception as exc:  # noqa: BLE001
+        log.warning("無法讀取 Git 歷史進行歸檔回補：%s", exc)
+        return archive_data
+
+    processed = 0
+    for sha in shas:
+        for rel in target_files:
+            try:
+                show = subprocess.run(
+                    ["git", "show", f"{sha}:{rel}"],
+                    cwd=str(ROOT),
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                    check=False,
+                )
+                if show.returncode != 0 or not show.stdout.strip():
+                    continue
+                hist_payload = json.loads(show.stdout)
+                if hist_payload.get("dataMode") == "live" and hist_payload.get("stories"):
+                    archive_data = merge_payload_into_archive(archive_data, hist_payload)
+                    processed += 1
+            except Exception:  # noqa: BLE001
+                continue
+    log.info("Git 歷史歸檔回補完成：掃描 %d 份歷史快照，累計 %d 天、%d 則新聞。",
+             processed, archive_data.get("totalDays", 0), archive_data.get("totalItems", 0))
+    return archive_data
+
+
+def update_news_archive(archive_path: Path, payload: dict, backfill: bool = False) -> dict:
+    """更新並原子寫入 public/news_archive.json，回傳輕量統計供首頁頁籤顯示。"""
+    archive_data: dict = {"schemaVersion": SCHEMA_VERSION, "updatedAt": "", "totalDays": 0, "totalItems": 0, "days": []}
+    if backfill or not archive_path.exists():
+        archive_data = backfill_archive_from_git(archive_path)
+    elif archive_path.exists():
+        try:
+            archive_data = json.loads(archive_path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("讀取既有歸檔失敗，改以空白重建：%s", exc)
+
+    archive_data = merge_payload_into_archive(archive_data, payload)
+    atomic_write_json(archive_path, archive_data)
+    log.info("已更新永久新聞歸檔：%s（累計 %d 天、%d 則）。",
+             archive_path, archive_data.get("totalDays", 0), archive_data.get("totalItems", 0))
+    return {
+        "totalDays": archive_data.get("totalDays", 0),
+        "totalItems": archive_data.get("totalItems", 0),
+    }
 
 
 def atomic_write_json(path: Path, payload: dict) -> None:
@@ -2644,6 +3065,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
       </section>"""
 
     embedded_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    archive_days_num = int((payload.get("archiveMeta") or {}).get("totalDays") or 0)
+    archive_days_badge = f"({archive_days_num} 天)" if archive_days_num > 0 else ""
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="zh-Hant-TW">
@@ -2655,6 +3078,16 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261122" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=20261122" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261122" />
+  <script>
+    (function () {{
+      try {{
+        var saved = localStorage.getItem("kyles-news-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      }} catch (_e) {{}}
+    }})();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Source+Serif+4:opsz,wght@8..60,600..700&display=swap" rel="stylesheet" />
@@ -2670,6 +3103,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
       <div class="masthead__utility">
         <div class="masthead__dateline">
           <span id="masthead-date">{esc(payload['date'])} {esc(payload['weekday'])}（更新：{esc(payload['updatedAt'])}）</span>
+          <span id="masthead-freshness" class="masthead__freshness"></span>
           <span id="masthead-edition" class="masthead__edition-tag">{esc(payload['edition']['label'])}</span>
         </div>
         <div class="search-tools">
@@ -2678,8 +3112,15 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             <input id="news-search" type="search" placeholder="台積電、主權基金、GTA…" autocomplete="off" />
           </div>
           <div class="edition-switch" role="group" aria-label="切換晨報與晚報版號">
-            <button type="button" class="edition-btn" data-edition-switch="morning" aria-pressed="{ 'true' if payload['edition']['key'] == 'morning' else 'false' }">晨報 07:30</button>
-            <button type="button" class="edition-btn" data-edition-switch="evening" aria-pressed="{ 'true' if payload['edition']['key'] == 'evening' else 'false' }">晚報 16:00</button>
+            <button type="button" class="edition-btn" data-edition-switch="morning" aria-pressed="{ 'true' if payload['edition']['key'] == 'morning' else 'false' }">晨報・美股</button>
+            <button type="button" class="edition-btn" data-edition-switch="evening" aria-pressed="{ 'true' if payload['edition']['key'] == 'evening' else 'false' }">晚報・台股</button>
+          </div>
+          <div class="utility-actions" role="group" aria-label="更新資料與切換主題">
+            <button type="button" id="refresh-news-btn" class="utility-btn" data-refresh-news aria-label="立即檢查最新新聞資料">↻ 更新</button>
+            <button type="button" id="theme-toggle" class="utility-btn" data-theme-toggle aria-label="切換深色或淺色主題" aria-pressed="false">
+              <span data-theme-icon aria-hidden="true">☾</span>
+              <span data-theme-label>深色</span>
+            </button>
           </div>
         </div>
       </div>
@@ -2704,11 +3145,17 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             單源提示<span class="filter-btn__count">({cnt_unv})</span>
           </button>
         </nav>
+        <div class="view-switch" role="group" aria-label="切換今日報版與歷日新聞歸檔">
+          <button type="button" class="view-btn" data-view-switch="today" aria-pressed="true">今日報版</button>
+          <button type="button" class="view-btn" data-view-switch="archive" aria-pressed="false">
+            歷史歸檔<span id="archive-days-count" class="filter-btn__count">{esc(archive_days_badge)}</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="main-content">
-      <section class="macro-section" aria-labelledby="macro-heading">
+      <section id="macro-section" class="macro-section" aria-labelledby="macro-heading">
         <div class="macro-section__head">
           <h2 id="macro-heading">全球總經、恐慌指數與原物料行情</h2>
           <p class="macro-section__note">美國 10 年期公債、<abbr>VIX</abbr> 恐慌指數、美元指數 (<abbr>DXY</abbr>)、<abbr>WTI</abbr> 原油、黃金期貨與台灣景氣燈號</p>
@@ -2783,6 +3230,33 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           </div>
         </section>
       </div>
+
+      <section id="archive-section" class="news-section archive-section" hidden aria-labelledby="archive-heading">
+        <div class="section-header">
+          <h2 id="archive-heading">歷日新聞永久歸檔</h2>
+          <p class="section-header__desc">永久記錄每日入選新聞之標題與精簡大綱，可直接搭配上方檢索框跨日期搜尋過往報導</p>
+        </div>
+        <div class="archive-toolbar">
+          <div class="archive-toolbar__filters">
+            <label class="archive-month-field" for="archive-month-filter">
+              <span>月份</span>
+              <select id="archive-month-filter" class="archive-select" aria-label="依月份篩選歷史新聞">
+                <option value="all">全部月份</option>
+              </select>
+            </label>
+            <div class="archive-section-tabs" role="group" aria-label="歷史新聞領域篩選">
+              <button type="button" class="archive-sec-btn" data-archive-section="all" aria-pressed="true">全部領域</button>
+              <button type="button" class="archive-sec-btn" data-archive-section="business_tech" aria-pressed="false">商業與科技</button>
+              <button type="button" class="archive-sec-btn" data-archive-section="deep" aria-pressed="false">深度專題</button>
+            </div>
+          </div>
+          <div class="archive-toolbar__right">
+            <p id="archive-stats" class="archive-stats">載入歷史歸檔中…</p>
+            <button type="button" id="archive-expand-btn" class="utility-btn" data-archive-expand-all>展開全部日期</button>
+          </div>
+        </div>
+        <div id="archive-container" class="archive-days"></div>
+      </section>
     </main>
 
     <footer class="colophon" role="contentinfo">
@@ -2828,24 +3302,27 @@ def validate(payload: dict) -> list[str]:
 
 
 def run(args: argparse.Namespace) -> int:
+    t0 = time.monotonic()
     now = datetime.now(TZ)
     out_path = Path(args.out)
+    archive_path = Path(args.archive) if getattr(args, "archive", None) else out_path.parent / "news_archive.json"
     mode = "sample" if args.sample else "live"
     ed = resolve_edition(args.edition, now)
     ed_key = ed.get("key", "morning")
 
     if mode == "live":
+        existing_cache = load_existing_cache(out_path.parent)
         with cf.ThreadPoolExecutor(max_workers=3) as top_pool:
             fut_live = top_pool.submit(collect_live, now)
             fut_macro = top_pool.submit(collect_macro, args, edition_key=ed_key, sample_only=False)
-            fut_yt = top_pool.submit(fetch_yutinghao_briefing, False)
+            fut_yt = top_pool.submit(fetch_yutinghao_briefing, False, existing_cache.get("yutinghao"))
             live_articles, statuses = fut_live.result()
             macro = fut_macro.result()
             yutinghao_briefing = fut_yt.result()
-        translate_articles(live_articles)
+        translate_articles(live_articles, existing_cache)
         # 正式環境 100% 僅使用真實 RSS/API 抓取之即時新聞，絕不混入任何 Seed 假資料或假網址
         stories, story_articles, stats = build_stories(live_articles, args.threshold, target_count=12)
-        attach_images(stories, story_articles)
+        attach_images(stories, story_articles, existing_cache.get("images_by_url"))
         analysed_count = len(live_articles)
     else:
         seed_articles = curated_benchmark_articles(now)
@@ -2889,6 +3366,22 @@ def run(args: argparse.Namespace) -> int:
         log.error("輸出驗證失敗：%s", "; ".join(problems))
         return 2
 
+    # 0. 正式模式下更新永久每日新聞歸檔，並將累計天數寫入 payload.archiveMeta
+    if mode == "live":
+        payload["archiveMeta"] = update_news_archive(
+            archive_path,
+            payload,
+            backfill=bool(getattr(args, "backfill_git", False)),
+        )
+    elif archive_path.exists():
+        try:
+            arch = json.loads(archive_path.read_text(encoding="utf-8"))
+            payload["archiveMeta"] = {"totalDays": arch.get("totalDays", 0), "totalItems": arch.get("totalItems", 0)}
+        except Exception:  # noqa: BLE001
+            payload["archiveMeta"] = {"totalDays": 0, "totalItems": 0}
+    else:
+        payload["archiveMeta"] = {"totalDays": 0, "totalItems": 0}
+
     # 1. 寫入主檔案 daily_news.json
     atomic_write_json(out_path, payload)
 
@@ -2906,7 +3399,7 @@ def run(args: argparse.Namespace) -> int:
         other_payload = dict(payload)
         other_payload["edition"] = {
             "key": other_key,
-            "label": "晚報版 16:00" if other_key == "evening" else "晨報版 07:30",
+            "label": "晚報版（台股與盤後）" if other_key == "evening" else "晨報版（美股與早盤）",
             "name": "晚報版" if other_key == "evening" else "晨報版",
             "scheduledTime": "16:00" if other_key == "evening" else "07:30",
         }
@@ -2925,6 +3418,7 @@ def run(args: argparse.Namespace) -> int:
             existing_other["market_focus"] = other_focus
             existing_other["edition_markets"] = macro["edition_markets"]
             existing_other["yutinghaoBriefing"] = yutinghao_briefing
+            existing_other["archiveMeta"] = payload["archiveMeta"]
             atomic_write_json(other_out, existing_other)
             log.info("已同步升級另一版號行情結構：%s", other_out)
         except Exception as exc:  # noqa: BLE001
@@ -2932,16 +3426,19 @@ def run(args: argparse.Namespace) -> int:
 
     html_path = Path(args.html) if getattr(args, "html", None) else out_path.parent / "index.html"
     render_dashboard_html(payload, html_path)
-    log.info("已同步更新 HTML 靜態渲染檔案：%s", html_path)
+    elapsed = time.monotonic() - t0
+    log.info("已同步更新 HTML 靜態渲染檔案：%s（總耗時 %.2f 秒）", html_path, elapsed)
     log.info("已寫入 %s（模式：%s，入選 >=%d 分共 %d 則，總分析 %d 則，分群 %d，淘汰 %d）。",
              out_path, mode, args.threshold, len(stories), analysed_count, stats["clusters"], stats["below_threshold"])
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="產出新聞儀表板使用的 public/daily_news.json 與 index.html")
+    ap = argparse.ArgumentParser(description="產出新聞儀表板使用的 public/daily_news.json、news_archive.json 與 index.html")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="輸出路徑，預設 public/daily_news.json")
     ap.add_argument("--html", default="", help="同步渲染 HTML 路徑，預設為與 --out 同目錄之 index.html")
+    ap.add_argument("--archive", default="", help="永久歷史歸檔 JSON 路徑，預設為與 --out 同目錄之 news_archive.json")
+    ap.add_argument("--backfill-git", action="store_true", help="從 Git 歷史提交回溯補齊過往每日新聞歸檔")
     ap.add_argument("--edition", choices=["auto", "morning", "evening"], default="auto")
     ap.add_argument("--threshold", type=int, default=80, help="重要性分數門檻，預設 80")
     ap.add_argument("--sample", action="store_true", help="僅使用內建驗證資料（離線可用）")

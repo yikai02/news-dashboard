@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  const THEME_STORAGE_KEY = "kyles-news-theme";
+
   const state = {
     payload: null,
     editionMarketsCache: {},
@@ -9,7 +11,81 @@
     query: "",
     editionOverride: null,
     expandedIds: new Set(),
+    view: "today",
+    archive: null,
+    archiveLoading: false,
+    archiveError: "",
+    archiveMonth: "all",
+    archiveSection: "all",
+    archiveExpandAll: false,
+    lastCheckedAt: Date.now(),
   };
+
+  function getStoredTheme() {
+    try {
+      const val = localStorage.getItem(THEME_STORAGE_KEY);
+      return val === "dark" || val === "light" ? val : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function getEffectiveTheme() {
+    const stored = getStoredTheme();
+    if (stored) return stored;
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function applyTheme(theme, persist) {
+    const mode = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", mode);
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, mode);
+      } catch (_err) {
+        // ignore storage errors
+      }
+    }
+    const btn = document.getElementById("theme-toggle");
+    if (btn) {
+      const isDark = mode === "dark";
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      btn.setAttribute("title", isDark ? "切換至淺色報紙主題" : "切換至深色報版主題");
+      const icon = btn.querySelector("[data-theme-icon]");
+      const label = btn.querySelector("[data-theme-label]");
+      if (icon) icon.textContent = isDark ? "☀" : "☾";
+      if (label) label.textContent = isDark ? "淺色" : "深色";
+    }
+  }
+
+  function formatRelativeAge(isoStr) {
+    if (!isoStr) return "";
+    try {
+      const ts = new Date(isoStr).getTime();
+      if (Number.isNaN(ts)) return "";
+      const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+      if (diffMin < 2) return "剛剛更新";
+      if (diffMin < 60) return `${diffMin} 分鐘前`;
+      const hrs = Math.floor(diffMin / 60);
+      const mins = diffMin % 60;
+      if (hrs < 24) return mins > 0 ? `${hrs} 小時 ${mins} 分前` : `${hrs} 小時前`;
+      return `${Math.floor(hrs / 24)} 天前`;
+    } catch (_err) {
+      return "";
+    }
+  }
+
+  function updateFreshnessLabel() {
+    const el = document.getElementById("masthead-freshness");
+    if (!el || !state.payload) return;
+    const rel = formatRelativeAge(state.payload.generatedAt);
+    el.textContent = rel ? `· ${rel}` : "";
+  }
 
   function escapeHtml(raw) {
     return String(raw ?? "")
@@ -497,25 +573,36 @@
     const ed = state.editionOverride
       ? {
           key: state.editionOverride,
-          label: state.editionOverride === "morning" ? "晨報版 07:30" : "晚報版 16:00",
+          label: state.editionOverride === "morning" ? "晨報版（美股與早盤）" : "晚報版（台股與盤後）",
         }
-      : payload.edition || { key: "morning", label: "晨報版 07:30" };
+      : payload.edition || { key: "morning", label: "晨報版（美股與早盤）" };
 
     const edNode = document.getElementById("masthead-edition");
     const dateNode = document.getElementById("masthead-date");
     const statsNode = document.getElementById("masthead-stats");
+    const archCountNode = document.getElementById("archive-days-count");
     if (edNode) edNode.textContent = ed.label;
     document.title = `Kyle’s News｜現代商業與深度時事新聞（${ed.label}）`;
     if (dateNode) {
       dateNode.textContent = `${payload.date || ""} ${payload.weekday || ""}（更新：${payload.updatedAt || ""}）`;
     }
+    updateFreshnessLabel();
     if (statsNode && payload.stats) {
       statsNode.textContent = `本期收錄 ${payload.stats.passed} 則報導（>=${payload.threshold || 80} 分）｜ 即時掃描 ${payload.stats.articlesAnalysed} 篇來源文章`;
+    }
+    const totalDays = state.archive?.totalDays || payload.archiveMeta?.totalDays || 0;
+    if (archCountNode && totalDays > 0) {
+      archCountNode.textContent = `(${totalDays} 天)`;
     }
 
     document.querySelectorAll("[data-edition-switch]").forEach((btn) => {
       const k = btn.getAttribute("data-edition-switch");
       btn.setAttribute("aria-pressed", k === ed.key ? "true" : "false");
+    });
+
+    document.querySelectorAll("[data-view-switch]").forEach((btn) => {
+      const v = btn.getAttribute("data-view-switch");
+      btn.setAttribute("aria-pressed", v === state.view ? "true" : "false");
     });
 
     const stories = Array.isArray(payload.stories) ? payload.stories : [];
@@ -527,7 +614,7 @@
     };
     document.querySelectorAll("[data-filter]").forEach((btn) => {
       const f = btn.getAttribute("data-filter");
-      btn.setAttribute("aria-pressed", f === state.filter ? "true" : "false");
+      btn.setAttribute("aria-pressed", state.view === "today" && f === state.filter ? "true" : "false");
       const badge = btn.querySelector(".filter-btn__count");
       if (badge && Object.prototype.hasOwnProperty.call(counts, f)) {
         badge.textContent = `(${counts[f]})`;
@@ -546,16 +633,231 @@
       .join("");
   }
 
+  function syncViewVisibility() {
+    const isArchive = state.view === "archive";
+    const todaySectionIds = [
+      "macro-section",
+      "market-focus-section",
+      "yutinghao-section",
+      "lead-section",
+      "secondary-section",
+      "empty-state",
+      "error-state",
+    ];
+    const archiveSec = document.getElementById("archive-section");
+    if (archiveSec) archiveSec.hidden = !isArchive;
+
+    if (isArchive) {
+      todaySectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.hidden = true;
+      });
+    } else {
+      const macroSec = document.getElementById("macro-section");
+      const ytSec = document.getElementById("yutinghao-section");
+      if (macroSec) macroSec.hidden = false;
+      if (ytSec) ytSec.hidden = false;
+    }
+
+    const searchInput = document.getElementById("news-search");
+    if (searchInput) {
+      searchInput.placeholder = isArchive
+        ? "搜尋歷日新聞標題、大綱或來源…"
+        : "台積電、主權基金、GTA…";
+    }
+  }
+
+  function populateArchiveMonths() {
+    const select = document.getElementById("archive-month-filter");
+    const days = Array.isArray(state.archive?.days) ? state.archive.days : [];
+    if (!select) return;
+    const months = Array.from(
+      new Set(days.map((d) => String(d.date || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))
+    ).sort((a, b) => (a < b ? 1 : -1));
+
+    const options = ['<option value="all">全部月份</option>'].concat(
+      months.map((m) => {
+        const [yy, mm] = m.split("-");
+        return `<option value="${escapeHtml(m)}">${escapeHtml(yy)} 年 ${escapeHtml(mm)} 月</option>`;
+      })
+    );
+    select.innerHTML = options.join("");
+    if (state.archiveMonth !== "all" && !months.includes(state.archiveMonth)) {
+      state.archiveMonth = "all";
+    }
+    select.value = state.archiveMonth;
+  }
+
+  function renderArchive() {
+    const container = document.getElementById("archive-container");
+    const statsEl = document.getElementById("archive-stats");
+    const expandBtn = document.getElementById("archive-expand-btn");
+    if (!container) return;
+
+    document.querySelectorAll("[data-archive-section]").forEach((btn) => {
+      const sec = btn.getAttribute("data-archive-section");
+      btn.setAttribute("aria-pressed", sec === state.archiveSection ? "true" : "false");
+    });
+
+    if (expandBtn) {
+      expandBtn.textContent = state.archiveExpandAll ? "收合較早日期" : "展開全部日期";
+    }
+
+    if (state.archiveLoading) {
+      if (statsEl) statsEl.textContent = "正在載入歷史新聞歸檔…";
+      container.innerHTML = `<div class="archive-skeleton" aria-busy="true" aria-label="載入歷史新聞中">
+        <div class="archive-skeleton__row"></div>
+        <div class="archive-skeleton__row"></div>
+        <div class="archive-skeleton__row"></div>
+        <div class="archive-skeleton__row"></div>
+      </div>`;
+      return;
+    }
+
+    if (state.archiveError) {
+      if (statsEl) statsEl.textContent = "歷史歸檔載入失敗";
+      container.innerHTML = `<div class="state-banner">
+        <h3>無法讀取歷日新聞歸檔</h3>
+        <p>${escapeHtml(state.archiveError)}</p>
+        <button type="button" class="yutinghao-btn" data-retry-archive>重新載入歷史歸檔</button>
+      </div>`;
+      return;
+    }
+
+    const allDays = Array.isArray(state.archive?.days) ? state.archive.days : [];
+    const q = state.query.trim().toLowerCase();
+    const filteredDays = [];
+    let matchedItems = 0;
+
+    for (const day of allDays) {
+      const dateStr = String(day.date || "");
+      if (state.archiveMonth !== "all" && !dateStr.startsWith(state.archiveMonth)) {
+        continue;
+      }
+      const items = (Array.isArray(day.items) ? day.items : []).filter((it) => {
+        if (state.archiveSection !== "all" && it.section !== state.archiveSection) {
+          return false;
+        }
+        if (!q) return true;
+        const hay = `${it.title || ""} ${it.outline || ""} ${it.source || ""} ${dateStr}`.toLowerCase();
+        return hay.includes(q);
+      });
+      if (items.length > 0) {
+        filteredDays.push({ ...day, items });
+        matchedItems += items.length;
+      }
+    }
+
+    if (statsEl) {
+      if (q || state.archiveMonth !== "all" || state.archiveSection !== "all") {
+        statsEl.textContent = `篩選結果：共 ${filteredDays.length} 天、${matchedItems} 則新聞（歸檔總計 ${allDays.length} 天）`;
+      } else {
+        statsEl.textContent = `永久歸檔累計 ${allDays.length} 天、${matchedItems} 則重點新聞`;
+      }
+    }
+
+    if (filteredDays.length === 0) {
+      container.innerHTML = `<div class="state-banner">
+        <h3>找不到符合條件的歷史新聞</h3>
+        <p>目前搜尋字詞或月份篩選條件下沒有相符紀錄，請清除篩選以瀏覽完整歷史列表。</p>
+        <button type="button" class="yutinghao-btn" data-reset-archive>清除歷史篩選</button>
+      </div>`;
+      return;
+    }
+
+    const shouldOpenAll = Boolean(q) || state.archiveMonth !== "all" || state.archiveExpandAll;
+    container.innerHTML = filteredDays
+      .map((day, idx) => {
+        const isOpen = shouldOpenAll || idx < 10;
+        const itemsHtml = day.items
+          .map((it) => {
+            const secLabel = it.section === "deep" ? "深度專題" : "商業與科技";
+            return `<li class="archive-item">
+              <div class="archive-item__head">
+                <h4 class="archive-item__title">
+                  <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.title)}</a>
+                </h4>
+                <div class="archive-item__meta">
+                  <span>${escapeHtml(it.source || "")}</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="archive-item__section">${escapeHtml(secLabel)}</span>
+                </div>
+              </div>
+              <p class="archive-item__outline">${escapeHtml(it.outline || "")}</p>
+            </li>`;
+          })
+          .join("");
+        return `<details class="archive-day"${isOpen ? " open" : ""}>
+          <summary class="archive-day__summary">
+            <h3 class="archive-day__title">${escapeHtml(day.date)} ${escapeHtml(day.weekday || "")}</h3>
+            <div class="archive-day__meta">
+              <span>共 ${day.items.length} 則</span>
+              <span class="archive-day__toggle" aria-hidden="true"></span>
+            </div>
+          </summary>
+          <ul class="archive-list">${itemsHtml}</ul>
+        </details>`;
+      })
+      .join("");
+  }
+
+  async function loadArchiveData(forceRefresh) {
+    if (state.archiveLoading) return;
+    if (state.archive && !forceRefresh) {
+      renderArchive();
+      return;
+    }
+    state.archiveLoading = true;
+    state.archiveError = "";
+    renderArchive();
+
+    try {
+      const url = forceRefresh ? `./news_archive.json?t=${Date.now()}` : "./news_archive.json";
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      state.archive = data;
+      state.archiveLoading = false;
+      populateArchiveMonths();
+      if (state.payload) updateMasthead(state.payload);
+      renderArchive();
+    } catch (err) {
+      state.archiveLoading = false;
+      state.archiveError = `無法讀取 ./news_archive.json（${err.message || "連線異常"}）。請稍後再試。`;
+      renderArchive();
+    }
+  }
+
+  function setView(targetView) {
+    state.view = targetView === "archive" ? "archive" : "today";
+    syncUrlState();
+    renderAll();
+    if (state.view === "archive" && !state.archive && !state.archiveLoading) {
+      loadArchiveData(false);
+    }
+  }
+
   function renderAll() {
     const payload = state.payload;
-    if (!payload) return;
+    if (!payload) {
+      syncViewVisibility();
+      if (state.view === "archive") renderArchive();
+      return;
+    }
 
     const activeEditionKey = state.editionOverride || payload.edition?.key || "morning";
     updateMasthead(payload);
+    syncViewVisibility();
+    renderColophon(payload);
+
+    if (state.view === "archive") {
+      renderArchive();
+      return;
+    }
+
     renderMacroBar(payload);
     renderMarketFocus(payload, activeEditionKey);
     renderYutinghaoBriefing(payload);
-    renderColophon(payload);
 
     const allStories = Array.isArray(payload.stories) ? payload.stories : [];
     const filtered = filterStories(allStories);
@@ -643,6 +945,16 @@
   function syncUrlState() {
     try {
       const url = new URL(window.location.href);
+      if (state.view === "archive") {
+        url.searchParams.set("view", "archive");
+      } else {
+        url.searchParams.delete("view");
+      }
+      if (state.archiveMonth && state.archiveMonth !== "all") {
+        url.searchParams.set("month", state.archiveMonth);
+      } else {
+        url.searchParams.delete("month");
+      }
       if (state.filter && state.filter !== "all") {
         url.searchParams.set("section", state.filter);
       } else {
@@ -662,6 +974,13 @@
   function readUrlState() {
     try {
       const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "archive") {
+        state.view = "archive";
+      }
+      const m = params.get("month");
+      if (m && /^\d{4}-\d{2}$/.test(m)) {
+        state.archiveMonth = m;
+      }
       const sec = params.get("section");
       if (sec && ["all", "business_tech", "deep", "unverified"].includes(sec)) {
         state.filter = sec;
@@ -677,8 +996,99 @@
     }
   }
 
+  async function refreshLatestNews() {
+    const btn = document.getElementById("refresh-news-btn");
+    if (btn) {
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = "檢查中…";
+    }
+    try {
+      const targetFile =
+        state.editionOverride === "morning"
+          ? "./daily_news_morning.json"
+          : state.editionOverride === "evening"
+          ? "./daily_news_evening.json"
+          : "./daily_news.json";
+      const resp = await fetch(`${targetFile}?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const fresh = await resp.json();
+      state.payload = fresh;
+      state.lastCheckedAt = Date.now();
+      if (state.view === "archive" || state.archive) {
+        await loadArchiveData(true);
+      }
+      renderAll();
+      if (btn) {
+        btn.textContent = "✓ 已最新";
+        setTimeout(() => {
+          btn.textContent = "↻ 更新";
+          btn.disabled = false;
+        }, 1600);
+      }
+    } catch (_err) {
+      if (btn) {
+        btn.textContent = "↻ 重試";
+        btn.disabled = false;
+      }
+    }
+  }
+
   function bindEvents() {
     document.addEventListener("click", (ev) => {
+      const themeBtn = ev.target.closest("[data-theme-toggle]");
+      if (themeBtn) {
+        const nextTheme = getEffectiveTheme() === "dark" ? "light" : "dark";
+        applyTheme(nextTheme, true);
+        return;
+      }
+
+      const refreshBtn = ev.target.closest("[data-refresh-news]");
+      if (refreshBtn) {
+        refreshLatestNews();
+        return;
+      }
+
+      const viewBtn = ev.target.closest("[data-view-switch]");
+      if (viewBtn) {
+        setView(viewBtn.getAttribute("data-view-switch") || "today");
+        return;
+      }
+
+      const archSecBtn = ev.target.closest("[data-archive-section]");
+      if (archSecBtn) {
+        state.archiveSection = archSecBtn.getAttribute("data-archive-section") || "all";
+        renderArchive();
+        return;
+      }
+
+      const archExpandBtn = ev.target.closest("[data-archive-expand-all]");
+      if (archExpandBtn) {
+        state.archiveExpandAll = !state.archiveExpandAll;
+        renderArchive();
+        return;
+      }
+
+      const retryArchBtn = ev.target.closest("[data-retry-archive]");
+      if (retryArchBtn) {
+        loadArchiveData(true);
+        return;
+      }
+
+      const resetArchBtn = ev.target.closest("[data-reset-archive]");
+      if (resetArchBtn) {
+        state.archiveMonth = "all";
+        state.archiveSection = "all";
+        state.query = "";
+        const input = document.getElementById("news-search");
+        if (input) input.value = "";
+        const sel = document.getElementById("archive-month-filter");
+        if (sel) sel.value = "all";
+        syncUrlState();
+        renderArchive();
+        return;
+      }
+
       const toggleBtn = ev.target.closest("[data-toggle-story]");
       if (toggleBtn) {
         const sid = toggleBtn.getAttribute("data-toggle-story");
@@ -692,13 +1102,14 @@
         }
         toggleBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
         if (drawer) drawer.setAttribute("data-open", willOpen ? "true" : "false");
-        if (label) label.textContent = willOpen ? "收合明細" : "展開明細";
+        if (label) label.textContent = willOpen ? "收合" : "展開";
         return;
       }
 
       const filterBtn = ev.target.closest("[data-filter]");
       if (filterBtn) {
         state.filter = filterBtn.getAttribute("data-filter") || "all";
+        state.view = "today";
         syncUrlState();
         renderAll();
         return;
@@ -707,6 +1118,8 @@
       const editionBtn = ev.target.closest("[data-edition-switch]");
       if (editionBtn) {
         const targetEd = editionBtn.getAttribute("data-edition-switch");
+        state.view = "today";
+        syncUrlState();
         loadEdition(targetEd);
         return;
       }
@@ -727,15 +1140,51 @@
       searchInput.addEventListener("input", (ev) => {
         state.query = ev.target.value || "";
         syncUrlState();
-        renderAll();
+        if (state.view === "archive") {
+          renderArchive();
+        } else {
+          renderAll();
+        }
       });
     }
+
+    const monthSelect = document.getElementById("archive-month-filter");
+    if (monthSelect) {
+      monthSelect.addEventListener("change", (ev) => {
+        state.archiveMonth = ev.target.value || "all";
+        syncUrlState();
+        renderArchive();
+      });
+    }
+
+    if (window.matchMedia) {
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemThemeChange = (e) => {
+        if (!getStoredTheme()) {
+          applyTheme(e.matches ? "dark" : "light", false);
+        }
+      };
+      if (typeof mql.addEventListener === "function") {
+        mql.addEventListener("change", onSystemThemeChange);
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        updateFreshnessLabel();
+        if (Date.now() - state.lastCheckedAt > 5 * 60 * 1000) {
+          refreshLatestNews();
+        }
+      }
+    });
+
+    setInterval(updateFreshnessLabel, 60 * 1000);
   }
 
   async function loadEdition(key) {
     const filename = key === "evening" ? "./daily_news_evening.json" : "./daily_news_morning.json";
     try {
-      const resp = await fetch(filename, { cache: "no-store" });
+      const resp = await fetch(`${filename}?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const fresh = await resp.json();
       state.payload = fresh;
@@ -744,7 +1193,7 @@
     } catch (err) {
       console.warn(`無法載入 ${filename}，嘗試讀取 ./daily_news.json:`, err);
       try {
-        const resp = await fetch("./daily_news.json", { cache: "no-store" });
+        const resp = await fetch(`./daily_news.json?t=${Date.now()}`, { cache: "no-store" });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const fresh = await resp.json();
         state.payload = fresh;
@@ -771,14 +1220,19 @@
       }
     }
 
+    if (state.view === "archive") {
+      loadArchiveData(false);
+    }
+
     try {
-      const resp = await fetch("./daily_news.json", { cache: "no-store" });
+      const resp = await fetch(`./daily_news.json?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const fresh = await resp.json();
       state.payload = fresh;
+      state.lastCheckedAt = Date.now();
       renderAll();
     } catch (err) {
-      if (!state.payload) {
+      if (!state.payload && state.view === "today") {
         const errBox = document.getElementById("error-state");
         if (errBox) {
           errBox.hidden = false;
@@ -789,6 +1243,7 @@
     }
   }
 
+  applyTheme(getEffectiveTheme(), false);
   readUrlState();
   bindEvents();
   loadNewsData();

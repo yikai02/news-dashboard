@@ -1,13 +1,15 @@
 name: 每日新聞抓取與 GitHub Pages 自動部署
 
 on:
-  # 主排程由 Cloudflare Workers 每日 5 次準點呼叫 workflow_dispatch API（零排隊延遲）；
-  # 同步保留 2 組離峰 GitHub 原生 schedule 作為「零過期自動兜底備援」：
-  # 只要距離上次更新小於 4.5 小時就會自動略過（不重跑、不發重複通知）；
-  # 若外部 Token 到期或 Cloudflare 異常導致超過 4.5 小時未更新，立即自動接手補跑並告警！
+  # 主排程由 Cloudflare Workers 每日 14 次準點呼叫 workflow_dispatch API（零排隊延遲）；
+  # 同步保留 3 組離峰 GitHub 原生 schedule 作為「零過期自動兜底備援」：
+  # 只要距離上次更新小於 2.2 小時就會自動略過（不重跑、不發重複通知）；
+  # 若外部 Token 到期或 Cloudflare 異常導致超過 2.2 小時未更新，立即自動接手補跑並告警！
   schedule:
-    # UTC 01:17 -> 台灣時間 09:17 晨報安全兜底
-    - cron: '17 1 * * *'
+    # UTC 01:50 -> 台灣時間 09:50 早盤與財經皓角安全兜底
+    - cron: '50 1 * * *'
+    # UTC 05:50 -> 台灣時間 13:50 午後安全兜底
+    - cron: '50 5 * * *'
     # UTC 09:43 -> 台灣時間 17:43 晚報安全兜底
     - cron: '43 9 * * *'
   workflow_dispatch:
@@ -26,6 +28,7 @@ on:
       - main
     paths-ignore:
       - 'public/daily_news*.json'
+      - 'public/news_archive.json'
       - 'public/index.html'
       - '.hallmark/**'
       - 'README.md'
@@ -70,7 +73,7 @@ jobs:
           tz = ZoneInfo("Asia/Taipei")
           now = datetime.now(tz)
           ed = inp if inp in ("morning", "evening") else ("morning" if 5 <= now.hour < 13 else "evening")
-          ed_label = "晨報版 07:30" if ed == "morning" else "晚報版 16:00"
+          ed_label = "晨報版（美股與早盤）" if ed == "morning" else "晚報版（台股與盤後）"
 
           should_run = True
           is_fallback = False
@@ -86,9 +89,9 @@ jobs:
                           age_hours = (now - last_dt).total_seconds() / 3600.0
                   except Exception:
                       age_hours = 999.0
-              if age_hours < 4.5:
+              if age_hours < 2.2:
                   should_run = False
-                  print(f"::notice::距上次更新僅 {age_hours:.1f} 小時（< 4.5h），Cloudflare 準點排程正常運作中，兜底備援略過。")
+                  print(f"::notice::距上次更新僅 {age_hours:.1f} 小時（< 2.2h），Cloudflare 準點排程正常運作中，兜底備援略過。")
               else:
                   is_fallback = True
                   print(f"::warning::距上次更新已達 {age_hours:.1f} 小時，啟動 GitHub 零過期兜底補跑（請檢查 Cloudflare Token）。")
@@ -106,11 +109,10 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: 安裝相依套件
+      - name: 檢查時區套件（Ubuntu 內建時略過 pip 以加速建置）
         if: steps.guard.outputs.should_run == 'true'
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -c "from zoneinfo import ZoneInfo; ZoneInfo('Asia/Taipei')" 2>/dev/null || pip install -q -r requirements.txt
 
       - name: 執行新聞抓取、重要性評分與 HTML 同步渲染
         if: steps.guard.outputs.should_run == 'true'
@@ -126,7 +128,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/daily_news*.json public/index.html
+          git add public/daily_news*.json public/news_archive.json public/index.html
           if git diff --staged --quiet; then
             echo "無新增變更，跳過 Commit"
           else
@@ -168,14 +170,20 @@ jobs:
           IS_FALLBACK: ${{ needs.update-and-build.outputs.is_fallback }}
         run: |
           DEPLOY_TIME=$(date '+%H:%M')
+          DEPLOY_HOUR=$(date '+%H')
+          PRIORITY="low"
+          case "$DEPLOY_HOUR" in
+            07|09|12|16|21) PRIORITY="default" ;;
+          esac
           if [ "$IS_FALLBACK" = "true" ]; then
-            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 準點排程超過 4.5 小時未觸發，請檢查 GitHub Token 是否到期。"
+            PRIORITY="default"
+            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 準點排程超過 2.2 小時未觸發，請檢查 GitHub Token 是否到期。"
           else
             MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已更新並部署完畢，點擊直接查看最新 12 則頭條與財經皓角重點！"
           fi
           curl -4 -fsS --retry 2 --max-time 10 \
             -H "Title: Dashboard Updated" \
-            -H "Priority: default" \
+            -H "Priority: ${PRIORITY}" \
             -H "Tags: white_check_mark,newspaper" \
             -H "Click: https://yikai02.github.io/news-dashboard/" \
             -d "$MSG" \

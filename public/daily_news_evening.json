@@ -3,14 +3,14 @@
   "siteName": "Kyle's News",
   "edition": {
     "key": "evening",
-    "label": "晚報版 16:00",
+    "label": "晚報版（台股與盤後）",
     "name": "晚報版",
     "scheduledTime": "16:00"
   },
-  "generatedAt": "2026-12-25T21:31:06+08:00",
-  "updatedAt": "2026-12-25 21:31",
-  "date": "2026-12-25",
-  "weekday": "星期五",
+  "generatedAt": "2026-12-26T14:42:44+08:00",
+  "updatedAt": "2026-12-26 14:42",
+  "date": "2026-12-26",
+  "weekday": "星期六",
   "dataMode": "live",
   "threshold": 80,
   "scoreWeights": {
@@ -129,7 +129,7 @@
         "value": 80.63,
         "change": -0.66,
         "changePct": -0.81,
-        "asOf": "2026-12-24",
+        "asOf": "2026-12-25",
         "history": [
           81.59,
           82.29,
@@ -161,7 +161,7 @@
         "value": 3651.5,
         "change": 32.9,
         "changePct": 0.91,
-        "asOf": "2026-12-24",
+        "asOf": "2026-12-25",
         "history": [
           3784.8,
           3797.1,
@@ -319,7 +319,7 @@
         "value": 80.63,
         "change": -0.66,
         "changePct": -0.81,
-        "asOf": "2026-12-24",
+        "asOf": "2026-12-25",
         "history": [
           81.59,
           82.29,
@@ -351,7 +351,7 @@
         "value": 3651.5,
         "change": 32.9,
         "changePct": 0.91,
-        "asOf": "2026-12-24",
+        "asOf": "2026-12-25",
         "history": [
           3784.8,
           3797.1,
@@ -1819,7 +1819,7 @@
       "value": 80.63,
       "change": -0.66,
       "changePct": -0.81,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "history": [
         81.59,
         82.29,
@@ -1851,7 +1851,7 @@
       "value": 3651.5,
       "change": 32.9,
       "changePct": 0.91,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "history": [
         3784.8,
         3797.1,
@@ -3214,71 +3214,178 @@
     "channelUrl": "https://www.youtube.com/@yutinghaofinance",
     "liveStreamUrl": "https://www.youtube.com/@yutinghaofinance/streams",
     "podcastUrl": "https://podcasts.apple.com/tw/podcast/%E6%B8%B8%E5%BA%AD%E7%9A%93%E7%9A%84%E8%B2%A1%E7%B6%93%E7%9A%93%E8%A7%92/id1488295306",
-    "status": "cached",
+    "status": "podcast_backup",
     "latest": {
-      "title": "每日早晨財經速解讀｜市場總覽與台美股總經對策",
-      "url": "https://www.youtube.com/@yutinghaofinance/streams",
-      "publishedAt": "2026-12-26 12:31",
-      "outlineIntro": "本節目於每個交易日開盤前半小時直播，系統性盤點隔夜美股表現、美債殖利率動向、台股外資籌碼與重大總經政策事件。",
-      "summaryPoints": [
-        "前半場｜全球總經與美股動向：整理隔夜美股指數、恐慌情緒與重要企業財報。",
-        "中半場｜台股籌碼與產業政策：解析外資投信流向與半導體供應鏈資本支出趨勢。",
-        "播出時段：平日 08:30 至 09:00 於 @yutinghaofinance YouTube 直播，亦可同步收聽 Podcast。"
+      "videoId": "PCE88SNb_r8",
+      "title": "2026/12/24(四)中美休戰延長 年底聖誕劫 多頭能翻身?台股月線連三黑 美股到底了?",
+      "url": "https://www.youtube.com/watch?v=PCE88SNb_r8",
+      "publishedAt": "2026-12-24 09:09",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "市場總覽",
+          "seconds": 0,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=0s"
+        },
+        {
+          "time": "02:30",
+          "label": "晶片管制",
+          "seconds": 150,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=150s"
+        },
+        {
+          "time": "06:10",
+          "label": "美股概況",
+          "seconds": 370,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=370s"
+        },
+        {
+          "time": "08:30",
+          "label": "個股輪動",
+          "seconds": 510,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=510s"
+        },
+        {
+          "time": "11:00",
+          "label": "散戶買盤",
+          "seconds": 660,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=660s"
+        },
+        {
+          "time": "15:00",
+          "label": "槓桿災難",
+          "seconds": 900,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=900s"
+        },
+        {
+          "time": "18:30",
+          "label": "估值修正",
+          "seconds": 1110,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=1110s"
+        },
+        {
+          "time": "22:00",
+          "label": "看好還是看上",
+          "seconds": 1320,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=1320s"
+        },
+        {
+          "time": "24:30",
+          "label": "11月PCE",
+          "seconds": 1470,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=1470s"
+        },
+        {
+          "time": "27:30",
+          "label": "奢侈品衰退",
+          "seconds": 1650,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=1650s"
+        },
+        {
+          "time": "31:10",
+          "label": "總結",
+          "seconds": 1870,
+          "url": "https://www.youtube.com/watch?v=PCE88SNb_r8&t=1870s"
+        }
       ],
-      "chapters": []
+      "outlineIntro": "本集《早晨財經速解讀》主要聚焦「中美休戰延長 年底聖誕劫 多頭能翻身?」與「台股月線連三黑 美股到底了?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+      "summaryPoints": [
+        "前半場｜全球總經與美股動向：市場總覽（00:00）、晶片管制（02:30）、美股概況（06:10），檢視美股指數基期與避險情緒變化。",
+        "中半場｜焦點事件與台股籌碼政策：個股輪動（08:30）、散戶買盤（11:00）、槓桿災難（15:00）、估值修正（18:30），拆解關鍵企業動態、法人籌碼與官方政策防線。",
+        "後半場｜延續推演與專題總結：看好還是看上（22:00）、11月PCE（24:30）、奢侈品衰退（27:30）、總結（31:10），歸納市場底部訊號與中長線操作紀律。",
+        "更新與播出時段：2026-12-24 09:09 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+      ]
     },
-    "recent": []
+    "recent": [
+      {
+        "videoId": "",
+        "title": "2026/12/23(三)賣壓又來了 反彈盡頭?AI爆發 資源大短缺 誰能破瓶頸?",
+        "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-23-ai",
+        "publishedAt": "2026-12-23 09:09",
+        "chapters": [],
+        "outlineIntro": "本集《早晨財經速解讀》主要聚焦「賣壓又來了 反彈盡頭?」與「AI爆發 資源大短缺 誰能破瓶頸?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+        "summaryPoints": [
+          "節目聚焦：賣壓又來了 反彈盡頭?；AI爆發 資源大短缺 誰能破瓶頸?",
+          "更新與播出時段：2026-12-23 09:09 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+        ]
+      },
+      {
+        "videoId": "",
+        "title": "2026/12/22(二)2027大矛盾 AI需求無限 資金卻有限?全球資安告急 AI紅利剩多少？",
+        "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-22-2027-ai-ai",
+        "publishedAt": "2026-12-22 09:11",
+        "chapters": [],
+        "outlineIntro": "本集《早晨財經速解讀》主要聚焦「2027大矛盾 AI需求無限 資金卻有限?」與「全球資安告急 AI紅利剩多少？」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+        "summaryPoints": [
+          "節目聚焦：2027大矛盾 AI需求無限 資金卻有限?；全球資安告急 AI紅利剩多少？",
+          "更新與播出時段：2026-12-22 09:11 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+        ]
+      },
+      {
+        "videoId": "",
+        "title": "2026/12/21(一)晶片禁令再升級 外資放假 台股集氣 台股封關拚四萬?",
+        "url": "https://soundcloud.com/l9j0totnyhgh/2026-12-21",
+        "publishedAt": "2026-12-21 09:09",
+        "chapters": [],
+        "outlineIntro": "本集《早晨財經速解讀》主要聚焦「晶片禁令再升級 外資放假 台股集氣 台股封關拚四萬?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。",
+        "summaryPoints": [
+          "節目聚焦：晶片禁令再升級 外資放假 台股集氣 台股封關拚四萬?",
+          "更新與播出時段：2026-12-21 09:09 發布（平日 08:30 至 09:00 開盤前半小時於 YouTube 準時直播）。"
+        ]
+      }
+    ]
   },
   "leadIds": [
-    "s6bb151fb",
-    "sd3221083"
+    "se710c2ba",
+    "s3d2200f5"
   ],
   "stories": [
     {
-      "id": "s6bb151fb",
+      "id": "se710c2ba",
       "section": "business_tech",
-      "title": "美中延長貿易休兵提振市場 美股耶誕夜多收高",
+      "title": "台灣大尾牙登場 蔡明忠再喊年營收拚兆元",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "全球股市今天在耶誕夜的清淡交易中走揚,華爾街股市因應假期而縮短交易時間,終場多半收高。儘管美國與中國在晶片出口問題的緊張情勢仍未緩解,雙方延長貿易休兵仍提振市場。道瓊工業指數上漲432.69點或0.86%,收報50539.15點。標普500指數揚升52.49點或0.71%,收在7430.93點。那斯達克綜合指數上漲158.19點或0.63%,收25187.15點。費城半導體指數下跌88.01點或0.90%,收9743.25點。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E4%B8%AD%E5%BB%B6%E9%95%B7%E8%B2%BF%E6%98%93%E4%BC%91%E5%85%B5%E6%8F%90%E6%8C%AF%E5%B8%82%E5%A0%B4-%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E5%A4%9A%E6%94%B6%E9%AB%98-003911844.html",
-      "publishedAt": "2026-12-25T20:25:30+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/58896005845ffb102c108f7f0c5673020fe239447439de0890661b301126a4ce/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fstormmediagroup.com%2F1c3c100504111fe449e5d43702b84cbf_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 96,
+      "summary": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5.64元居電信業之冠;董事長蔡明忠期勉勵員工持續精進AI應用,加速3大事業成長,朝年營收突破兆元的長期目標邁進。",
+      "source": "中央社 CNA",
+      "url": "https://www.cna.com.tw/news/afe/202612250245.aspx",
+      "publishedAt": "2026-12-26T13:10:00+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/25/35646482.jpg&M=1&s=Y&x=0&y=0&sw=512&sh=341&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 94,
       "scoreBreakdown": {
         "resonance": 35,
         "impact": 35,
-        "data": 20,
-        "durability": 6
+        "data": 14,
+        "durability": 10
       },
-      "mediaCount": 4,
+      "mediaCount": 3,
       "impactCategories": [
-        "利率與法規政策",
+        "財報與資本配置",
         "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "終場道瓊工業指數上漲432.69點、0.86%,收在50,539.15點;標普五百指數走升0.71%;以科技股為主的那斯達克指數上揚0.63%;費城半導體指數則是下滑0.90%。",
-          "metric": "50539.15點",
+          "text": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5.64元居電信業之冠;董事長蔡明忠期勉勵員工持續精進AI應用,加速3大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "metric": "5.64元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "中央社 CNA"
           ]
         },
         {
-          "text": "費城半導體指數下跌88.01點或0.90%,收9743.25點。",
-          "metric": "9743.25點",
+          "text": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5….",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "經濟日報"
           ]
         },
         {
-          "text": "標普500指數揚升52.49點或0.71%,收在7430.93點。",
-          "metric": "7430.93點",
+          "text": "台灣大哥大昨晚於南港展覽館1館舉辦2026年尾牙,由董事長蔡明忠率經營團隊與近5000名同仁共同歡慶。",
+          "metric": "2026年",
           "confirmed_by": [
+            "經濟日報",
             "工商時報 / Yahoo 財經"
           ]
         }
@@ -3286,52 +3393,53 @@
       "media_perspectives": [
         {
           "media": "經濟日報",
-          "headline": "美中延長貿易休戰 亞股收盤互有漲跌",
-          "angle": "先進技術與算力規格",
-          "focus": "投資人評估美中延長貿易休戰,以及半導體晶片出口緊張情勢再起的影響,亞洲股市今天收盤互有漲跌,耶誕假期導致市場交易量偏低",
-          "excerpt": "投資人評估美中延長貿易休戰,以及半導體晶片出口緊張情勢再起的影響,亞洲股市今天收盤互有漲跌,耶誕假期導致市場交易量偏低",
-          "url": "https://money.udn.com/money/story/5599/9962489",
+          "headline": "台灣大尾牙祭千萬獎金 蔡明忠再喊「兆元」營收目標",
+          "angle": "資本預算與財報配置",
+          "focus": "台灣大哥大(3045)25日舉行2026年尾牙,受惠AI升級成果豐碩,獲利創高,祭出千萬獎金,董事長蔡明忠更強調,AI正在帶來產業的巨大轉變,也帶來創造巨大價值的機會,完成精誠公開收購後,可望成為企業加速轉型升級更可靠的夥伴,更要加速三大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "excerpt": "台灣大哥大(3045)25日舉行2026年尾牙,受惠AI升級成果豐碩,獲利創高,祭出千萬獎金,董事長蔡明忠更強調,AI正在帶來產業的巨大轉變,也帶來創造巨大價值的機會,完成精誠公開收購後,可望成為企業加速轉型升級更可靠的夥伴,更要加速三大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "url": "https://money.udn.com/money/story/5612/9962767",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "美中宣布貿易休戰再延長6個月,川普卻說將簽晶片管制法案;美股平安夜收高,東京上海耶誕節收黑",
-          "angle": "先進技術與算力規格",
-          "focus": "美中宣布將貿易休戰再延長6個月,期限延至2027年7月10日。",
-          "excerpt": "美中宣布將貿易休戰再延長6個月,期限延至2027年7月10日。",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E4%B8%AD%E5%AE%A3%E5%B8%83%E8%B2%BF%E6%98%93%E4%BC%91%E6%88%B0%E5%86%8D%E5%BB%B6%E9%95%B76%E5%80%8B%E6%9C%88-%E5%B7%9D%E6%99%AE%E5%8D%BB%E8%AA%AA%E5%B0%87%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88-%E7%BE%8E%E8%82%A1%E5%B9%B3%E5%AE%89%E5%A4%9C%E6%94%B6%E9%AB%98-%E6%9D%B1%E4%BA%AC%E4%B8%8A%E6%B5%B7%E8%80%B6%E8%AA%95%E7%AF%80%E6%94%B6%E9%BB%91-122530784.html",
+          "headline": "台灣大尾牙祭千萬獎金 董座蔡明忠喊朝年營收破兆邁進",
+          "angle": "資本預算與財報配置",
+          "focus": "台灣大哥大昨晚於南港展覽館1館舉辦2026年尾牙,由董事長蔡明忠率經營團隊與近5000名同仁共同歡慶。",
+          "excerpt": "台灣大哥大昨晚於南港展覽館1館舉辦2026年尾牙,由董事長蔡明忠率經營團隊與近5000名同仁共同歡慶。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E5%A4%A7%E5%B0%BE%E7%89%99%E7%A5%AD%E5%8D%83%E8%90%AC%E7%8D%8E%E9%87%91-%E8%91%A3%E5%BA%A7%E8%94%A1%E6%98%8E%E5%BF%A0%E5%96%8A%E6%9C%9D%E5%B9%B4%E7%87%9F%E6%94%B6%E7%A0%B4%E5%85%86%E9%82%81%E9%80%B2-051000452.html",
           "lang": "zh"
         },
         {
           "media": "中央社 CNA",
-          "headline": "美中延長貿易休兵提振市場 美股耶誕夜多收高",
-          "angle": "先進技術與算力規格",
-          "focus": "全球股市今天在耶誕夜的清淡交易中走揚,華爾街股市因應假期而縮短交易時間,終場多半收高。",
-          "excerpt": "全球股市今天在耶誕夜的清淡交易中走揚,華爾街股市因應假期而縮短交易時間,終場多半收高。",
-          "url": "https://www.cna.com.tw/news/afe/202612250006.aspx",
+          "headline": "台灣大尾牙登場 蔡明忠再喊年營收拚兆元",
+          "angle": "資本預算與財報配置",
+          "focus": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5.64元居電信業之冠;董事長蔡明忠期勉勵員工持續精進AI應用,加速3大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "excerpt": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5.64元居電信業之冠;董事長蔡明忠期勉勵員工持續精進AI應用,加速3大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "url": "https://www.cna.com.tw/news/afe/202612250245.aspx",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "終場道瓊工業指數上漲432.69點、0.86%,收在50,539.15點;標普五百指數走升0.71%;以科技股為主的那斯達克指數上揚0.63%;費城半導體指數則是下滑0.90%。",
-          "metric": "50539.15點",
+          "text": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5.64元居電信業之冠;董事長蔡明忠期勉勵員工持續精進AI應用,加速3大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "metric": "5.64元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "中央社 CNA"
           ]
         },
         {
-          "text": "費城半導體指數下跌88.01點或0.90%,收9743.25點。",
-          "metric": "9743.25點",
+          "text": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5….",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "經濟日報"
           ]
         },
         {
-          "text": "標普500指數揚升52.49點或0.71%,收在7430.93點。",
-          "metric": "7430.93點",
+          "text": "台灣大哥大昨晚於南港展覽館1館舉辦2026年尾牙,由董事長蔡明忠率經營團隊與近5000名同仁共同歡慶。",
+          "metric": "2026年",
           "confirmed_by": [
+            "經濟日報",
             "工商時報 / Yahoo 財經"
           ]
         }
@@ -3339,29 +3447,29 @@
       "mediaPerspectives": [
         {
           "media": "經濟日報",
-          "headline": "美中延長貿易休戰 亞股收盤互有漲跌",
-          "angle": "先進技術與算力規格",
-          "focus": "投資人評估美中延長貿易休戰,以及半導體晶片出口緊張情勢再起的影響,亞洲股市今天收盤互有漲跌,耶誕假期導致市場交易量偏低",
-          "excerpt": "投資人評估美中延長貿易休戰,以及半導體晶片出口緊張情勢再起的影響,亞洲股市今天收盤互有漲跌,耶誕假期導致市場交易量偏低",
-          "url": "https://money.udn.com/money/story/5599/9962489",
+          "headline": "台灣大尾牙祭千萬獎金 蔡明忠再喊「兆元」營收目標",
+          "angle": "資本預算與財報配置",
+          "focus": "台灣大哥大(3045)25日舉行2026年尾牙,受惠AI升級成果豐碩,獲利創高,祭出千萬獎金,董事長蔡明忠更強調,AI正在帶來產業的巨大轉變,也帶來創造巨大價值的機會,完成精誠公開收購後,可望成為企業加速轉型升級更可靠的夥伴,更要加速三大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "excerpt": "台灣大哥大(3045)25日舉行2026年尾牙,受惠AI升級成果豐碩,獲利創高,祭出千萬獎金,董事長蔡明忠更強調,AI正在帶來產業的巨大轉變,也帶來創造巨大價值的機會,完成精誠公開收購後,可望成為企業加速轉型升級更可靠的夥伴,更要加速三大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "url": "https://money.udn.com/money/story/5612/9962767",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "headline": "美中宣布貿易休戰再延長6個月,川普卻說將簽晶片管制法案;美股平安夜收高,東京上海耶誕節收黑",
-          "angle": "先進技術與算力規格",
-          "focus": "美中宣布將貿易休戰再延長6個月,期限延至2027年7月10日。",
-          "excerpt": "美中宣布將貿易休戰再延長6個月,期限延至2027年7月10日。",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E4%B8%AD%E5%AE%A3%E5%B8%83%E8%B2%BF%E6%98%93%E4%BC%91%E6%88%B0%E5%86%8D%E5%BB%B6%E9%95%B76%E5%80%8B%E6%9C%88-%E5%B7%9D%E6%99%AE%E5%8D%BB%E8%AA%AA%E5%B0%87%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88-%E7%BE%8E%E8%82%A1%E5%B9%B3%E5%AE%89%E5%A4%9C%E6%94%B6%E9%AB%98-%E6%9D%B1%E4%BA%AC%E4%B8%8A%E6%B5%B7%E8%80%B6%E8%AA%95%E7%AF%80%E6%94%B6%E9%BB%91-122530784.html",
+          "headline": "台灣大尾牙祭千萬獎金 董座蔡明忠喊朝年營收破兆邁進",
+          "angle": "資本預算與財報配置",
+          "focus": "台灣大哥大昨晚於南港展覽館1館舉辦2026年尾牙,由董事長蔡明忠率經營團隊與近5000名同仁共同歡慶。",
+          "excerpt": "台灣大哥大昨晚於南港展覽館1館舉辦2026年尾牙,由董事長蔡明忠率經營團隊與近5000名同仁共同歡慶。",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E5%A4%A7%E5%B0%BE%E7%89%99%E7%A5%AD%E5%8D%83%E8%90%AC%E7%8D%8E%E9%87%91-%E8%91%A3%E5%BA%A7%E8%94%A1%E6%98%8E%E5%BF%A0%E5%96%8A%E6%9C%9D%E5%B9%B4%E7%87%9F%E6%94%B6%E7%A0%B4%E5%85%86%E9%82%81%E9%80%B2-051000452.html",
           "lang": "zh"
         },
         {
           "media": "中央社 CNA",
-          "headline": "美中延長貿易休兵提振市場 美股耶誕夜多收高",
-          "angle": "先進技術與算力規格",
-          "focus": "全球股市今天在耶誕夜的清淡交易中走揚,華爾街股市因應假期而縮短交易時間,終場多半收高。",
-          "excerpt": "全球股市今天在耶誕夜的清淡交易中走揚,華爾街股市因應假期而縮短交易時間,終場多半收高。",
-          "url": "https://www.cna.com.tw/news/afe/202612250006.aspx",
+          "headline": "台灣大尾牙登場 蔡明忠再喊年營收拚兆元",
+          "angle": "資本預算與財報配置",
+          "focus": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5.64元居電信業之冠;董事長蔡明忠期勉勵員工持續精進AI應用,加速3大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "excerpt": "台灣大哥大今天舉辦尾牙,近5000名員工參與,台灣大AI升級成果帶動獲利創高,前11月累計每股盈餘(每股純益)達新台幣5.64元居電信業之冠;董事長蔡明忠期勉勵員工持續精進AI應用,加速3大事業成長,朝年營收突破兆元的長期目標邁進。",
+          "url": "https://www.cna.com.tw/news/afe/202612250245.aspx",
           "lang": "zh"
         }
       ],
@@ -3369,230 +3477,183 @@
       "sources": [
         {
           "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5599/9962489",
-          "headline": "美中延長貿易休戰 亞股收盤互有漲跌",
+          "url": "https://money.udn.com/money/story/5612/9962767",
+          "headline": "台灣大尾牙祭千萬獎金 蔡明忠再喊「兆元」營收目標",
+          "lang": "zh"
+        },
+        {
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9962757",
+          "headline": "台灣大尾牙登場 蔡明忠再喊年營收拚兆元",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E4%B8%AD%E5%AE%A3%E5%B8%83%E8%B2%BF%E6%98%93%E4%BC%91%E6%88%B0%E5%86%8D%E5%BB%B6%E9%95%B76%E5%80%8B%E6%9C%88-%E5%B7%9D%E6%99%AE%E5%8D%BB%E8%AA%AA%E5%B0%87%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88-%E7%BE%8E%E8%82%A1%E5%B9%B3%E5%AE%89%E5%A4%9C%E6%94%B6%E9%AB%98-%E6%9D%B1%E4%BA%AC%E4%B8%8A%E6%B5%B7%E8%80%B6%E8%AA%95%E7%AF%80%E6%94%B6%E9%BB%91-122530784.html",
-          "headline": "美中宣布貿易休戰再延長6個月,川普卻說將簽晶片管制法案;美股平安夜收高,東京上海耶誕節收黑",
+          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%81%A3%E5%A4%A7%E5%B0%BE%E7%89%99%E7%A5%AD%E5%8D%83%E8%90%AC%E7%8D%8E%E9%87%91-%E8%91%A3%E5%BA%A7%E8%94%A1%E6%98%8E%E5%BF%A0%E5%96%8A%E6%9C%9D%E5%B9%B4%E7%87%9F%E6%94%B6%E7%A0%B4%E5%85%86%E9%82%81%E9%80%B2-051000452.html",
+          "headline": "台灣大尾牙祭千萬獎金 董座蔡明忠喊朝年營收破兆邁進",
           "lang": "zh"
         },
         {
           "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612250165.aspx",
-          "headline": "美中延長貿易休戰 亞股收盤互有漲跌",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E4%B8%AD%E5%BB%B6%E9%95%B7%E8%B2%BF%E6%98%93%E4%BC%91%E5%85%B5%E6%8F%90%E6%8C%AF%E5%B8%82%E5%A0%B4-%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E5%A4%9A%E6%94%B6%E9%AB%98-003911844.html",
-          "headline": "美中延長貿易休兵提振市場 美股耶誕夜多收高",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E4%B8%AD%E5%BB%B6%E9%95%B7%E8%B2%BF%E6%98%93%E4%BC%91%E5%85%B5-%E7%BE%8E%E8%82%A1%E5%A4%9A%E6%94%B6%E9%AB%98-%E8%B2%BB%E5%8D%8A%E9%80%86%E5%8B%A2%E6%94%B6%E9%BB%91-001016022.html",
-          "headline": "美中延長貿易休兵 美股多收高.費半逆勢收黑",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E9%81%93%E7%93%8A%E8%80%B6%E8%AA%95%E5%A4%9C%E4%B8%8A%E6%BC%B2432-69%E9%BB%9E-%E7%BE%8E%E4%B8%AD%E5%BB%B6%E9%95%B7%E8%B2%BF%E6%98%93%E4%BC%91%E5%85%B5%E6%8F%90%E6%8C%AF%E5%B8%82%E5%A0%B4-%E6%A8%99%E6%99%AE500%E5%9B%9E%E5%8D%87%E8%87%B3%E8%B7%9D%E9%9B%A2%E6%AD%B7%E5%8F%B2%E9%AB%98%E9%BB%9E5-%E4%BB%A5%E5%85%A7-234154693.html",
-          "headline": "道瓊耶誕夜上漲432.69點!美中延長貿易休兵提振市場,標普500回升至距離歷史高點5%以內",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E4%B8%AD%E8%B2%BF%E6%98%93%E4%BC%91%E6%88%B0%E5%BB%B6%E9%95%B7%E7%BE%8E%E8%82%A1%E5%A4%9A%E6%94%B6%E7%B4%85-%E5%B7%9D%E6%99%AE%E9%A0%90%E5%91%8A%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88%E6%8B%96%E7%B4%AF%E8%B2%BB%E5%8D%8A-221543981.html",
-          "headline": "美中貿易休戰延長美股多收紅!川普預告簽晶片管制法案拖累費半",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%BE%8E%E4%B8%AD%E5%BB%B6%E9%95%B7%E8%B2%BF%E6%98%93%E4%BC%91%E5%85%B5-%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E5%A4%9A%E6%94%B6%E9%AB%98-%E9%81%93%E7%93%8A%E6%BC%B2432%E9%BB%9E-%E8%B2%BB%E5%8D%8A%E9%80%86%E5%8B%A2%E6%94%B6%E9%BB%91-220600213.html",
-          "headline": "美中延長貿易休兵!美股耶誕夜多收高 道瓊漲432點、費半逆勢收黑",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612250006.aspx",
-          "headline": "美中延長貿易休兵提振市場 美股耶誕夜多收高",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612250002.aspx",
-          "headline": "美中延長貿易休兵 倫敦、巴黎股市收高",
-          "lang": "zh"
-        },
-        {
-          "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612240367.aspx",
-          "headline": "美中貿易休戰延長提振市場情緒 美股開盤走揚",
-          "lang": "zh"
-        },
-        {
-          "media": "WSJ 華爾街日報",
-          "url": "https://www.wsj.com/finance/stocks/stock-futures-edge-higher-after-u-s-china-extend-trade-truce-4728ffc4?mod=rss_markets_main",
-          "headline": "美國和中國延長貿易休戰協議後股市上漲",
+          "url": "https://www.cna.com.tw/news/afe/202612250245.aspx",
+          "headline": "台灣大尾牙登場 蔡明忠再喊年營收拚兆元",
           "lang": "zh"
         }
       ],
       "rank": 1
     },
     {
-      "id": "sd3221083",
+      "id": "s3d2200f5",
       "section": "business_tech",
-      "title": "華爾街對2027年美股展望分歧大!標普500最高看9000點、AI泡沫與Fed利率成最大變數",
+      "title": "迎接2027!外媒點名10大首選股 台積電上榜",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "華爾街對2027年股市與Fed政策看法分歧擴大,標普500年底預測區間從7000到9000點。 AI資本支出能否持續、帶來實際回報,成為左右市場情緒與經濟走向的關鍵變數。 企業加速發股債籌資、通膨與政治變化升溫,避險需求也升至2021年來高點。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6704756",
-      "publishedAt": "2026-12-25T13:10:04+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6704756/xl/41925727143602233a0c0e6f7d164be8.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 94,
+      "summary": "面對2027年美股變局,外媒建議投資人應兼顧成長、價值與股息,並點名10檔首選股。其中台積電憑藉多元代工與強勁營收名列其中,其他如博通、Alphabet、零售雙雄與房地產信託等標的也同步入榜。專家提醒,投資人布局時應審慎評估風險。",
+      "source": "工商時報 / Yahoo 財經",
+      "url": "https://tw.news.yahoo.com/%E8%BF%8E%E6%8E%A52027-%E5%A4%96%E5%AA%92%E9%BB%9E%E5%90%8D10%E5%A4%A7%E9%A6%96%E9%81%B8%E8%82%A1-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8A%E6%A6%9C-191500168.html",
+      "publishedAt": "2026-12-26T03:15:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/840e63e951c65b0a259c94afb80828d0dce30e2dedac47d30a8601d1df8cf68a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fvi%2Fsetn.com.tw%2F93d94b158de070e977a67dd2124c1574.jpg",
+      "imageCredit": "工商時報 / Yahoo 財經",
+      "score": 93,
       "scoreBreakdown": {
         "resonance": 30,
-        "impact": 34,
+        "impact": 35,
         "data": 20,
-        "durability": 10
+        "durability": 8
       },
       "mediaCount": 2,
       "impactCategories": [
         "財報與資本配置",
-        "利率與法規政策"
+        "供應鏈與整併",
+        "技術與算力突破",
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "華爾街對2027年股市與Fed政策看法分歧擴大,標普500年底預測區間從7000到9000點。",
-          "metric": "9000點",
+          "text": "面對2027年美股變局,外媒建議投資人應兼顧成長、價值與股息,並點名10檔首選股。",
+          "metric": "10檔",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "企業加速發股債籌資、通膨與政治變化升溫,避險需求也升至2021年來高點。",
-          "metric": "2021年",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "AI資本支出能否持續、帶來實際回報,成為左右市場情緒與經濟走向的關鍵變數。",
+          "text": "其中台積電憑藉多元代工與強勁營收名列其中,其他如博通、Alphabet、零售雙雄與房地產信託等標的也同步入榜。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "〔財經頻道/綜合報導〕隨著AI應用逐漸普及,雲端運算、先進製程、半導體設備,甚至醫療製藥產業,都有機會搭上這波成長列車。",
+          "metric": "",
+          "confirmed_by": [
+            "自由財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "華爾街對2027年美股展望分歧大!標普500最高看9000點、AI泡沫與Fed利率成最大變數",
-          "angle": "利率匯率與總經政策",
-          "focus": "華爾街對2027年股市與Fed政策看法分歧擴大,標普500年底預測區間從7000到9000點。",
-          "excerpt": "華爾街對2027年股市與Fed政策看法分歧擴大,標普500年底預測區間從7000到9000點。",
-          "url": "https://news.cnyes.com/news/id/6704756",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "迎接2027!外媒點名10大首選股 台積電上榜",
+          "angle": "資本預算與財報配置",
+          "focus": "面對2027年美股變局,外媒建議投資人應兼顧成長、價值與股息,並點名10檔首選股。",
+          "excerpt": "面對2027年美股變局,外媒建議投資人應兼顧成長、價值與股息,並點名10檔首選股。",
+          "url": "https://tw.news.yahoo.com/%E8%BF%8E%E6%8E%A52027-%E5%A4%96%E5%AA%92%E9%BB%9E%E5%90%8D10%E5%A4%A7%E9%A6%96%E9%81%B8%E8%82%A1-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8A%E6%A6%9C-191500168.html",
           "lang": "zh"
         },
         {
           "media": "自由財經",
-          "headline": "美股經歷動盪一年 華爾街對2027展望出現明顯分歧",
-          "angle": "產業動態與市場焦點",
-          "focus": "〔財經頻道/綜合報導〕金融市場在今年經歷了幾個月的動盪,然而,任何指望2027年市場會更加穩定的人或許都應該降低期望,華爾街對於明年展望的預測出現明顯分歧,最樂觀的預測比最悲觀的預測高出近30%……………",
-          "excerpt": "〔財經頻道/綜合報導〕金融市場在今年經歷了幾個月的動盪,然而,任何指望2027年市場會更加穩定的人或許都應該降低期望,華爾街對於明年展望的預測出現明顯分歧,最樂觀的預測比最悲觀的預測高出近30%……………",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683307",
+          "headline": "台積電、ASML都上榜!外媒點名「買這5檔」未來5年讓你致富 避險基金狂掃貨",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕隨著AI應用逐漸普及,雲端運算、先進製程、半導體設備,甚至醫療製藥產業,都有機會搭上這波成長列車。",
+          "excerpt": "〔財經頻道/綜合報導〕隨著AI應用逐漸普及,雲端運算、先進製程、半導體設備,甚至醫療製藥產業,都有機會搭上這波成長列車。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5683927",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "華爾街對2027年股市與Fed政策看法分歧擴大,標普500年底預測區間從7000到9000點。",
-          "metric": "9000點",
+          "text": "面對2027年美股變局,外媒建議投資人應兼顧成長、價值與股息,並點名10檔首選股。",
+          "metric": "10檔",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "企業加速發股債籌資、通膨與政治變化升溫,避險需求也升至2021年來高點。",
-          "metric": "2021年",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "AI資本支出能否持續、帶來實際回報,成為左右市場情緒與經濟走向的關鍵變數。",
+          "text": "其中台積電憑藉多元代工與強勁營收名列其中,其他如博通、Alphabet、零售雙雄與房地產信託等標的也同步入榜。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "〔財經頻道/綜合報導〕隨著AI應用逐漸普及,雲端運算、先進製程、半導體設備,甚至醫療製藥產業,都有機會搭上這波成長列車。",
+          "metric": "",
+          "confirmed_by": [
+            "自由財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "華爾街對2027年美股展望分歧大!標普500最高看9000點、AI泡沫與Fed利率成最大變數",
-          "angle": "利率匯率與總經政策",
-          "focus": "華爾街對2027年股市與Fed政策看法分歧擴大,標普500年底預測區間從7000到9000點。",
-          "excerpt": "華爾街對2027年股市與Fed政策看法分歧擴大,標普500年底預測區間從7000到9000點。",
-          "url": "https://news.cnyes.com/news/id/6704756",
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "迎接2027!外媒點名10大首選股 台積電上榜",
+          "angle": "資本預算與財報配置",
+          "focus": "面對2027年美股變局,外媒建議投資人應兼顧成長、價值與股息,並點名10檔首選股。",
+          "excerpt": "面對2027年美股變局,外媒建議投資人應兼顧成長、價值與股息,並點名10檔首選股。",
+          "url": "https://tw.news.yahoo.com/%E8%BF%8E%E6%8E%A52027-%E5%A4%96%E5%AA%92%E9%BB%9E%E5%90%8D10%E5%A4%A7%E9%A6%96%E9%81%B8%E8%82%A1-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8A%E6%A6%9C-191500168.html",
           "lang": "zh"
         },
         {
           "media": "自由財經",
-          "headline": "美股經歷動盪一年 華爾街對2027展望出現明顯分歧",
-          "angle": "產業動態與市場焦點",
-          "focus": "〔財經頻道/綜合報導〕金融市場在今年經歷了幾個月的動盪,然而,任何指望2027年市場會更加穩定的人或許都應該降低期望,華爾街對於明年展望的預測出現明顯分歧,最樂觀的預測比最悲觀的預測高出近30%……………",
-          "excerpt": "〔財經頻道/綜合報導〕金融市場在今年經歷了幾個月的動盪,然而,任何指望2027年市場會更加穩定的人或許都應該降低期望,華爾街對於明年展望的預測出現明顯分歧,最樂觀的預測比最悲觀的預測高出近30%……………",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683307",
+          "headline": "台積電、ASML都上榜!外媒點名「買這5檔」未來5年讓你致富 避險基金狂掃貨",
+          "angle": "先進技術與算力規格",
+          "focus": "〔財經頻道/綜合報導〕隨著AI應用逐漸普及,雲端運算、先進製程、半導體設備,甚至醫療製藥產業,都有機會搭上這波成長列車。",
+          "excerpt": "〔財經頻道/綜合報導〕隨著AI應用逐漸普及,雲端運算、先進製程、半導體設備,甚至醫療製藥產業,都有機會搭上這波成長列車。",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5683927",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6704756",
-          "headline": "華爾街對2027年美股展望分歧大!標普500最高看9000點、AI泡沫與Fed利率成最大變數",
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.news.yahoo.com/%E8%BF%8E%E6%8E%A52027-%E5%A4%96%E5%AA%92%E9%BB%9E%E5%90%8D10%E5%A4%A7%E9%A6%96%E9%81%B8%E8%82%A1-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8A%E6%A6%9C-191500168.html",
+          "headline": "迎接2027!外媒點名10大首選股 台積電上榜",
           "lang": "zh"
         },
         {
           "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683307",
-          "headline": "美股經歷動盪一年 華爾街對2027展望出現明顯分歧",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5683927",
+          "headline": "台積電、ASML都上榜!外媒點名「買這5檔」未來5年讓你致富 避險基金狂掃貨",
           "lang": "zh"
         }
       ],
       "rank": 2
     },
     {
-      "id": "s2cb579ac",
+      "id": "s0d47b209",
       "section": "business_tech",
-      "title": "〈熱門股〉鈺齊擴產力推明年營運續成長 周漲16%突破平台整理區",
+      "title": "軟銀SB Energy IPO無限期喊停!OpenAI星際之門5000億美元資料中心面臨融資危機",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>鈺齊-KY(9802-TW)今年1-11月營收179.87年增15.67%,並已超過2025年全年營收,預估2027年鈺齊-KY受惠於開發出新的PURA貼合製程,將爭取品牌客戶開發新鞋款,且預期明年將擴增40條生產線,在營運上看溫和成長;股價周漲16.55%,收在69元。</p> <p>鈺齊-KY歷時6年,整合膠材配方、設備與作業流程,開發出PURA貼合新製程,將縮短人力作業時間及人力需求,且PURA專利技術是切入鞋面與鞋底貼合。鈺齊-KY已在越南、印尼、柬埔寨打造三大生產基地,且目前在PURA相關專利布局共18項,合計已獲准案件與已提出的申請,涵蓋台灣、美國、中國、越南及印尼。",
+      "summary": "軟銀暫停SB Energy IPO,OpenAI俄亥俄州星際之門資料中心融資承壓,2028年投運目標面臨挑戰。 輝達30億美元投資及最高30億美元信貸額度均與IPO掛鉤,SB現金僅9.97億美元、負債達46億美元。 園區投資規模5000億美元,2027年租約、電力及審批期限增添變數。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6704763",
-      "publishedAt": "2026-12-25T11:15:43+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6704763/xl/0f8113d58cea3c882c9c1ff5a54599ce.jpg",
+      "url": "https://news.cnyes.com/news/id/6705341",
+      "publishedAt": "2026-12-26T14:10:02+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6705341/xl/870d7826cca85138b67979ec51cf40fc.jpg",
       "imageCredit": "鉅亨網 Anue",
-      "score": 92,
+      "score": 91,
       "scoreBreakdown": {
-        "resonance": 27,
+        "resonance": 30,
         "impact": 35,
         "data": 20,
-        "durability": 10
+        "durability": 6
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
         "供應鏈與整併",
         "技術與算力突破",
         "公共治理與結構轉型"
@@ -3600,128 +3661,141 @@
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "鈺齊-KY在2026年1-9月營收143.69億元,前 3 季累計獲利表現上,稅後純益達 4.94 億元,年減 42.13%,每股純益 2.46 元。",
-          "metric": "143.69億元",
+          "text": "輝達30億美元投資及最高30億美元信貸額度均與IPO掛鉤,SB現金僅9.97億美元、負債達46億美元。",
+          "metric": "9.97億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "鈺齊-KY(9802-TW)今年1-11月營收179.87年增15.67%,並已超過2025年全年營收,預估2027年鈺齊-KY受惠於開發出新的PURA貼合製程,將爭取品牌客戶開發新鞋款,且預期明年將擴增40條生產線,在營運上看溫和成長;股價周漲16.55%,收在69元。",
-          "metric": "179.87年",
+          "text": "園區投資規模5000億美元,2027年租約、電力及審批期限增添變數。",
+          "metric": "5000億美元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "TechNews 科技新報"
           ]
         },
         {
-          "text": "12月24日股價收在69元,突破平台整理區,股價周漲16.55%,短線支撐在62.28元。",
-          "metric": "16.55%",
+          "text": "的上市計畫,這家公司正主導美國俄亥俄州一座耗資 5,000 億美元的資料中心開發案,此舉可能使籌資工作更趨複雜,而此專案正是美國總統川普 AI 基礎建設政策的核心。",
+          "metric": "5000億美元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "TechNews 科技新報"
           ]
         }
       ],
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉鈺齊擴產力推明年營運續成長 周漲16%突破平台整理區",
-          "angle": "資本預算與財報配置",
-          "focus": "鈺齊-KY(9802-TW)今年1-11月營收179.87年增15.67%,並已超過2025年全年營收,預估2027年鈺齊-KY受惠於開發出新的PURA貼合製程,將爭取品牌客戶開發新鞋款,且預期明年將擴增40條生產線,在營運上看溫和成長;股價周漲16.55%,收在69元。",
-          "excerpt": "鈺齊-KY(9802-TW)今年1-11月營收179.87年增15.67%,並已超過2025年全年營收,預估2027年鈺齊-KY受惠於開發出新的PURA貼合製程,將爭取品牌客戶開發新鞋款,且預期明年將擴增40條生產線,在營運上看溫和成長;股價周漲16.55%,收在69元。",
-          "url": "https://news.cnyes.com/news/id/6704763",
+          "headline": "軟銀SB Energy IPO無限期喊停!OpenAI星際之門5000億美元資料中心面臨融資危機",
+          "angle": "產業動態與市場焦點",
+          "focus": "軟銀暫停SB Energy IPO,OpenAI俄亥俄州星際之門資料中心融資承壓,2028年投運目標面臨挑戰。",
+          "excerpt": "軟銀暫停SB Energy IPO,OpenAI俄亥俄州星際之門資料中心融資承壓,2028年投運目標面臨挑戰。",
+          "url": "https://news.cnyes.com/news/id/6705341",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "headline": "彭博:軟銀子公司暫緩上市,美 5,000 億美元資料中心遇考驗",
+          "angle": "政策法規與公共治理",
+          "focus": "的上市計畫,這家公司正主導美國俄亥俄州一座耗資 5,000 億美元的資料中心開發案,此舉可能使籌資工作更趨複雜,而此專案正是美國總統川普 AI 基礎建設政策的核心。",
+          "excerpt": "的上市計畫,這家公司正主導美國俄亥俄州一座耗資 5,000 億美元的資料中心開發案,此舉可能使籌資工作更趨複雜,而此專案正是美國總統川普 AI 基礎建設政策的核心。",
+          "url": "https://finance.technews.tw/2026/12/25/masayoshi-sons-500-billion-data-center-bet-tested-by-unit-ipo-pause/",
           "lang": "zh"
         }
       ],
-      "unverified_notice": "",
+      "unverified_notice": "TechNews 科技新報報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
       "coreFacts": [
         {
-          "text": "鈺齊-KY在2026年1-9月營收143.69億元,前 3 季累計獲利表現上,稅後純益達 4.94 億元,年減 42.13%,每股純益 2.46 元。",
-          "metric": "143.69億元",
+          "text": "輝達30億美元投資及最高30億美元信貸額度均與IPO掛鉤,SB現金僅9.97億美元、負債達46億美元。",
+          "metric": "9.97億美元",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
         },
         {
-          "text": "鈺齊-KY(9802-TW)今年1-11月營收179.87年增15.67%,並已超過2025年全年營收,預估2027年鈺齊-KY受惠於開發出新的PURA貼合製程,將爭取品牌客戶開發新鞋款,且預期明年將擴增40條生產線,在營運上看溫和成長;股價周漲16.55%,收在69元。",
-          "metric": "179.87年",
+          "text": "園區投資規模5000億美元,2027年租約、電力及審批期限增添變數。",
+          "metric": "5000億美元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "TechNews 科技新報"
           ]
         },
         {
-          "text": "12月24日股價收在69元,突破平台整理區,股價周漲16.55%,短線支撐在62.28元。",
-          "metric": "16.55%",
+          "text": "的上市計畫,這家公司正主導美國俄亥俄州一座耗資 5,000 億美元的資料中心開發案,此舉可能使籌資工作更趨複雜,而此專案正是美國總統川普 AI 基礎建設政策的核心。",
+          "metric": "5000億美元",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "鉅亨網 Anue",
+            "TechNews 科技新報"
           ]
         }
       ],
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉鈺齊擴產力推明年營運續成長 周漲16%突破平台整理區",
-          "angle": "資本預算與財報配置",
-          "focus": "鈺齊-KY(9802-TW)今年1-11月營收179.87年增15.67%,並已超過2025年全年營收,預估2027年鈺齊-KY受惠於開發出新的PURA貼合製程,將爭取品牌客戶開發新鞋款,且預期明年將擴增40條生產線,在營運上看溫和成長;股價周漲16.55%,收在69元。",
-          "excerpt": "鈺齊-KY(9802-TW)今年1-11月營收179.87年增15.67%,並已超過2025年全年營收,預估2027年鈺齊-KY受惠於開發出新的PURA貼合製程,將爭取品牌客戶開發新鞋款,且預期明年將擴增40條生產線,在營運上看溫和成長;股價周漲16.55%,收在69元。",
-          "url": "https://news.cnyes.com/news/id/6704763",
+          "headline": "軟銀SB Energy IPO無限期喊停!OpenAI星際之門5000億美元資料中心面臨融資危機",
+          "angle": "產業動態與市場焦點",
+          "focus": "軟銀暫停SB Energy IPO,OpenAI俄亥俄州星際之門資料中心融資承壓,2028年投運目標面臨挑戰。",
+          "excerpt": "軟銀暫停SB Energy IPO,OpenAI俄亥俄州星際之門資料中心融資承壓,2028年投運目標面臨挑戰。",
+          "url": "https://news.cnyes.com/news/id/6705341",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "headline": "彭博:軟銀子公司暫緩上市,美 5,000 億美元資料中心遇考驗",
+          "angle": "政策法規與公共治理",
+          "focus": "的上市計畫,這家公司正主導美國俄亥俄州一座耗資 5,000 億美元的資料中心開發案,此舉可能使籌資工作更趨複雜,而此專案正是美國總統川普 AI 基礎建設政策的核心。",
+          "excerpt": "的上市計畫,這家公司正主導美國俄亥俄州一座耗資 5,000 億美元的資料中心開發案,此舉可能使籌資工作更趨複雜,而此專案正是美國總統川普 AI 基礎建設政策的核心。",
+          "url": "https://finance.technews.tw/2026/12/25/masayoshi-sons-500-billion-data-center-bet-tested-by-unit-ipo-pause/",
           "lang": "zh"
         }
       ],
-      "unverifiedNotice": "",
+      "unverifiedNotice": "TechNews 科技新報報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6704763",
-          "headline": "〈熱門股〉鈺齊擴產力推明年營運續成長 周漲16%突破平台整理區",
+          "url": "https://news.cnyes.com/news/id/6705341",
+          "headline": "軟銀SB Energy IPO無限期喊停!OpenAI星際之門5000億美元資料中心面臨融資危機",
+          "lang": "zh"
+        },
+        {
+          "media": "TechNews 科技新報",
+          "url": "https://finance.technews.tw/2026/12/25/masayoshi-sons-500-billion-data-center-bet-tested-by-unit-ipo-pause/",
+          "headline": "彭博:軟銀子公司暫緩上市,美 5,000 億美元資料中心遇考驗",
           "lang": "zh"
         }
       ],
       "rank": 3
     },
     {
-      "id": "sb2823694",
+      "id": "sfa9c3bca",
       "section": "business_tech",
-      "title": "台股含「金」量前十大ETF出列!多檔今年績效飆破4成 00701元月除息發紅包",
+      "title": "國家隊成形!無人機產值3年翻4倍 龔明鑫揭5年砸逾440億元採購5萬架",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>2026年進入歲末倒數,上班族開始規劃年終獎金與紅包理財,加上近期科技股處於高檔區間震盪,具備低基期、高配息與獲利創高題材的「金融股」再度成為市場資金避風港。攤開各家金控自結獲利表現,國內13家上市金控今年前11月累計稅後純益高達6,907.1億元、年增23.2%,提前改寫歷年全年獲利新高紀錄,市場更預估明年金控現金總股息有望挑戰4,000億元大關,連帶讓台股「高含金量ETF」備受矚目。</p> <p>截至12月24日,盤點台股ETF「含金量」前十大榜單,金融股比重全數超過32%,且多檔今年以來報酬率突破40%。",
+      "summary": "首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6704433",
-      "publishedAt": "2026-12-25T09:10:04+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6704433/xl/2d1ddb3fefac0eb2c8e589e0dc6fad5b.jpg",
+      "url": "https://news.cnyes.com/news/id/6705389",
+      "publishedAt": "2026-12-26T12:18:15+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6705389/xl/36fe85b32be198cdebdf347b13bdb192.jpg",
       "imageCredit": "鉅亨網 Anue",
-      "score": 91,
+      "score": 90,
       "scoreBreakdown": {
         "resonance": 30,
-        "impact": 33,
+        "impact": 30,
         "data": 20,
-        "durability": 8
+        "durability": 10
       },
       "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
-        "供應鏈與整併",
-        "技術與算力突破"
+        "利率與法規政策",
+        "供應鏈與整併"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "攤開各家金控自結獲利表現,國內13家上市金控今年前11月累計稅後純益高達6,907.1億元、年增23.2%,提前改寫歷年全年獲利新高紀錄,市場更預估明年金控現金總股息有望挑戰4,000億元大關,連帶讓台股「高含金量ETF」備受矚目。",
-          "metric": "6907.1億元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "截至12月24日,盤點台股ETF「含金量」前十大榜單,金融股比重全數超過32%,且多檔今年以來報酬率突破40%。",
-          "metric": "32%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "國泰股利精選 30 Etf 基金經理人張辰煜指出,今年受惠於國內經濟穩健、台股交投熱絡,金融業旗下銀行放款與財管手續費動能強勁,證券與壽險投資收益亦表現亮眼,13家上市金控中已有12家前11月獲利提前超越去年全年。",
-          "metric": "12家",
+          "text": "首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3730,33 +3804,19 @@
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "台股含「金」量前十大ETF出列!多檔今年績效飆破4成 00701元月除息發紅包",
-          "angle": "資本預算與財報配置",
-          "focus": "2026年進入歲末倒數,上班族開始規劃年終獎金與紅包理財,加上近期科技股處於高檔區間震盪,具備低基期、高配息與獲利創高題材的「金融股」再度成為市場資金避風港。",
-          "excerpt": "2026年進入歲末倒數,上班族開始規劃年終獎金與紅包理財,加上近期科技股處於高檔區間震盪,具備低基期、高配息與獲利創高題材的「金融股」再度成為市場資金避風港。",
-          "url": "https://news.cnyes.com/news/id/6704433",
+          "headline": "國家隊成形!無人機產值3年翻4倍 龔明鑫揭5年砸逾440億元採購5萬架",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心",
+          "excerpt": "首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心",
+          "url": "https://news.cnyes.com/news/id/6705389",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "攤開各家金控自結獲利表現,國內13家上市金控今年前11月累計稅後純益高達6,907.1億元、年增23.2%,提前改寫歷年全年獲利新高紀錄,市場更預估明年金控現金總股息有望挑戰4,000億元大關,連帶讓台股「高含金量ETF」備受矚目。",
-          "metric": "6907.1億元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "截至12月24日,盤點台股ETF「含金量」前十大榜單,金融股比重全數超過32%,且多檔今年以來報酬率突破40%。",
-          "metric": "32%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "國泰股利精選 30 Etf 基金經理人張辰煜指出,今年受惠於國內經濟穩健、台股交投熱絡,金融業旗下銀行放款與財管手續費動能強勁,證券與壽險投資收益亦表現亮眼,13家上市金控中已有12家前11月獲利提前超越去年全年。",
-          "metric": "12家",
+          "text": "首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心",
+          "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
           ]
@@ -3765,11 +3825,11 @@
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "台股含「金」量前十大ETF出列!多檔今年績效飆破4成 00701元月除息發紅包",
-          "angle": "資本預算與財報配置",
-          "focus": "2026年進入歲末倒數,上班族開始規劃年終獎金與紅包理財,加上近期科技股處於高檔區間震盪,具備低基期、高配息與獲利創高題材的「金融股」再度成為市場資金避風港。",
-          "excerpt": "2026年進入歲末倒數,上班族開始規劃年終獎金與紅包理財,加上近期科技股處於高檔區間震盪,具備低基期、高配息與獲利創高題材的「金融股」再度成為市場資金避風港。",
-          "url": "https://news.cnyes.com/news/id/6704433",
+          "headline": "國家隊成形!無人機產值3年翻4倍 龔明鑫揭5年砸逾440億元採購5萬架",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心",
+          "excerpt": "首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心",
+          "url": "https://news.cnyes.com/news/id/6705389",
           "lang": "zh"
         }
       ],
@@ -3777,428 +3837,392 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6704433",
-          "headline": "台股含「金」量前十大ETF出列!多檔今年績效飆破4成 00701元月除息發紅包",
+          "url": "https://news.cnyes.com/news/id/6705389",
+          "headline": "國家隊成形!無人機產值3年翻4倍 龔明鑫揭5年砸逾440億元採購5萬架",
           "lang": "zh"
         },
         {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%90%AB-%E9%87%91-%E9%87%8F%E5%89%8D%E5%8D%81%E5%A4%A7etf%E5%87%BA%E5%88%97-%E5%A4%9A%E6%AA%94%E4%BB%8A%E5%B9%B4%E7%B8%BE%E6%95%88%E9%A3%86%E7%A0%B44%E6%88%90-00701%E5%85%83%E6%9C%88%E9%99%A4%E6%81%AF%E7%99%BC%E7%B4%85%E5%8C%85-011004797.html",
-          "headline": "台股含「金」量前十大ETF出列!多檔今年績效飆破4成 00701元月除息發紅包",
+          "url": "https://tw.stock.yahoo.com/news/%E5%9C%8B%E5%AE%B6%E9%9A%8A%E6%88%90%E5%BD%A2-%E7%84%A1%E4%BA%BA%E6%A9%9F%E7%94%A2%E5%80%BC3%E5%B9%B4%E7%BF%BB4%E5%80%8D-%E9%BE%94%E6%98%8E%E9%91%AB%E6%8F%AD5%E5%B9%B4%E7%A0%B8%E9%80%BE440%E5%84%84%E5%85%83%E6%8E%A1%E8%B3%BC5%E8%90%AC%E6%9E%B6-041815450.html",
+          "headline": "國家隊成形!無人機產值3年翻4倍 龔明鑫揭5年砸逾440億元採購5萬架",
           "lang": "zh"
         }
       ],
       "rank": 4
     },
     {
-      "id": "s6ce3c0a0",
+      "id": "s599cc12f",
       "section": "business_tech",
-      "title": "美股投資人歡慶聖誕行情!華爾街看好2027年續漲 但好光景能持續多久?",
+      "title": "川普將簽晶片管制法案 大陸跳腳",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "華爾街看好美股延續漲勢,標普500預估2027年底達8250點,較現況上漲18%。 AI資料中心與軟體資本支出支撐美股,但晶片出口管制、AI監管與獲利轉化不確定性仍存。 通膨高於2%目標、Fed近4個月兩度升息,美國聯邦債務逼近41兆美元成市場隱憂。",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6704641",
-      "publishedAt": "2026-12-25T09:20:08+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6704641/xl/51b171fcd4ab0550736ccc56e0e5dc54.jpg",
-      "imageCredit": "鉅亨網 Anue",
+      "summary": "美國總統川普將簽署晶片出口管制法案引發大陸強烈反彈,大陸外交部及商務部昨(25)日警告川普稱,敦促美方停止將經貿和科技問題政治化、武器化,不得推動法案落地生效實施,否則中方必將堅決反制。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5603/9962851",
+      "publishedAt": "2026-12-26T12:55:00+08:00",
+      "imageUrl": "https://s.yimg.com/lo/mysterio/api/1fce7cf6157a4a5182bb9e49fc5d860a3036fcc5da5d22f94fe6d45731d512cc/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fftnn_com_tw_939%2Fc5db68b4e984be2cad5abcd44e20a11e.jpg_up.jpg",
+      "imageCredit": "經濟日報",
       "score": 90,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 35,
+        "resonance": 30,
+        "impact": 34,
         "data": 20,
-        "durability": 8
+        "durability": 6
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
         "利率與法規政策",
-        "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "通膨高於2%目標、Fed近4個月兩度升息,美國聯邦債務逼近41兆美元成市場隱憂。",
-          "metric": "41兆",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "華爾街看好美股延續漲勢,標普500預估2027年底達8250點,較現況上漲18%。",
-          "metric": "8250點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "AI資料中心與軟體資本支出支撐美股,但晶片出口管制、AI監管與獲利轉化不確定性仍存。",
+          "text": "美國總統川普將簽署晶片出口管制法案引發大陸強烈反彈,大陸外交部及商務部昨(25)日警告川普稱,敦促美方停止將經貿和科技問題政治化、武器化,不得推動法案落地生效實施,否則中方必將堅決反制。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "美股投資人歡慶聖誕行情!華爾街看好2027年續漲 但好光景能持續多久?",
-          "angle": "資本預算與財報配置",
-          "focus": "華爾街看好美股延續漲勢,標普500預估2027年底達8250點,較現況上漲18%。",
-          "excerpt": "華爾街看好美股延續漲勢,標普500預估2027年底達8250點,較現況上漲18%。",
-          "url": "https://news.cnyes.com/news/id/6704641",
+          "media": "經濟日報",
+          "headline": "川普將簽晶片管制法案 大陸跳腳",
+          "angle": "先進技術與算力規格",
+          "focus": "美國總統川普將簽署晶片出口管制法案引發大陸強烈反彈,大陸外交部及商務部昨(25)日警告川普稱,敦促美方停止將經貿和科技問題政治化、武器化,不得推動法案落地生效實施,否則中方必將堅決反制。",
+          "excerpt": "美國總統川普將簽署晶片出口管制法案引發大陸強烈反彈,大陸外交部及商務部昨(25)日警告川普稱,敦促美方停止將經貿和科技問題政治化、武器化,不得推動法案落地生效實施,否則中方必將堅決反制。",
+          "url": "https://money.udn.com/money/story/5603/9962851",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "下周台股挫咧等?川普點頭簽晶片管制法夜盤急殺 分析師喊V轉上看42000點",
+          "angle": "先進技術與算力規格",
+          "focus": "實習記者藍彥欣/台北報導台股周四(24日)飆漲768.89點,重返3萬8000點大關…",
+          "excerpt": "實習記者藍彥欣/台北報導台股周四(24日)飆漲768.89點,重返3萬8000點大關…",
+          "url": "https://tw.stock.yahoo.com/news/%E4%B8%8B%E5%91%A8%E5%8F%B0%E8%82%A1%E6%8C%AB%E5%92%A7%E7%AD%89-%E5%B7%9D%E6%99%AE%E9%BB%9E%E9%A0%AD%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA-%E5%88%86%E6%9E%90%E5%B8%AB%E5%96%8Av%E8%BD%89%E4%B8%8A%E7%9C%8B42000%E9%BB%9E-045500827.html",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "通膨高於2%目標、Fed近4個月兩度升息,美國聯邦債務逼近41兆美元成市場隱憂。",
-          "metric": "41兆",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "華爾街看好美股延續漲勢,標普500預估2027年底達8250點,較現況上漲18%。",
-          "metric": "8250點",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "AI資料中心與軟體資本支出支撐美股,但晶片出口管制、AI監管與獲利轉化不確定性仍存。",
+          "text": "美國總統川普將簽署晶片出口管制法案引發大陸強烈反彈,大陸外交部及商務部昨(25)日警告川普稱,敦促美方停止將經貿和科技問題政治化、武器化,不得推動法案落地生效實施,否則中方必將堅決反制。",
           "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
+            "經濟日報"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "美股投資人歡慶聖誕行情!華爾街看好2027年續漲 但好光景能持續多久?",
-          "angle": "資本預算與財報配置",
-          "focus": "華爾街看好美股延續漲勢,標普500預估2027年底達8250點,較現況上漲18%。",
-          "excerpt": "華爾街看好美股延續漲勢,標普500預估2027年底達8250點,較現況上漲18%。",
-          "url": "https://news.cnyes.com/news/id/6704641",
+          "media": "經濟日報",
+          "headline": "川普將簽晶片管制法案 大陸跳腳",
+          "angle": "先進技術與算力規格",
+          "focus": "美國總統川普將簽署晶片出口管制法案引發大陸強烈反彈,大陸外交部及商務部昨(25)日警告川普稱,敦促美方停止將經貿和科技問題政治化、武器化,不得推動法案落地生效實施,否則中方必將堅決反制。",
+          "excerpt": "美國總統川普將簽署晶片出口管制法案引發大陸強烈反彈,大陸外交部及商務部昨(25)日警告川普稱,敦促美方停止將經貿和科技問題政治化、武器化,不得推動法案落地生效實施,否則中方必將堅決反制。",
+          "url": "https://money.udn.com/money/story/5603/9962851",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "headline": "下周台股挫咧等?川普點頭簽晶片管制法夜盤急殺 分析師喊V轉上看42000點",
+          "angle": "先進技術與算力規格",
+          "focus": "實習記者藍彥欣/台北報導台股周四(24日)飆漲768.89點,重返3萬8000點大關…",
+          "excerpt": "實習記者藍彥欣/台北報導台股周四(24日)飆漲768.89點,重返3萬8000點大關…",
+          "url": "https://tw.stock.yahoo.com/news/%E4%B8%8B%E5%91%A8%E5%8F%B0%E8%82%A1%E6%8C%AB%E5%92%A7%E7%AD%89-%E5%B7%9D%E6%99%AE%E9%BB%9E%E9%A0%AD%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA-%E5%88%86%E6%9E%90%E5%B8%AB%E5%96%8Av%E8%BD%89%E4%B8%8A%E7%9C%8B42000%E9%BB%9E-045500827.html",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6704641",
-          "headline": "美股投資人歡慶聖誕行情!華爾街看好2027年續漲 但好光景能持續多久?",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5603/9962851",
+          "headline": "川普將簽晶片管制法案 大陸跳腳",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E4%B8%8B%E5%91%A8%E5%8F%B0%E8%82%A1%E6%8C%AB%E5%92%A7%E7%AD%89-%E5%B7%9D%E6%99%AE%E9%BB%9E%E9%A0%AD%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA-%E5%88%86%E6%9E%90%E5%B8%AB%E5%96%8Av%E8%BD%89%E4%B8%8A%E7%9C%8B42000%E9%BB%9E-045500827.html",
+          "headline": "下周台股挫咧等?川普點頭簽晶片管制法夜盤急殺 分析師喊V轉上看42000點",
           "lang": "zh"
         }
       ],
       "rank": 5
     },
     {
-      "id": "sa13a71d3",
-      "section": "deep",
-      "title": "金融機構成駭客網攻目標 數發部強化連假資安整備",
+      "id": "sce1711a6",
+      "section": "business_tech",
+      "title": "打造主權基金強化經濟安全 專家建議:300億國家自有資本起步",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "金融機構資安風暴頻傳,由於能取得高資產、高價值的客戶名單做後續勒索,「網攻金融單位」成為駭客眼中容易變現的高獲利目標。總統賴清德指出,網攻已經成為擾亂社會穩定的手段。而接下來的多個連假期間,外界更擔心,資安人力不足成為駭客攻擊破口。專家建議,應安排人員留守、建立應變機制,也要盡速修補VPN等重要系統漏洞。",
-      "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/841588",
-      "publishedAt": "2026-12-25T15:25:53+08:00",
-      "imageUrl": "https://news-data.pts.org.tw/media/305991/conversions/Y1Brtiq7NJhykgj15SV9adNpQnvYQJgya1lcDW1e-og_jpg.jpg",
-      "imageCredit": "公視新聞網",
-      "score": 90,
+      "summary": "因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」……",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9963564",
+      "publishedAt": "2026-12-26T14:36:24+08:00",
+      "imageUrl": null,
+      "imageCredit": null,
+      "score": 89,
       "scoreBreakdown": {
         "resonance": 30,
         "impact": 35,
-        "data": 15,
+        "data": 14,
         "durability": 10
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
-        "技術與算力突破",
+        "利率與法規政策",
+        "供應鏈與整併",
         "公共治理與結構轉型"
       ],
-      "isStrategicTopic": false,
+      "isStrategicTopic": true,
       "core_facts": [
         {
-          "text": "總統賴清德指出,網攻已經成為擾亂社會穩定的手段。",
-          "metric": "",
+          "text": "因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」,倡議以新台幣300億元國家自有資本起步,透過海外投資取得關鍵資源、技術與通路,強化經濟安全,為下一世代累積產業發展所需的資源與機會。",
+          "metric": "300億元",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "而接下來的多個連假期間,外界更擔心,資安人力不足成為駭客攻擊破口。",
+          "text": "這部政策白皮書是由台灣智庫董事呂曜志領銜的台灣主權財富基金政策研究團隊完成,彙整財經金融、國際投資、公共政策、法律及科技領域專家意見,為台灣設立主權基金獻策。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "專家建議,應安排人員留守、建立應變機制,也要盡速修補VPN等重要系統漏洞。",
+          "text": "在政策定位方面,白皮書建議主權基金可與既有的國發基金、國安基金、央行外匯存底等工具分工,補足海外長期戰略投資能力,除了在經濟安全層面降低單一來源與地緣風險,強化關鍵資源、技術及供應鏈韌性,也藉此協助企業取得海外通路與品牌,擴大國際布局。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "金融機構成駭客網攻目標 數發部強化連假資安整備",
-          "angle": "資本預算與財報配置",
-          "focus": "金融機構資安風暴頻傳,由於能取得高資產、高價值的客戶名單做後續勒索,「網攻金融單位」成為駭客眼中容易變現的高獲利目標。",
-          "excerpt": "金融機構資安風暴頻傳,由於能取得高資產、高價值的客戶名單做後續勒索,「網攻金融單位」成為駭客眼中容易變現的高獲利目標。",
-          "url": "https://news.pts.org.tw/article/841588",
+          "media": "經濟日報",
+          "headline": "打造主權基金強化經濟安全 專家建議:300億國家自有資本起步",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」………",
+          "excerpt": "因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」………",
+          "url": "https://money.udn.com/money/story/5612/9963564",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "總統賴清德指出,網攻已經成為擾亂社會穩定的手段。",
-          "metric": "",
+          "text": "因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」,倡議以新台幣300億元國家自有資本起步,透過海外投資取得關鍵資源、技術與通路,強化經濟安全,為下一世代累積產業發展所需的資源與機會。",
+          "metric": "300億元",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "而接下來的多個連假期間,外界更擔心,資安人力不足成為駭客攻擊破口。",
+          "text": "這部政策白皮書是由台灣智庫董事呂曜志領銜的台灣主權財富基金政策研究團隊完成,彙整財經金融、國際投資、公共政策、法律及科技領域專家意見,為台灣設立主權基金獻策。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         },
         {
-          "text": "專家建議,應安排人員留守、建立應變機制,也要盡速修補VPN等重要系統漏洞。",
+          "text": "在政策定位方面,白皮書建議主權基金可與既有的國發基金、國安基金、央行外匯存底等工具分工,補足海外長期戰略投資能力,除了在經濟安全層面降低單一來源與地緣風險,強化關鍵資源、技術及供應鏈韌性,也藉此協助企業取得海外通路與品牌,擴大國際布局。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "金融機構成駭客網攻目標 數發部強化連假資安整備",
-          "angle": "資本預算與財報配置",
-          "focus": "金融機構資安風暴頻傳,由於能取得高資產、高價值的客戶名單做後續勒索,「網攻金融單位」成為駭客眼中容易變現的高獲利目標。",
-          "excerpt": "金融機構資安風暴頻傳,由於能取得高資產、高價值的客戶名單做後續勒索,「網攻金融單位」成為駭客眼中容易變現的高獲利目標。",
-          "url": "https://news.pts.org.tw/article/841588",
+          "media": "經濟日報",
+          "headline": "打造主權基金強化經濟安全 專家建議:300億國家自有資本起步",
+          "angle": "供應鏈產能與建廠動向",
+          "focus": "因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」………",
+          "excerpt": "因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」………",
+          "url": "https://money.udn.com/money/story/5612/9963564",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/841588",
-          "headline": "金融機構成駭客網攻目標 數發部強化連假資安整備",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9963564",
+          "headline": "打造主權基金強化經濟安全 專家建議:300億國家自有資本起步",
+          "lang": "zh"
+        },
+        {
+          "media": "工商時報 / Yahoo 財經",
+          "url": "https://tw.stock.yahoo.com/news/%E6%89%93%E9%80%A0%E4%B8%BB%E6%AC%8A%E5%9F%BA%E9%87%91%E5%BC%B7%E5%8C%96%E7%B6%93%E6%BF%9F%E5%AE%89%E5%85%A8-%E5%B0%88%E5%AE%B6%E5%BB%BA%E8%AD%B0-300%E5%84%84%E5%9C%8B%E5%AE%B6%E8%87%AA%E6%9C%89%E8%B3%87%E6%9C%AC%E8%B5%B7%E6%AD%A5-062705354.html",
+          "headline": "打造主權基金強化經濟安全 專家建議:300億國家自有資本起步",
           "lang": "zh"
         }
       ],
       "rank": 6
     },
     {
-      "id": "s961e3cba",
+      "id": "s447d56eb",
       "section": "business_tech",
-      "title": "紐時:美超微是輝達最老盟友 如今疑成晶片走私中國後門",
+      "title": "企業生日快樂/崇舜兩大特化密技打天下",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "美國「紐約時報」報導,AI晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達25億美元。報導說,有關當局認為,相關走私行動橫跨多個國家,涉及偽造文件、堆滿假伺服器的倉庫,以及原本合作的商業夥伴反目後轉而配合聯邦調查人員。案件背後也凸顯美國維持對中國科技優勢的雄心與企業追逐人工智慧(AI)商機之間的衝突。紐時檢視數百頁法院文件、財務紀錄及貿易資料,揭露輝達(Nvidia)技術如何助長AI影子經濟。美超微電腦(Super Micro Computer)則是相關交易關鍵之一,供貨東南亞幌子公司,先進晶片再經由這些公司流入中國。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.stock.yahoo.com/news/%E7%B4%90%E6%99%82-%E7%BE%8E%E8%B6%85%E5%BE%AE%E6%98%AF%E8%BC%9D%E9%81%94%E6%9C%80%E8%80%81%E7%9B%9F%E5%8F%8B-%E5%A6%82%E4%BB%8A%E7%96%91%E6%88%90%E6%99%B6%E7%89%87%E8%B5%B0%E7%A7%81%E4%B8%AD%E5%9C%8B%E5%BE%8C%E9%96%80-032635308.html",
-      "publishedAt": "2026-12-25T14:44:50+08:00",
-      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/12/25/php0uvVjb.jpg",
-      "imageCredit": "自由財經",
-      "score": 89,
+      "summary": "深耕胺類材料技術30多年的崇舜,預計由興櫃轉上市,暫定明(2027)年3、4月掛牌交易。崇舜是機器人關節、汽車避震器關鍵添加劑「特殊異氰酸酯」全球唯二的供應商,打破德國大廠長達60年的壟斷。特殊胺類產品,更打入銅箔基板(Ccl)樹脂、半導體CMP研磨墊供應鏈。隨著AI伺服器、高速運算與先進封裝帶動材料規格升級,這家本土特化業者,也預期迎來下一階段的成長機會。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9962691",
+      "publishedAt": "2026-12-26T00:04:26+08:00",
+      "imageUrl": "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/25/35646407.jpg&M=1&s=Y&x=0&y=536&sw=1280&sh=854&sl=W&fw=1050&exp=3600",
+      "imageCredit": "經濟日報",
+      "score": 88,
       "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 28,
+        "resonance": 27,
+        "impact": 33,
         "data": 18,
-        "durability": 8
+        "durability": 10
       },
-      "mediaCount": 3,
+      "mediaCount": 1,
       "impactCategories": [
+        "財報與資本配置",
+        "供應鏈與整併",
         "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "美國「紐約時報」報導,AI晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達25億美元。",
-          "metric": "25億美元",
+          "text": "學化工的崇舜董事長鍾文清,從5萬元設備起家,做到如今年營收逾10億元,並憑藉關鍵特化品技術,使公司在國際化工大廠供應體系中,占據一席之地。",
+          "metric": "10億元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "TechNews 科技新報"
+            "經濟日報"
           ]
         },
         {
-          "text": "美國《紐約時報》報導,AI 晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達 25 億美元。",
-          "metric": "25億美元",
+          "text": "崇舜是機器人關節、汽車避震器關鍵添加劑「特殊異氰酸酯」全球唯二的供應商,打破德國大廠長達60年的壟斷。",
+          "metric": "60年",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "TechNews 科技新報"
+            "經濟日報"
           ]
         },
         {
-          "text": "輝達執行長黃仁勳1993年創立輝達,同年梁見後也在附近創辦美超微。",
-          "metric": "1993年",
+          "text": "特殊胺類產品,更打入銅箔基板(Ccl)樹脂、半導體CMP研磨墊供應鏈。",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "經濟日報"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "紐時:美超微是輝達最老盟友 如今疑成晶片走私中國後門",
+          "media": "經濟日報",
+          "headline": "企業生日快樂/崇舜兩大特化密技打天下",
           "angle": "先進技術與算力規格",
-          "focus": "美國「紐約時報」報導,AI晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達25億美元。",
-          "excerpt": "美國「紐約時報」報導,AI晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達25億美元。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%B4%90%E6%99%82-%E7%BE%8E%E8%B6%85%E5%BE%AE%E6%98%AF%E8%BC%9D%E9%81%94%E6%9C%80%E8%80%81%E7%9B%9F%E5%8F%8B-%E5%A6%82%E4%BB%8A%E7%96%91%E6%88%90%E6%99%B6%E7%89%87%E8%B5%B0%E7%A7%81%E4%B8%AD%E5%9C%8B%E5%BE%8C%E9%96%80-032635308.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "30年盟友成輝達晶片走私隱患!紐時爆調查人員曾赴梁見後住家",
-          "angle": "深度調查與結構剖析",
-          "focus": "〔財經頻道/綜合報導〕輝達與美超微(Super Micro)在矽谷攜手走過30多年,如今卻因晶片走私案面臨重大考驗。",
-          "excerpt": "〔財經頻道/綜合報導〕輝達與美超微(Super Micro)在矽谷攜手走過30多年,如今卻因晶片走私案面臨重大考驗。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683705",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "headline": "偽裝成「電子廢料」闖關!外媒揭輝達 AI 伺服器走私中國新手法,黑市加價 50% 轉賣",
-          "angle": "先進技術與算力規格",
-          "focus": "據《The Information》引述五名參與晶片走私的人士指出,一種新的走私手法正在出現,意圖繞過美國出口管制,將輝達(Nvidia)的人工智慧(AI)伺服器送往中國。",
-          "excerpt": "據《The Information》引述五名參與晶片走私的人士指出,一種新的走私手法正在出現,意圖繞過美國出口管制,將輝達(Nvidia)的人工智慧(AI)伺服器送往中國。",
-          "url": "https://technews.tw/2026/12/25/nvidia-servers-disguised-as-broken-e-waste-and-smuggled-to-china/",
+          "focus": "深耕胺類材料技術30多年的崇舜,預計由興櫃轉上市,暫定明(2027)年3、4月掛牌交易。",
+          "excerpt": "深耕胺類材料技術30多年的崇舜,預計由興櫃轉上市,暫定明(2027)年3、4月掛牌交易。",
+          "url": "https://money.udn.com/money/story/5612/9962691",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "美國「紐約時報」報導,AI晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達25億美元。",
-          "metric": "25億美元",
+          "text": "學化工的崇舜董事長鍾文清,從5萬元設備起家,做到如今年營收逾10億元,並憑藉關鍵特化品技術,使公司在國際化工大廠供應體系中,占據一席之地。",
+          "metric": "10億元",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "TechNews 科技新報"
+            "經濟日報"
           ]
         },
         {
-          "text": "美國《紐約時報》報導,AI 晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達 25 億美元。",
-          "metric": "25億美元",
+          "text": "崇舜是機器人關節、汽車避震器關鍵添加劑「特殊異氰酸酯」全球唯二的供應商,打破德國大廠長達60年的壟斷。",
+          "metric": "60年",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經",
-            "TechNews 科技新報"
+            "經濟日報"
           ]
         },
         {
-          "text": "輝達執行長黃仁勳1993年創立輝達,同年梁見後也在附近創辦美超微。",
-          "metric": "1993年",
+          "text": "特殊胺類產品,更打入銅箔基板(Ccl)樹脂、半導體CMP研磨墊供應鏈。",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "經濟日報"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "紐時:美超微是輝達最老盟友 如今疑成晶片走私中國後門",
+          "media": "經濟日報",
+          "headline": "企業生日快樂/崇舜兩大特化密技打天下",
           "angle": "先進技術與算力規格",
-          "focus": "美國「紐約時報」報導,AI晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達25億美元。",
-          "excerpt": "美國「紐約時報」報導,AI晶片巨擘輝達長期合作夥伴美超微電腦員工涉嫌利用職務之便,協助中國買家取得美國出口管制的輝達晶片,約兩年間涉及伺服器與受管制晶片交易規模達25億美元。",
-          "url": "https://tw.stock.yahoo.com/news/%E7%B4%90%E6%99%82-%E7%BE%8E%E8%B6%85%E5%BE%AE%E6%98%AF%E8%BC%9D%E9%81%94%E6%9C%80%E8%80%81%E7%9B%9F%E5%8F%8B-%E5%A6%82%E4%BB%8A%E7%96%91%E6%88%90%E6%99%B6%E7%89%87%E8%B5%B0%E7%A7%81%E4%B8%AD%E5%9C%8B%E5%BE%8C%E9%96%80-032635308.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "30年盟友成輝達晶片走私隱患!紐時爆調查人員曾赴梁見後住家",
-          "angle": "深度調查與結構剖析",
-          "focus": "〔財經頻道/綜合報導〕輝達與美超微(Super Micro)在矽谷攜手走過30多年,如今卻因晶片走私案面臨重大考驗。",
-          "excerpt": "〔財經頻道/綜合報導〕輝達與美超微(Super Micro)在矽谷攜手走過30多年,如今卻因晶片走私案面臨重大考驗。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683705",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "headline": "偽裝成「電子廢料」闖關!外媒揭輝達 AI 伺服器走私中國新手法,黑市加價 50% 轉賣",
-          "angle": "先進技術與算力規格",
-          "focus": "據《The Information》引述五名參與晶片走私的人士指出,一種新的走私手法正在出現,意圖繞過美國出口管制,將輝達(Nvidia)的人工智慧(AI)伺服器送往中國。",
-          "excerpt": "據《The Information》引述五名參與晶片走私的人士指出,一種新的走私手法正在出現,意圖繞過美國出口管制,將輝達(Nvidia)的人工智慧(AI)伺服器送往中國。",
-          "url": "https://technews.tw/2026/12/25/nvidia-servers-disguised-as-broken-e-waste-and-smuggled-to-china/",
+          "focus": "深耕胺類材料技術30多年的崇舜,預計由興櫃轉上市,暫定明(2027)年3、4月掛牌交易。",
+          "excerpt": "深耕胺類材料技術30多年的崇舜,預計由興櫃轉上市,暫定明(2027)年3、4月掛牌交易。",
+          "url": "https://money.udn.com/money/story/5612/9962691",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E7%B4%90%E6%99%82-%E7%BE%8E%E8%B6%85%E5%BE%AE%E6%98%AF%E8%BC%9D%E9%81%94%E6%9C%80%E8%80%81%E7%9B%9F%E5%8F%8B-%E5%A6%82%E4%BB%8A%E7%96%91%E6%88%90%E6%99%B6%E7%89%87%E8%B5%B0%E7%A7%81%E4%B8%AD%E5%9C%8B%E5%BE%8C%E9%96%80-032635308.html",
-          "headline": "紐時:美超微是輝達最老盟友 如今疑成晶片走私中國後門",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9962691",
+          "headline": "企業生日快樂/崇舜兩大特化密技打天下",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E7%B4%90%E6%99%82-%E7%BE%8E%E8%B6%85%E5%BE%AE%E6%98%AF%E8%BC%9D%E9%81%94%E6%9C%80%E8%80%81%E7%9B%9F%E5%8F%8B-%E5%A6%82%E4%BB%8A%E7%96%91%E6%88%90%E6%99%B6%E7%89%87%E8%B5%B0%E7%A7%81%E4%B8%AD%E5%9C%8B%E5%BE%8C%E9%96%80-015230229.html",
-          "headline": "紐時:美超微是輝達最老盟友 如今疑成晶片走私中國後門",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9962692",
+          "headline": "企業生日快樂/崇舜 Team Taiwan精神 合作取勝",
           "lang": "zh"
         },
         {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683705",
-          "headline": "30年盟友成輝達晶片走私隱患!紐時爆調查人員曾赴梁見後住家",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "url": "https://technews.tw/2026/12/25/how-nvidias-oldest-ally-became-a-back-door-for-chinese-chip-smuggling/",
-          "headline": "紐時:美超微是輝達最老盟友,如今疑成晶片走私中國後門",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "url": "https://technews.tw/2026/12/25/nvidia-servers-disguised-as-broken-e-waste-and-smuggled-to-china/",
-          "headline": "偽裝成「電子廢料」闖關!外媒揭輝達 AI 伺服器走私中國新手法,黑市加價 50% 轉賣",
+          "media": "經濟日報",
+          "url": "https://money.udn.com/money/story/5612/9962693",
+          "headline": "企業生日快樂/崇舜替客戶解決問題 贏得信任",
           "lang": "zh"
         }
       ],
       "rank": 7
     },
     {
-      "id": "s81ea5858",
+      "id": "s1ccb0f8b",
       "section": "business_tech",
-      "title": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%",
+      "title": "孫正義看好AI革命!估2040年產業規模達46兆美元、未來14年成長50倍",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "神準跨足AI伺服器電源,客戶訂單已接至2027年底,周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端,結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM,並布局100G/400G/800G交換器、北美外拓日本及東南亞",
+      "summary": "孫正義看好AI長期前景,稱現在是絕佳投資時機,AI泡沫疑慮與2000年網路泡沫相似。 他預估2040年超級智慧結合具身機器人產業規模達46兆美元,占全球GDP 20%,年利潤約25兆美元。 孫正義籲加強AI監管,並看好Arm、OpenAI與機器人布局;中國機器人供應鏈具優勢,美中市場將割裂。",
       "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6704488",
-      "publishedAt": "2026-12-25T09:00:32+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6704488/xl/8131615aa1891e080cdb6fcadab288d3.jpg",
+      "url": "https://news.cnyes.com/news/id/6704991",
+      "publishedAt": "2026-12-26T11:10:02+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6704991/xl/dfa25d2789f5446635a14018d4d67e33.jpg",
       "imageCredit": "鉅亨網 Anue",
-      "score": 89,
+      "score": 87,
       "scoreBreakdown": {
         "resonance": 27,
-        "impact": 34,
+        "impact": 30,
         "data": 20,
-        "durability": 8
+        "durability": 10
       },
       "mediaCount": 1,
       "impactCategories": [
-        "供應鏈與整併",
-        "技術與算力突破"
+        "利率與法規政策",
+        "供應鏈與整併"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "神準跨足AI伺服器電源,客戶訂單已接至2027年底,周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端,結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM,並布局100G/400G/800G交換器、北美外拓日本及東南亞",
+          "text": "他預估2040年超級智慧結合具身機器人產業規模達46兆美元,占全球GDP 20%,年利潤約25兆美元。",
+          "metric": "20%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "孫正義看好AI長期前景,稱現在是絕佳投資時機,AI泡沫疑慮與2000年網路泡沫相似。",
+          "metric": "2000年",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "孫正義籲加強AI監管,並看好Arm、OpenAI與機器人布局;中國機器人供應鏈具優勢,美中市場將割裂。",
           "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
@@ -4208,18 +4232,32 @@
       "media_perspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%",
+          "headline": "孫正義看好AI革命!估2040年產業規模達46兆美元、未來14年成長50倍",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "神準跨足AI伺服器電源,客戶訂單已接至2027年底,周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端,結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM,並布局100G/400G/800G交換器、北美外拓日本及東南亞",
-          "excerpt": "神準跨足AI伺服器電源,客戶訂單已接至2027年底,周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端,結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM,並布局100G/400G/800G交換器、北美外拓日本及東南亞",
-          "url": "https://news.cnyes.com/news/id/6704488",
+          "focus": "孫正義看好AI長期前景,稱現在是絕佳投資時機,AI泡沫疑慮與2000年網路泡沫相似。",
+          "excerpt": "孫正義看好AI長期前景,稱現在是絕佳投資時機,AI泡沫疑慮與2000年網路泡沫相似。",
+          "url": "https://news.cnyes.com/news/id/6704991",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "神準跨足AI伺服器電源,客戶訂單已接至2027年底,周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端,結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM,並布局100G/400G/800G交換器、北美外拓日本及東南亞",
+          "text": "他預估2040年超級智慧結合具身機器人產業規模達46兆美元,占全球GDP 20%,年利潤約25兆美元。",
+          "metric": "20%",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "孫正義看好AI長期前景,稱現在是絕佳投資時機,AI泡沫疑慮與2000年網路泡沫相似。",
+          "metric": "2000年",
+          "confirmed_by": [
+            "鉅亨網 Anue"
+          ]
+        },
+        {
+          "text": "孫正義籲加強AI監管,並看好Arm、OpenAI與機器人布局;中國機器人供應鏈具優勢,美中市場將割裂。",
           "metric": "",
           "confirmed_by": [
             "鉅亨網 Anue"
@@ -4229,11 +4267,11 @@
       "mediaPerspectives": [
         {
           "media": "鉅亨網 Anue",
-          "headline": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%",
+          "headline": "孫正義看好AI革命!估2040年產業規模達46兆美元、未來14年成長50倍",
           "angle": "供應鏈產能與建廠動向",
-          "focus": "神準跨足AI伺服器電源,客戶訂單已接至2027年底,周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端,結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM,並布局100G/400G/800G交換器、北美外拓日本及東南亞",
-          "excerpt": "神準跨足AI伺服器電源,客戶訂單已接至2027年底,周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端,結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM,並布局100G/400G/800G交換器、北美外拓日本及東南亞",
-          "url": "https://news.cnyes.com/news/id/6704488",
+          "focus": "孫正義看好AI長期前景,稱現在是絕佳投資時機,AI泡沫疑慮與2000年網路泡沫相似。",
+          "excerpt": "孫正義看好AI長期前景,稱現在是絕佳投資時機,AI泡沫疑慮與2000年網路泡沫相似。",
+          "url": "https://news.cnyes.com/news/id/6704991",
           "lang": "zh"
         }
       ],
@@ -4241,467 +4279,435 @@
       "sources": [
         {
           "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6704488",
-          "headline": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%",
+          "url": "https://news.cnyes.com/news/id/6704991",
+          "headline": "孫正義看好AI革命!估2040年產業規模達46兆美元、未來14年成長50倍",
           "lang": "zh"
         }
       ],
       "rank": 8
     },
     {
-      "id": "s2cbe9e3e",
+      "id": "sb94bf166",
       "section": "business_tech",
-      "title": "台股下周慘了?川普簽發「晶片管制」聖誕禮包 內行看封關行情:供應鏈緊盯「這反應」",
+      "title": "〈熱門股〉機器人點火+投信作帳 上銀2周飆漲逾3成創5年半新高",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "台股今(25)日適逢行憲紀念日休市,昨日(24日)平安夜上演強勢反彈,加權指數開高走高,盤中最高來到38215.63點,終場上漲768.89點,漲幅2.06%,重新站回3萬8千點關卡;然而,受美國總統川普(Donald Trump)表示將簽署晶片出口管制法案影響,台指期夜盤由紅翻黑,再度失守3萬8千點。",
-      "source": "工商時報 / Yahoo 財經",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E4%B8%8B%E5%91%A8%E6%85%98%E4%BA%86-%E5%B7%9D%E6%99%AE%E7%B0%BD%E7%99%BC-%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E8%81%96%E8%AA%95%E7%A6%AE%E5%8C%85-%E5%85%A7%E8%A1%8C%E7%9C%8B%E5%B0%81%E9%97%9C%E8%A1%8C%E6%83%85-034916301.html",
-      "publishedAt": "2026-12-25T11:49:16+08:00",
-      "imageUrl": "https://s.yimg.com/lo/mysterio/api/3c38d007d1c0bb71ef11265339a80d716673a9d4b8003420589b0a172a362bfe/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fzh-tw%2Fstormmediagroup.com%2Fb8124ce9bc41596a547a885412d9a40c_up.jpg",
-      "imageCredit": "工商時報 / Yahoo 財經",
-      "score": 89,
+      "summary": "上銀在投信積極作帳與機器人題材發酵下走強,24日收394.5元、創5年半新高,本周累計漲幅逾13%。 11月營收29.02億元,年增33%;前11月營收277.5億元,全年可望挑戰300億元新高。 滾珠螺桿、線性滑軌接單暢旺,部分半導體訂單能見度至2027年中,內資買盤支撐股價。",
+      "source": "鉅亨網 Anue",
+      "url": "https://news.cnyes.com/news/id/6705349",
+      "publishedAt": "2026-12-26T11:36:00+08:00",
+      "imageUrl": "https://cimg.cnyes.cool/prod/news/6705349/xl/e0daa295688b8d9cd9eae27931b12150.jpg",
+      "imageCredit": "鉅亨網 Anue",
+      "score": 86,
       "scoreBreakdown": {
-        "resonance": 27,
-        "impact": 34,
+        "resonance": 30,
+        "impact": 30,
         "data": 20,
-        "durability": 8
+        "durability": 6
       },
-      "mediaCount": 1,
+      "mediaCount": 2,
       "impactCategories": [
-        "供應鏈與整併",
-        "技術與算力突破"
+        "財報與資本配置",
+        "供應鏈與整併"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "台股今(25)日適逢行憲紀念日休市,昨日(24日)平安夜上演強勢反彈,加權指數開高走高,盤中最高來到38215.63點,終場上漲768.89點,漲幅2.06%,重新站回3萬8千點關卡;然而,受美國總統川普(Donald Trump)表示將簽署晶片出口管制法案影響,台指期夜盤由紅翻黑,再度失守3萬8千點。",
-          "metric": "38215.63點",
+          "text": "11月營收29.02億元,年增33%;前11月營收277.5億元,全年可望挑戰300億元新高。",
+          "metric": "277.5億元",
           "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "上銀在投信積極作帳與機器人題材發酵下走強,24日收394.5元、創5年半新高,本周累計漲幅逾13%。",
+          "metric": "394.5元",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "滾珠螺桿、線性滑軌接單暢旺,部分半導體訂單能見度至2027年中,內資買盤支撐股價。",
+          "metric": "2027年",
+          "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股下周慘了?川普簽發「晶片管制」聖誕禮包 內行看封關行情:供應鏈緊盯「這反應」",
-          "angle": "先進技術與算力規格",
-          "focus": "台股今(25)日適逢行憲紀念日休市,昨日(24日)平安夜上演強勢反彈,加權指數開高走高,盤中最高來到38215.63點,終場上漲768.89點,漲幅2.06%,重新站回3萬8千點關卡;然而,受美國總統川普(Donald Trump)表示將簽署晶片出口管制法案影響,台指期夜盤由紅翻黑…",
-          "excerpt": "台股今(25)日適逢行憲紀念日休市,昨日(24日)平安夜上演強勢反彈,加權指數開高走高,盤中最高來到38215.63點,終場上漲768.89點,漲幅2.06%,重新站回3萬8千點關卡;然而,受美國總統川普(Donald Trump)表示將簽署晶片出口管制法案影響,台指期夜盤由紅翻黑…",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E4%B8%8B%E5%91%A8%E6%85%98%E4%BA%86-%E5%B7%9D%E6%99%AE%E7%B0%BD%E7%99%BC-%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E8%81%96%E8%AA%95%E7%A6%AE%E5%8C%85-%E5%85%A7%E8%A1%8C%E7%9C%8B%E5%B0%81%E9%97%9C%E8%A1%8C%E6%83%85-034916301.html",
+          "media": "鉅亨網 Anue",
+          "headline": "〈熱門股〉機器人點火+投信作帳 上銀2周飆漲逾3成創5年半新高",
+          "angle": "市場定價與外資籌碼",
+          "focus": "上銀在投信積極作帳與機器人題材發酵下走強,24日收394.5元、創5年半新高,本周累計漲幅逾13%。",
+          "excerpt": "上銀在投信積極作帳與機器人題材發酵下走強,24日收394.5元、創5年半新高,本周累計漲幅逾13%。",
+          "url": "https://news.cnyes.com/news/id/6705349",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "台股今(25)日適逢行憲紀念日休市,昨日(24日)平安夜上演強勢反彈,加權指數開高走高,盤中最高來到38215.63點,終場上漲768.89點,漲幅2.06%,重新站回3萬8千點關卡;然而,受美國總統川普(Donald Trump)表示將簽署晶片出口管制法案影響,台指期夜盤由紅翻黑,再度失守3萬8千點。",
-          "metric": "38215.63點",
+          "text": "11月營收29.02億元,年增33%;前11月營收277.5億元,全年可望挑戰300億元新高。",
+          "metric": "277.5億元",
           "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "上銀在投信積極作帳與機器人題材發酵下走強,24日收394.5元、創5年半新高,本周累計漲幅逾13%。",
+          "metric": "394.5元",
+          "confirmed_by": [
+            "鉅亨網 Anue",
+            "工商時報 / Yahoo 財經"
+          ]
+        },
+        {
+          "text": "滾珠螺桿、線性滑軌接單暢旺,部分半導體訂單能見度至2027年中,內資買盤支撐股價。",
+          "metric": "2027年",
+          "confirmed_by": [
+            "鉅亨網 Anue",
             "工商時報 / Yahoo 財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "台股下周慘了?川普簽發「晶片管制」聖誕禮包 內行看封關行情:供應鏈緊盯「這反應」",
-          "angle": "先進技術與算力規格",
-          "focus": "台股今(25)日適逢行憲紀念日休市,昨日(24日)平安夜上演強勢反彈,加權指數開高走高,盤中最高來到38215.63點,終場上漲768.89點,漲幅2.06%,重新站回3萬8千點關卡;然而,受美國總統川普(Donald Trump)表示將簽署晶片出口管制法案影響,台指期夜盤由紅翻黑…",
-          "excerpt": "台股今(25)日適逢行憲紀念日休市,昨日(24日)平安夜上演強勢反彈,加權指數開高走高,盤中最高來到38215.63點,終場上漲768.89點,漲幅2.06%,重新站回3萬8千點關卡;然而,受美國總統川普(Donald Trump)表示將簽署晶片出口管制法案影響,台指期夜盤由紅翻黑…",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E4%B8%8B%E5%91%A8%E6%85%98%E4%BA%86-%E5%B7%9D%E6%99%AE%E7%B0%BD%E7%99%BC-%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E8%81%96%E8%AA%95%E7%A6%AE%E5%8C%85-%E5%85%A7%E8%A1%8C%E7%9C%8B%E5%B0%81%E9%97%9C%E8%A1%8C%E6%83%85-034916301.html",
+          "media": "鉅亨網 Anue",
+          "headline": "〈熱門股〉機器人點火+投信作帳 上銀2周飆漲逾3成創5年半新高",
+          "angle": "市場定價與外資籌碼",
+          "focus": "上銀在投信積極作帳與機器人題材發酵下走強,24日收394.5元、創5年半新高,本周累計漲幅逾13%。",
+          "excerpt": "上銀在投信積極作帳與機器人題材發酵下走強,24日收394.5元、創5年半新高,本周累計漲幅逾13%。",
+          "url": "https://news.cnyes.com/news/id/6705349",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
+          "media": "鉅亨網 Anue",
+          "url": "https://news.cnyes.com/news/id/6705349",
+          "headline": "〈熱門股〉機器人點火+投信作帳 上銀2周飆漲逾3成創5年半新高",
+          "lang": "zh"
+        },
+        {
           "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E4%B8%8B%E5%91%A8%E6%85%98%E4%BA%86-%E5%B7%9D%E6%99%AE%E7%B0%BD%E7%99%BC-%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E8%81%96%E8%AA%95%E7%A6%AE%E5%8C%85-%E5%85%A7%E8%A1%8C%E7%9C%8B%E5%B0%81%E9%97%9C%E8%A1%8C%E6%83%85-034916301.html",
-          "headline": "台股下周慘了?川普簽發「晶片管制」聖誕禮包 內行看封關行情:供應鏈緊盯「這反應」",
+          "url": "https://tw.stock.yahoo.com/news/%E7%86%B1%E9%96%80%E8%82%A1-%E6%A9%9F%E5%99%A8%E4%BA%BA%E9%BB%9E%E7%81%AB-%E6%8A%95%E4%BF%A1%E4%BD%9C%E5%B8%B3-%E4%B8%8A%E9%8A%802%E5%91%A8%E9%A3%86%E6%BC%B2%E9%80%BE3%E6%88%90%E5%89%B55%E5%B9%B4%E5%8D%8A%E6%96%B0%E9%AB%98-033600777.html",
+          "headline": "〈熱門股〉機器人點火+投信作帳 上銀2周飆漲逾3成創5年半新高",
           "lang": "zh"
         }
       ],
       "rank": 9
     },
     {
-      "id": "sf0c8cac5",
+      "id": "scb6e30c7",
       "section": "business_tech",
-      "title": "環球晶明年展望超預期、外銷訂單連22紅、台灣11月失業率3.31% 本周大事回顧",
+      "title": "AI鬧錢荒》點名台股12檔指標股 央行示警:AI榮景缺現金",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "<p>環球晶周一(21日)召開股臨會,董事長徐秀蘭表示,明年展望超越原先預期;經濟部周二(22日)公布11月外銷訂單金額達1309.8億元,連4個月超越千億美元,連22紅;主計總處周三(23日)公布台灣11月失業率為3.31%,創近26年同期新低,以下為本周大事回顧: </p> <p>〈環球晶股臨會〉徐秀蘭:明年各尺寸產能均售罄、報價全面上漲 營運展望超預期 </p> <p>環球晶(<a href=\"https://www.cnyes.com/twstock/6488\" rel=\"noreferrer noopener\" target=\"_blank\">6488-TW</a>)周一(21日)召開股臨會,董事長徐秀蘭會後受訪時表示…",
-      "source": "鉅亨網 Anue",
-      "url": "https://news.cnyes.com/news/id/6704416",
-      "publishedAt": "2026-12-25T12:10:03+08:00",
-      "imageUrl": "https://cimg.cnyes.cool/prod/news/6704416/xl/c024b085e3903a176fd597d8a6067325.jpg",
-      "imageCredit": "鉅亨網 Anue",
-      "score": 89,
+      "summary": "中央銀行最新研究報告指出,台灣12家主要AI伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%……",
+      "source": "自由財經",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5682444",
+      "publishedAt": "2026-12-26T07:30:00+08:00",
+      "imageUrl": "https://img.ltn.com.tw/Upload/business/page/800/2026/12/24/5682444_1.jpg",
+      "imageCredit": "自由財經",
+      "score": 86,
       "scoreBreakdown": {
         "resonance": 27,
-        "impact": 34,
+        "impact": 35,
         "data": 20,
-        "durability": 8
+        "durability": 4
       },
       "mediaCount": 1,
       "impactCategories": [
-        "供應鏈與整併",
-        "公共治理與結構轉型"
+        "財報與資本配置",
+        "利率與法規政策",
+        "技術與算力突破"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "年增率飆出 79.4%,遠超原先預期,累計前 11 月已破兆美元,今年全年不僅穩站 1.1 兆美元,更有機會叩關 1.2 兆美元歷史天量。",
-          "metric": "79.4%",
+          "text": "中央銀行最新研究報告指出,台灣12家主要AI伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%……",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "勞動市場穩健 台灣11月失業率3.31% 創近26年同期低 主計總處周三(23日)公布台灣11月失業率為3.31%,月減0.04個百分點,年減0.02個百分點,不僅連3個月下滑,也創近26年同期低點;前11月失業率平均為3.34%,年減0.01個百分點。",
-          "metric": "3.31%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "單月1309.8億美元年增飆8成 前11月提前破兆 經濟部周二(22日)公布 11 月外銷訂單金額高達 1309.8 億美元,繼 10 月的 1238.2 億美元後,連 4 個月衝破千億美元大關,並強勢寫下連 22 紅。",
-          "metric": "1238.2億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "環球晶明年展望超預期、外銷訂單連22紅、台灣11月失業率3.31% 本周大事回顧",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "〈外銷訂單〉AI狂潮燒出22紅!",
-          "excerpt": "〈外銷訂單〉AI狂潮燒出22紅!",
-          "url": "https://news.cnyes.com/news/id/6704416",
+          "media": "自由財經",
+          "headline": "AI鬧錢荒》點名台股12檔指標股 央行示警:AI榮景缺現金",
+          "angle": "先進技術與算力規格",
+          "focus": "中央銀行最新研究報告指出,台灣12家主要AI伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%………",
+          "excerpt": "中央銀行最新研究報告指出,台灣12家主要AI伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%………",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5682444",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "年增率飆出 79.4%,遠超原先預期,累計前 11 月已破兆美元,今年全年不僅穩站 1.1 兆美元,更有機會叩關 1.2 兆美元歷史天量。",
-          "metric": "79.4%",
+          "text": "中央銀行最新研究報告指出,台灣12家主要AI伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%……",
+          "metric": "",
           "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "勞動市場穩健 台灣11月失業率3.31% 創近26年同期低 主計總處周三(23日)公布台灣11月失業率為3.31%,月減0.04個百分點,年減0.02個百分點,不僅連3個月下滑,也創近26年同期低點;前11月失業率平均為3.34%,年減0.01個百分點。",
-          "metric": "3.31%",
-          "confirmed_by": [
-            "鉅亨網 Anue"
-          ]
-        },
-        {
-          "text": "單月1309.8億美元年增飆8成 前11月提前破兆 經濟部周二(22日)公布 11 月外銷訂單金額高達 1309.8 億美元,繼 10 月的 1238.2 億美元後,連 4 個月衝破千億美元大關,並強勢寫下連 22 紅。",
-          "metric": "1238.2億美元",
-          "confirmed_by": [
-            "鉅亨網 Anue"
+            "自由財經"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "鉅亨網 Anue",
-          "headline": "環球晶明年展望超預期、外銷訂單連22紅、台灣11月失業率3.31% 本周大事回顧",
-          "angle": "供應鏈產能與建廠動向",
-          "focus": "〈外銷訂單〉AI狂潮燒出22紅!",
-          "excerpt": "〈外銷訂單〉AI狂潮燒出22紅!",
-          "url": "https://news.cnyes.com/news/id/6704416",
+          "media": "自由財經",
+          "headline": "AI鬧錢荒》點名台股12檔指標股 央行示警:AI榮景缺現金",
+          "angle": "先進技術與算力規格",
+          "focus": "中央銀行最新研究報告指出,台灣12家主要AI伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%………",
+          "excerpt": "中央銀行最新研究報告指出,台灣12家主要AI伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%………",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5682444",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "鉅亨網 Anue",
-          "url": "https://news.cnyes.com/news/id/6704416",
-          "headline": "環球晶明年展望超預期、外銷訂單連22紅、台灣11月失業率3.31% 本周大事回顧",
+          "media": "自由財經",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5682444",
+          "headline": "AI鬧錢荒》點名台股12檔指標股 央行示警:AI榮景缺現金",
           "lang": "zh"
         }
       ],
       "rank": 10
     },
     {
-      "id": "s304e65bc",
-      "section": "business_tech",
-      "title": "分析:美晶片管制對台積電影響有限,留意台廠客戶結構",
+      "id": "s939c5955",
+      "section": "deep",
+      "title": "非洲民主剛果暴雨引發洪災 釀115死12失蹤",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "美國總統川普 24 日表示,很快將簽署晶片出口管制法案。分析師指出,對台積電等以美系客戶為主的業者直接影響有限,應關注中國與東南亞客戶及高階產品占比較高的台廠,且合規成本主要影響營業利益率而非毛利率。",
-      "source": "TechNews 科技新報",
-      "url": "https://technews.tw/2026/12/25/analysis-us-chip-controls-limited-impact-tsmc-taiwanese-clients/",
-      "publishedAt": "2026-12-25T13:45:55+08:00",
-      "imageUrl": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261225/2000x1502_wmkn_77936450439_0.jpg",
+      "summary": "全球各地在耶誕佳節前後,頻傳極端氣候災情。非洲的剛果民主共和國,首都金夏沙暴雨成災,本週已奪走115條人命;南半球的澳洲雪梨,則遭遇罕見強風暴雨,迎來近20年最冷耶誕節。南美洲受到聖嬰現象影響,巴拉圭河水位創下歷史新高,淹沒首都亞松森大片社區,當局已宣布進入氣候災難狀態。",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/841760",
+      "publishedAt": "2026-12-26T13:39:15+08:00",
+      "imageUrl": "https://i.ytimg.com/vi/_sCBa41O774/hqdefault.jpg?t=2612261442",
       "imageCredit": "中央社 CNA",
-      "score": 88,
+      "score": 85,
       "scoreBreakdown": {
-        "resonance": 35,
-        "impact": 35,
-        "data": 10,
-        "durability": 8
+        "resonance": 32,
+        "impact": 28,
+        "data": 15,
+        "durability": 10
       },
-      "mediaCount": 5,
+      "mediaCount": 2,
       "impactCategories": [
-        "財報與資本配置",
-        "利率與法規政策",
-        "供應鏈與整併",
-        "技術與算力突破"
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "投資人押注年底耶誕行情,美國股市主要指數24日多走高,道瓊工業指數上漲432.69點、0.86%,標普500指數上漲0.71%,那斯達克指數上漲0.63%,費城半導體指數下跌0.9%,台積電ADR下跌1.74美元、0.50%,收在348.11美元。",
-          "metric": "348.11美元",
+          "text": "非洲的剛果民主共和國,首都金夏沙暴雨成災,本週已奪走115條人命;南半球的澳洲雪梨,則遭遇罕見強風暴雨,迎來近20年最冷耶誕節。",
+          "metric": "20年",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "公視新聞網"
           ]
         },
         {
-          "text": "24日輝達上漲0.72%,微軟漲1.4%,人工智慧實驗室Anthropic上漲2.71%。",
-          "metric": "0.72%",
+          "text": "剛果民主共和國(簡稱民主剛果)官員今天指出,首都金夏沙(Kinshasa)連日遭遇豪雨,洪水沖毀道路、房屋遭泥流掩埋,並引發山崩,至少造成115人死亡、12人失蹤,搜救工作仍在持續進行。",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "中央社 CNA"
           ]
         },
         {
-          "text": "「耶誕行情」指美國股市通常在每年的最後5個交易日以及1月份的前2個交易日上漲,自1950年以來,標普500指數在這7個交易日中的平均漲幅超過1%,但過去3年並未出現耶誕行情。",
-          "metric": "1%",
+          "text": "全球各地在耶誕佳節前後,頻傳極端氣候災情。",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "公視新聞網"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "經濟日報",
-          "headline": "分析:美晶片管制對台積電影響有限 留意台廠客戶結構",
-          "angle": "先進技術與算力規格",
-          "focus": "美國總統川普24日表示,很快將簽署晶片出口管制法案。",
-          "excerpt": "美國總統川普24日表示,很快將簽署晶片出口管制法案。",
-          "url": "https://money.udn.com/money/story/5612/9961833",
+          "media": "中央社 CNA",
+          "headline": "民主剛果首都金夏沙暴雨成災 至少115人死亡、12人失蹤",
+          "angle": "產業動態與市場焦點",
+          "focus": "剛果民主共和國(簡稱民主剛果)官員今天指出,首都金夏沙(Kinshasa)連日遭遇豪雨,洪水沖毀道路、房屋遭泥流掩埋,並引發山崩,至少造成115人死亡、12人失蹤,搜救工作仍在持續進行。",
+          "excerpt": "剛果民主共和國(簡稱民主剛果)官員今天指出,首都金夏沙(Kinshasa)連日遭遇豪雨,洪水沖毀道路、房屋遭泥流掩埋,並引發山崩,至少造成115人死亡、12人失蹤,搜救工作仍在持續進行。",
+          "url": "https://www.cna.com.tw/news/aopl/202612260005.aspx",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "川普將簽晶片管制法案!美股耶誕夜多收高、費半轉跌 台積電ADR跌0.50%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "美國與中國在晶片出口問題的緊張情勢仍未緩解,雙方延長貿易休兵仍提振市場。",
-          "excerpt": "美國與中國在晶片出口問題的緊張情勢仍未緩解,雙方延長貿易休兵仍提振市場。",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%B0%87%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88-%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E5%A4%9A%E6%94%B6%E9%AB%98-%E8%B2%BB%E5%8D%8A%E8%BD%89%E8%B7%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C0-50-002935557.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "美股收盤》川普稱將簽晶片管制法案!費半轉跌 台積電ADR走低",
-          "angle": "先進技術與算力規格",
-          "focus": "週四美國股市多走高,投資人押注年底耶誕行情,加以美中貿易休戰延長,提振市場。",
-          "excerpt": "週四美國股市多走高,投資人押注年底耶誕行情,加以美中貿易休戰延長,提振市場。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683280",
+          "media": "公視新聞網",
+          "headline": "非洲民主剛果暴雨引發洪災 釀115死12失蹤",
+          "angle": "產業動態與市場焦點",
+          "focus": "全球各地在耶誕佳節前後,頻傳極端氣候災情。",
+          "excerpt": "全球各地在耶誕佳節前後,頻傳極端氣候災情。",
+          "url": "https://news.pts.org.tw/article/841760",
           "lang": "zh"
         }
       ],
       "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "投資人押注年底耶誕行情,美國股市主要指數24日多走高,道瓊工業指數上漲432.69點、0.86%,標普500指數上漲0.71%,那斯達克指數上漲0.63%,費城半導體指數下跌0.9%,台積電ADR下跌1.74美元、0.50%,收在348.11美元。",
-          "metric": "348.11美元",
+          "text": "非洲的剛果民主共和國,首都金夏沙暴雨成災,本週已奪走115條人命;南半球的澳洲雪梨,則遭遇罕見強風暴雨,迎來近20年最冷耶誕節。",
+          "metric": "20年",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "公視新聞網"
           ]
         },
         {
-          "text": "24日輝達上漲0.72%,微軟漲1.4%,人工智慧實驗室Anthropic上漲2.71%。",
-          "metric": "0.72%",
+          "text": "剛果民主共和國(簡稱民主剛果)官員今天指出,首都金夏沙(Kinshasa)連日遭遇豪雨,洪水沖毀道路、房屋遭泥流掩埋,並引發山崩,至少造成115人死亡、12人失蹤,搜救工作仍在持續進行。",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "中央社 CNA"
           ]
         },
         {
-          "text": "「耶誕行情」指美國股市通常在每年的最後5個交易日以及1月份的前2個交易日上漲,自1950年以來,標普500指數在這7個交易日中的平均漲幅超過1%,但過去3年並未出現耶誕行情。",
-          "metric": "1%",
+          "text": "全球各地在耶誕佳節前後,頻傳極端氣候災情。",
+          "metric": "",
           "confirmed_by": [
-            "工商時報 / Yahoo 財經"
+            "公視新聞網"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "經濟日報",
-          "headline": "分析:美晶片管制對台積電影響有限 留意台廠客戶結構",
-          "angle": "先進技術與算力規格",
-          "focus": "美國總統川普24日表示,很快將簽署晶片出口管制法案。",
-          "excerpt": "美國總統川普24日表示,很快將簽署晶片出口管制法案。",
-          "url": "https://money.udn.com/money/story/5612/9961833",
+          "media": "中央社 CNA",
+          "headline": "民主剛果首都金夏沙暴雨成災 至少115人死亡、12人失蹤",
+          "angle": "產業動態與市場焦點",
+          "focus": "剛果民主共和國(簡稱民主剛果)官員今天指出,首都金夏沙(Kinshasa)連日遭遇豪雨,洪水沖毀道路、房屋遭泥流掩埋,並引發山崩,至少造成115人死亡、12人失蹤,搜救工作仍在持續進行。",
+          "excerpt": "剛果民主共和國(簡稱民主剛果)官員今天指出,首都金夏沙(Kinshasa)連日遭遇豪雨,洪水沖毀道路、房屋遭泥流掩埋,並引發山崩,至少造成115人死亡、12人失蹤,搜救工作仍在持續進行。",
+          "url": "https://www.cna.com.tw/news/aopl/202612260005.aspx",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "headline": "川普將簽晶片管制法案!美股耶誕夜多收高、費半轉跌 台積電ADR跌0.50%",
-          "angle": "市場定價與外資籌碼",
-          "focus": "美國與中國在晶片出口問題的緊張情勢仍未緩解,雙方延長貿易休兵仍提振市場。",
-          "excerpt": "美國與中國在晶片出口問題的緊張情勢仍未緩解,雙方延長貿易休兵仍提振市場。",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%B0%87%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88-%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E5%A4%9A%E6%94%B6%E9%AB%98-%E8%B2%BB%E5%8D%8A%E8%BD%89%E8%B7%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C0-50-002935557.html",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "headline": "美股收盤》川普稱將簽晶片管制法案!費半轉跌 台積電ADR走低",
-          "angle": "先進技術與算力規格",
-          "focus": "週四美國股市多走高,投資人押注年底耶誕行情,加以美中貿易休戰延長,提振市場。",
-          "excerpt": "週四美國股市多走高,投資人押注年底耶誕行情,加以美中貿易休戰延長,提振市場。",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683280",
+          "media": "公視新聞網",
+          "headline": "非洲民主剛果暴雨引發洪災 釀115死12失蹤",
+          "angle": "產業動態與市場焦點",
+          "focus": "全球各地在耶誕佳節前後,頻傳極端氣候災情。",
+          "excerpt": "全球各地在耶誕佳節前後,頻傳極端氣候災情。",
+          "url": "https://news.pts.org.tw/article/841760",
           "lang": "zh"
         }
       ],
       "unverifiedNotice": "",
       "sources": [
         {
-          "media": "經濟日報",
-          "url": "https://money.udn.com/money/story/5612/9961833",
-          "headline": "分析:美晶片管制對台積電影響有限 留意台廠客戶結構",
-          "lang": "zh"
-        },
-        {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.stock.yahoo.com/news/%E5%88%86%E6%9E%90-%E7%BE%8E%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E5%B0%8D%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%BD%B1%E9%9F%BF%E6%9C%89%E9%99%90-%E7%95%99%E6%84%8F%E5%8F%B0%E5%BB%A0%E5%AE%A2%E6%88%B6%E7%B5%90%E6%A7%8B-023425950.html",
-          "headline": "分析:美晶片管制對台積電影響有限 留意台廠客戶結構",
-          "lang": "zh"
-        },
-        {
           "media": "中央社 CNA",
-          "url": "https://www.cna.com.tw/news/afe/202612250032.aspx",
-          "headline": "分析:美晶片管制對台積電影響有限 留意台廠客戶結構",
+          "url": "https://www.cna.com.tw/news/aopl/202612260005.aspx",
+          "headline": "民主剛果首都金夏沙暴雨成災 至少115人死亡、12人失蹤",
           "lang": "zh"
         },
         {
-          "media": "工商時報 / Yahoo 財經",
-          "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%B0%87%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88-%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E5%A4%9A%E6%94%B6%E9%AB%98-%E8%B2%BB%E5%8D%8A%E8%BD%89%E8%B7%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C0-50-002935557.html",
-          "headline": "川普將簽晶片管制法案!美股耶誕夜多收高、費半轉跌 台積電ADR跌0.50%",
-          "lang": "zh"
-        },
-        {
-          "media": "TechNews 科技新報",
-          "url": "https://technews.tw/2026/12/25/analysis-us-chip-controls-limited-impact-tsmc-taiwanese-clients/",
-          "headline": "分析:美晶片管制對台積電影響有限,留意台廠客戶結構",
-          "lang": "zh"
-        },
-        {
-          "media": "自由財經",
-          "url": "https://ec.ltn.com.tw/article/breakingnews/5683280",
-          "headline": "美股收盤》川普稱將簽晶片管制法案!費半轉跌 台積電ADR走低",
+          "media": "公視新聞網",
+          "url": "https://news.pts.org.tw/article/841760",
+          "headline": "非洲民主剛果暴雨引發洪災 釀115死12失蹤",
           "lang": "zh"
         }
       ],
       "rank": 11
     },
     {
-      "id": "s1a9f8087",
+      "id": "s23478ed3",
       "section": "deep",
-      "title": "駭客稱有422萬台灣病患個資 衛福部:已通知廠商資安掃描",
+      "title": "高中生走訪尼泊爾(中):最重可判15年也擋不住盜獵,穿山甲保育還缺了什麼?",
       "titleOriginal": null,
       "lang": "zh",
-      "summary": "美式賣場好市多會員個資傳出外洩。台灣好市多24日發布聲明,表示資安團隊偵測到有外部攻擊者,透過盜用會員帳號、異常存取系統,經過調查,共計870筆會員資料遭到未經授權存取,也提醒會員注意防詐。另外近期,中國的暗網長安不夜城,也有駭客宣稱掌握99個資料庫,總計高達422萬筆台灣病患資料,衛福部緊急調查當中。",
-      "source": "公視新聞網",
-      "url": "https://news.pts.org.tw/article/841589",
-      "publishedAt": "2026-12-25T16:00:52+08:00",
-      "imageUrl": "https://news-data.pts.org.tw/media/305989/conversions/cY5L2WQeMEprDY2xCh1VotAxsKx3zEYJstpzOWMl-og_jpg.jpg",
-      "imageCredit": "公視新聞網",
-      "score": 83,
+      "summary": "在那加闊,當地居民告訴我們「殺害野生動物一定會坐牢」。我們卻也發現,當地孩子不認得穿山甲,而穿山甲在黑市的價格甚至高過檢舉獎金。這讓我們明白,法律再嚴密,如果不照顧居民的生計和教育,保育就很難落地。",
+      "source": "關鍵評論網",
+      "url": "https://www.thenewslens.com/article/271706",
+      "publishedAt": "2026-12-26T07:58:00+08:00",
+      "imageUrl": "https://bucket-image.inkmaginecms.com/version/desktop/9dde7c0f-a597-445c-80dd-9a93db8a4006/image/2026/12/83ea7a63-3ed1-41ae-855b-4c29bd2fe830.webp",
+      "imageCredit": "關鍵評論網",
+      "score": 80,
       "scoreBreakdown": {
         "resonance": 30,
         "impact": 28,
-        "data": 15,
+        "data": 12,
         "durability": 10
       },
       "mediaCount": 1,
       "impactCategories": [
-        "技術與算力突破"
+        "公共治理與結構轉型"
       ],
       "isStrategicTopic": false,
       "core_facts": [
         {
-          "text": "另外近期,中國的暗網長安不夜城,也有駭客宣稱掌握99個資料庫,總計高達422萬筆台灣病患資料,衛福部緊急調查當中。",
-          "metric": "422萬",
+          "text": "在那加闊,當地居民告訴我們「殺害野生動物一定會坐牢」。",
+          "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "關鍵評論網"
           ]
         },
         {
-          "text": "台灣好市多24日發布聲明,表示資安團隊偵測到有外部攻擊者,透過盜用會員帳號、異常存取系統,經過調查,共計870筆會員資料遭到未經授權存取,也提醒會員注意防詐。",
+          "text": "這讓我們明白,法律再嚴密,如果不照顧居民的生計和教育,保育就很難落地。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "關鍵評論網"
           ]
         },
         {
-          "text": "美式賣場好市多會員個資傳出外洩。",
+          "text": "我們卻也發現,當地孩子不認得穿山甲,而穿山甲在黑市的價格甚至高過檢舉獎金。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "關鍵評論網"
           ]
         }
       ],
       "media_perspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "駭客稱有422萬台灣病患個資 衛福部:已通知廠商資安掃描",
-          "angle": "深度調查與結構剖析",
-          "focus": "美式賣場好市多會員個資傳出外洩。",
-          "excerpt": "美式賣場好市多會員個資傳出外洩。",
-          "url": "https://news.pts.org.tw/article/841589",
+          "media": "關鍵評論網",
+          "headline": "高中生走訪尼泊爾(中):最重可判15年也擋不住盜獵,穿山甲保育還缺了什麼?",
+          "angle": "產業動態與市場焦點",
+          "focus": "在那加闊,當地居民告訴我們「殺害野生動物一定會坐牢」。",
+          "excerpt": "在那加闊,當地居民告訴我們「殺害野生動物一定會坐牢」。",
+          "url": "https://www.thenewslens.com/article/271706",
           "lang": "zh"
         }
       ],
-      "unverified_notice": "公視新聞網報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "unverified_notice": "",
       "coreFacts": [
         {
-          "text": "另外近期,中國的暗網長安不夜城,也有駭客宣稱掌握99個資料庫,總計高達422萬筆台灣病患資料,衛福部緊急調查當中。",
-          "metric": "422萬",
+          "text": "在那加闊,當地居民告訴我們「殺害野生動物一定會坐牢」。",
+          "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "關鍵評論網"
           ]
         },
         {
-          "text": "台灣好市多24日發布聲明,表示資安團隊偵測到有外部攻擊者,透過盜用會員帳號、異常存取系統,經過調查,共計870筆會員資料遭到未經授權存取,也提醒會員注意防詐。",
+          "text": "這讓我們明白,法律再嚴密,如果不照顧居民的生計和教育,保育就很難落地。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "關鍵評論網"
           ]
         },
         {
-          "text": "美式賣場好市多會員個資傳出外洩。",
+          "text": "我們卻也發現,當地孩子不認得穿山甲,而穿山甲在黑市的價格甚至高過檢舉獎金。",
           "metric": "",
           "confirmed_by": [
-            "公視新聞網"
+            "關鍵評論網"
           ]
         }
       ],
       "mediaPerspectives": [
         {
-          "media": "公視新聞網",
-          "headline": "駭客稱有422萬台灣病患個資 衛福部:已通知廠商資安掃描",
-          "angle": "深度調查與結構剖析",
-          "focus": "美式賣場好市多會員個資傳出外洩。",
-          "excerpt": "美式賣場好市多會員個資傳出外洩。",
-          "url": "https://news.pts.org.tw/article/841589",
+          "media": "關鍵評論網",
+          "headline": "高中生走訪尼泊爾(中):最重可判15年也擋不住盜獵,穿山甲保育還缺了什麼?",
+          "angle": "產業動態與市場焦點",
+          "focus": "在那加闊,當地居民告訴我們「殺害野生動物一定會坐牢」。",
+          "excerpt": "在那加闊,當地居民告訴我們「殺害野生動物一定會坐牢」。",
+          "url": "https://www.thenewslens.com/article/271706",
           "lang": "zh"
         }
       ],
-      "unverifiedNotice": "公視新聞網報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。",
+      "unverifiedNotice": "",
       "sources": [
         {
-          "media": "公視新聞網",
-          "url": "https://news.pts.org.tw/article/841589",
-          "headline": "駭客稱有422萬台灣病患個資 衛福部:已通知廠商資安掃描",
+          "media": "關鍵評論網",
+          "url": "https://www.thenewslens.com/article/271706",
+          "headline": "高中生走訪尼泊爾(中):最重可判15年也擋不住盜獵,穿山甲保育還缺了什麼?",
           "lang": "zh"
         }
       ],
@@ -4709,11 +4715,11 @@
     }
   ],
   "stats": {
-    "clusters": 317,
+    "clusters": 270,
     "passed": 12,
-    "totalQualified": 55,
-    "below_threshold": 262,
-    "articlesAnalysed": 396
+    "totalQualified": 39,
+    "below_threshold": 231,
+    "articlesAnalysed": 315
   },
   "sourcesStatus": [
     {
@@ -4722,7 +4728,7 @@
       "group": "business",
       "section": "產業與科技",
       "ok": true,
-      "count": 66,
+      "count": 57,
       "error": null
     },
     {
@@ -4731,7 +4737,7 @@
       "group": "business",
       "section": "頭條要聞",
       "ok": true,
-      "count": 60,
+      "count": 40,
       "error": null
     },
     {
@@ -4749,7 +4755,7 @@
       "group": "business",
       "section": "台股市場與總經",
       "ok": true,
-      "count": 193,
+      "count": 172,
       "error": null
     },
     {
@@ -4767,7 +4773,7 @@
       "group": "business",
       "section": "財經政策與產業",
       "ok": true,
-      "count": 39,
+      "count": 37,
       "error": null
     },
     {
@@ -4776,7 +4782,7 @@
       "group": "business",
       "section": "Markets",
       "ok": true,
-      "count": 20,
+      "count": 15,
       "error": null
     },
     {
@@ -4785,7 +4791,7 @@
       "group": "business",
       "section": "Finance & Markets",
       "ok": true,
-      "count": 8,
+      "count": 1,
       "error": null
     },
     {
@@ -4794,7 +4800,7 @@
       "group": "tech",
       "section": "科技與半導體供應鏈",
       "ok": true,
-      "count": 39,
+      "count": 25,
       "error": null
     },
     {
@@ -4803,7 +4809,7 @@
       "group": "tech",
       "section": "企業科技、雲端與資安",
       "ok": true,
-      "count": 10,
+      "count": 1,
       "error": null
     },
     {
@@ -4829,8 +4835,8 @@
       "name": "報導者",
       "group": "deep",
       "section": "深度調查報導",
-      "ok": true,
-      "count": 1,
+      "ok": false,
+      "count": 0,
       "error": null
     },
     {
@@ -4839,8 +4845,12 @@
       "group": "deep",
       "section": "PNN 議題中心",
       "ok": true,
-      "count": 22,
+      "count": 21,
       "error": null
     }
-  ]
+  ],
+  "archiveMeta": {
+    "totalDays": 36,
+    "totalItems": 763
+  }
 }
