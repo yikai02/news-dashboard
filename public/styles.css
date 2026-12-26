@@ -964,6 +964,10 @@ a.macro-cell:hover .market-cell__ext {
   background: transparent;
 }
 
+.yt-lite-player__btn > * {
+  pointer-events: none;
+}
+
 .yt-lite-player__btn img {
   inline-size: 100%;
   block-size: 100%;
@@ -2912,11 +2916,17 @@ a.macro-cell:hover .market-cell__ext {
 
 .quote-modal__range {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 4px 10px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--color-muted);
   margin-block-start: 6px;
+}
+
+.quote-modal__range span {
+  white-space: nowrap;
 }
 
 .quote-modal__stats {
@@ -3173,7 +3183,8 @@ kbd {
     flex-wrap: wrap;
     white-space: normal;
     overflow: visible;
-    row-gap: var(--space-3xs);
+    font-size: 0.7rem;
+    gap: 3px 6px;
   }
 
   .masthead__brand {
@@ -3234,6 +3245,10 @@ kbd {
 
   .quote-modal__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote-modal__stats > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .search-field label {
