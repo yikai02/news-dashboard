@@ -3,6 +3,15 @@
   "use strict";
 
   const THEME_STORAGE_KEY = "kyles-news-theme";
+  const MARKETS_STORAGE_KEY = "kyles-news-hide-markets";
+
+  function getStoredMarketsCollapsed() {
+    try {
+      return localStorage.getItem(MARKETS_STORAGE_KEY) === "1";
+    } catch (_err) {
+      return false;
+    }
+  }
 
   const state = {
     payload: null,
@@ -18,6 +27,7 @@
     archiveMonth: "all",
     archiveSection: "all",
     archiveExpandAll: false,
+    marketsCollapsed: getStoredMarketsCollapsed(),
     lastCheckedAt: Date.now(),
   };
 
@@ -44,6 +54,10 @@
   function applyTheme(theme, persist) {
     const mode = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", mode);
+    const metaTheme = document.getElementById("meta-theme-color");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", mode === "dark" ? "#181A20" : "#F8F6F1");
+    }
     if (persist) {
       try {
         localStorage.setItem(THEME_STORAGE_KEY, mode);
@@ -63,17 +77,27 @@
     }
   }
 
+  function formatCompactUpdated(dateStr, updatedAt) {
+    const u = String(updatedAt || "").trim();
+    if (!u) return "";
+    if (dateStr && u.startsWith(`${dateStr} `)) {
+      return `${u.slice(dateStr.length + 1)} 更新`;
+    }
+    const m = u.match(/^\d{4}-(\d{2}-\d{2}\s+\d{2}:\d{2})/);
+    if (m) return `${m[1]} 更新`;
+    return `${u} 更新`;
+  }
+
   function formatRelativeAge(isoStr) {
     if (!isoStr) return "";
     try {
       const ts = new Date(isoStr).getTime();
       if (Number.isNaN(ts)) return "";
       const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
-      if (diffMin < 2) return "剛剛更新";
-      if (diffMin < 60) return `${diffMin} 分鐘前`;
+      if (diffMin < 2) return "剛剛";
+      if (diffMin < 60) return `${diffMin} 分前`;
       const hrs = Math.floor(diffMin / 60);
-      const mins = diffMin % 60;
-      if (hrs < 24) return mins > 0 ? `${hrs} 小時 ${mins} 分前` : `${hrs} 小時前`;
+      if (hrs < 24) return `${hrs} 小時前`;
       return `${Math.floor(hrs / 24)} 天前`;
     } catch (_err) {
       return "";
@@ -570,12 +594,11 @@
   }
 
   function updateMasthead(payload) {
-    const ed = state.editionOverride
-      ? {
-          key: state.editionOverride,
-          label: state.editionOverride === "morning" ? "晨報版（美股與早盤）" : "晚報版（台股與盤後）",
-        }
-      : payload.edition || { key: "morning", label: "晨報版（美股與早盤）" };
+    const edKey = state.editionOverride || payload.edition?.key || "morning";
+    const ed = {
+      key: edKey,
+      label: edKey === "morning" ? "美股早盤版" : "台股盤後版",
+    };
 
     const edNode = document.getElementById("masthead-edition");
     const dateNode = document.getElementById("masthead-date");
@@ -584,7 +607,8 @@
     if (edNode) edNode.textContent = ed.label;
     document.title = `Kyle’s News｜現代商業與深度時事新聞（${ed.label}）`;
     if (dateNode) {
-      dateNode.textContent = `${payload.date || ""} ${payload.weekday || ""}（更新：${payload.updatedAt || ""}）`;
+      const compactUpdated = formatCompactUpdated(payload.date || "", payload.updatedAt || "");
+      dateNode.textContent = `${payload.date || ""} ${payload.weekday || ""}${compactUpdated ? ` · ${compactUpdated}` : ""}`;
     }
     updateFreshnessLabel();
     if (statsNode && payload.stats) {
@@ -647,6 +671,13 @@
     const archiveSec = document.getElementById("archive-section");
     if (archiveSec) archiveSec.hidden = !isArchive;
 
+    const marketsBtn = document.getElementById("toggle-markets-btn");
+    if (marketsBtn) {
+      marketsBtn.disabled = isArchive;
+      marketsBtn.setAttribute("aria-pressed", state.marketsCollapsed ? "true" : "false");
+      marketsBtn.textContent = state.marketsCollapsed ? "展開行情" : "收合行情";
+    }
+
     if (isArchive) {
       todaySectionIds.forEach((id) => {
         const el = document.getElementById(id);
@@ -654,8 +685,10 @@
       });
     } else {
       const macroSec = document.getElementById("macro-section");
+      const mktSec = document.getElementById("market-focus-section");
       const ytSec = document.getElementById("yutinghao-section");
-      if (macroSec) macroSec.hidden = false;
+      if (macroSec) macroSec.hidden = state.marketsCollapsed;
+      if (mktSec && state.marketsCollapsed) mktSec.hidden = true;
       if (ytSec) ytSec.hidden = false;
     }
 
@@ -663,7 +696,7 @@
     if (searchInput) {
       searchInput.placeholder = isArchive
         ? "搜尋歷日新聞標題、大綱或來源…"
-        : "台積電、主權基金、GTA…";
+        : "搜尋新聞（按 / 快捷檢索）…";
     }
   }
 
@@ -857,6 +890,10 @@
 
     renderMacroBar(payload);
     renderMarketFocus(payload, activeEditionKey);
+    if (state.marketsCollapsed) {
+      const mktSec = document.getElementById("market-focus-section");
+      if (mktSec) mktSec.hidden = true;
+    }
     renderYutinghaoBriefing(payload);
 
     const allStories = Array.isArray(payload.stories) ? payload.stories : [];
@@ -1043,6 +1080,24 @@
         return;
       }
 
+      const marketsBtn = ev.target.closest("[data-toggle-markets]");
+      if (marketsBtn) {
+        state.marketsCollapsed = !state.marketsCollapsed;
+        try {
+          localStorage.setItem(MARKETS_STORAGE_KEY, state.marketsCollapsed ? "1" : "0");
+        } catch (_err) {
+          // ignore
+        }
+        renderAll();
+        return;
+      }
+
+      const backTopBtn = ev.target.closest("[data-back-to-top]");
+      if (backTopBtn) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const refreshBtn = ev.target.closest("[data-refresh-news]");
       if (refreshBtn) {
         refreshLatestNews();
@@ -1167,6 +1222,39 @@
       if (typeof mql.addEventListener === "function") {
         mql.addEventListener("change", onSystemThemeChange);
       }
+    }
+
+    document.addEventListener("keydown", (ev) => {
+      const input = document.getElementById("news-search");
+      if (!input) return;
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      const inField = tag === "input" || tag === "textarea" || tag === "select";
+      if (ev.key === "/" && !inField && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+        ev.preventDefault();
+        input.focus();
+        input.select();
+      } else if (ev.key === "Escape" && document.activeElement === input) {
+        if (input.value) {
+          input.value = "";
+          state.query = "";
+          syncUrlState();
+          if (state.view === "archive") {
+            renderArchive();
+          } else {
+            renderAll();
+          }
+        }
+        input.blur();
+      }
+    });
+
+    const backTopBtn = document.getElementById("back-to-top-btn");
+    if (backTopBtn) {
+      const syncBackTop = () => {
+        backTopBtn.hidden = window.scrollY <= 480;
+      };
+      window.addEventListener("scroll", syncBackTop, { passive: true });
+      syncBackTop();
     }
 
     document.addEventListener("visibilitychange", () => {

@@ -2376,11 +2376,11 @@ def resolve_edition(choice: str, now: datetime) -> dict:
     if choice in ("morning", "evening"):
         key = choice
     else:
-        # 強制以台灣時間判定：05:00 - 12:59 為晨報版（美股與早盤），13:00 - 04:59 為晚報版（台股與盤後）
+        # 強制以台灣時間判定：05:00 - 12:59 為美股早盤版，13:00 - 04:59 為台股盤後版
         key = "morning" if 5 <= now.hour < 13 else "evening"
     return {
         "key": key,
-        "label": "晨報版（美股與早盤）" if key == "morning" else "晚報版（台股與盤後）",
+        "label": "美股早盤版" if key == "morning" else "台股盤後版",
         "name": "晨報版" if key == "morning" else "晚報版",
         "scheduledTime": "07:30" if key == "morning" else "16:00",
     }
@@ -3078,6 +3078,24 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     v_base = asset_ver("base.css")
     v_styles = asset_ver("styles.css")
     v_app = asset_ver("app.js")
+    v_icon_svg = asset_ver("icons/icon.svg")
+    v_icon_32 = asset_ver("icons/favicon-32.png")
+    v_icon_apple = asset_ver("icons/apple-touch-icon.png")
+    v_manifest = asset_ver("manifest.webmanifest")
+
+    def format_compact_updated(date_str: str, updated_at: str) -> str:
+        u = (updated_at or "").strip()
+        if not u:
+            return ""
+        if date_str and u.startswith(date_str + " "):
+            return f"{u[len(date_str) + 1:]} 更新"
+        m = re.match(r"^\d{4}-(\d{2}-\d{2}\s+\d{2}:\d{2})", u)
+        if m:
+            return f"{m.group(1)} 更新"
+        return f"{u} 更新"
+
+    compact_updated = format_compact_updated(str(payload.get("date") or ""), str(payload.get("updatedAt") or ""))
+    dateline_text = f"{payload['date']} {payload['weekday']}" + (f" · {compact_updated}" if compact_updated else "")
 
     embedded_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     archive_days_num = int((payload.get("archiveMeta") or {}).get("totalDays") or 0)
@@ -3090,9 +3108,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kyle’s News｜現代商業與深度時事新聞（{esc_attr(payload['edition']['label'])}）</title>
   <meta name="description" content="Kyle’s News：現代商業、科技供應鏈與深度財經時事報版，嚴選高價值結構性報導與全球總經指標。" />
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261122" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=20261122" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=20261122" />
+  <meta id="meta-theme-color" name="theme-color" content="#F8F6F1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kyle’s News" />
+  <link rel="manifest" href="./manifest.webmanifest?v={v_manifest}" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v={v_icon_svg}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v={v_icon_32}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v={v_icon_apple}" />
   <script>
     (function () {{
       try {{
@@ -3100,6 +3123,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
+        var mtc = document.getElementById("meta-theme-color");
+        if (mtc) mtc.setAttribute("content", theme === "dark" ? "#181A20" : "#F8F6F1");
       }} catch (_e) {{}}
     }})();
   </script>
@@ -3117,20 +3142,21 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     <header class="masthead" role="banner">
       <div class="masthead__utility">
         <div class="masthead__dateline">
-          <span id="masthead-date">{esc(payload['date'])} {esc(payload['weekday'])}（更新：{esc(payload['updatedAt'])}）</span>
+          <span id="masthead-date">{esc(dateline_text)}</span>
           <span id="masthead-freshness" class="masthead__freshness"></span>
           <span id="masthead-edition" class="masthead__edition-tag">{esc(payload['edition']['label'])}</span>
         </div>
         <div class="search-tools">
           <div class="search-field">
             <label for="news-search">檢索</label>
-            <input id="news-search" type="search" placeholder="台積電、主權基金、GTA…" autocomplete="off" />
+            <input id="news-search" type="search" placeholder="搜尋新聞（按 / 快捷檢索）…" autocomplete="off" />
           </div>
           <div class="edition-switch" role="group" aria-label="切換晨報與晚報版號">
             <button type="button" class="edition-btn" data-edition-switch="morning" aria-pressed="{ 'true' if payload['edition']['key'] == 'morning' else 'false' }">晨報・美股</button>
             <button type="button" class="edition-btn" data-edition-switch="evening" aria-pressed="{ 'true' if payload['edition']['key'] == 'evening' else 'false' }">晚報・台股</button>
           </div>
-          <div class="utility-actions" role="group" aria-label="更新資料與切換主題">
+          <div class="utility-actions" role="group" aria-label="行情收合、更新資料與切換主題">
+            <button type="button" id="toggle-markets-btn" class="utility-btn" data-toggle-markets aria-pressed="false" aria-label="收合或展開市場行情看板">收合行情</button>
             <button type="button" id="refresh-news-btn" class="utility-btn" data-refresh-news aria-label="立即檢查最新新聞資料">↻ 更新</button>
             <button type="button" id="theme-toggle" class="utility-btn" data-theme-toggle aria-label="切換深色或淺色主題" aria-pressed="false">
               <span data-theme-icon aria-hidden="true">☾</span>
@@ -3288,6 +3314,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     </footer>
   </div>
 
+  <button type="button" id="back-to-top-btn" class="back-to-top" data-back-to-top hidden aria-label="回到頁面頂部">↑ 頂部</button>
+
   <script id="initial-news-data" type="application/json">{embedded_json}</script>
   <script src="./app.js?v={v_app}" defer></script>
 </body>
@@ -3413,7 +3441,7 @@ def run(args: argparse.Namespace) -> int:
         other_payload = dict(payload)
         other_payload["edition"] = {
             "key": other_key,
-            "label": "晚報版（台股與盤後）" if other_key == "evening" else "晨報版（美股與早盤）",
+            "label": "台股盤後版" if other_key == "evening" else "美股早盤版",
             "name": "晚報版" if other_key == "evening" else "晨報版",
             "scheduledTime": "16:00" if other_key == "evening" else "07:30",
         }

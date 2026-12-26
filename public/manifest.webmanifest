@@ -1,0 +1,31 @@
+{
+  "name": "Kyle’s News｜現代商業與深度時事",
+  "short_name": "Kyle’s News",
+  "description": "現代商業、科技供應鏈與深度財經時事報版，嚴選高價值結構性報導、全球總經指標與永久歷日新聞歸檔。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8F6F1",
+  "theme_color": "#14171D",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

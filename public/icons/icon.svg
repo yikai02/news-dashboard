@@ -1,16 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#16191F"/>
-  <rect x="320" y="212" width="540" height="624" rx="24" fill="#D8D3C7"/>
-  <rect x="188" y="172" width="616" height="680" rx="28" fill="#F5F2EB"/>
-  <rect x="244" y="232" width="504" height="52" rx="8" fill="#2A8558"/>
-  <rect x="244" y="322" width="504" height="64" rx="8" fill="#16191F"/>
-  <rect x="244" y="410" width="348" height="38" rx="6" fill="#3B3F47"/>
-  <rect x="244" y="484" width="504" height="12" fill="#BFB9AC"/>
-  <rect x="244" y="530" width="242" height="258" rx="14" fill="#E4DFD3"/>
-  <polyline fill="none" stroke="#2A8558" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" points="274,728 326,684 370,704 420,616 456,580"/>
-  <circle cx="456" cy="580" r="18" fill="#2A8558"/>
-  <rect x="522" y="536" width="226" height="38" rx="6" fill="#16191F"/>
-  <rect x="522" y="604" width="196" height="34" rx="6" fill="#3B3F47"/>
-  <rect x="522" y="668" width="226" height="34" rx="6" fill="#3B3F47"/>
-  <rect x="522" y="732" width="150" height="34" rx="6" fill="#3B3F47"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B2029"/>
+      <stop offset="100%" stop-color="#111419"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2A8B5D"/>
+      <stop offset="100%" stop-color="#44BD84"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed dark editorial charcoal paper -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle editorial broadsheet inner frame -->
+  <rect x="72" y="72" width="880" height="880" fill="none" stroke="#2B3240" stroke-width="4"/>
+
+  <!-- Top printer's jade masthead rule -->
+  <rect x="128" y="128" width="768" height="22" fill="url(#jade)"/>
+  <line x1="128" y1="170" x2="896" y2="170" stroke="#363E4E" stroke-width="4"/>
+
+  <!-- Sculpted editorial serif monogram "K" in warm newsprint ivory -->
+  <g fill="#F6F3EC">
+    <!-- Vertical stem -->
+    <rect x="260" y="256" width="96" height="492"/>
+    <!-- Top-left serif -->
+    <rect x="206" y="246" width="204" height="32"/>
+    <!-- Bottom-left serif -->
+    <rect x="206" y="728" width="204" height="32"/>
+    <!-- Upper diagonal arm -->
+    <polygon points="356,486 648,256 756,256 426,522"/>
+    <!-- Top-right serif -->
+    <rect x="618" y="246" width="186" height="32"/>
+    <!-- Lower diagonal leg -->
+    <polygon points="410,480 502,438 756,748 632,748"/>
+    <!-- Bottom-right serif -->
+    <rect x="614" y="728" width="200" height="32"/>
+  </g>
+
+  <!-- Bottom hairline & ascending financial pulse sparkline -->
+  <line x1="128" y1="816" x2="896" y2="816" stroke="#363E4E" stroke-width="4"/>
+  <polyline
+    fill="none"
+    stroke="url(#jade)"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    points="144,894 274,884 366,896 488,864 606,876 742,844 868,856"
+  />
+  <circle cx="868" cy="856" r="18" fill="#44BD84"/>
 </svg>
