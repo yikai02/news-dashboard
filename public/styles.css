@@ -1187,6 +1187,22 @@ abbr {
   display: none;
 }
 
+.markets-hub-toolbar__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.markets-live-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
 .heatmap-panel {
   border-block-start: var(--rule-heavy) solid var(--color-ink);
   border-block-end: var(--rule-hair) solid var(--color-rule-2);
@@ -1356,7 +1372,167 @@ abbr {
   font-size: var(--text-xs);
   color: var(--color-muted);
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
 }
+
+.heatmap-caption a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.heatmap-caption a:hover,
+.heatmap-caption a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* ── TradingView-Style Squarified Sector Treemap ────────────── */
+.tv-treemap-canvas {
+  position: relative;
+  inline-size: 100%;
+  block-size: 560px;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  overflow: hidden;
+}
+
+.tv-treemap-sector {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--color-paper);
+  background: var(--color-paper-2);
+  overflow: hidden;
+}
+
+.tv-treemap-sector__head {
+  flex: 0 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+  padding-inline: var(--space-2xs);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-treemap-sector__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.tv-treemap-node {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px 4px;
+  gap: 1px;
+  text-decoration: none;
+  color: var(--color-heat-ink);
+  background: var(--color-heat-flat);
+  border: 1px solid color-mix(in oklab, var(--color-paper) 28%, transparent);
+  overflow: hidden;
+  transition: filter var(--dur-micro) var(--ease-out);
+}
+
+.tv-treemap-node:hover,
+.tv-treemap-node:focus-visible {
+  filter: brightness(1.08);
+  z-index: 2;
+  outline: 1.5px solid var(--color-heat-ink);
+  outline-offset: -1.5px;
+}
+
+/* 美股熱圖色階：漲綠跌紅 */
+.tv-treemap-node[data-heat="up-strong"] { background: var(--color-heat-up-strong); }
+.tv-treemap-node[data-heat="up-mid"] { background: var(--color-heat-up-mid); }
+.tv-treemap-node[data-heat="up-soft"] { background: var(--color-heat-up-soft); }
+.tv-treemap-node[data-heat="down-strong"] { background: var(--color-heat-down-strong); }
+.tv-treemap-node[data-heat="down-mid"] { background: var(--color-heat-down-mid); }
+.tv-treemap-node[data-heat="down-soft"] { background: var(--color-heat-down-soft); }
+.tv-treemap-node[data-heat="flat"] { background: var(--color-heat-flat); }
+
+/* 台股熱圖色階：漲紅跌綠 */
+[data-market-convention="tw"] .tv-treemap-node[data-heat="up-strong"] { background: var(--color-heat-down-strong); }
+[data-market-convention="tw"] .tv-treemap-node[data-heat="up-mid"] { background: var(--color-heat-down-mid); }
+[data-market-convention="tw"] .tv-treemap-node[data-heat="up-soft"] { background: var(--color-heat-down-soft); }
+[data-market-convention="tw"] .tv-treemap-node[data-heat="down-strong"] { background: var(--color-heat-up-strong); }
+[data-market-convention="tw"] .tv-treemap-node[data-heat="down-mid"] { background: var(--color-heat-up-mid); }
+[data-market-convention="tw"] .tv-treemap-node[data-heat="down-soft"] { background: var(--color-heat-up-soft); }
+
+.tv-treemap-node__code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+
+.tv-treemap-node__name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+
+.tv-treemap-node__pct {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.tv-treemap-node__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  opacity: 0.88;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tv-treemap-node[data-tier="xl"] .tv-treemap-node__name { font-size: var(--text-lg); }
+.tv-treemap-node[data-tier="xl"] .tv-treemap-node__code { font-size: var(--text-sm); opacity: 0.9; }
+.tv-treemap-node[data-tier="xl"] .tv-treemap-node__pct { font-size: var(--text-xl); }
+
+.tv-treemap-node[data-tier="lg"] .tv-treemap-node__name { font-size: var(--text-md); }
+.tv-treemap-node[data-tier="lg"] .tv-treemap-node__code { font-size: var(--text-xs); opacity: 0.88; }
+.tv-treemap-node[data-tier="lg"] .tv-treemap-node__pct { font-size: var(--text-md); }
+
+.tv-treemap-node[data-tier="md"] .tv-treemap-node__name { font-size: var(--text-xs); }
+.tv-treemap-node[data-tier="md"] .tv-treemap-node__code { font-size: 0.68rem; opacity: 0.85; }
+.tv-treemap-node[data-tier="md"] .tv-treemap-node__pct { font-size: var(--text-xs); }
+
+.tv-treemap-node[data-tier="sm"] .tv-treemap-node__name { font-size: 0.72rem; }
+.tv-treemap-node[data-tier="sm"] .tv-treemap-node__pct { font-size: 0.72rem; }
+
+.tv-treemap-node[data-tier="xs"] .tv-treemap-node__name { font-size: 0.66rem; }
+.tv-treemap-node[data-tier="xs"] .tv-treemap-node__pct { font-size: 0.64rem; }
 
 .story-card {
   padding-block-end: var(--space-lg);
@@ -2103,6 +2279,22 @@ abbr {
 
   .heatmap-frame-wrap {
     block-size: 420px;
+  }
+
+  .tv-treemap-canvas {
+    position: static;
+    block-size: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+    padding: var(--space-2xs);
+  }
+
+  .tv-treemap-sector {
+    position: relative !important;
+    inset: auto !important;
+    inline-size: 100% !important;
+    block-size: 280px !important;
   }
 
   .custom-heatmap-grid {

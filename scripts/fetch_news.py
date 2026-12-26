@@ -1328,6 +1328,28 @@ def fetch_yahoo(symbol: str) -> dict | None:
     return None
 
 
+def _parse_mktcap(raw: object) -> float | None:
+    if raw is None:
+        return None
+    s = str(raw).replace(",", "").replace("$", "").strip().upper()
+    if not s or s in ("-", "--", "N/A"):
+        return None
+    mult = 1.0
+    if s.endswith("T"):
+        mult, s = 1e12, s[:-1]
+    elif s.endswith("B"):
+        mult, s = 1e9, s[:-1]
+    elif s.endswith("M"):
+        mult, s = 1e6, s[:-1]
+    elif s.endswith("K"):
+        mult, s = 1e3, s[:-1]
+    try:
+        v = float(s) * mult
+        return v if v > 0 else None
+    except ValueError:
+        return None
+
+
 def fetch_cnbc_batch(cnbc_symbols: list[str]) -> dict[str, dict]:
     """透過 CNBC 公開報價介面分批平行取得全球總經、期貨、美股與台股即時/收盤數據。"""
     syms = list(dict.fromkeys(s for s in cnbc_symbols if s))
@@ -1353,6 +1375,8 @@ def fetch_cnbc_batch(cnbc_symbols: list[str]) -> dict[str, dict]:
                 if not sym or val is None:
                     continue
                 prev = _parse_num(q.get("previous_day_closing"))
+                raw_chg = str(q.get("change") or "").strip().upper()
+                is_unch = raw_chg == "UNCH"
                 chg = _parse_num(q.get("change"))
                 pct = _parse_num(q.get("change_pct"))
                 if chg is None and prev:
@@ -1361,11 +1385,16 @@ def fetch_cnbc_batch(cnbc_symbols: list[str]) -> dict[str, dict]:
                     pct = round((chg / prev) * 100, 2)
                 raw_dt = str(q.get("last_time") or "")
                 as_of = raw_dt[:10] if re.match(r"\d{4}-\d{2}-\d{2}", raw_dt) else datetime.now(TZ).date().isoformat()
+                mc_view = str(q.get("mktcapView") or "").strip()
                 chunk_out[sym] = {
                     "value": round(val, 4),
                     "change": round(chg or 0.0, 4),
                     "changePct": round(pct or 0.0, 2),
                     "asOf": as_of,
+                    "isUnch": is_unch,
+                    "marketCap": _parse_mktcap(mc_view),
+                    "mktcapView": mc_view,
+                    "volume": _parse_num(q.get("volume")),
                     "source": "CNBC Market Data",
                 }
         except Exception as exc:  # noqa: BLE001
@@ -1381,17 +1410,25 @@ def fetch_cnbc_batch(cnbc_symbols: list[str]) -> dict[str, dict]:
     return out
 
 
-def fetch_cnbc_chart(cnbc_sym: str, limit: int = 15) -> list[float]:
+def fetch_cnbc_chart(cnbc_sym: str, limit: int = 15) -> tuple[list[float], str]:
     if not cnbc_sym:
-        return []
+        return [], ""
     url = f"https://ts-api.cnbc.com/harmony/app/charts/1M.json?symbol={urllib.parse.quote(cnbc_sym)}"
     try:
         data, _, charset = http_get(url, timeout=5, retries=0)
         bars = json.loads(decode(data, charset)).get("barData", {}).get("priceBars", [])
-        pts = [_parse_num(b.get("close")) for b in bars[-limit:]]
-        return [round(p, 4) for p in pts if p is not None]
+        pts: list[float] = []
+        last_date = ""
+        for b in bars[-limit:]:
+            p = _parse_num(b.get("close"))
+            if p is not None:
+                pts.append(round(p, 4))
+                tt = str(b.get("tradeTime") or "")[:8]
+                if len(tt) == 8 and tt.isdigit():
+                    last_date = f"{tt[:4]}-{tt[4:6]}-{tt[6:8]}"
+        return pts, last_date
     except Exception:  # noqa: BLE001
-        return []
+        return [], ""
 
 
 def fetch_twse_mis(ex_ch_list: list[str]) -> dict[str, dict]:
@@ -1722,6 +1759,7 @@ def _build_market_item(
     spec: tuple,
     cnbc_quotes: dict[str, dict],
     cnbc_charts: dict[str, list[float]],
+    cnbc_chart_dates: dict[str, str],
     twse_quotes: dict[str, dict],
     twse_close: dict[str, dict],
     tpex_data: dict | None,
@@ -1735,10 +1773,12 @@ def _build_market_item(
         "全球總經與商品" if group == "macro" else ("主要指數" if group == "index" else "重點標的")
     )
     featured = bool(spec[12]) if len(spec) > 12 else True
+    c_meta = (cnbc_quotes.get(cnbc_sym) or {}) if cnbc_sym else {}
     meta = {
         "id": key,
         "label": label,
         "symbol": symbol,
+        "cnbcSymbol": cnbc_sym or "",
         "group": group,
         "market": market,
         "unit": unit,
@@ -1746,6 +1786,9 @@ def _build_market_item(
         "category": category,
         "categoryLabel": category_label,
         "featured": featured,
+        "marketCap": c_meta.get("marketCap"),
+        "mktcapView": c_meta.get("mktcapView") or "",
+        "volume": c_meta.get("volume"),
     }
 
     if sample_only:
@@ -1788,19 +1831,41 @@ def _build_market_item(
 
     if picked:
         val = float(picked["value"])
+        chg_val = float(picked.get("change") or 0.0)
+        pct_val = float(picked.get("changePct") or 0.0)
+        as_of = picked.get("asOf") or datetime.now(TZ).date().isoformat()
+
+        # 修正 CNBC 在週末或國定假日將部分指數（VIX、DXY、SOX）重置為 UNCH (0.00%) 的問題
+        if picked.get("source") == "CNBC Market Data" and (
+            picked.get("isUnch") or (abs(chg_val) < 1e-9 and abs(pct_val) < 1e-9)
+        ):
+            chart_pts = cnbc_charts.get(cnbc_sym) if cnbc_sym else None
+            last_bdate = cnbc_chart_dates.get(cnbc_sym, "") if cnbc_sym else ""
+            prev_bar: float | None = None
+            if chart_pts:
+                if last_bdate == as_of and len(chart_pts) >= 2:
+                    prev_bar = chart_pts[-2]
+                elif last_bdate and as_of and last_bdate < as_of and len(chart_pts) >= 1:
+                    prev_bar = chart_pts[-1]
+            elif len(hist) >= 2 and abs(hist[-1] - val) < 1e-3:
+                prev_bar = hist[-2]
+            if prev_bar and prev_bar > 0:
+                chg_val = round(val - prev_bar, 4)
+                pct_val = round((chg_val / prev_bar) * 100, 2)
+
         if hist:
             if abs(hist[-1] - val) > 1e-6:
                 hist = (hist + [val])[-15:]
         else:
-            prev = round(val - float(picked.get("change") or 0.0), 4)
+            prev = round(val - chg_val, 4)
             hist = [prev, val] if prev > 0 else [val, val]
         return {
             **meta,
             "status": "ok",
             "value": round(val, 4),
-            "change": round(float(picked.get("change") or 0.0), 4),
-            "changePct": round(float(picked.get("changePct") or 0.0), 2),
-            "asOf": picked.get("asOf") or datetime.now(TZ).date().isoformat(),
+            "change": round(chg_val, 4),
+            "changePct": round(pct_val, 2),
+            "asOf": as_of,
             "history": [round(x, 4) for x in hist[-15:]],
             "source": picked.get("source") or "Market Feed",
         }
@@ -1832,6 +1897,7 @@ def collect_macro(
 
     cnbc_quotes: dict[str, dict] = {}
     cnbc_charts: dict[str, list[float]] = {}
+    cnbc_chart_dates: dict[str, str] = {}
     twse_quotes: dict[str, dict] = {}
     twse_close: dict[str, dict] = {}
     tpex_data: dict | None = None
@@ -1842,11 +1908,12 @@ def collect_macro(
     if not sample_only:
         cnbc_syms = list(dict.fromkeys(s[7] for s in all_specs if s[7]))
         twse_exchs = list(dict.fromkeys(s[8] for s in all_specs if s[8]))
+        # 總經與主要指數一律更新 1M 日線以精準校正假日 UNCH；其餘個股優先沿用快取走勢
         chart_syms = list(
             dict.fromkeys(
                 s[7]
                 for s in all_specs
-                if s[7] and s[0] not in cache_map and s[2] not in cache_map
+                if s[7] and (s[3] in ("macro", "index") or (s[0] not in cache_map and s[2] not in cache_map))
             )
         )
         with cf.ThreadPoolExecutor(max_workers=20) as pool:
@@ -1863,7 +1930,10 @@ def collect_macro(
             twse_close = f_twse_day.result()
             ndc_item = f_ndc.result()
             for cfut, sym in chart_futs.items():
-                cnbc_charts[sym] = cfut.result()
+                pts, last_dt = cfut.result()
+                cnbc_charts[sym] = pts
+                if last_dt:
+                    cnbc_chart_dates[sym] = last_dt
 
         # 僅對前兩層（TWSE/TPEx 與 CNBC）皆無數據的少數標的平行補查 Yahoo Finance
         missing_yahoo = []
@@ -1884,7 +1954,7 @@ def collect_macro(
                     yahoo_data[sym] = yfut.result()
 
     macro_indicators = [
-        _build_market_item(s, cnbc_quotes, cnbc_charts, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
+        _build_market_item(s, cnbc_quotes, cnbc_charts, cnbc_chart_dates, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
         for s in MACRO_ANCHOR_SPECS
     ]
     macro_indicators.append(ndc_item if ndc_item is not None else fetch_ndc_signal(args))
@@ -1892,7 +1962,7 @@ def collect_macro(
     edition_markets: dict[str, dict] = {}
     for ed_k, ed_cfg in EDITION_MARKET_SPECS.items():
         items_list = [
-            _build_market_item(s, cnbc_quotes, cnbc_charts, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
+            _build_market_item(s, cnbc_quotes, cnbc_charts, cnbc_chart_dates, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
             for s in ed_cfg["specs"]
         ]
         cats_ordered: list[dict] = []
@@ -2947,12 +3017,19 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             f'</svg>'
         )
 
+    def fmt_market_num(num: float, digits: int) -> str:
+        if digits == 0:
+            if abs(num - round(num)) > 1e-4:
+                return f"{num:,.1f}" if abs(num) >= 10000 else f"{num:.1f}"
+            return f"{num:,.0f}" if abs(num) >= 10000 else f"{num:.0f}"
+        return f"{num:.{digits}f}"
+
     def render_market_cell_html(item: dict, cell_class: str) -> str:
         digits = item.get("digits", 2)
         num_val = float(item["value"])
-        val_str = f"{num_val:,.0f}" if (digits == 0 and abs(num_val) >= 10000) else f"{num_val:.{digits}f}"
+        val_str = fmt_market_num(num_val, digits)
         chg = float(item.get("change", 0))
-        chg_str = f"{chg:,.0f}" if (digits == 0 and abs(chg) >= 10000) else f"{chg:.{digits}f}"
+        chg_str = fmt_market_num(chg, digits)
         pct = float(item.get("changePct", 0))
         sign = "+" if chg > 0 else ""
         trend = "up" if chg > 0 else ("down" if chg < 0 else "flat")

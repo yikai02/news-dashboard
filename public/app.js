@@ -18,7 +18,8 @@
     editionMarketsCache: {},
     tab: "all",
     marketScope: "all",
-    heatmapSource: "AllUSA",
+    heatmapSource: "tw_treemap",
+    heatmapPinned: false,
     heatmapCollapsed: false,
     query: "",
     editionOverride: null,
@@ -31,6 +32,8 @@
     archiveExpandAll: false,
     marketsCollapsed: getStoredMarketsCollapsed(),
     lastCheckedAt: Date.now(),
+    lastQuoteSyncAt: null,
+    quoteSyncInFlight: false,
   };
 
   function getStoredTheme() {
@@ -142,8 +145,16 @@
     const num = Number(val);
     if (!Number.isFinite(num)) return String(val ?? "—");
     const d = typeof digits === "number" ? digits : 2;
-    if (d === 0 && Math.abs(num) >= 10000) {
-      return Math.round(num).toLocaleString("en-US");
+    if (d === 0) {
+      const hasFrac = Math.abs(num - Math.round(num)) > 1e-4;
+      if (hasFrac) {
+        return Math.abs(num) >= 10000
+          ? num.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+          : num.toFixed(1);
+      }
+      return Math.abs(num) >= 10000
+        ? Math.round(num).toLocaleString("en-US")
+        : Math.round(num).toString();
     }
     return num.toFixed(d);
   }
@@ -610,6 +621,7 @@
   }
 
   function buildTradingViewHeatmapUrl(dataSource, theme) {
+    const colorTheme = theme === "dark" ? "dark" : "light";
     const config = {
       exchanges: [],
       dataSource: dataSource,
@@ -618,7 +630,7 @@
       blockColor: "change",
       locale: "zh_TW",
       symbolUrl: "",
-      colorTheme: theme === "dark" ? "dark" : "light",
+      colorTheme: colorTheme,
       hasTopBar: false,
       isDataSetEnabled: false,
       isZoomEnabled: true,
@@ -627,7 +639,7 @@
       width: "100%",
       height: "100%",
     };
-    return `https://www.tradingview-widget.com/embed-widget/stock-heatmap/?locale=zh_TW#${encodeURIComponent(JSON.stringify(config))}`;
+    return `https://www.tradingview-widget.com/embed-widget/stock-heatmap/?locale=zh_TW&theme=${encodeURIComponent(colorTheme)}#${encodeURIComponent(JSON.stringify(config))}`;
   }
 
   function syncTradingViewHeatmapTheme(theme) {
@@ -664,52 +676,239 @@
     return `https://tw.tradingview.com/symbols/${encodeURIComponent(cleanUs)}/`;
   }
 
-  function renderCustomWatchlistHeatmap(groupData, convention) {
+  function computeTreemapRects(entries, x, y, w, h, aspect) {
+    if (!entries.length) return [];
+    if (entries.length === 1) {
+      return [{ entry: entries[0], x, y, w, h }];
+    }
+    const sorted = [...entries].sort((a, b) => b.weight - a.weight);
+    const total = sorted.reduce((acc, e) => acc + e.weight, 0) || 1;
+
+    let splitIdx = 1;
+    if (sorted[0].weight / total < 0.36) {
+      let acc = 0;
+      let bestDiff = Infinity;
+      for (let i = 0; i < sorted.length - 1; i++) {
+        acc += sorted[i].weight;
+        const diff = Math.abs(acc / total - 0.5);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          splitIdx = i + 1;
+        }
+      }
+    }
+
+    const groupA = sorted.slice(0, splitIdx);
+    const groupB = sorted.slice(splitIdx);
+    const weightA = groupA.reduce((acc, e) => acc + e.weight, 0);
+    const ratioA = Math.max(0.08, Math.min(0.92, weightA / total));
+
+    if (w * aspect >= h) {
+      const wA = w * ratioA;
+      return [
+        ...computeTreemapRects(groupA, x, y, wA, h, aspect),
+        ...computeTreemapRects(groupB, x + wA, y, w - wA, h, aspect),
+      ];
+    }
+    const hA = h * ratioA;
+    return [
+      ...computeTreemapRects(groupA, x, y, w, hA, aspect),
+      ...computeTreemapRects(groupB, x, y + hA, w, h - hA, aspect),
+    ];
+  }
+
+  function computeTreemapItemWeight(it) {
+    const mc = Number(it.marketCap);
+    if (Number.isFinite(mc) && mc > 0) {
+      return Math.pow(mc, 0.52);
+    }
+    const val = Math.max(1, Number(it.value || 1));
+    const vol = Math.max(1e5, Number(it.volume || 1e6));
+    return Math.pow(val * vol, 0.45);
+  }
+
+  function renderSectorTreemapHeatmap(groupData, convention, filterMode) {
     if (!groupData || !Array.isArray(groupData.items)) {
       return `<p class="heatmap-caption">目前尚無自選清單行情資料。</p>`;
     }
-    const cats = Array.isArray(groupData.categories) && groupData.categories.length
+
+    const rawCats = Array.isArray(groupData.categories) && groupData.categories.length
       ? groupData.categories.filter((c) => c.key !== "tw_index" && c.key !== "us_index")
       : [{ key: "all", label: convention === "tw" ? "台股自選清單" : "美股自選清單", items: groupData.items.filter((x) => x.group !== "index") }];
 
-    const blocks = cats
+    const selectedCats = rawCats.filter((c) => {
+      if (filterMode === "etf") return c.key === "tw_etf";
+      if (filterMode === "stocks") return c.key !== "tw_etf";
+      return true;
+    });
+
+    const sectors = selectedCats
       .map((cat) => {
         const items = filterMarketItems(cat.items || []);
-        if (items.length === 0) return "";
-        const tiles = items
-          .map((it) => {
+        if (!items.length) return null;
+        const weighted = items.map((it) => ({
+          item: it,
+          weight: computeTreemapItemWeight(it),
+        }));
+        const sumW = weighted.reduce((acc, x) => acc + x.weight, 0);
+        // 平衡各板塊視覺佔比，讓 ETF 與金融板塊在全覽時也保持清晰面積
+        const sectorWeight =
+          cat.key === "tw_etf"
+            ? Math.max(sumW, 1) * 1.15
+            : Math.pow(Math.max(sumW, 1), 0.78);
+        return {
+          key: cat.key,
+          label: cat.label,
+          items: weighted,
+          weight: sectorWeight,
+        };
+      })
+      .filter(Boolean);
+
+    if (!sectors.length) {
+      return `<p class="heatmap-caption">無符合檢索條件之熱圖標的。</p>`;
+    }
+
+    const canvasAspect = 2.12;
+    const sectorRects = computeTreemapRects(sectors, 0, 0, 100, 100, canvasAspect);
+
+    const sectorHtml = sectorRects
+      .map(({ entry: sec, x, y, w, h }) => {
+        const secAspect = Math.max(0.4, (w / Math.max(1, h)) * canvasAspect);
+        const nodeRects = computeTreemapRects(sec.items, 0, 0, 100, 100, secAspect);
+        const nodesHtml = nodeRects
+          .map(({ entry, x: nx, y: ny, w: nw, h: nh }) => {
+            const it = entry.item;
             const pct = Number(it.changePct || 0);
+            const chg = Number(it.change || 0);
             const sign = pct > 0 ? "+" : "";
+            const chgSign = chg > 0 ? "+" : "";
             const bucket = classifyHeatBucket(pct);
             const code = String(it.symbol || "").replace(/\.TW$/i, "");
-            const valStr = formatNumber(it.value, typeof it.digits === "number" ? it.digits : 2);
-            return `<a class="heat-tile" data-heat="${bucket}" href="${escapeHtml(buildTradingViewSymbolUrl(it))}" target="_blank" rel="noopener noreferrer" title="在 TradingView 查看 ${escapeHtml(it.label)} (${escapeHtml(code)})">
-              <div class="heat-tile__top">
-                <span class="heat-tile__name">${escapeHtml(it.label)}</span>
-                <span class="heat-tile__sym">${escapeHtml(code)}</span>
-              </div>
-              <div class="heat-tile__pct">${sign}${pct.toFixed(2)}%</div>
-              <div class="heat-tile__price">${escapeHtml(valStr)}${it.unit ? ` ${escapeHtml(it.unit)}` : ""}</div>
+            const digits = typeof it.digits === "number" ? it.digits : 2;
+            const valStr = formatNumber(it.value, digits);
+            const chgStr = formatNumber(chg, digits);
+            const absArea = (w * h * nw * nh) / 10000;
+            const tier =
+              absArea >= 420
+                ? "xl"
+                : absArea >= 180
+                ? "lg"
+                : absArea >= 85
+                ? "md"
+                : absArea >= 42
+                ? "sm"
+                : "xs";
+            const showCode = tier === "xl" || tier === "lg" || tier === "md";
+            const showMeta = tier === "xl" || tier === "lg";
+            const capNote = it.mktcapView ? `｜市值 ${it.mktcapView}` : "";
+            const tip = `${it.label} (${code})｜現價 ${valStr}${it.unit ? " " + it.unit : ""}｜漲跌 ${chgSign}${chgStr} (${sign}${pct.toFixed(2)}%)${capNote}｜${it.asOf || ""}`;
+            return `<a class="tv-treemap-node" data-heat="${bucket}" data-tier="${tier}" style="left:${nx.toFixed(3)}%;top:${ny.toFixed(3)}%;width:${nw.toFixed(3)}%;height:${nh.toFixed(3)}%;" href="${escapeHtml(buildTradingViewSymbolUrl(it))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(tip)}">
+              ${showCode ? `<span class="tv-treemap-node__code">${escapeHtml(code)}</span>` : ""}
+              <span class="tv-treemap-node__name">${escapeHtml(it.label)}</span>
+              <span class="tv-treemap-node__pct">${sign}${pct.toFixed(2)}%</span>
+              ${showMeta ? `<span class="tv-treemap-node__meta">${escapeHtml(valStr)}${it.mktcapView ? ` · ${escapeHtml(it.mktcapView)}` : ""}</span>` : ""}
             </a>`;
           })
           .join("");
-        return `<div class="custom-heatmap-group">
-          <h3>${escapeHtml(cat.label)}（${items.length} 檔）</h3>
-          <div class="custom-heatmap-grid">${tiles}</div>
-        </div>`;
+
+        return `<section class="tv-treemap-sector" style="left:${x.toFixed(3)}%;top:${y.toFixed(3)}%;width:${w.toFixed(3)}%;height:${h.toFixed(3)}%;" aria-label="${escapeHtml(sec.label)}">
+          <div class="tv-treemap-sector__head">
+            <span>${escapeHtml(sec.label)} ›</span>
+            <span>${sec.items.length} 檔</span>
+          </div>
+          <div class="tv-treemap-sector__body">${nodesHtml}</div>
+        </section>`;
       })
-      .filter(Boolean)
       .join("");
 
-    const note =
+    const tvExternalTwUrl =
+      "https://tw.tradingview.com/heatmap/stock/#%7B%22dataSource%22%3A%22AllTW%22%2C%22blockColor%22%3A%22change%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22grouping%22%3A%22sector%22%7D";
+    const captionHtml =
       convention === "tw"
-        ? "自選台股熱圖採台股慣例（漲紅跌綠），點擊任一方塊可直接開啟 TradingView 個股技術線圖。"
-        : "自選美股熱圖採美股慣例（漲綠跌紅），點擊任一方塊可直接開啟 TradingView 個股技術線圖。";
+        ? `<p class="heatmap-caption"><span>台股慣例：漲紅跌綠｜依即時市值與成交權重比例繪製（點擊任一色塊開啟 TradingView 個股線圖；TradingView 免費嵌入工具因證交所授權未開放台股，故由本站以即時行情原比例渲染）。</span><a href="${tvExternalTwUrl}" target="_blank" rel="noopener noreferrer">開啟 TradingView 官網台股全市場熱圖 ↗</a></p>`
+        : `<p class="heatmap-caption"><span>美股慣例：漲綠跌紅｜依自選美股即時市值比例繪製，點擊任一色塊可直接開啟 TradingView 個股技術線圖。</span></p>`;
 
-    return `<div class="custom-heatmap-groups" data-market-convention="${convention}">
-      ${blocks || `<p class="heatmap-caption">無符合檢索條件之自選標的。</p>`}
-      <p class="heatmap-caption">${note}</p>
-    </div>`;
+    return `<div class="tv-treemap-canvas" data-market-convention="${convention}">${sectorHtml}</div>${captionHtml}`;
+  }
+
+  function formatSyncClock(dt) {
+    if (!dt) return "";
+    const hh = String(dt.getHours()).padStart(2, "0");
+    const mm = String(dt.getMinutes()).padStart(2, "0");
+    const ss = String(dt.getSeconds()).padStart(2, "0");
+    return `${hh}:${mm}:${ss}`;
+  }
+
+  function getLiveSyncText() {
+    if (state.lastQuoteSyncAt) {
+      return `即時報價 ${formatSyncClock(state.lastQuoteSyncAt)} · 每 60 秒自動同步`;
+    }
+    return "每 60 秒自動同步即時報價";
+  }
+
+  function getHeatmapSourcesForScope(scope, twData, usData) {
+    const twItems = (twData?.items || []).filter((x) => x.group !== "index");
+    const twEtfCnt = twItems.filter((x) => x.category === "tw_etf").length;
+    const twStkCnt = twItems.length - twEtfCnt;
+    const usStkCnt = (usData?.items || []).filter((x) => x.group !== "index").length;
+
+    const twList = [
+      { id: "tw_treemap", label: `台股市值熱圖 (${twItems.length})` },
+      { id: "tw_stocks", label: `台股權值熱圖 (${twStkCnt})` },
+      { id: "tw_etf", label: `台股 ETF 熱圖 (${twEtfCnt})` },
+    ];
+    const usList = [
+      { id: "AllUSA", label: "TV 美股全市場" },
+      { id: "SPX500", label: "TV S&P 500" },
+      { id: "NASDAQ100", label: "TV NASDAQ 100" },
+      { id: "us_treemap", label: `自選美股熱圖 (${usStkCnt})` },
+    ];
+
+    if (scope === "tw") return twList;
+    if (scope === "us") return usList;
+    return [twList[0], twList[2], ...usList];
+  }
+
+  function renderMarketBoardsHtml(boards) {
+    let totalMarketHits = 0;
+    const boardBlocks = [];
+
+    for (const b of boards) {
+      const groupData = b.data;
+      if (!groupData || !Array.isArray(groupData.items) || groupData.items.length === 0) continue;
+      const cats = Array.isArray(groupData.categories) && groupData.categories.length
+        ? groupData.categories
+        : [
+            { key: "indices", label: "主要指數", items: groupData.indices || groupData.items.filter((x) => x.group === "index") },
+            { key: "stocks", label: "重點標的", items: groupData.stocks || groupData.items.filter((x) => x.group !== "index") },
+          ];
+
+      const catBlocks = [];
+      for (const cat of cats) {
+        const items = filterMarketItems(cat.items || []);
+        if (items.length === 0) continue;
+        totalMarketHits += items.length;
+        const cols = items.length <= 2 ? "2" : items.length === 3 || items.length === 6 ? "3" : "4";
+        catBlocks.push(`<div class="market-ledger-group">
+          <h3>${escapeHtml(cat.label)}（${items.length}）</h3>
+          <div class="market-grid" data-cols="${cols}">
+            ${items.map((item) => renderMarketCell(item, "market-cell")).join("")}
+          </div>
+        </div>`);
+      }
+
+      if (catBlocks.length === 0) continue;
+      boardBlocks.push(`<section class="macro-section market-focus-section" data-market-convention="${b.conv}">
+        <div class="macro-section__head">
+          <h2>${escapeHtml(groupData.title || b.fallbackTitle)}</h2>
+          <p class="macro-section__note">${escapeHtml(groupData.description || b.fallbackDesc)}</p>
+        </div>
+        <div class="market-ledger-groups">${catBlocks.join("")}</div>
+      </section>`);
+    }
+
+    return { html: boardBlocks.join(""), hits: totalMarketHits };
   }
 
   function renderAllMarketsTab(payload) {
@@ -761,38 +960,50 @@
         <button type="button" class="archive-sec-btn" data-market-scope="us" aria-pressed="${state.marketScope === "us" ? "true" : "false"}">美股專區 (${usTotal})</button>
         <button type="button" class="archive-sec-btn" data-market-scope="macro" aria-pressed="${state.marketScope === "macro" ? "true" : "false"}">全球總經 (${macroTotal})</button>
       </div>
-      <button type="button" class="utility-btn" data-toggle-heatmap aria-pressed="${state.heatmapCollapsed ? "true" : "false"}">${state.heatmapCollapsed ? "展開股票熱圖" : "收合股票熱圖"}</button>
+      <div class="markets-hub-toolbar__right">
+        <span class="markets-live-status" data-live-quote-status>${escapeHtml(getLiveSyncText())}</span>
+        <button type="button" class="utility-btn" data-refresh-quotes title="立即抓取台美股最新即時報價">↻ 即時報價</button>
+        <button type="button" class="utility-btn" data-toggle-heatmap aria-pressed="${state.heatmapCollapsed ? "true" : "false"}">${state.heatmapCollapsed ? "展開股票熱圖" : "收合股票熱圖"}</button>
+      </div>
     </div>`;
 
-    const heatmapSources = [
-      { id: "AllUSA", label: "TV 美股全市場" },
-      { id: "SPX500", label: "TV S&P 500" },
-      { id: "NASDAQ100", label: "TV NASDAQ 100" },
-      { id: "AllTW", label: "TV 台股全市場" },
-      { id: "TW50", label: "TV 台灣 50" },
-      { id: "custom_tw", label: `自選台股 (${Math.max(0, twTotal - 2)})` },
-      { id: "custom_us", label: `自選美股 (${Math.max(0, usTotal - 4)})` },
-    ];
+    const edKey = state.editionOverride || payload?.edition?.key || "morning";
+    const heatmapSources = getHeatmapSourcesForScope(state.marketScope, twData, usData);
+    if (!state.heatmapPinned && state.marketScope === "all") {
+      state.heatmapSource = edKey === "evening" ? "tw_treemap" : "AllUSA";
+    }
+    if (!heatmapSources.some((s) => s.id === state.heatmapSource)) {
+      state.heatmapSource = heatmapSources[0]?.id || "tw_treemap";
+    }
+
+    const isTwHeatmap = state.heatmapSource.startsWith("tw_");
+    const heatmapHeading = isTwHeatmap
+      ? "台股產業與市值權重熱圖"
+      : "TradingView 美股互動熱圖";
 
     const theme = getEffectiveTheme();
     let heatmapBodyHtml = "";
     if (!state.heatmapCollapsed) {
-      if (state.heatmapSource === "custom_tw") {
-        heatmapBodyHtml = renderCustomWatchlistHeatmap(twData, "tw");
-      } else if (state.heatmapSource === "custom_us") {
-        heatmapBodyHtml = renderCustomWatchlistHeatmap(usData, "us");
+      if (state.heatmapSource === "tw_treemap") {
+        heatmapBodyHtml = `<div data-treemap-container>${renderSectorTreemapHeatmap(twData, "tw", "all")}</div>`;
+      } else if (state.heatmapSource === "tw_stocks") {
+        heatmapBodyHtml = `<div data-treemap-container>${renderSectorTreemapHeatmap(twData, "tw", "stocks")}</div>`;
+      } else if (state.heatmapSource === "tw_etf") {
+        heatmapBodyHtml = `<div data-treemap-container>${renderSectorTreemapHeatmap(twData, "tw", "etf")}</div>`;
+      } else if (state.heatmapSource === "us_treemap") {
+        heatmapBodyHtml = `<div data-treemap-container>${renderSectorTreemapHeatmap(usData, "us", "all")}</div>`;
       } else {
         const tvUrl = buildTradingViewHeatmapUrl(state.heatmapSource, theme);
         heatmapBodyHtml = `<div class="heatmap-frame-wrap">
-          <iframe id="tv-heatmap-iframe" class="heatmap-iframe" data-tv-source="${escapeHtml(state.heatmapSource)}" src="${escapeHtml(tvUrl)}" title="TradingView 互動式股票熱圖" loading="lazy"></iframe>
+          <iframe id="tv-heatmap-iframe" class="heatmap-iframe" data-tv-source="${escapeHtml(state.heatmapSource)}" src="${escapeHtml(tvUrl)}" title="TradingView 互動式美股熱圖" loading="lazy"></iframe>
         </div>
-        <p class="heatmap-caption">資料來源：TradingView 官方即時股票熱圖（依市值面積與當日漲跌幅著色，支援滾輪縮放、產業鑽取與游標懸停提示，並隨深／淺色主題自動切換）。</p>`;
+        <p class="heatmap-caption"><span>資料來源：TradingView 官方即時美股熱圖（依市值面積與當日漲跌幅著色，支援滾輪縮放、產業鑽取與深／淺色主題自動切換）。</span></p>`;
       }
     }
 
     const heatmapPanelHtml = `<section id="heatmap-section" class="heatmap-panel" aria-labelledby="heatmap-heading">
       <div class="heatmap-header">
-        <h2 id="heatmap-heading">TradingView 股票熱圖</h2>
+        <h2 id="heatmap-heading">${escapeHtml(heatmapHeading)}</h2>
         <div class="heatmap-tabs" role="group" aria-label="切換股票熱圖市場">
           ${heatmapSources
             .map(
@@ -813,42 +1024,8 @@
       boards.push({ data: usData, conv: "us", fallbackTitle: "美股四大指數、科技巨頭與金融龍頭表現", fallbackDesc: "美股慣例：+ 漲綠 / - 跌紅" });
     }
 
-    let totalMarketHits = filteredMacro.length;
-    const boardBlocks = [];
-
-    for (const b of boards) {
-      const groupData = b.data;
-      if (!groupData || !Array.isArray(groupData.items) || groupData.items.length === 0) continue;
-      const cats = Array.isArray(groupData.categories) && groupData.categories.length
-        ? groupData.categories
-        : [
-            { key: "indices", label: "主要指數", items: groupData.indices || groupData.items.filter((x) => x.group === "index") },
-            { key: "stocks", label: "重點標的", items: groupData.stocks || groupData.items.filter((x) => x.group !== "index") },
-          ];
-
-      const catBlocks = [];
-      for (const cat of cats) {
-        const items = filterMarketItems(cat.items || []);
-        if (items.length === 0) continue;
-        totalMarketHits += items.length;
-        const cols = items.length <= 2 ? "2" : items.length === 3 || items.length === 6 ? "3" : "4";
-        catBlocks.push(`<div class="market-ledger-group">
-          <h3>${escapeHtml(cat.label)}（${items.length}）</h3>
-          <div class="market-grid" data-cols="${cols}">
-            ${items.map((item) => renderMarketCell(item, "market-cell")).join("")}
-          </div>
-        </div>`);
-      }
-
-      if (catBlocks.length === 0) continue;
-      boardBlocks.push(`<section class="macro-section market-focus-section" data-market-convention="${b.conv}">
-        <div class="macro-section__head">
-          <h2>${escapeHtml(groupData.title || b.fallbackTitle)}</h2>
-          <p class="macro-section__note">${escapeHtml(groupData.description || b.fallbackDesc)}</p>
-        </div>
-        <div class="market-ledger-groups">${catBlocks.join("")}</div>
-      </section>`);
-    }
+    const renderedBoards = renderMarketBoardsHtml(boards);
+    const totalMarketHits = filteredMacro.length + renderedBoards.hits;
 
     if (totalMarketHits === 0 && state.query.trim()) {
       allMktsSec.hidden = false;
@@ -859,7 +1036,10 @@
 
     if (emptyState) emptyState.hidden = true;
     allMktsSec.hidden = false;
-    allMktsSec.innerHTML = scopeToolbarHtml + (state.marketScope !== "macro" ? heatmapPanelHtml : "") + boardBlocks.join("");
+    allMktsSec.innerHTML =
+      scopeToolbarHtml +
+      (state.marketScope !== "macro" ? heatmapPanelHtml : "") +
+      `<div data-markets-boards-container>${renderedBoards.html}</div>`;
   }
 
   function updateMasthead(payload) {
@@ -1356,12 +1536,237 @@
     }
   }
 
-  async function refreshLatestNews() {
+  function parseCnbcNum(raw) {
+    if (raw === null || raw === undefined) return null;
+    const s = String(raw).replace(/[,%+\s]/g, "").trim();
+    if (!s || s === "-" || s === "--" || s.toUpperCase() === "UNCH" || s.toUpperCase() === "N/A") {
+      return null;
+    }
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function parseMktCap(raw) {
+    if (!raw) return null;
+    let s = String(raw).replace(/[,$\s]/g, "").toUpperCase();
+    let mult = 1;
+    if (s.endsWith("T")) {
+      mult = 1e12;
+      s = s.slice(0, -1);
+    } else if (s.endsWith("B")) {
+      mult = 1e9;
+      s = s.slice(0, -1);
+    } else if (s.endsWith("M")) {
+      mult = 1e6;
+      s = s.slice(0, -1);
+    } else if (s.endsWith("K")) {
+      mult = 1e3;
+      s = s.slice(0, -1);
+    }
+    const n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n * mult : null;
+  }
+
+  function collectAllMarketItemRefs() {
+    const refs = [];
+    const seen = new Set();
+    const pushList = (arr) => {
+      if (!Array.isArray(arr)) return;
+      for (const it of arr) {
+        if (it && typeof it === "object" && !seen.has(it)) {
+          seen.add(it);
+          refs.push(it);
+        }
+      }
+    };
+    const p = state.payload;
+    if (p) {
+      pushList(p.macro_indicators);
+      pushList(p.macro?.items);
+      pushList(p.macro?.macro_indicators);
+      pushList(p.market_focus);
+      const edMaps = [p.edition_markets, p.macro?.edition_markets, state.editionMarketsCache];
+      for (const em of edMaps) {
+        if (!em || typeof em !== "object") continue;
+        for (const grp of Object.values(em)) {
+          if (!grp || typeof grp !== "object") continue;
+          pushList(grp.items);
+          pushList(grp.indices);
+          pushList(grp.stocks);
+          pushList(grp.featuredItems);
+          if (Array.isArray(grp.categories)) {
+            for (const c of grp.categories) pushList(c.items);
+          }
+        }
+      }
+    }
+    return refs;
+  }
+
+  function refreshMarketsDomInPlace() {
+    const p = state.payload;
+    if (!p) return;
+    const edKey = state.editionOverride || p.edition?.key || "morning";
+    if (state.tab === "all") {
+      renderMacroBar(p);
+      renderMarketFocus(p, edKey);
+    } else if (state.tab === "markets") {
+      const statusEl = document.querySelector("[data-live-quote-status]");
+      if (statusEl) statusEl.textContent = getLiveSyncText();
+
+      const macroItems = p.macro_indicators || p.macro?.items || [];
+      const showMacro = state.marketScope === "all" || state.marketScope === "macro";
+      const macroGrid = document.getElementById("macro-grid");
+      if (showMacro && macroGrid) {
+        const filteredMacro = filterMarketItems(macroItems);
+        macroGrid.innerHTML = filteredMacro.map((item) => renderMarketCell(item, "macro-cell")).join("");
+      }
+
+      const edMap = p.edition_markets || p.macro?.edition_markets || state.editionMarketsCache || {};
+      const twData = edMap.evening || state.editionMarketsCache.evening;
+      const usData = edMap.morning || state.editionMarketsCache.morning;
+      const treemapBox = document.querySelector("[data-treemap-container]");
+      if (treemapBox && !state.heatmapCollapsed) {
+        if (state.heatmapSource === "tw_treemap") {
+          treemapBox.innerHTML = renderSectorTreemapHeatmap(twData, "tw", "all");
+        } else if (state.heatmapSource === "tw_stocks") {
+          treemapBox.innerHTML = renderSectorTreemapHeatmap(twData, "tw", "stocks");
+        } else if (state.heatmapSource === "tw_etf") {
+          treemapBox.innerHTML = renderSectorTreemapHeatmap(twData, "tw", "etf");
+        } else if (state.heatmapSource === "us_treemap") {
+          treemapBox.innerHTML = renderSectorTreemapHeatmap(usData, "us", "all");
+        }
+      }
+
+      const boardsBox = document.querySelector("[data-markets-boards-container]");
+      if (boardsBox) {
+        const boards = [];
+        if ((state.marketScope === "all" || state.marketScope === "tw") && twData) {
+          boards.push({ data: twData, conv: "tw", fallbackTitle: "台股大盤、ETF 與核心產業表現", fallbackDesc: "台股慣例：漲紅跌綠" });
+        }
+        if ((state.marketScope === "all" || state.marketScope === "us") && usData) {
+          boards.push({ data: usData, conv: "us", fallbackTitle: "美股四大指數、科技巨頭與金融龍頭表現", fallbackDesc: "美股慣例：+ 漲綠 / - 跌紅" });
+        }
+        boardsBox.innerHTML = renderMarketBoardsHtml(boards).html;
+      }
+    }
+  }
+
+  async function refreshLiveMarketQuotes({ silent = false } = {}) {
+    if (state.quoteSyncInFlight || !state.payload) return false;
+    const refs = collectAllMarketItemRefs();
+    const syms = Array.from(new Set(refs.map((it) => it.cnbcSymbol).filter(Boolean)));
+    if (!syms.length) return false;
+
+    const quoteBtn = document.querySelector("[data-refresh-quotes]");
+    if (!silent && quoteBtn) {
+      quoteBtn.disabled = true;
+      quoteBtn.textContent = "同步中…";
+    }
+
+    state.quoteSyncInFlight = true;
+    try {
+      const chunks = [];
+      for (let i = 0; i < syms.length; i += 28) {
+        chunks.push(syms.slice(i, i + 28));
+      }
+
+      const quoteMap = new Map();
+      await Promise.all(
+        chunks.map(async (chunk) => {
+          const url =
+            `https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol` +
+            `?symbols=${encodeURIComponent(chunk.join("|"))}` +
+            `&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1&_=${Date.now()}`;
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) return;
+          const json = await resp.json();
+          const rawList = json?.FormattedQuoteResult?.FormattedQuote;
+          const arr = Array.isArray(rawList) ? rawList : rawList ? [rawList] : [];
+          for (const q of arr) {
+            if (q && q.symbol) quoteMap.set(q.symbol, q);
+          }
+        })
+      );
+
+      let updatedAny = false;
+      for (const it of refs) {
+        if (!it.cnbcSymbol || !quoteMap.has(it.cnbcSymbol)) continue;
+        const q = quoteMap.get(it.cnbcSymbol);
+        const val = parseCnbcNum(q.last);
+        if (val === null || val <= 0) continue;
+
+        const rawDt = String(q.last_time || "");
+        const qAsOf = /^\d{4}-\d{2}-\d{2}/.test(rawDt) ? rawDt.slice(0, 10) : "";
+        if (it.asOf && qAsOf && qAsOf < it.asOf) {
+          continue;
+        }
+
+        const isUnch = String(q.change || "").trim().toUpperCase() === "UNCH";
+        const prev = parseCnbcNum(q.previous_day_closing);
+        let chg = parseCnbcNum(q.change);
+        let pct = parseCnbcNum(q.change_pct);
+        if (chg === null && prev) chg = Number((val - prev).toFixed(4));
+        if (pct === null && prev && chg !== null) pct = Number(((chg / prev) * 100).toFixed(2));
+
+        const keepHolidayDelta =
+          isUnch && (!qAsOf || qAsOf === it.asOf) && Math.abs(Number(it.change || 0)) > 1e-6;
+
+        it.value = Number(val.toFixed(4));
+        if (!keepHolidayDelta && chg !== null) {
+          it.change = Number(chg.toFixed(4));
+          it.changePct = Number((pct ?? 0).toFixed(2));
+        }
+        if (qAsOf) it.asOf = qAsOf;
+        if (q.mktcapView) {
+          it.mktcapView = String(q.mktcapView).trim();
+          const parsedMc = parseMktCap(q.mktcapView);
+          if (parsedMc) it.marketCap = parsedMc;
+        }
+        const vol = parseCnbcNum(q.volume);
+        if (vol !== null) it.volume = vol;
+
+        if (Array.isArray(it.history) && it.history.length > 0) {
+          const lastPt = Number(it.history[it.history.length - 1]);
+          if (Math.abs(lastPt - it.value) > 1e-6) {
+            it.history[it.history.length - 1] = it.value;
+          }
+        }
+        updatedAny = true;
+      }
+
+      if (updatedAny) {
+        state.lastQuoteSyncAt = new Date();
+        refreshMarketsDomInPlace();
+      }
+      if (!silent && quoteBtn) {
+        quoteBtn.textContent = `✓ 已同步`;
+        setTimeout(() => {
+          const b = document.querySelector("[data-refresh-quotes]");
+          if (b) {
+            b.textContent = "↻ 即時報價";
+            b.disabled = false;
+          }
+        }, 1600);
+      }
+      return updatedAny;
+    } catch (_err) {
+      if (!silent && quoteBtn) {
+        quoteBtn.textContent = "↻ 重試報價";
+        quoteBtn.disabled = false;
+      }
+      return false;
+    } finally {
+      state.quoteSyncInFlight = false;
+    }
+  }
+
+  async function refreshLatestNews({ silent = false } = {}) {
     const btn = document.getElementById("refresh-news-btn");
-    if (btn) {
+    if (!silent && btn) {
       if (btn.disabled) return;
       btn.disabled = true;
-      btn.textContent = "檢查中…";
+      btn.textContent = "同步中…";
     }
     try {
       const targetFile =
@@ -1373,21 +1778,26 @@
       const resp = await fetch(`${targetFile}?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const fresh = await resp.json();
+      const changed = !state.payload || fresh.generatedAt !== state.payload.generatedAt;
       state.payload = fresh;
       state.lastCheckedAt = Date.now();
-      if (state.tab === "archive" || state.archive) {
+      if (!silent && (state.tab === "archive" || state.archive)) {
         await loadArchiveData(true);
       }
-      renderAll();
-      if (btn) {
-        btn.textContent = "✓ 已最新";
+      if (!silent || changed) {
+        renderAll();
+      }
+      await refreshLiveMarketQuotes({ silent: true });
+      if (!silent && btn) {
+        const hhmm = formatSyncClock(state.lastQuoteSyncAt || new Date()).slice(0, 5);
+        btn.textContent = `✓ 已同步 ${hhmm}`;
         setTimeout(() => {
           btn.textContent = "↻ 更新";
           btn.disabled = false;
-        }, 1600);
+        }, 1800);
       }
     } catch (_err) {
-      if (btn) {
+      if (!silent && btn) {
         btn.textContent = "↻ 重試";
         btn.disabled = false;
       }
@@ -1423,7 +1833,13 @@
 
       const refreshBtn = ev.target.closest("[data-refresh-news]");
       if (refreshBtn) {
-        refreshLatestNews();
+        refreshLatestNews({ silent: false });
+        return;
+      }
+
+      const refreshQuotesBtn = ev.target.closest("[data-refresh-quotes]");
+      if (refreshQuotesBtn) {
+        refreshLiveMarketQuotes({ silent: false });
         return;
       }
 
@@ -1444,10 +1860,12 @@
       if (scopeBtn) {
         const nextScope = scopeBtn.getAttribute("data-market-scope") || "all";
         state.marketScope = nextScope;
-        if (nextScope === "tw" && ["AllUSA", "SPX500", "NASDAQ100", "custom_us"].includes(state.heatmapSource)) {
-          state.heatmapSource = "AllTW";
-        } else if (nextScope === "us" && ["AllTW", "TW50", "custom_tw"].includes(state.heatmapSource)) {
+        if (nextScope === "tw") {
+          state.heatmapSource = "tw_treemap";
+          state.heatmapPinned = false;
+        } else if (nextScope === "us") {
           state.heatmapSource = "AllUSA";
+          state.heatmapPinned = false;
         }
         renderAllMarketsTab(state.payload);
         return;
@@ -1455,7 +1873,8 @@
 
       const heatmapBtn = ev.target.closest("[data-heatmap-source]");
       if (heatmapBtn) {
-        state.heatmapSource = heatmapBtn.getAttribute("data-heatmap-source") || "AllUSA";
+        state.heatmapSource = heatmapBtn.getAttribute("data-heatmap-source") || "tw_treemap";
+        state.heatmapPinned = true;
         state.heatmapCollapsed = false;
         renderAllMarketsTab(state.payload);
         return;
@@ -1524,6 +1943,9 @@
         const targetEd = editionBtn.getAttribute("data-edition-switch");
         if (state.tab === "archive") {
           state.tab = "all";
+        }
+        if (state.marketScope === "all") {
+          state.heatmapPinned = false;
         }
         syncUrlState();
         loadEdition(targetEd);
@@ -1610,13 +2032,25 @@
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         updateFreshnessLabel();
-        if (Date.now() - state.lastCheckedAt > 5 * 60 * 1000) {
-          refreshLatestNews();
+        if (Date.now() - state.lastCheckedAt > 2 * 60 * 1000) {
+          refreshLatestNews({ silent: true });
+        } else {
+          refreshLiveMarketQuotes({ silent: true });
         }
       }
     });
 
     setInterval(updateFreshnessLabel, 60 * 1000);
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        refreshLiveMarketQuotes({ silent: true });
+      }
+    }, 60 * 1000);
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        refreshLatestNews({ silent: true });
+      }
+    }, 5 * 60 * 1000);
   }
 
   async function loadEdition(key) {
@@ -1669,6 +2103,7 @@
       state.payload = fresh;
       state.lastCheckedAt = Date.now();
       renderAll();
+      refreshLiveMarketQuotes({ silent: true });
     } catch (err) {
       if (!state.payload && state.tab !== "archive") {
         const errBox = document.getElementById("error-state");
