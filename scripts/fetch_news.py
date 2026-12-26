@@ -1985,50 +1985,23 @@ def collect_macro(
     ]
     macro_indicators.append(ndc_item if ndc_item is not None else fetch_ndc_signal(args))
 
-    macro_cats_ordered: list[dict] = []
-    macro_cat_map: dict[str, dict] = {}
-    for x in macro_indicators:
-        ck = x.get("category") or "macro"
-        if ck not in macro_cat_map:
-            entry = {"key": ck, "label": x.get("categoryLabel") or "全球總經與原物料", "items": []}
-            macro_cat_map[ck] = entry
-            macro_cats_ordered.append(entry)
-        macro_cat_map[ck]["items"].append(x)
-
     edition_markets: dict[str, dict] = {}
     for ed_k, ed_cfg in EDITION_MARKET_SPECS.items():
         items_list = [
             _build_market_item(s, cnbc_quotes, cnbc_charts, cnbc_chart_dates, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
             for s in ed_cfg["specs"]
         ]
-        cats_ordered: list[dict] = []
-        cat_map: dict[str, dict] = {}
-        for x in items_list:
-            ck = x.get("category") or x["group"]
-            if ck not in cat_map:
-                entry = {"key": ck, "label": x.get("categoryLabel") or ck, "items": []}
-                cat_map[ck] = entry
-                cats_ordered.append(entry)
-            cat_map[ck]["items"].append(x)
         edition_markets[ed_k] = {
             "edition": ed_k,
             "title": ed_cfg["title"],
             "description": ed_cfg["description"],
             "convention": ed_cfg["convention"],
-            "indices": [x for x in items_list if x["group"] == "index"],
-            "stocks": [x for x in items_list if x["group"] != "index"],
-            "featuredItems": [x for x in items_list if x.get("featured")],
-            "categories": cats_ordered,
             "items": items_list,
         }
 
     active_key = edition_key if edition_key in edition_markets else "morning"
-    active_focus = edition_markets[active_key]["items"]
     return {
-        "items": macro_indicators,
         "macro_indicators": macro_indicators,
-        "categories": macro_cats_ordered,
-        "market_focus": active_focus,
         "edition_markets": edition_markets,
         "activeEdition": active_key,
     }
@@ -2570,13 +2543,9 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = D
             "mediaCount": sc["media_count"],
             "impactCategories": sc["impact_categories"],
             "isStrategicTopic": is_strategic,
-            # 同時提供 prompt 指定之 snake_case 與前端便利之 camelCase
             "core_facts": cf_list,
             "media_perspectives": mp_list,
             "unverified_notice": unv_str,
-            "coreFacts": cf_list,
-            "mediaPerspectives": mp_list,
-            "unverifiedNotice": unv_str,
             "sources": [
                 {"media": a.source.name, "url": a.url, "headline": a.title, "lang": "zh"}
                 for a in sorted(arts, key=lambda x: x.source.priority)
@@ -2973,7 +2942,7 @@ def update_news_archive(archive_path: Path, payload: dict, backfill: bool = Fals
             log.warning("讀取既有歸檔失敗，改以空白重建：%s", exc)
 
     archive_data = merge_payload_into_archive(archive_data, payload)
-    atomic_write_json(archive_path, archive_data)
+    atomic_write_json(archive_path, archive_data, compact=True)
     log.info("已更新永久新聞歸檔：%s（累計 %d 天、%d 則）。",
              archive_path, archive_data.get("totalDays", 0), archive_data.get("totalItems", 0))
     return {
@@ -2982,12 +2951,15 @@ def update_news_archive(archive_path: Path, payload: dict, backfill: bool = Fals
     }
 
 
-def atomic_write_json(path: Path, payload: dict) -> None:
+def atomic_write_json(path: Path, payload: dict, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
+            if compact:
+                json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+            else:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
             f.write("\n")
         os.replace(tmp, path)
     finally:
@@ -3062,68 +3034,93 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             return f"{num:,.0f}" if abs(num) >= 10000 else f"{num:.0f}"
         return f"{num:.{digits}f}"
 
-    def render_market_cell_html(item: dict, cell_class: str) -> str:
+    TV_SPECIAL_URLS = {
+        "^TWII": "https://tw.tradingview.com/symbols/TWSE-TAIEX/",
+        "^TWOII": "https://tw.tradingview.com/symbols/TPEX-TPEX/",
+        "^GSPC": "https://tw.tradingview.com/symbols/SP-SPX/",
+        "^IXIC": "https://tw.tradingview.com/symbols/NASDAQ-IXIC/",
+        "^SOX": "https://tw.tradingview.com/symbols/NASDAQ-SOX/",
+        "^DJI": "https://tw.tradingview.com/symbols/DJ-DJI/",
+        "^TNX": "https://tw.tradingview.com/symbols/TVC-US10Y/",
+        "^UST2Y": "https://tw.tradingview.com/symbols/TVC-US02Y/",
+        "^TYX": "https://tw.tradingview.com/symbols/TVC-US30Y/",
+        "JP10Y": "https://tw.tradingview.com/symbols/TVC-JP10Y/",
+        "DX-Y.NYB": "https://tw.tradingview.com/symbols/TVC-DXY/",
+        "TWD=X": "https://tw.tradingview.com/symbols/FX_IDC-USDTWD/",
+        "JPY=X": "https://tw.tradingview.com/symbols/FX-USDJPY/",
+        "EURUSD=X": "https://tw.tradingview.com/symbols/FX-EURUSD/",
+        "CL=F": "https://tw.tradingview.com/symbols/NYMEX-CL1!/",
+        "BZ=F": "https://tw.tradingview.com/symbols/ICEEUR-BRN1!/",
+        "NG=F": "https://tw.tradingview.com/symbols/NYMEX-NG1!/",
+        "GC=F": "https://tw.tradingview.com/symbols/COMEX-GC1!/",
+        "SI=F": "https://tw.tradingview.com/symbols/COMEX-SI1!/",
+        "HG=F": "https://tw.tradingview.com/symbols/COMEX-HG1!/",
+        "ZC=F": "https://tw.tradingview.com/symbols/CBOT-ZC1!/",
+        "ZS=F": "https://tw.tradingview.com/symbols/CBOT-ZS1!/",
+        "^VIX": "https://tw.tradingview.com/symbols/TVC-VIX/",
+        "^MOVE": "https://tw.tradingview.com/symbols/TVC-MOVE/",
+        "BTC-USD": "https://tw.tradingview.com/symbols/BITSTAMP-BTCUSD/",
+        "NDC": "https://index.ndc.gov.tw/n/zh_tw",
+    }
+
+    def build_tv_url(item: dict) -> str:
+        sym = str(item.get("symbol") or "")
+        if sym in TV_SPECIAL_URLS:
+            return TV_SPECIAL_URLS[sym]
+        if item.get("market") == "tw":
+            code = re.sub(r"\.TWO?$", "", sym, flags=re.I)
+            return f"https://tw.tradingview.com/symbols/TWSE-{urllib.parse.quote(code)}/"
+        clean_us = sym.replace("-", ".")
+        return f"https://tw.tradingview.com/symbols/{urllib.parse.quote(clean_us)}/"
+
+    def render_ticker_chip_html(item: dict) -> str:
         digits = item.get("digits", 2)
         num_val = float(item["value"])
         val_str = fmt_market_num(num_val, digits)
         chg = float(item.get("change", 0))
-        chg_str = fmt_market_num(chg, digits)
         pct = float(item.get("changePct", 0))
         sign = "+" if chg > 0 else ""
         trend = "up" if chg > 0 else ("down" if chg < 0 else "flat")
+        unit = item.get("unit") or ""
         if item.get("light"):
-            delta_txt = f"{item['light']}（{sign}{chg_str} {item.get('unit', '')}）"
+            delta_txt = str(item["light"]).split("（")[0]
         else:
-            delta_txt = f"{sign}{chg_str} ({sign}{pct:.2f}%)"
+            delta_txt = f"{sign}{pct:.2f}%"
         mkt = item.get("market", "us")
-        svg = spark_svg(item.get("history", []), item["label"], chg >= 0, mkt)
-        sym = item.get("symbol") or ""
-        sym_html = f'<code class="market-cell__symbol">{esc_attr(sym)}</code>' if sym and sym != "NDC" else ""
-        unit_html = f'<span class="macro-cell__unit">{esc(item["unit"])}</span>' if item.get("unit") else ""
-        mkt_attr = f' data-market="{esc_attr(mkt)}"' if mkt else ""
-        return f"""<article class="{esc_attr(cell_class)}"{mkt_attr}>
-          <div class="macro-cell__main">
-            <div class="macro-cell__title-row">
-              <p class="market-cell__name">{esc(item["label"])}</p>
-              {sym_html}
-            </div>
-            <div class="macro-cell__value-row">
-              <span class="macro-cell__value">{esc_attr(val_str)}</span>
-              {unit_html}
-            </div>
-            <div class="{esc_attr(cell_class)}__delta" data-trend="{trend}">{esc_attr(delta_txt)}</div>
-          </div>
-          <div class="macro-cell__spark">
-            {svg}
-            <span class="macro-cell__asof">{esc_attr(item.get("asOf", ""))}</span>
-          </div>
-        </article>"""
-
-    def render_macro_cells(macro: dict) -> str:
-        items = payload.get("macro_indicators") or macro.get("macro_indicators") or macro.get("items", [])
-        featured = [x for x in items if x.get("featured")]
-        display = featured if featured else items[:6]
-        return "\n".join(render_market_cell_html(item, "macro-cell") for item in display)
+        short_label = (
+            item["label"]
+            .replace("期貨", "")
+            .replace("殖利率", "")
+            .replace(" (DXY)", "")
+            .replace("恐慌指數", "")
+            .replace("紐約", "")
+            .strip()
+        )
+        href = build_tv_url(item)
+        return (
+            f'<a class="ticker-chip" href="{esc_attr(href)}" target="_blank" rel="noopener noreferrer" '
+            f'data-market="{esc_attr(mkt)}" title="{esc_attr(item["label"])}（點擊開啟 TradingView 走勢圖）">'
+            f'<span class="ticker-chip__name">{esc(short_label)}</span>'
+            f'<span class="ticker-chip__val">{esc_attr(val_str)}{esc(unit) if unit == "%" else ""}</span>'
+            f'<span class="ticker-chip__delta" data-trend="{trend}">{esc_attr(delta_txt)}</span>'
+            f"</a>"
+        )
 
     default_mkt = (payload.get("edition") or {}).get("defaultMarket")
     if default_mkt not in ("morning", "evening"):
         default_mkt = "evening" if (payload.get("edition") or {}).get("key") == "evening" else "morning"
-    ed_markets = (payload.get("edition_markets") or (payload.get("macro") or {}).get("edition_markets") or {}).get(default_mkt) or {}
-    focus_items = payload.get("market_focus") or ed_markets.get("items") or []
-    focus_idx = ed_markets.get("indices") or [x for x in focus_items if x.get("group") == "index"]
-    raw_focus_stk = ed_markets.get("stocks") or [x for x in focus_items if x.get("group") != "index"]
-    featured_stk = [x for x in raw_focus_stk if x.get("featured")]
-    focus_stk = featured_stk if featured_stk else raw_focus_stk[:8]
-    focus_title = ed_markets.get("title") or ("台股焦點行情" if default_mkt == "evening" else "美股焦點行情")
-    focus_desc = ed_markets.get("description") or (
-        "涵蓋台灣加權、櫃買指數、熱門 ETF、電子科技與金控權值（台股慣例：漲紅跌綠）"
+    ed_mkts_all = payload.get("edition_markets") or {}
+    macro_list = payload.get("macro_indicators") or []
+    tw_items = (ed_mkts_all.get("evening") or {}).get("items") or []
+    us_items = (ed_mkts_all.get("morning") or {}).get("items") or []
+    by_id = {x["id"]: x for x in (*tw_items, *us_items, *macro_list) if isinstance(x, dict) and x.get("id")}
+    front_ids = (
+        ["twii", "twoii", "2330", "0050", "sp500", "us10y", "dxy", "gold"]
         if default_mkt == "evening"
-        else "涵蓋美股四大指數、電子科技、科技服務、金融與消費龍頭（美股慣例：+ 漲綠 / - 跌紅）"
+        else ["sp500", "nasdaq", "sox", "nvda", "tsm", "us10y", "dxy", "gold"]
     )
-    focus_idx_cols = "2" if len(focus_idx) <= 2 else "4"
-    focus_stk_cols = "3" if len(focus_stk) == 6 else ("2" if len(focus_stk) <= 2 else "4")
-    focus_idx_html = "\n".join(render_market_cell_html(item, "market-cell") for item in focus_idx)
-    focus_stk_html = "\n".join(render_market_cell_html(item, "market-cell") for item in focus_stk)
+    front_ticker_items = [by_id[k] for k in front_ids if k in by_id]
+    front_ticker_html = "\n".join(render_ticker_chip_html(x) for x in front_ticker_items)
 
     def render_fact_ledger(story: dict) -> str:
         cells = []
@@ -3200,12 +3197,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
       </div>
     </div>"""
 
+    SCORE_TIP = "綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解"
+
     def render_lead(story: dict, idx: int) -> str:
         sec_label = "深度專題" if story.get("section") == "deep" else "商業與科技"
         if story.get("imageUrl"):
             credit = story.get("imageCredit") or story.get("source") or "原始媒體"
             media_html = f"""<figure class="lead-story__media">
-              <img src="{esc_attr(story['imageUrl'])}" alt="{esc_attr(story['title'])}" loading="eager" decoding="async" data-fallback-story="{esc_attr(story['id'])}" />
+              <img src="{esc_attr(story['imageUrl'])}" alt="{esc_attr(story['title'])}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback-story="{esc_attr(story['id'])}" />
               <figcaption>圖／{esc(credit)}</figcaption>
             </figure>"""
         else:
@@ -3248,7 +3247,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           <div class="lead-story__primary">
             <h3 class="lead-story__headline"><a href="{esc_attr(story['url'])}" target="_blank" rel="noopener noreferrer">{esc(story['title'])}</a></h3>
             <div class="story-meta">
-              <span class="story-meta__item story-meta__score">重要性 {esc(story['score'])}</span>
+              <span class="story-meta__item story-meta__score" data-toggle-story="{esc_attr(story['id'])}" title="{esc_attr(SCORE_TIP)}" tabindex="0">重要性 {esc(story['score'])}</span>
               <span class="story-meta__item">{esc(story['source'])}</span>
               <span class="story-meta__item">{esc(sec_label)}</span>
               <time class="story-meta__item" datetime="{esc_attr(story.get('publishedAt') or '')}">{esc(fmt_time(story.get('publishedAt')))}</time>
@@ -3284,7 +3283,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             body = f"""<div class="story-card__body-split">
               <p class="story-card__summary">{esc(story['summary'])}</p>
               <figure class="story-card__thumb">
-                <img src="{esc_attr(story['imageUrl'])}" alt="{esc_attr(story['title'])}" loading="lazy" decoding="async" data-fallback-thumb="{esc_attr(story['id'])}" />
+                <img src="{esc_attr(story['imageUrl'])}" alt="{esc_attr(story['title'])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="{esc_attr(story['id'])}" />
               </figure>
             </div>"""
         else:
@@ -3296,7 +3295,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         return f"""<article class="{cls}" data-story-id="{esc_attr(story['id'])}">
           <h3 class="story-card__headline"><a href="{esc_attr(story['url'])}" target="_blank" rel="noopener noreferrer">{esc(story['title'])}</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score">重要性 {esc(story['score'])}</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="{esc_attr(story['id'])}" title="{esc_attr(SCORE_TIP)}" tabindex="0">重要性 {esc(story['score'])}</span>
             <span class="story-meta__item">{esc(story['mediaCount'])} 家報導</span>
             <span class="story-meta__item">{esc(story['source'])}</span>
             <time class="story-meta__item" datetime="{esc_attr(story.get('publishedAt') or '')}">{esc(fmt_time(story.get('publishedAt')))}</time>
@@ -3312,15 +3311,6 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     rest = [s for s in stories if s["id"] not in lead_ids]
     biz_stories = [s for s in rest if s.get("section") == "business_tech"]
     deep_stories = [s for s in rest if s.get("section") == "deep"] or [s for s in stories if s.get("section") == "deep"]
-
-    cnt_all = len(stories)
-    cnt_biz = sum(1 for s in stories if s.get("section") == "business_tech")
-    cnt_deep = sum(1 for s in stories if s.get("section") == "deep")
-    ed_mkts_all = payload.get("edition_markets") or (payload.get("macro") or {}).get("edition_markets") or {}
-    macro_cnt = len(payload.get("macro_indicators") or (payload.get("macro") or {}).get("items") or [])
-    tw_cnt = len((ed_mkts_all.get("evening") or {}).get("items") or [])
-    us_cnt = len((ed_mkts_all.get("morning") or {}).get("items") or [])
-    cnt_markets = macro_cnt + (tw_cnt + us_cnt if (tw_cnt and us_cnt) else len(focus_items))
 
     src_status_html = "\n".join(
         f'<li class="source-status-item">{esc(s["name"])}（{esc(s.get("section") or s.get("group"))}）：{"%d 篇" % s["count"] if s.get("ok") else "備援快取"}</li>'
@@ -3415,6 +3405,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     v_icon_svg = asset_ver("icons/icon.svg")
     v_icon_32 = asset_ver("icons/favicon-32.png")
     v_icon_apple = asset_ver("icons/apple-touch-icon.png")
+    v_og_cover = asset_ver("icons/og-cover.png")
     v_manifest = asset_ver("manifest.webmanifest")
 
     def format_compact_updated(date_str: str, updated_at: str) -> str:
@@ -3430,10 +3421,20 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
     compact_updated = format_compact_updated(str(payload.get("date") or ""), str(payload.get("updatedAt") or ""))
     dateline_text = f"{payload['date']} {payload['weekday']}" + (f" · {compact_updated}" if compact_updated else "")
-
-    embedded_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-    archive_days_num = int((payload.get("archiveMeta") or {}).get("totalDays") or 0)
-    archive_days_badge = f"({archive_days_num} 天)" if archive_days_num > 0 else ""
+    site_url = "https://yikai02.github.io/news-dashboard/"
+    og_image_url = f"{site_url}icons/og-cover.png?v={v_og_cover}"
+    ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Kyle’s News",
+            "url": site_url,
+            "inLanguage": "zh-Hant-TW",
+            "description": "現代商業、科技供應鏈與深度財經時事報版，結合台美股即時報價、市值熱圖、全球總經原物料與歷日永久新聞歸檔。",
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="zh-Hant-TW">
@@ -3441,7 +3442,21 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kyle’s News｜現代商業與深度時事新聞</title>
-  <meta name="description" content="Kyle’s News：現代商業、科技供應鏈與深度財經時事報版，嚴選高價值結構性報導與全球總經指標。" />
+  <meta name="description" content="Kyle’s News：現代商業、科技供應鏈與深度財經時事報版，整合台美股即時報價、板塊熱圖、全球總經原物料與永久歷日新聞歸檔。" />
+  <link rel="canonical" href="{site_url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="Kyle’s News" />
+  <meta property="og:title" content="Kyle’s News｜現代商業、科技供應鏈與台美市場即時數據" />
+  <meta property="og:description" content="嚴選當日高價值商業、科技與深度專題報導，整合台股、美股、全球總經與大宗原物料即時報價、市值熱圖與歷日永久歸檔。" />
+  <meta property="og:url" content="{site_url}" />
+  <meta property="og:image" content="{og_image_url}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kyle’s News｜現代商業、科技供應鏈與台美市場即時數據" />
+  <meta name="twitter:description" content="嚴選當日高價值商業、科技與深度專題報導，結合台美股即時報價、板塊熱圖與歷日永久歸檔。" />
+  <meta name="twitter:image" content="{og_image_url}" />
   <meta id="meta-theme-color" name="theme-color" content="#F8F6F1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -3450,6 +3465,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v={v_icon_svg}" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v={v_icon_32}" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v={v_icon_apple}" />
+  <link rel="preload" href="./daily_news.json" as="fetch" crossorigin="anonymous" />
+  <script type="application/ld+json">{ld_json}</script>
   <script>
     (function () {{
       try {{
@@ -3469,7 +3486,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
   <link rel="stylesheet" href="./base.css?v={v_base}" />
   <link rel="stylesheet" href="./styles.css?v={v_styles}" />
 </head>
-<body>
+<body data-generated-at="{esc_attr(payload.get('generatedAt') or '')}">
   <a class="skip-link" href="#main-content">跳至主要新聞內容</a>
 
   <div class="page-frame">
@@ -3482,10 +3499,10 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         <div class="search-tools">
           <div class="search-field">
             <label for="news-search">檢索</label>
-            <input id="news-search" type="search" placeholder="搜尋新聞（按 / 快捷檢索）…" autocomplete="off" />
+            <input id="news-search" type="search" placeholder="搜尋新聞或代碼 ( / )" autocomplete="off" />
           </div>
           <div class="utility-actions" role="group" aria-label="行情收合、即時更新與切換主題">
-            <button type="button" id="toggle-markets-btn" class="utility-btn" data-toggle-markets aria-pressed="false" aria-label="收合或展開市場行情看板">收合行情</button>
+            <button type="button" id="toggle-markets-btn" class="utility-btn" data-toggle-markets aria-pressed="false" aria-label="收合或展開首頁快覽報價帶">收合行情</button>
             <button type="button" id="refresh-news-btn" class="utility-btn" data-refresh-news aria-label="立即同步即時報價與雲端最新新聞">↻ 更新</button>
             <button type="button" id="theme-toggle" class="utility-btn" data-theme-toggle aria-label="切換深色或淺色主題" aria-pressed="false">
               <span data-theme-icon aria-hidden="true">☾</span>
@@ -3498,69 +3515,41 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
       <div class="masthead__brand">
         <h1>Kyle’s News</h1>
       </div>
-
-      <div class="masthead__controls">
-        <nav class="primary-tabs" aria-label="網站主分區導覽">
-          <button type="button" class="filter-btn" data-tab="all" aria-pressed="true">全部總覽</button>
-          <button type="button" class="filter-btn" data-tab="markets" aria-pressed="false">市場數據</button>
-          <button type="button" class="filter-btn" data-tab="business_tech" aria-pressed="false">商業與科技</button>
-          <button type="button" class="filter-btn" data-tab="deep" aria-pressed="false">深度專題</button>
-          <button type="button" class="filter-btn" data-tab="archive" aria-pressed="false">歷史歸檔</button>
-        </nav>
-      </div>
     </header>
+
+    <div id="sticky-nav-bar" class="masthead__controls">
+      <nav class="primary-tabs" aria-label="網站主分區導覽">
+        <button type="button" class="filter-btn" data-tab="all" aria-pressed="true">全部總覽</button>
+        <button type="button" class="filter-btn" data-tab="markets" aria-pressed="false">市場數據</button>
+        <button type="button" class="filter-btn" data-tab="business_tech" aria-pressed="false">商業與科技</button>
+        <button type="button" class="filter-btn" data-tab="deep" aria-pressed="false">深度專題</button>
+        <button type="button" class="filter-btn" data-tab="archive" aria-pressed="false">歷史歸檔</button>
+      </nav>
+      <button type="button" id="sticky-top-btn" class="sticky-top-btn" data-back-to-top hidden aria-label="回到頁面頂部" title="回到頂部">↑</button>
+    </div>
 
     <main id="main-content">
       <div id="sync-banner" class="sync-banner" role="status" aria-live="polite" hidden></div>
 
-      <section id="macro-section" class="macro-section" aria-labelledby="macro-heading">
-        <div class="macro-section__head">
-          <h2 id="macro-heading">全球總經與原物料焦點</h2>
-          <p class="macro-section__note">美國公債殖利率、美元指數、原油、黃金、<abbr>VIX</abbr> 與台灣景氣燈號</p>
+      <section id="front-ticker-section" class="front-ticker-strip" data-market-convention="{ 'tw' if default_mkt == 'evening' else 'us' }" aria-labelledby="front-ticker-heading">
+        <div class="front-ticker-strip__bar">
+          <div class="front-ticker-strip__left">
+            <h2 id="front-ticker-heading">即時市場快覽</h2>
+            <div class="focus-market-switch" role="group" aria-label="切換首頁快覽市場">
+              <button type="button" class="ticker-mode-btn" data-focus-market="evening" aria-pressed="{ 'true' if default_mkt == 'evening' else 'false' }">台股</button>
+              <button type="button" class="ticker-mode-btn" data-focus-market="morning" aria-pressed="{ 'true' if default_mkt == 'morning' else 'false' }">美股</button>
+            </div>
+          </div>
+          <button type="button" class="ticker-more-btn" data-open-markets-tab>完整市場與熱圖 →</button>
         </div>
-        <div id="macro-grid" class="macro-grid">
-          {render_macro_cells(payload['macro'])}
+        <div id="front-ticker-rail" class="front-ticker-rail">
+          {front_ticker_html}
         </div>
       </section>
 
-      <section id="market-focus-section" class="macro-section market-focus-section" data-market-convention="{ 'tw' if default_mkt == 'evening' else 'us' }" aria-labelledby="market-focus-heading">
-        <div class="macro-section__head">
-          <h2 id="market-focus-heading">{esc(focus_title)}</h2>
-          <div class="macro-section__head-right">
-            <div class="focus-market-switch" role="group" aria-label="切換首頁焦點市場">
-              <button type="button" class="archive-sec-btn" data-focus-market="evening" aria-pressed="{ 'true' if default_mkt == 'evening' else 'false' }">台股</button>
-              <button type="button" class="archive-sec-btn" data-focus-market="morning" aria-pressed="{ 'true' if default_mkt == 'morning' else 'false' }">美股</button>
-            </div>
-            <button type="button" class="utility-btn" data-open-markets-tab>查看全部市場報價與熱圖 →</button>
-          </div>
-        </div>
-        <div class="market-ledger-groups">
-          <div class="market-ledger-group">
-            <h3>主要指數</h3>
-            <div id="market-focus-indices" class="market-grid" data-cols="{focus_idx_cols}">
-              {focus_idx_html}
-            </div>
-          </div>
-          <div class="market-ledger-group market-ledger-group--stocks">
-            <h3 class="focus-stocks-heading">重點標的</h3>
-            <button type="button" class="focus-stocks-mobile-toggle" data-toggle-focus-stocks aria-expanded="false" aria-controls="market-focus-stocks-wrap">
-              <span>重點標的</span>
-              <span data-toggle-label>展開</span>
-            </button>
-            <div id="market-focus-stocks-wrap" class="focus-stocks-wrap" data-open="false">
-              <div class="focus-stocks-wrap__inner">
-                <div id="market-focus-stocks" class="market-grid" data-cols="{focus_stk_cols}">
-                  {focus_stk_html}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section id="search-market-matches" class="search-market-matches" hidden aria-label="相符市場即時報價"></section>
 
-      <section id="all-markets-section" class="dual-markets-stack" hidden aria-label="台股與美股完整市場數據"></section>
-
-      {render_yutinghao(payload.get("yutinghaoBriefing"))}
+      <section id="all-markets-section" class="dual-markets-stack" hidden aria-label="台股、美股與總經完整市場數據"></section>
 
       <section id="error-state" class="state-banner" hidden aria-labelledby="error-heading">
         <h3 id="error-heading">資料讀取異常</h3>
@@ -3573,7 +3562,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         <button type="button" class="yutinghao-btn" data-reset-filters>顯示全部頭條</button>
       </section>
 
-      <section id="lead-section" class="news-section" aria-labelledby="lead-heading">
+      <section id="lead-section" class="news-section news-section--lead" aria-labelledby="lead-heading">
         <div class="section-header">
           <h2 id="lead-heading">今日焦點頭條</h2>
           <p class="section-header__desc">左側呈現核心摘要與核實事實，右側並陳跨媒體報導視角</p>
@@ -3582,6 +3571,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           {"".join(render_lead(s, i) for i, s in enumerate(leads))}
         </div>
       </section>
+
+      {render_yutinghao(payload.get("yutinghaoBriefing"))}
 
       <div id="secondary-section" class="secondary-columns">
         <section class="column-block" aria-labelledby="biz-heading">
@@ -3653,12 +3644,15 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         <h2>編採評分與查核原則</h2>
         <p>Kyle’s News 依「跨媒體共鳴 35%」、「實質結構影響 35%」、「數據事實密度 20%」與「時效持久度 10%」量化篩選 24 小時內高價值報導，嚴格排除八卦與瑣碎社會案件；涉及單一匿名引述之內容皆主動標示提示。</p>
       </div>
+      <div class="colophon__legal">
+        <p><strong>資料歸屬與免責聲明：</strong>本站收錄之報導標題、摘要與外部連結版權均歸原新聞媒體所有，點擊標題可直達原站閱讀全文；台美股、匯率與全球總經原物料數據源自公開市場報價介面，可能存在短暫延遲，僅供資訊研究參考，不構成任何投資建議。</p>
+      </div>
     </footer>
   </div>
 
-  <button type="button" id="back-to-top-btn" class="back-to-top" data-back-to-top hidden aria-label="回到頁面頂部">↑ 頂部</button>
+  <button type="button" id="back-to-top-btn" class="back-to-top" data-back-to-top hidden aria-label="回到頁面頂部"><span aria-hidden="true">↑</span><span class="back-to-top__label"> 頂部</span></button>
+  <div id="treemap-tooltip" class="treemap-tooltip" role="tooltip" hidden></div>
 
-  <script id="initial-news-data" type="application/json">{embedded_json}</script>
   <script src="./app.js?v={v_app}" defer></script>
 </body>
 </html>
@@ -3668,7 +3662,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 
 def validate(payload: dict) -> list[str]:
     problems = []
-    for key in ("schemaVersion", "edition", "generatedAt", "updatedAt", "macro", "macro_indicators", "market_focus", "stories", "sourcesStatus"):
+    for key in ("schemaVersion", "edition", "generatedAt", "updatedAt", "macro_indicators", "edition_markets", "stories", "sourcesStatus"):
         if key not in payload:
             problems.append(f"缺少欄位 {key}")
     min_allowed_date = (datetime.now(TZ).date() - timedelta(days=1)).isoformat()
@@ -3741,9 +3735,7 @@ def run(args: argparse.Namespace) -> int:
         "dataMode": mode,
         "threshold": args.threshold,
         "scoreWeights": {"resonance": 35, "impact": 35, "data": 20, "durability": 10},
-        "macro": macro,
         "macro_indicators": macro["macro_indicators"],
-        "market_focus": macro["market_focus"],
         "edition_markets": macro["edition_markets"],
         "yutinghaoBriefing": yutinghao_briefing,
         "leadIds": lead_ids,
@@ -3772,8 +3764,8 @@ def run(args: argparse.Namespace) -> int:
     else:
         payload["archiveMeta"] = {"totalDays": 0, "totalItems": 0}
 
-    # 1. 寫入單一即時主檔案 daily_news.json（不再拆分為晨報／晚報雙檔）
-    atomic_write_json(out_path, payload)
+    # 1. 寫入精簡正規化單一即時主檔案 daily_news.json（消除重複序列化並採 compact JSON）
+    atomic_write_json(out_path, payload, compact=True)
 
     html_path = Path(args.html) if getattr(args, "html", None) else out_path.parent / "index.html"
     render_dashboard_html(payload, html_path)

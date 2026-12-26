@@ -5,8 +5,8 @@
 ## 專案概覽
 
 - **部署網址**：`https://yikai02.github.io/news-dashboard/`
-- **資料抓取管線**：`scripts/fetch_news.py`（產出 `public/daily_news.json`、`public/daily_news_morning.json`、`public/daily_news_evening.json` 與 `public/index.html`）
-- **任務完成通知腳本**：`scripts/notify.sh`（發送推播至 ntfy 頻道 `https://ntfy.sh/kyle-anti-0910`）
+- **資料抓取管線**：`scripts/fetch_news.py`（產出 `public/daily_news.json`、`public/news_archive.json` 與 `public/index.html`）
+- **任務完成通知腳本**：`scripts/notify.sh`（讀取 `.env.local` 或環境變數 `NTFY_TOPIC` 發送私人 ntfy 推播）
 
 ## 工作流程規則：任務完成自動推播通知
 

@@ -1,11 +1,12 @@
 /**
  * Cloudflare Worker for Kyle's News
  * 1. 方案 A 輕量保底排程：台灣時間 08:00、09:45、14:00、20:30 自動觸發最新即時新聞與歷史歸檔。
- * 2. 真手動／逾時即時重抓 API：接受來自 https://yikai02.github.io 的 POST /api/refresh，
- *    內建「執行中去重」與「5 分鐘冷卻保護」，避免連點重複派發。
+ * 2. 公開安全版手動重抓 API：僅接受來自白名單 Origin 的 POST /api/refresh，
+ *    阻擋空白 Origin 腳本濫用，並內建「執行中去重」與「15 分鐘公開冷卻保護」。
  *
- * 所需 Secret：
+ * 所需 Secrets：
  * - GITHUB_PAT: 僅限 `yikai02/news-dashboard` 且具備 `Actions: Read and write` 權限的 Fine-grained PAT
+ * - NTFY_TOPIC: 私人 ntfy 告警頻道名稱（不寫死於公開原始碼）
  */
 
 function getGitHubHeaders(pat) {
@@ -18,14 +19,20 @@ function getGitHubHeaders(pat) {
   };
 }
 
+function isOriginAllowed(reqOrigin, env) {
+  if (!reqOrigin) return false;
+  const allowedOrigin = env.ALLOWED_ORIGIN || "https://yikai02.github.io";
+  return (
+    reqOrigin === allowedOrigin ||
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(reqOrigin)
+  );
+}
+
 function getCorsHeaders(request, env) {
   const allowedOrigin = env.ALLOWED_ORIGIN || "https://yikai02.github.io";
   const reqOrigin = request.headers.get("Origin") || "";
-  const isAllowed =
-    reqOrigin === allowedOrigin ||
-    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(reqOrigin);
   return {
-    "Access-Control-Allow-Origin": isAllowed ? reqOrigin : allowedOrigin,
+    "Access-Control-Allow-Origin": isOriginAllowed(reqOrigin, env) ? reqOrigin : allowedOrigin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
@@ -60,7 +67,7 @@ async function fetchLatestRun(env) {
   }
 }
 
-async function dispatchWorkflow(env) {
+async function dispatchWorkflow(env, triggerType = "scheduled") {
   const owner = env.GITHUB_OWNER || "yikai02";
   const repo = env.GITHUB_REPO || "news-dashboard";
   const workflow = env.WORKFLOW_FILE || "update_and_deploy.yml";
@@ -68,18 +75,22 @@ async function dispatchWorkflow(env) {
   return fetch(url, {
     method: "POST",
     headers: getGitHubHeaders(env.GITHUB_PAT),
-    body: JSON.stringify({ ref: "main" }),
+    body: JSON.stringify({
+      ref: "main",
+      inputs: { trigger: triggerType === "manual" ? "manual" : "scheduled" },
+    }),
   });
 }
 
 async function notifyFailure(env, status) {
-  const topic = env.NTFY_TOPIC || "kyle-anti-0910";
+  const topic = String(env.NTFY_TOPIC || "").trim();
+  if (!topic) return;
   const hint =
     status === 401 || status === 403
       ? "GitHub Fine-grained PAT 可能已過期或權限失效，請更新 Cloudflare Secret (GITHUB_PAT)。"
       : `GitHub API 回傳錯誤 (${status})。`;
   try {
-    await fetch(`https://ntfy.sh/${topic}`, {
+    await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
       method: "POST",
       headers: {
         Title: "Kyles News Cron Alert",
@@ -100,7 +111,7 @@ export default {
       await notifyFailure(env, 401);
       throw new Error("Missing GITHUB_PAT secret on Cloudflare Worker");
     }
-    const resp = await dispatchWorkflow(env);
+    const resp = await dispatchWorkflow(env, "scheduled");
     if (!resp.ok) {
       const detail = await resp.text();
       await notifyFailure(env, resp.status);
@@ -136,16 +147,13 @@ export default {
     }
 
     if (request.method === "POST" && path === "/api/refresh") {
-      const allowedOrigin = env.ALLOWED_ORIGIN || "https://yikai02.github.io";
       const reqOrigin = request.headers.get("Origin") || "";
-      const isAllowed =
-        reqOrigin === allowedOrigin ||
-        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(reqOrigin);
-      if (reqOrigin && !isAllowed) {
-        return jsonResponse({ status: "forbidden", message: "未授權的來源網域" }, 403, cors);
+      if (!isOriginAllowed(reqOrigin, env)) {
+        return jsonResponse({ status: "forbidden", message: "未授權的來源網域或缺少 Origin 標頭" }, 403, cors);
       }
 
-      const cooldownSec = Math.max(60, Number(env.REFRESH_COOLDOWN_SEC || 300));
+      const cooldownSec = Math.max(300, Number(env.REFRESH_COOLDOWN_SEC || 900));
+      const cooldownMin = Math.round(cooldownSec / 60);
       const latest = await fetchLatestRun(env);
       if (latest) {
         if (["queued", "in_progress", "waiting", "pending"].includes(latest.status)) {
@@ -166,8 +174,9 @@ export default {
             {
               status: "cooldown",
               retryAfterSec: cooldownSec - ageSec,
+              cooldownMin,
               lastUpdatedAt: latest.updated_at,
-              message: "新聞甫於數分鐘內完成更新",
+              message: `新聞甫於 ${cooldownMin} 分鐘內更新完成，已同步最新即時報價`,
             },
             200,
             cors
@@ -175,7 +184,7 @@ export default {
         }
       }
 
-      const resp = await dispatchWorkflow(env);
+      const resp = await dispatchWorkflow(env, "manual");
       if (!resp.ok) {
         const detail = await resp.text();
         return jsonResponse(

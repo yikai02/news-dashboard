@@ -10,6 +10,11 @@ on:
     # UTC 13:15 -> 台灣時間 21:15 晚間歸檔安全兜底
     - cron: '15 13 * * *'
   workflow_dispatch:
+    inputs:
+      trigger:
+        description: '觸發來源（scheduled 排程 / manual 訪客手動）'
+        required: false
+        default: 'scheduled'
   push:
     branches:
       - main
@@ -142,12 +147,17 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: 發送 ntfy 推播通知
-        if: success()
+        if: success() && !(github.event_name == 'workflow_dispatch' && github.event.inputs.trigger == 'manual')
         continue-on-error: true
         env:
           TZ: 'Asia/Taipei'
           IS_FALLBACK: ${{ needs.update-and-build.outputs.is_fallback }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
+          if [ -z "${NTFY_TOPIC:-}" ]; then
+            echo "::notice::尚未設定 GitHub Secret NTFY_TOPIC，略過推播通知。"
+            exit 0
+          fi
           DEPLOY_TIME=$(date '+%H:%M')
           DEPLOY_HOUR=$(date '+%H')
           PRIORITY="low"
@@ -166,7 +176,7 @@ jobs:
             -H "Tags: white_check_mark,newspaper" \
             -H "Click: https://yikai02.github.io/news-dashboard/" \
             -d "$MSG" \
-            "https://ntfy.sh/kyle-anti-0910"
+            "https://ntfy.sh/${NTFY_TOPIC}"
 
   notify-failure:
     name: 建置異常即時告警
@@ -176,11 +186,17 @@ jobs:
     steps:
       - name: 發送失敗警示至 ntfy
         continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
+          if [ -z "${NTFY_TOPIC:-}" ]; then
+            echo "::notice::尚未設定 GitHub Secret NTFY_TOPIC，略過失敗警示推播。"
+            exit 0
+          fi
           curl -4 -fsS --retry 2 --max-time 10 \
             -H "Title: Kyles News Build Failed" \
             -H "Priority: high" \
             -H "Tags: warning,rotating_light" \
             -H "Click: https://github.com/yikai02/news-dashboard/actions" \
             -d "Kyle's News 雲端自動更新執行失敗（Run #${{ github.run_number }}），請點擊檢視 GitHub Actions 日誌。" \
-            "https://ntfy.sh/kyle-anti-0910"
+            "https://ntfy.sh/${NTFY_TOPIC}"

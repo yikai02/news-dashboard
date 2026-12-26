@@ -9,11 +9,11 @@ GITHUB_OWNER = "yikai02"
 GITHUB_REPO = "news-dashboard"
 WORKFLOW_FILE = "update_and_deploy.yml"
 ALLOWED_ORIGIN = "https://yikai02.github.io"
-REFRESH_COOLDOWN_SEC = "300"
+REFRESH_COOLDOWN_SEC = "900"
 
 [triggers]
 # 方案 A：台灣時間 (UTC+8) 每日 4 次關鍵時段輕量保底排程（確保開頁即見當日新聞且歷史歸檔永不漏天），
-# 其餘時間由網頁「↻ 更新」與進站逾 30 分鐘自動觸發 POST /api/refresh 即時重抓：
+# 網頁「↻ 更新」由白名單 Origin 與 15 分鐘公開冷卻保護觸發 POST /api/refresh：
 # 08:00 美股收盤後 = UTC 00:00
 # 09:45 台股開盤與游庭皓直播後 = UTC 01:45
 # 14:00 台股收盤後 = UTC 06:00
