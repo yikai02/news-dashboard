@@ -1146,8 +1146,14 @@ abbr {
 
 .dual-markets-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-lg);
   margin-block-start: var(--space-md);
+}
+
+.dual-markets-stack > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* ── Market Data Hub Toolbar & TradingView Stock Heatmap ─────── */
@@ -1161,6 +1167,8 @@ abbr {
   background: var(--color-paper-2);
   border: var(--rule-hair) solid var(--color-rule-2);
   border-block-start: var(--rule-heavy) solid var(--color-ink);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .markets-scope-tabs {
@@ -1169,6 +1177,8 @@ abbr {
   align-items: center;
   gap: var(--space-xs);
   overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -1182,7 +1192,15 @@ abbr {
   border-block-end: var(--rule-hair) solid var(--color-rule-2);
   padding-block: var(--space-md);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-sm);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.heatmap-panel > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .heatmap-header {
@@ -1226,12 +1244,16 @@ abbr {
 
 .custom-heatmap-groups {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
+  min-width: 0;
 }
 
 .custom-heatmap-group {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xs);
+  min-width: 0;
 }
 
 .custom-heatmap-group h3 {
@@ -1261,6 +1283,7 @@ abbr {
   gap: var(--space-3xs);
   padding: var(--space-xs) var(--space-sm);
   min-block-size: 4.9rem;
+  min-width: 0;
   text-decoration: none;
   color: var(--color-heat-ink);
   background: var(--color-heat-flat);
