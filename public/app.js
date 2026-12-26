@@ -4,6 +4,8 @@
 
   const THEME_STORAGE_KEY = "kyles-news-theme";
   const MARKETS_STORAGE_KEY = "kyles-news-hide-markets";
+  const CLOUD_REFRESH_API = "https://news-dashboard-cron.yikai02.workers.dev/api/refresh";
+  const AUTO_CLOUD_REFRESH_STALE_MS = 30 * 60 * 1000;
 
   function getStoredMarketsCollapsed() {
     try {
@@ -13,17 +15,24 @@
     }
   }
 
+  function getDefaultFocusMarket() {
+    const twHour = (new Date().getUTCHours() + 8) % 24;
+    return twHour >= 8 && twHour < 20 ? "evening" : "morning";
+  }
+
   const state = {
     payload: null,
     editionMarketsCache: {},
     tab: "all",
+    focusMarket: getDefaultFocusMarket(),
+    focusStocksMobileOpen: false,
     marketScope: "all",
-    heatmapSource: "tw_stocks",
+    heatmapSource: getDefaultFocusMarket() === "evening" ? "tw_stocks" : "AllUSA",
     heatmapPinned: false,
     heatmapCollapsed: false,
     query: "",
-    editionOverride: null,
     expandedIds: new Set(),
+    expandedPerspectives: new Set(),
     archive: null,
     archiveLoading: false,
     archiveError: "",
@@ -34,6 +43,8 @@
     lastCheckedAt: Date.now(),
     lastQuoteSyncAt: null,
     quoteSyncInFlight: false,
+    cloudRefreshPolling: false,
+    cloudAutoTriggered: false,
   };
 
   function getStoredTheme() {
@@ -239,12 +250,13 @@
     container.innerHTML = display.map((item) => renderMarketCell(item, "macro-cell")).join("");
   }
 
-  function renderMarketFocus(payload, activeEditionKey) {
+  function renderMarketFocus(payload, marketKey) {
     const section = document.getElementById("market-focus-section");
     const headingEl = document.getElementById("market-focus-heading");
-    const noteEl = document.getElementById("market-focus-note");
     const idxGrid = document.getElementById("market-focus-indices");
     const stkGrid = document.getElementById("market-focus-stocks");
+    const stkWrap = document.getElementById("market-focus-stocks-wrap");
+    const stkToggle = document.querySelector("[data-toggle-focus-stocks]");
     if (!section || !idxGrid || !stkGrid || !payload) return;
 
     const edMap =
@@ -256,7 +268,7 @@
       state.editionMarketsCache = { ...state.editionMarketsCache, ...edMap };
     }
 
-    const key = activeEditionKey === "evening" ? "evening" : "morning";
+    const key = marketKey === "evening" ? "evening" : "morning";
     let groupData = edMap[key] || state.editionMarketsCache[key];
 
     if ((!groupData || !Array.isArray(groupData.items)) && Array.isArray(payload.market_focus)) {
@@ -278,19 +290,13 @@
     section.setAttribute("data-market-convention", isTw ? "tw" : "us");
 
     if (headingEl) {
-      headingEl.textContent =
-        groupData.title ||
-        (isTw
-          ? "台股收盤與核心權值表現（晚報焦點）"
-          : "美股收盤與科技巨頭表現（晨報焦點）");
+      headingEl.textContent = isTw ? "台股焦點行情" : "美股焦點行情";
     }
-    if (noteEl) {
-      noteEl.textContent =
-        groupData.description ||
-        (isTw
-          ? "涵蓋台灣加權、櫃買指數與核心 ETF／權值股（台股慣例：漲紅跌綠）"
-          : "涵蓋標普 500、那斯達克、費半、道瓊指數與美股科技 ADR（+ 上漲 / - 下跌）");
-    }
+
+    document.querySelectorAll("[data-focus-market]").forEach((btn) => {
+      const mk = btn.getAttribute("data-focus-market");
+      btn.setAttribute("aria-pressed", mk === key ? "true" : "false");
+    });
 
     const indices = Array.isArray(groupData.indices)
       ? groupData.indices
@@ -306,6 +312,15 @@
 
     stkGrid.setAttribute("data-cols", stocks.length === 6 ? "3" : stocks.length <= 2 ? "2" : "4");
     stkGrid.innerHTML = stocks.map((item) => renderMarketCell(item, "market-cell")).join("");
+
+    if (stkWrap) {
+      stkWrap.setAttribute("data-open", state.focusStocksMobileOpen ? "true" : "false");
+    }
+    if (stkToggle) {
+      stkToggle.setAttribute("aria-expanded", state.focusStocksMobileOpen ? "true" : "false");
+      const lbl = stkToggle.querySelector("[data-toggle-label]");
+      if (lbl) lbl.textContent = state.focusStocksMobileOpen ? "收合" : "展開";
+    }
   }
 
   function renderYutinghaoBriefing(payload) {
@@ -348,16 +363,37 @@
         <h3><a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(latest.title)}</a></h3>
         <p class="yutinghao-meta">發布：${escapeHtml(latest.publishedAt || "")} ｜ ${escapeHtml(brief.channelName || "游庭皓的財經皓角")}</p>
         ${outlineHtml}
-        <ul class="yutinghao-summary">${ptsHtml}</ul>
         <div class="yutinghao-actions">
           <a class="yutinghao-btn" href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer">觀看本集回放</a>
           <a class="yutinghao-btn yutinghao-btn--secondary" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer">前往頻道直播間</a>
           <a class="yutinghao-btn yutinghao-btn--secondary" href="${escapeHtml(podUrl)}" target="_blank" rel="noopener noreferrer">收聽 Podcast</a>
         </div>
       </article>
-      <aside class="yutinghao-chapters" aria-label="財經皓角章節與近期節目">
-        ${chapHtml ? `<div class="yutinghao-block"><h4>時間軸重點跳轉</h4><ul class="yutinghao-chapter-list">${chapHtml}</ul></div>` : ""}
-        ${recHtml ? `<details class="yutinghao-archive"><summary>近期節目存檔（${Math.min(3, (brief.recent || []).length)} 集）</summary><ul class="yutinghao-recent-list">${recHtml}</ul></details>` : ""}
+      <aside class="yutinghao-chapters" aria-label="財經皓角重點摘要、時間軸與近期節目">
+        ${
+          ptsHtml
+            ? `<details class="inline-disclosure">
+                <summary><span>本集重點摘要</span><span class="inline-disclosure__hint"></span></summary>
+                <div class="inline-disclosure__body"><ul class="yutinghao-summary">${ptsHtml}</ul></div>
+              </details>`
+            : ""
+        }
+        ${
+          chapHtml
+            ? `<details class="inline-disclosure">
+                <summary><span>時間軸重點跳轉</span><span class="inline-disclosure__hint"></span></summary>
+                <div class="inline-disclosure__body"><ul class="yutinghao-chapter-list">${chapHtml}</ul></div>
+              </details>`
+            : ""
+        }
+        ${
+          recHtml
+            ? `<details class="inline-disclosure">
+                <summary><span>近期節目存檔</span><span class="inline-disclosure__hint"></span></summary>
+                <div class="inline-disclosure__body"><ul class="yutinghao-recent-list">${recHtml}</ul></div>
+              </details>`
+            : ""
+        }
       </aside>
     </div>`;
   }
@@ -398,7 +434,7 @@
 
     return `<div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="${escapeHtml(story.id)}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${escapeHtml(drawerId)}">
-        <span>檢視事實查核與原始出處（${sources.length} 家）</span>
+        <span>檢視事實查核與原始出處</span>
         <span data-toggle-label>${isOpen ? "收合" : "展開"}</span>
       </button>
       <div id="${escapeHtml(drawerId)}" class="factcheck-drawer" data-open="${isOpen ? "true" : "false"}">
@@ -492,7 +528,29 @@
     const facts = Array.isArray(story.core_facts) ? story.core_facts : [];
     const perspectives = Array.isArray(story.media_perspectives) ? story.media_perspectives : [];
     const isOpen = state.expandedIds.has(story.id);
+    const isPerspOpen = state.expandedPerspectives.has(story.id);
     const sectionLabel = story.section === "deep" ? "深度專題" : "商業與科技";
+    const perspBodyId = `persp-${story.id}`;
+
+    const factsDisclosureHtml = facts.length
+      ? `<details class="inline-disclosure">
+          <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
+          <div class="inline-disclosure__body">
+            <div class="core-facts-box">
+              <ul class="core-facts-list">
+                ${facts
+                  .map(
+                    (f) => `<li>
+                      ${escapeHtml(f.text)}
+                      <span class="core-facts-list__sources">［${escapeHtml((f.confirmed_by || []).join("、"))}］</span>
+                    </li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          </div>
+        </details>`
+      : "";
 
     return `<article class="lead-story" data-story-id="${escapeHtml(story.id)}">
       <div class="lead-story__primary">
@@ -501,60 +559,55 @@
         </h3>
         <div class="story-meta">
           <span class="story-meta__item story-meta__score">重要性 ${escapeHtml(story.score)}</span>
-          <span class="story-meta__item">${escapeHtml(story.mediaCount)} 家報導</span>
           <span class="story-meta__item">${escapeHtml(story.source)}</span>
           <span class="story-meta__item">${escapeHtml(sectionLabel)}</span>
           <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
         </div>
         ${renderLeadMedia(story)}
         <p class="lead-story__summary">${escapeHtml(story.summary)}</p>
-        <div class="core-facts-box">
-          <h4>關鍵事實</h4>
-          <ul class="core-facts-list">
-            ${facts
-              .map(
-                (f) => `<li>
-                  ${escapeHtml(f.text)}
-                  <span class="core-facts-list__sources">［${escapeHtml((f.confirmed_by || []).join("、"))}］</span>
-                </li>`
-              )
-              .join("")}
-          </ul>
-        </div>
+        ${factsDisclosureHtml}
         ${renderFactcheckDrawer(story, isOpen)}
       </div>
       <aside class="perspective-panel" aria-label="頭條 ${idx + 1} 媒體視角對照">
-        <div>
-          <div class="perspective-panel__head">
-            <h4>媒體視角對照</h4>
-            <p class="perspective-panel__sub">對比 ${escapeHtml(perspectives.length)} 家媒體報導重點</p>
+        <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="${escapeHtml(story.id)}" aria-expanded="${isPerspOpen ? "true" : "false"}" aria-controls="${escapeHtml(perspBodyId)}">
+          <span>媒體視角對照</span>
+          <span data-toggle-label>${isPerspOpen ? "收合" : "展開"}</span>
+        </button>
+        <div id="${escapeHtml(perspBodyId)}" class="perspective-panel__body" data-open="${isPerspOpen ? "true" : "false"}">
+          <div class="perspective-panel__inner">
+            <div>
+              <div class="perspective-panel__head">
+                <h4>媒體視角對照</h4>
+                <p class="perspective-panel__sub">跨媒體報導角度對照</p>
+              </div>
+              <ul class="perspective-list">
+                ${perspectives
+                  .map(
+                    (p) => `<li class="perspective-item">
+                      <div class="perspective-item__header">
+                        <span class="perspective-item__media">${escapeHtml(p.media)}</span>
+                        <span class="perspective-item__angle">${escapeHtml(p.angle)}</span>
+                      </div>
+                      <p class="perspective-item__headline">
+                        <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.headline)}</a>
+                      </p>
+                      <p class="perspective-item__focus">${escapeHtml(p.focus || p.excerpt || "")}</p>
+                    </li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>
+            ${
+              story.unverified_notice
+                ? `<div class="unverified-callout unverified-callout--warn" role="note">
+                    <strong>單源提示：</strong>${escapeHtml(story.unverified_notice)}
+                  </div>`
+                : `<div class="unverified-callout" role="note">
+                    <strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。
+                  </div>`
+            }
           </div>
-          <ul class="perspective-list">
-            ${perspectives
-              .map(
-                (p) => `<li class="perspective-item">
-                  <div class="perspective-item__header">
-                    <span class="perspective-item__media">${escapeHtml(p.media)}</span>
-                    <span class="perspective-item__angle">${escapeHtml(p.angle)}</span>
-                  </div>
-                  <p class="perspective-item__headline">
-                    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.headline)}</a>
-                  </p>
-                  <p class="perspective-item__focus">${escapeHtml(p.focus || p.excerpt || "")}</p>
-                </li>`
-              )
-              .join("")}
-          </ul>
         </div>
-        ${
-          story.unverified_notice
-            ? `<div class="unverified-callout unverified-callout--warn" role="note">
-                <strong>單源提示：</strong>${escapeHtml(story.unverified_notice)}
-              </div>`
-            : `<div class="unverified-callout" role="note">
-                <strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。
-              </div>`
-        }
       </aside>
     </article>`;
   }
@@ -991,10 +1044,9 @@
       </div>
     </div>`;
 
-    const edKey = state.editionOverride || payload?.edition?.key || "morning";
     const heatmapSources = getHeatmapSourcesForScope(state.marketScope);
     if (!state.heatmapPinned && state.marketScope === "all") {
-      state.heatmapSource = edKey === "evening" ? "tw_stocks" : "AllUSA";
+      state.heatmapSource = state.focusMarket === "evening" ? "tw_stocks" : "AllUSA";
     }
     if (!heatmapSources.some((s) => s.id === state.heatmapSource)) {
       state.heatmapSource = heatmapSources[0]?.id || "tw_stocks";
@@ -1052,17 +1104,9 @@
   }
 
   function updateMasthead(payload) {
-    const edKey = state.editionOverride || payload.edition?.key || "morning";
-    const ed = {
-      key: edKey,
-      label: edKey === "morning" ? "美股早盤版" : "台股盤後版",
-    };
-
-    const edNode = document.getElementById("masthead-edition");
     const dateNode = document.getElementById("masthead-date");
     const statsNode = document.getElementById("masthead-stats");
-    if (edNode) edNode.textContent = ed.label;
-    document.title = `Kyle’s News｜現代商業與深度時事新聞（${ed.label}）`;
+    document.title = "Kyle’s News｜現代商業與深度時事新聞";
     if (dateNode) {
       const compactUpdated = formatCompactUpdated(payload.date || "", payload.updatedAt || "");
       dateNode.textContent = `${payload.date || ""} ${payload.weekday || ""}${compactUpdated ? ` · ${compactUpdated}` : ""}`;
@@ -1071,11 +1115,6 @@
     if (statsNode && payload.stats) {
       statsNode.textContent = `本期收錄 ${payload.stats.passed} 則報導（>=${payload.threshold || 80} 分）｜ 即時掃描 ${payload.stats.articlesAnalysed} 篇來源文章`;
     }
-
-    document.querySelectorAll("[data-edition-switch]").forEach((btn) => {
-      const k = btn.getAttribute("data-edition-switch");
-      btn.setAttribute("aria-pressed", k === ed.key ? "true" : "false");
-    });
 
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       const t = btn.getAttribute("data-tab");
@@ -1318,7 +1357,6 @@
       return;
     }
 
-    const activeEditionKey = state.editionOverride || payload.edition?.key || "morning";
     updateMasthead(payload);
     syncTabVisibility();
     renderColophon(payload);
@@ -1393,7 +1431,7 @@
     const ytSec = document.getElementById("yutinghao-section");
     if (macroSec) macroSec.hidden = state.marketsCollapsed;
     renderMacroBar(payload);
-    renderMarketFocus(payload, activeEditionKey);
+    renderMarketFocus(payload, state.focusMarket);
     if (mktSec && state.marketsCollapsed) mktSec.hidden = true;
     if (ytSec) ytSec.hidden = false;
     renderYutinghaoBriefing(payload);
@@ -1595,10 +1633,9 @@
   function refreshMarketsDomInPlace() {
     const p = state.payload;
     if (!p) return;
-    const edKey = state.editionOverride || p.edition?.key || "morning";
     if (state.tab === "all") {
       renderMacroBar(p);
-      renderMarketFocus(p, edKey);
+      renderMarketFocus(p, state.focusMarket);
     } else if (state.tab === "markets") {
       const statusEl = document.querySelector("[data-live-quote-status]");
       if (statusEl) statusEl.textContent = getLiveSyncText();
@@ -1734,7 +1771,93 @@
     }
   }
 
-  async function refreshLatestNews({ silent = false } = {}) {
+  let syncBannerHideTimer = null;
+
+  function showSyncBanner(message, { tone = "info", autoHideMs = 0 } = {}) {
+    const el = document.getElementById("sync-banner");
+    if (!el) return;
+    if (syncBannerHideTimer) {
+      clearTimeout(syncBannerHideTimer);
+      syncBannerHideTimer = null;
+    }
+    el.setAttribute("data-tone", tone);
+    el.textContent = message;
+    el.hidden = false;
+    if (autoHideMs > 0) {
+      syncBannerHideTimer = setTimeout(() => {
+        el.hidden = true;
+      }, autoHideMs);
+    }
+  }
+
+  function pollForFreshCloudNews(prevGeneratedAt) {
+    if (state.cloudRefreshPolling) return;
+    state.cloudRefreshPolling = true;
+    let attempts = 0;
+    const maxAttempts = 15;
+
+    const tick = async () => {
+      attempts += 1;
+      try {
+        const resp = await fetch(`./daily_news.json?t=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) {
+          const fresh = await resp.json();
+          if (fresh && fresh.generatedAt && fresh.generatedAt !== prevGeneratedAt) {
+            state.payload = fresh;
+            state.lastCheckedAt = Date.now();
+            state.cloudRefreshPolling = false;
+            renderAll();
+            await refreshLiveMarketQuotes({ silent: true });
+            showSyncBanner("✓ 雲端最新新聞與即時報價已自動換上", { tone: "info", autoHideMs: 4500 });
+            return;
+          }
+        }
+      } catch (_err) {
+        // continue polling
+      }
+      if (attempts >= maxAttempts) {
+        state.cloudRefreshPolling = false;
+        showSyncBanner("雲端排程仍在部署中，稍後將自動同步最新新聞", { tone: "info", autoHideMs: 4000 });
+        return;
+      }
+      setTimeout(tick, 10 * 1000);
+    };
+
+    setTimeout(tick, 12 * 1000);
+  }
+
+  async function triggerCloudNewsRefresh({ manual = false } = {}) {
+    if (window.location.protocol === "file:") return null;
+    const prevGeneratedAt = state.payload?.generatedAt || "";
+    try {
+      const resp = await fetch(CLOUD_REFRESH_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason: manual ? "manual" : "stale" }),
+      });
+      if (!resp.ok) {
+        if (manual) {
+          showSyncBanner("已同步即時報價；雲端新聞服務暫時繁忙，稍後將自動更新", { tone: "warn", autoHideMs: 4000 });
+        }
+        return null;
+      }
+      const res = await resp.json();
+      if (res.status === "triggered" || res.status === "running") {
+        showSyncBanner("正在雲端重新抓取最新新聞（約 50 秒完成後自動換上），報價已同步最新…");
+        pollForFreshCloudNews(prevGeneratedAt);
+      } else if (res.status === "cooldown" && manual) {
+        showSyncBanner("新聞甫於 5 分鐘內更新完成，已同步最新即時報價", { autoHideMs: 3500 });
+      }
+      return res;
+    } catch (_err) {
+      if (manual) {
+        showSyncBanner("已同步最新即時報價（雲端新聞連線逾時，稍後可再試）", { tone: "warn", autoHideMs: 3500 });
+      }
+      return null;
+    }
+  }
+
+  async function refreshLatestNews({ silent = false, triggerCloud = false } = {}) {
     const btn = document.getElementById("refresh-news-btn");
     if (!silent && btn) {
       if (btn.disabled) return;
@@ -1742,13 +1865,7 @@
       btn.textContent = "同步中…";
     }
     try {
-      const targetFile =
-        state.editionOverride === "morning"
-          ? "./daily_news_morning.json"
-          : state.editionOverride === "evening"
-          ? "./daily_news_evening.json"
-          : "./daily_news.json";
-      const resp = await fetch(`${targetFile}?t=${Date.now()}`, { cache: "no-store" });
+      const resp = await fetch(`./daily_news.json?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const fresh = await resp.json();
       const changed = !state.payload || fresh.generatedAt !== state.payload.generatedAt;
@@ -1761,6 +1878,9 @@
         renderAll();
       }
       await refreshLiveMarketQuotes({ silent: true });
+      if (triggerCloud) {
+        triggerCloudNewsRefresh({ manual: !silent });
+      }
       if (!silent && btn) {
         const hhmm = formatSyncClock(state.lastQuoteSyncAt || new Date()).slice(0, 5);
         btn.textContent = `✓ 已同步 ${hhmm}`;
@@ -1806,7 +1926,39 @@
 
       const refreshBtn = ev.target.closest("[data-refresh-news]");
       if (refreshBtn) {
-        refreshLatestNews({ silent: false });
+        refreshLatestNews({ silent: false, triggerCloud: true });
+        return;
+      }
+
+      const focusMktBtn = ev.target.closest("[data-focus-market]");
+      if (focusMktBtn) {
+        const nextMkt = focusMktBtn.getAttribute("data-focus-market") === "morning" ? "morning" : "evening";
+        state.focusMarket = nextMkt;
+        renderMarketFocus(state.payload, state.focusMarket);
+        return;
+      }
+
+      const focusStkToggle = ev.target.closest("[data-toggle-focus-stocks]");
+      if (focusStkToggle) {
+        state.focusStocksMobileOpen = !state.focusStocksMobileOpen;
+        renderMarketFocus(state.payload, state.focusMarket);
+        return;
+      }
+
+      const perspToggle = ev.target.closest("[data-toggle-perspective]");
+      if (perspToggle) {
+        const sid = perspToggle.getAttribute("data-toggle-perspective");
+        const bodyEl = document.getElementById(`persp-${sid}`);
+        const lbl = perspToggle.querySelector("[data-toggle-label]");
+        const willOpen = !state.expandedPerspectives.has(sid);
+        if (willOpen) {
+          state.expandedPerspectives.add(sid);
+        } else {
+          state.expandedPerspectives.delete(sid);
+        }
+        perspToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (bodyEl) bodyEl.setAttribute("data-open", willOpen ? "true" : "false");
+        if (lbl) lbl.textContent = willOpen ? "收合" : "展開";
         return;
       }
 
@@ -1911,20 +2063,6 @@
         return;
       }
 
-      const editionBtn = ev.target.closest("[data-edition-switch]");
-      if (editionBtn) {
-        const targetEd = editionBtn.getAttribute("data-edition-switch");
-        if (state.tab === "archive") {
-          state.tab = "all";
-        }
-        if (state.marketScope === "all") {
-          state.heatmapPinned = false;
-        }
-        syncUrlState();
-        loadEdition(targetEd);
-        return;
-      }
-
       const resetBtn = ev.target.closest("[data-reset-filters]");
       if (resetBtn) {
         state.query = "";
@@ -2026,34 +2164,6 @@
     }, 5 * 60 * 1000);
   }
 
-  async function loadEdition(key) {
-    const filename = key === "evening" ? "./daily_news_evening.json" : "./daily_news_morning.json";
-    try {
-      const resp = await fetch(`${filename}?t=${Date.now()}`, { cache: "no-store" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const fresh = await resp.json();
-      state.payload = fresh;
-      state.editionOverride = key;
-      renderAll();
-    } catch (err) {
-      console.warn(`無法載入 ${filename}，嘗試讀取 ./daily_news.json:`, err);
-      try {
-        const resp = await fetch(`./daily_news.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const fresh = await resp.json();
-        state.payload = fresh;
-        state.editionOverride = key;
-        renderAll();
-      } catch (fallbackErr) {
-        console.warn("改以本機快取資料切換版號與市場焦點:", fallbackErr);
-        if (state.payload) {
-          state.editionOverride = key;
-          renderAll();
-        }
-      }
-    }
-  }
-
   async function loadNewsData() {
     const embedded = document.getElementById("initial-news-data");
     if (embedded && embedded.textContent.trim()) {
@@ -2077,6 +2187,15 @@
       state.lastCheckedAt = Date.now();
       renderAll();
       refreshLiveMarketQuotes({ silent: true });
+
+      // 方案 A：若進站時發現新聞超過 30 分鐘未更新，自動於背景觸發一次雲端重抓
+      if (!state.cloudAutoTriggered && fresh?.generatedAt) {
+        const ageMs = Date.now() - new Date(fresh.generatedAt).getTime();
+        if (Number.isFinite(ageMs) && ageMs > AUTO_CLOUD_REFRESH_STALE_MS) {
+          state.cloudAutoTriggered = true;
+          triggerCloudNewsRefresh({ manual: false });
+        }
+      }
     } catch (err) {
       if (!state.payload && state.tab !== "archive") {
         const errBox = document.getElementById("error-state");

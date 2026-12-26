@@ -1,28 +1,15 @@
 name: 每日新聞抓取與 GitHub Pages 自動部署
 
 on:
-  # 主排程由 Cloudflare Workers 每日 14 次準點呼叫 workflow_dispatch API（零排隊延遲）；
-  # 同步保留 3 組離峰 GitHub 原生 schedule 作為「零過期自動兜底備援」：
-  # 只要距離上次更新小於 2.2 小時就會自動略過（不重跑、不發重複通知）；
-  # 若外部 Token 到期或 Cloudflare 異常導致超過 2.2 小時未更新，立即自動接手補跑並告警！
+  # 方案 A：主排程由 Cloudflare Worker 每日 4 次保底（08:00、09:45、14:00、20:30），
+  # 加上網頁按「↻ 更新」或進站逾 30 分鐘透過 POST /api/refresh 即時觸發 workflow_dispatch；
+  # 同步保留 2 組 GitHub 原生 schedule 作為零過期兜底備援（距離上次更新 < 6.5 小時自動略過）。
   schedule:
-    # UTC 01:50 -> 台灣時間 09:50 早盤與財經皓角安全兜底
-    - cron: '50 1 * * *'
-    # UTC 05:50 -> 台灣時間 13:50 午後安全兜底
-    - cron: '50 5 * * *'
-    # UTC 09:43 -> 台灣時間 17:43 晚報安全兜底
-    - cron: '43 9 * * *'
+    # UTC 02:15 -> 台灣時間 10:15 上午安全兜底
+    - cron: '15 2 * * *'
+    # UTC 13:15 -> 台灣時間 21:15 晚間歸檔安全兜底
+    - cron: '15 13 * * *'
   workflow_dispatch:
-    inputs:
-      edition:
-        description: '出刊版本選擇 (auto: 依台灣時間自動判別 / morning: 晨報版 / evening: 晚報版)'
-        required: false
-        default: 'auto'
-        type: choice
-        options:
-          - auto
-          - morning
-          - evening
   push:
     branches:
       - main
@@ -48,7 +35,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       should_deploy: ${{ steps.guard.outputs.should_run }}
-      edition_label: ${{ steps.guard.outputs.edition_label }}
       is_fallback: ${{ steps.guard.outputs.is_fallback }}
     steps:
       - name: 簽出專案原始碼
@@ -61,7 +47,6 @@ jobs:
         env:
           TZ: 'Asia/Taipei'
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-          INPUT_EDITION: ${{ github.event.inputs.edition || 'auto' }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -69,11 +54,8 @@ jobs:
           from zoneinfo import ZoneInfo
 
           event = os.environ.get("GITHUB_EVENT_NAME", "")
-          inp = os.environ.get("INPUT_EDITION", "auto")
           tz = ZoneInfo("Asia/Taipei")
           now = datetime.now(tz)
-          ed = inp if inp in ("morning", "evening") else ("morning" if 5 <= now.hour < 13 else "evening")
-          ed_label = "晨報版（美股與早盤）" if ed == "morning" else "晚報版（台股與盤後）"
 
           should_run = True
           is_fallback = False
@@ -89,16 +71,15 @@ jobs:
                           age_hours = (now - last_dt).total_seconds() / 3600.0
                   except Exception:
                       age_hours = 999.0
-              if age_hours < 2.2:
+              if age_hours < 6.5:
                   should_run = False
-                  print(f"::notice::距上次更新僅 {age_hours:.1f} 小時（< 2.2h），Cloudflare 準點排程正常運作中，兜底備援略過。")
+                  print(f"::notice::距上次更新僅 {age_hours:.1f} 小時（< 6.5h），保底或即時更新運作正常，兜底備援略過。")
               else:
                   is_fallback = True
                   print(f"::warning::距上次更新已達 {age_hours:.1f} 小時，啟動 GitHub 零過期兜底補跑（請檢查 Cloudflare Token）。")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               f.write(f"should_run={'true' if should_run else 'false'}\n")
-              f.write(f"edition_label={ed_label}\n")
               f.write(f"is_fallback={'true' if is_fallback else 'false'}\n")
           PY
 
@@ -120,15 +101,14 @@ jobs:
           TZ: 'Asia/Taipei'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          EDITION="${{ github.event.inputs.edition || 'auto' }}"
-          python scripts/fetch_news.py --edition "$EDITION"
+          python scripts/fetch_news.py
 
       - name: 將最新資料與靜態頁面 Commit 並 Push 回儲存庫
         if: steps.guard.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/daily_news*.json public/news_archive.json public/index.html
+          git add public/daily_news.json public/news_archive.json public/index.html
           if git diff --staged --quiet; then
             echo "無新增變更，跳過 Commit"
           else
@@ -166,20 +146,19 @@ jobs:
         continue-on-error: true
         env:
           TZ: 'Asia/Taipei'
-          EDITION_LABEL: ${{ needs.update-and-build.outputs.edition_label }}
           IS_FALLBACK: ${{ needs.update-and-build.outputs.is_fallback }}
         run: |
           DEPLOY_TIME=$(date '+%H:%M')
           DEPLOY_HOUR=$(date '+%H')
           PRIORITY="low"
           case "$DEPLOY_HOUR" in
-            07|09|12|16|21) PRIORITY="default" ;;
+            08|09|14|20) PRIORITY="default" ;;
           esac
           if [ "$IS_FALLBACK" = "true" ]; then
             PRIORITY="default"
-            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 準點排程超過 2.2 小時未觸發，請檢查 GitHub Token 是否到期。"
+            MSG="Kyle's News（${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 排程超過 6.5 小時未觸發，請檢查 GitHub Token 是否到期。"
           else
-            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已更新並部署完畢，點擊直接查看最新 18 則精選報導與台美市場數據！"
+            MSG="Kyle's News（${DEPLOY_TIME} 即時更新）已更新並部署完畢，點擊直接查看最新精選報導與台美市場數據！"
           fi
           curl -4 -fsS --retry 2 --max-time 10 \
             -H "Title: Dashboard Updated" \

@@ -1681,7 +1681,7 @@ MACRO_ANCHOR_SPECS: list[tuple] = [
 
 EDITION_MARKET_SPECS: dict[str, dict] = {
     "morning": {
-        "title": "美股收盤與科技巨頭表現（晨報焦點）",
+        "title": "美股焦點行情",
         "description": "涵蓋美股四大指數、電子科技、科技服務、金融與消費龍頭（美股慣例：+ 漲綠 / - 跌紅）",
         "convention": "us",
         "specs": [
@@ -1728,7 +1728,7 @@ EDITION_MARKET_SPECS: dict[str, dict] = {
         ],
     },
     "evening": {
-        "title": "台股收盤與核心權值表現（晚報焦點）",
+        "title": "台股焦點行情",
         "description": "涵蓋台灣加權、櫃買指數、熱門 ETF、電子科技與金控權值（台股慣例：漲紅跌綠）",
         "convention": "tw",
         "specs": [
@@ -2630,16 +2630,17 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = D
 
 
 def resolve_edition(choice: str, now: datetime) -> dict:
+    # 統一改為單一即時滾動模式，僅保留時段預設市場（08:00–19:59 預設台股，其餘預設美股）
     if choice in ("morning", "evening"):
-        key = choice
+        default_market = choice
     else:
-        # 強制以台灣時間判定：05:00 - 12:59 為美股早盤版，13:00 - 04:59 為台股盤後版
-        key = "morning" if 5 <= now.hour < 13 else "evening"
+        default_market = "evening" if 8 <= now.hour < 20 else "morning"
     return {
-        "key": key,
-        "label": "美股早盤版" if key == "morning" else "台股盤後版",
-        "name": "晨報版" if key == "morning" else "晚報版",
-        "scheduledTime": "07:30" if key == "morning" else "16:00",
+        "key": "live",
+        "label": "即時更新",
+        "name": "即時版",
+        "defaultMarket": default_market,
+        "scheduledTime": "",
     }
 
 
@@ -3104,18 +3105,20 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         display = featured if featured else items[:6]
         return "\n".join(render_market_cell_html(item, "macro-cell") for item in display)
 
-    ed_key = (payload.get("edition") or {}).get("key", "morning")
-    ed_markets = (payload.get("edition_markets") or (payload.get("macro") or {}).get("edition_markets") or {}).get(ed_key) or {}
+    default_mkt = (payload.get("edition") or {}).get("defaultMarket")
+    if default_mkt not in ("morning", "evening"):
+        default_mkt = "evening" if (payload.get("edition") or {}).get("key") == "evening" else "morning"
+    ed_markets = (payload.get("edition_markets") or (payload.get("macro") or {}).get("edition_markets") or {}).get(default_mkt) or {}
     focus_items = payload.get("market_focus") or ed_markets.get("items") or []
     focus_idx = ed_markets.get("indices") or [x for x in focus_items if x.get("group") == "index"]
     raw_focus_stk = ed_markets.get("stocks") or [x for x in focus_items if x.get("group") != "index"]
     featured_stk = [x for x in raw_focus_stk if x.get("featured")]
     focus_stk = featured_stk if featured_stk else raw_focus_stk[:8]
-    focus_title = ed_markets.get("title") or ("台股收盤與核心權值表現（晚報焦點）" if ed_key == "evening" else "美股收盤與科技巨頭表現（晨報焦點）")
+    focus_title = ed_markets.get("title") or ("台股焦點行情" if default_mkt == "evening" else "美股焦點行情")
     focus_desc = ed_markets.get("description") or (
-        "涵蓋台灣加權、櫃買指數與台灣 50 ETF 及核心電子權值股（台股慣例：漲紅跌綠）"
-        if ed_key == "evening"
-        else "涵蓋標普 500、那斯達克、費城半導體、道瓊指數與美股核心科技 ADR（+ 上漲 / - 下跌）"
+        "涵蓋台灣加權、櫃買指數、熱門 ETF、電子科技與金控權值（台股慣例：漲紅跌綠）"
+        if default_mkt == "evening"
+        else "涵蓋美股四大指數、電子科技、科技服務、金融與消費龍頭（美股慣例：+ 漲綠 / - 跌紅）"
     )
     focus_idx_cols = "2" if len(focus_idx) <= 2 else "4"
     focus_stk_cols = "3" if len(focus_stk) == 6 else ("2" if len(focus_stk) <= 2 else "4")
@@ -3167,7 +3170,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         )
         return f"""<div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="{esc_attr(story['id'])}" aria-expanded="false" aria-controls="{esc_attr(drawer_id)}">
-        <span>檢視事實查核與原始出處（{len(sources)} 家）</span>
+        <span>檢視事實查核與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
       <div id="{esc_attr(drawer_id)}" class="factcheck-drawer" data-open="false">
@@ -3228,33 +3231,50 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             if story.get("unverified_notice")
             else '<div class="unverified-callout" role="note"><strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。</div>'
         )
+        facts_disclosure = (
+            f"""<details class="inline-disclosure">
+              <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
+              <div class="inline-disclosure__body">
+                <div class="core-facts-box">
+                  <ul class="core-facts-list">{facts_li}</ul>
+                </div>
+              </div>
+            </details>"""
+            if facts_li
+            else ""
+        )
+        persp_body_id = f"persp-{story['id']}"
         return f"""<article class="lead-story" data-story-id="{esc_attr(story['id'])}">
           <div class="lead-story__primary">
             <h3 class="lead-story__headline"><a href="{esc_attr(story['url'])}" target="_blank" rel="noopener noreferrer">{esc(story['title'])}</a></h3>
             <div class="story-meta">
               <span class="story-meta__item story-meta__score">重要性 {esc(story['score'])}</span>
-              <span class="story-meta__item">{esc(story['mediaCount'])} 家報導</span>
               <span class="story-meta__item">{esc(story['source'])}</span>
               <span class="story-meta__item">{esc(sec_label)}</span>
               <time class="story-meta__item" datetime="{esc_attr(story.get('publishedAt') or '')}">{esc(fmt_time(story.get('publishedAt')))}</time>
             </div>
             {media_html}
             <p class="lead-story__summary">{esc(story['summary'])}</p>
-            <div class="core-facts-box">
-              <h4>關鍵事實</h4>
-              <ul class="core-facts-list">{facts_li}</ul>
-            </div>
+            {facts_disclosure}
             {render_drawer(story)}
           </div>
           <aside class="perspective-panel" aria-label="頭條 {idx + 1} 媒體視角對照">
-            <div>
-              <div class="perspective-panel__head">
-                <h4>媒體視角對照</h4>
-                <p class="perspective-panel__sub">對比 {len(persp)} 家媒體報導重點</p>
+            <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="{esc_attr(story['id'])}" aria-expanded="false" aria-controls="{esc_attr(persp_body_id)}">
+              <span>媒體視角對照</span>
+              <span data-toggle-label>展開</span>
+            </button>
+            <div id="{esc_attr(persp_body_id)}" class="perspective-panel__body" data-open="false">
+              <div class="perspective-panel__inner">
+                <div>
+                  <div class="perspective-panel__head">
+                    <h4>媒體視角對照</h4>
+                    <p class="perspective-panel__sub">跨媒體報導角度對照</p>
+                  </div>
+                  <ul class="perspective-list">{persp_li}</ul>
+                </div>
+                {unv_box}
               </div>
-              <ul class="perspective-list">{persp_li}</ul>
             </div>
-            {unv_box}
           </aside>
         </article>"""
 
@@ -3325,13 +3345,33 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             f'<li><a href="{esc_attr(ep["url"])}" target="_blank" rel="noopener noreferrer">{esc(ep["title"])}</a><span class="yutinghao-recent__date">{esc_attr(ep.get("publishedAt", ""))}</span></li>'
             for ep in (brief.get("recent") or [])[:3]
         )
+        summary_block = (
+            f"""<details class="inline-disclosure">
+              <summary><span>本集重點摘要</span><span class="inline-disclosure__hint"></span></summary>
+              <div class="inline-disclosure__body">
+                <ul class="yutinghao-summary">{pts_li}</ul>
+              </div>
+            </details>"""
+            if pts_li
+            else ""
+        )
         chapters_block = (
-            f'<div class="yutinghao-block"><h4>時間軸重點跳轉</h4><ul class="yutinghao-chapter-list">{chap_li}</ul></div>'
+            f"""<details class="inline-disclosure">
+              <summary><span>時間軸重點跳轉</span><span class="inline-disclosure__hint"></span></summary>
+              <div class="inline-disclosure__body">
+                <ul class="yutinghao-chapter-list">{chap_li}</ul>
+              </div>
+            </details>"""
             if chap_li
             else ""
         )
         recent_block = (
-            f'<details class="yutinghao-archive"><summary>近期節目存檔（{min(3, len(brief.get("recent") or []))} 集）</summary><ul class="yutinghao-recent-list">{rec_li}</ul></details>'
+            f"""<details class="inline-disclosure">
+              <summary><span>近期節目存檔</span><span class="inline-disclosure__hint"></span></summary>
+              <div class="inline-disclosure__body">
+                <ul class="yutinghao-recent-list">{rec_li}</ul>
+              </div>
+            </details>"""
             if rec_li
             else ""
         )
@@ -3345,14 +3385,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             <h3><a href="{esc_attr(latest['url'])}" target="_blank" rel="noopener noreferrer">{esc(latest['title'])}</a></h3>
             <p class="yutinghao-meta">發布：{esc_attr(latest.get('publishedAt', ''))} ｜ {esc(brief.get('channelName', '游庭皓的財經皓角'))}</p>
             {outline_html}
-            <ul class="yutinghao-summary">{pts_li}</ul>
             <div class="yutinghao-actions">
               <a class="yutinghao-btn" href="{esc_attr(latest['url'])}" target="_blank" rel="noopener noreferrer">觀看本集回放</a>
               <a class="yutinghao-btn yutinghao-btn--secondary" href="{esc_attr(live_url)}" target="_blank" rel="noopener noreferrer">前往頻道直播間</a>
               <a class="yutinghao-btn yutinghao-btn--secondary" href="{esc_attr(pod_url)}" target="_blank" rel="noopener noreferrer">收聽 Podcast</a>
             </div>
           </article>
-          <aside class="yutinghao-chapters" aria-label="財經皓角章節與近期節目">
+          <aside class="yutinghao-chapters" aria-label="財經皓角重點摘要、時間軸與近期節目">
+            {summary_block}
             {chapters_block}
             {recent_block}
           </aside>
@@ -3400,7 +3440,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kyle’s News｜現代商業與深度時事新聞（{esc_attr(payload['edition']['label'])}）</title>
+  <title>Kyle’s News｜現代商業與深度時事新聞</title>
   <meta name="description" content="Kyle’s News：現代商業、科技供應鏈與深度財經時事報版，嚴選高價值結構性報導與全球總經指標。" />
   <meta id="meta-theme-color" name="theme-color" content="#F8F6F1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -3438,20 +3478,15 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         <div class="masthead__dateline">
           <span id="masthead-date">{esc(dateline_text)}</span>
           <span id="masthead-freshness" class="masthead__freshness"></span>
-          <span id="masthead-edition" class="masthead__edition-tag">{esc(payload['edition']['label'])}</span>
         </div>
         <div class="search-tools">
           <div class="search-field">
             <label for="news-search">檢索</label>
             <input id="news-search" type="search" placeholder="搜尋新聞（按 / 快捷檢索）…" autocomplete="off" />
           </div>
-          <div class="edition-switch" role="group" aria-label="切換晨報與晚報版號">
-            <button type="button" class="edition-btn" data-edition-switch="morning" aria-pressed="{ 'true' if payload['edition']['key'] == 'morning' else 'false' }">晨報・美股</button>
-            <button type="button" class="edition-btn" data-edition-switch="evening" aria-pressed="{ 'true' if payload['edition']['key'] == 'evening' else 'false' }">晚報・台股</button>
-          </div>
-          <div class="utility-actions" role="group" aria-label="行情收合、更新資料與切換主題">
+          <div class="utility-actions" role="group" aria-label="行情收合、即時更新與切換主題">
             <button type="button" id="toggle-markets-btn" class="utility-btn" data-toggle-markets aria-pressed="false" aria-label="收合或展開市場行情看板">收合行情</button>
-            <button type="button" id="refresh-news-btn" class="utility-btn" data-refresh-news aria-label="立即檢查最新新聞資料">↻ 更新</button>
+            <button type="button" id="refresh-news-btn" class="utility-btn" data-refresh-news aria-label="立即同步即時報價與雲端最新新聞">↻ 更新</button>
             <button type="button" id="theme-toggle" class="utility-btn" data-theme-toggle aria-label="切換深色或淺色主題" aria-pressed="false">
               <span data-theme-icon aria-hidden="true">☾</span>
               <span data-theme-label>深色</span>
@@ -3476,6 +3511,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     </header>
 
     <main id="main-content">
+      <div id="sync-banner" class="sync-banner" role="status" aria-live="polite" hidden></div>
+
       <section id="macro-section" class="macro-section" aria-labelledby="macro-heading">
         <div class="macro-section__head">
           <h2 id="macro-heading">全球總經與原物料焦點</h2>
@@ -3486,11 +3523,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         </div>
       </section>
 
-      <section id="market-focus-section" class="macro-section market-focus-section" data-market-convention="{ 'tw' if ed_key == 'evening' else 'us' }" aria-labelledby="market-focus-heading">
+      <section id="market-focus-section" class="macro-section market-focus-section" data-market-convention="{ 'tw' if default_mkt == 'evening' else 'us' }" aria-labelledby="market-focus-heading">
         <div class="macro-section__head">
           <h2 id="market-focus-heading">{esc(focus_title)}</h2>
           <div class="macro-section__head-right">
-            <p id="market-focus-note" class="macro-section__note">{esc(focus_desc)}</p>
+            <div class="focus-market-switch" role="group" aria-label="切換首頁焦點市場">
+              <button type="button" class="archive-sec-btn" data-focus-market="evening" aria-pressed="{ 'true' if default_mkt == 'evening' else 'false' }">台股</button>
+              <button type="button" class="archive-sec-btn" data-focus-market="morning" aria-pressed="{ 'true' if default_mkt == 'morning' else 'false' }">美股</button>
+            </div>
             <button type="button" class="utility-btn" data-open-markets-tab>查看全部市場報價與熱圖 →</button>
           </div>
         </div>
@@ -3501,10 +3541,18 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
               {focus_idx_html}
             </div>
           </div>
-          <div class="market-ledger-group">
-            <h3>重點標的</h3>
-            <div id="market-focus-stocks" class="market-grid" data-cols="{focus_stk_cols}">
-              {focus_stk_html}
+          <div class="market-ledger-group market-ledger-group--stocks">
+            <h3 class="focus-stocks-heading">重點標的</h3>
+            <button type="button" class="focus-stocks-mobile-toggle" data-toggle-focus-stocks aria-expanded="false" aria-controls="market-focus-stocks-wrap">
+              <span>重點標的</span>
+              <span data-toggle-label>展開</span>
+            </button>
+            <div id="market-focus-stocks-wrap" class="focus-stocks-wrap" data-open="false">
+              <div class="focus-stocks-wrap__inner">
+                <div id="market-focus-stocks" class="market-grid" data-cols="{focus_stk_cols}">
+                  {focus_stk_html}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -3644,7 +3692,7 @@ def run(args: argparse.Namespace) -> int:
     archive_path = Path(args.archive) if getattr(args, "archive", None) else out_path.parent / "news_archive.json"
     mode = "sample" if args.sample else "live"
     ed = resolve_edition(args.edition, now)
-    ed_key = ed.get("key", "morning")
+    default_mkt = ed.get("defaultMarket", "evening")
 
     if mode == "live":
         existing_cache = load_existing_cache(out_path.parent)
@@ -3653,7 +3701,7 @@ def run(args: argparse.Namespace) -> int:
             fut_macro = top_pool.submit(
                 collect_macro,
                 args,
-                edition_key=ed_key,
+                edition_key=default_mkt,
                 sample_only=False,
                 hist_cache=existing_cache.get("market_histories"),
             )
@@ -3675,7 +3723,7 @@ def run(args: argparse.Namespace) -> int:
         ]
         stories, story_articles, stats = build_stories(seed_articles, args.threshold, target_count=args.count)
         attach_images(stories, story_articles)
-        macro = collect_macro(args, edition_key=ed_key, sample_only=True)
+        macro = collect_macro(args, edition_key=default_mkt, sample_only=True)
         yutinghao_briefing = fetch_yutinghao_briefing(sample_only=True)
         analysed_count = len(seed_articles)
 
@@ -3724,47 +3772,8 @@ def run(args: argparse.Namespace) -> int:
     else:
         payload["archiveMeta"] = {"totalDays": 0, "totalItems": 0}
 
-    # 1. 寫入主檔案 daily_news.json
+    # 1. 寫入單一即時主檔案 daily_news.json（不再拆分為晨報／晚報雙檔）
     atomic_write_json(out_path, payload)
-
-    # 2. 同步寫入專屬版號檔案 daily_news_morning.json / daily_news_evening.json
-    edition_out = out_path.parent / f"daily_news_{ed_key}.json"
-    atomic_write_json(edition_out, payload)
-    log.info("已同步輸出專屬版號檔案：%s", edition_out)
-
-    # 3. 確保另一版號檔案具備新版動態市場焦點欄位（未存在則建立鏡像，舊格式則升級行情欄位並保留其新聞）
-    other_key = "evening" if ed_key == "morning" else "morning"
-    other_out = out_path.parent / f"daily_news_{other_key}.json"
-    other_focus = macro["edition_markets"][other_key]["items"]
-    other_macro = {**macro, "market_focus": other_focus, "activeEdition": other_key}
-    if not other_out.exists():
-        other_payload = dict(payload)
-        other_payload["edition"] = {
-            "key": other_key,
-            "label": "台股盤後版" if other_key == "evening" else "美股早盤版",
-            "name": "晚報版" if other_key == "evening" else "晨報版",
-            "scheduledTime": "16:00" if other_key == "evening" else "07:30",
-        }
-        other_payload["macro"] = other_macro
-        other_payload["macro_indicators"] = macro["macro_indicators"]
-        other_payload["market_focus"] = other_focus
-        other_payload["edition_markets"] = macro["edition_markets"]
-        other_payload["yutinghaoBriefing"] = yutinghao_briefing
-        atomic_write_json(other_out, other_payload)
-        log.info("已初始化另一版號檔案：%s", other_out)
-    else:
-        try:
-            existing_other = json.loads(other_out.read_text(encoding="utf-8"))
-            existing_other["macro"] = other_macro
-            existing_other["macro_indicators"] = macro["macro_indicators"]
-            existing_other["market_focus"] = other_focus
-            existing_other["edition_markets"] = macro["edition_markets"]
-            existing_other["yutinghaoBriefing"] = yutinghao_briefing
-            existing_other["archiveMeta"] = payload["archiveMeta"]
-            atomic_write_json(other_out, existing_other)
-            log.info("已同步升級另一版號行情結構：%s", other_out)
-        except Exception as exc:  # noqa: BLE001
-            log.debug("讀取或升級 %s 失敗：%s", other_out, exc)
 
     html_path = Path(args.html) if getattr(args, "html", None) else out_path.parent / "index.html"
     render_dashboard_html(payload, html_path)
