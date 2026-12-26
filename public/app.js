@@ -10,6 +10,331 @@
   const SCORE_TOOLTIP =
     "綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，點擊展開四維度評分拆解";
 
+  const VALID_TABS = ["all", "markets", "business_tech", "esg", "deep", "archive"];
+  const SECTION_LABELS = {
+    business_tech: "商業與科技",
+    esg: "ESG 與環境",
+    deep: "深度專題",
+  };
+
+  function getSectionLabel(section) {
+    return SECTION_LABELS[section] || "商業與科技";
+  }
+
+  function normalizeSectionKey(sectionOrBool) {
+    if (sectionOrBool === true || sectionOrBool === "deep") return "deep";
+    if (sectionOrBool === "esg") return "esg";
+    return "business_tech";
+  }
+
+  function getStoryCardClass(section, isRead) {
+    const sec = normalizeSectionKey(section);
+    const mod = sec === "esg" ? " story-card--esg" : sec === "deep" ? " story-card--deep" : "";
+    return `story-card${mod}${isRead ? " is-read" : ""}`;
+  }
+
+  const SEARCH_ALIASES = {
+    "s&p 500": ["s&p 500", "s&p", "spx", "標普", "標普500", "史坦普", "美股", "華爾街"],
+    "s&p": ["s&p 500", "s&p", "spx", "標普", "標普500", "史坦普", "美股", "華爾街"],
+    spx: ["s&p 500", "s&p", "spx", "標普", "美股"],
+    "^gspc": ["s&p 500", "s&p", "標普", "美股"],
+    標普: ["標普", "s&p 500", "s&p", "史坦普", "美股"],
+    nasdaq: ["nasdaq", "那斯達克", "那指", "納斯達克", "美股", "科技股"],
+    "^ixic": ["nasdaq", "那斯達克", "那指", "美股"],
+    那斯達克: ["那斯達克", "那指", "納斯達克", "nasdaq", "科技股", "美股"],
+    那斯達克指數: ["那斯達克", "那指", "納斯達克", "nasdaq", "科技股", "美股"],
+    sox: ["sox", "費半", "費城半導體", "半導體"],
+    "^sox": ["sox", "費半", "費城半導體", "半導體"],
+    費城半導體: ["費城半導體", "費半", "sox", "半導體"],
+    費城半導體指數: ["費城半導體", "費半", "sox", "半導體"],
+    費半: ["費半", "費城半導體", "sox", "半導體"],
+    dji: ["dji", "道瓊", "美股"],
+    "^dji": ["dji", "道瓊", "美股"],
+    道瓊: ["道瓊", "dji", "美股"],
+    道瓊工業指數: ["道瓊", "dji", "美股"],
+    "us 10y": ["us 10y", "10y", "美債", "公債", "殖利率", "債市", "聯準會", "fed"],
+    us10y: ["us 10y", "10y", "美債", "公債", "殖利率", "債市", "聯準會", "fed"],
+    "^tnx": ["us 10y", "美債", "公債", "殖利率", "債市"],
+    "us 2y": ["us 2y", "2y", "美債", "公債", "殖利率", "聯準會", "fed"],
+    us2y: ["us 2y", "2y", "美債", "公債", "殖利率", "聯準會", "fed"],
+    "us 30y": ["us 30y", "30y", "美債", "公債", "殖利率", "債市"],
+    us30y: ["us 30y", "30y", "美債", "公債", "殖利率", "債市"],
+    美債: ["美債", "公債", "殖利率", "債市", "us 10y", "聯準會", "fed"],
+    jp10y: ["jp10y", "日債", "日銀", "日本央行", "boj"],
+    日債: ["日債", "日銀", "日本央行", "boj", "jp10y"],
+    dxy: ["dxy", "美元", "美元指數", "匯率", "美金"],
+    "dx-y.nyb": ["dxy", "美元", "美元指數", "匯率"],
+    美元指數: ["美元指數", "美元", "dxy", "匯率"],
+    美元: ["美元", "美元指數", "dxy", "匯率"],
+    usdtwd: ["台幣", "新台幣", "匯率", "美元／台幣"],
+    "twd=x": ["台幣", "新台幣", "匯率"],
+    台幣: ["台幣", "新台幣", "匯率"],
+    usdjpy: ["日圓", "日元", "日銀", "匯率"],
+    "jpy=x": ["日圓", "日元", "日銀", "匯率"],
+    日圓: ["日圓", "日元", "日銀", "匯率"],
+    eurusd: ["歐元", "歐洲央行", "ecb", "匯率"],
+    歐元: ["歐元", "歐洲央行", "ecb"],
+    wti: ["wti", "原油", "油價", "布蘭特", "石油", "opec"],
+    "cl=f": ["wti", "原油", "油價", "石油"],
+    brent: ["布蘭特", "原油", "油價", "石油", "wti"],
+    "bz=f": ["布蘭特", "原油", "油價", "石油"],
+    布蘭特原油: ["布蘭特", "原油", "油價", "石油"],
+    原油: ["原油", "油價", "石油", "wti", "布蘭特", "opec"],
+    natgas: ["天然氣", "lng", "能源"],
+    "ng=f": ["天然氣", "lng", "能源"],
+    天然氣: ["天然氣", "lng", "能源"],
+    gold: ["黃金", "金價", "貴金屬", "gold"],
+    "gc=f": ["黃金", "金價", "貴金屬"],
+    黃金: ["黃金", "金價", "貴金屬"],
+    silver: ["白銀", "銀價", "貴金屬"],
+    "si=f": ["白銀", "銀價", "貴金屬"],
+    白銀: ["白銀", "銀價", "貴金屬"],
+    copper: ["銅價", "期銅", "銅"],
+    "hg=f": ["銅價", "期銅", "銅"],
+    期銅: ["期銅", "銅價", "銅"],
+    corn: ["玉米", "穀物", "農產品"],
+    soybean: ["黃豆", "大豆", "農產品"],
+    vix: ["vix", "恐慌", "波動", "美股"],
+    "^vix": ["vix", "恐慌", "波動", "美股"],
+    move: ["move", "美債", "債市", "波動"],
+    "^move": ["move", "美債", "債市", "波動"],
+    btc: ["比特幣", "btc", "加密貨幣"],
+    "btc-usd": ["比特幣", "btc", "加密貨幣"],
+    比特幣: ["比特幣", "btc", "加密貨幣"],
+    ndc: ["景氣", "景氣燈號", "國發會", "台灣經濟"],
+    景氣: ["景氣", "景氣燈號", "國發會", "經濟"],
+    景氣燈號: ["景氣燈號", "景氣", "國發會"],
+    twii: ["台股", "加權", "加權指數", "大盤", "台指"],
+    "^twii": ["台股", "加權", "大盤"],
+    加權指數: ["台股", "加權", "大盤"],
+    twoii: ["櫃買", "otc", "台股"],
+    "^twoii": ["櫃買", "otc", "台股"],
+    櫃買指數: ["櫃買", "otc", "台股"],
+    台股: ["台股", "加權", "大盤", "台指", "櫃買"],
+    "2330": ["台積電", "2330", "tsm", "tsmc"],
+    tsm: ["台積電", "2330", "tsm", "tsmc"],
+    tsmc: ["台積電", "2330", "tsm", "tsmc"],
+    台積電: ["台積電", "2330", "tsm", "tsmc"],
+    nvda: ["輝達", "nvidia", "nvda", "黃仁勳"],
+    nvidia: ["輝達", "nvidia", "nvda", "黃仁勳"],
+    輝達: ["輝達", "nvidia", "nvda", "黃仁勳"],
+    aapl: ["蘋果", "apple", "aapl", "iphone"],
+    apple: ["蘋果", "apple", "aapl", "iphone"],
+    蘋果: ["蘋果", "apple", "aapl", "iphone"],
+    msft: ["微軟", "microsoft", "msft"],
+    microsoft: ["微軟", "microsoft", "msft"],
+    微軟: ["微軟", "microsoft", "msft"],
+    goog: ["google", "alphabet", "谷歌", "goog"],
+    google: ["google", "alphabet", "谷歌"],
+    alphabet: ["google", "alphabet", "谷歌"],
+    meta: ["meta", "臉書"],
+    amzn: ["亞馬遜", "amazon", "amzn", "aws"],
+    amazon: ["亞馬遜", "amazon", "amzn", "aws"],
+    亞馬遜: ["亞馬遜", "amazon", "amzn", "aws"],
+    tsla: ["特斯拉", "tesla", "tsla", "馬斯克"],
+    tesla: ["特斯拉", "tesla", "tsla", "馬斯克"],
+    特斯拉: ["特斯拉", "tesla", "tsla", "馬斯克"],
+    avgo: ["博通", "broadcom", "avgo"],
+    broadcom: ["博通", "broadcom", "avgo"],
+    博通: ["博通", "broadcom", "avgo"],
+    mu: ["美光", "micron", "hbm", "記憶體"],
+    micron: ["美光", "micron", "hbm", "記憶體"],
+    美光: ["美光", "micron", "hbm", "記憶體"],
+    amd: ["超微", "amd"],
+    超微: ["超微", "amd"],
+    intc: ["英特爾", "intel", "intc"],
+    intel: ["英特爾", "intel", "intc"],
+    英特爾: ["英特爾", "intel", "intc"],
+    asml: ["艾司摩爾", "asml", "曝光機"],
+    艾司摩爾: ["艾司摩爾", "asml", "曝光機"],
+    ant: ["anthropic", "claude", "ai"],
+    anthropic: ["anthropic", "claude"],
+    pltr: ["palantir", "pltr"],
+    orcl: ["甲骨文", "oracle", "orcl"],
+    甲骨文: ["甲骨文", "oracle"],
+    nflx: ["netflix", "nflx", "串流"],
+    brka: ["波克夏", "巴菲特", "berkshire"],
+    波克夏: ["波克夏", "巴菲特", "berkshire"],
+    jpm: ["摩根大通", "小摩", "jpm", "華爾街"],
+    摩根大通: ["摩根大通", "小摩", "jpm"],
+    gs: ["高盛", "goldman", "gs"],
+    高盛: ["高盛", "goldman"],
+    ms: ["摩根士丹利", "大摩"],
+    摩根士丹利: ["摩根士丹利", "大摩"],
+    spcx: ["spacex", "星鏈", "馬斯克"],
+    "2454": ["聯發科", "2454"],
+    聯發科: ["聯發科", "2454"],
+    "2317": ["鴻海", "2317", "foxconn"],
+    鴻海: ["鴻海", "2317", "foxconn"],
+    "2308": ["台達電", "2308"],
+    台達電: ["台達電", "2308"],
+    "2382": ["廣達", "2382"],
+    廣達: ["廣達", "2382"],
+    "2303": ["聯電", "2303"],
+    "3711": ["日月光", "3711", "封測"],
+    "2408": ["南亞科", "記憶體", "dram"],
+    "3017": ["奇鋐", "散熱", "ai伺服器"],
+    "3008": ["大立光", "3008"],
+    "2881": ["富邦金", "2881", "金控"],
+    "2882": ["國泰金", "2882", "金控"],
+    "2891": ["中信金", "2891", "金控"],
+    "0050": ["0050", "台灣50", "etf", "台股"],
+    "0056": ["0056", "高股息", "etf", "台股"],
+    "00878": ["00878", "高股息", "etf", "台股"],
+    "00919": ["00919", "高股息", "etf", "台股"],
+    "006208": ["006208", "台灣50", "etf", "台股"],
+    "00631l": ["00631l", "台灣50", "etf", "台股"],
+    "00713": ["00713", "高股息", "etf", "台股"],
+    "00881": ["00881", "科技龍頭", "etf", "台股"],
+    "00662": ["00662", "nasdaq", "etf", "美股"],
+    "00981a": ["00981a", "etf", "台股"],
+    "009816": ["009816", "etf", "台股"],
+    "00403a": ["00403a", "etf", "台股"],
+    esg: ["esg", "永續", "淨零", "碳費", "cbam", "減碳", "綠能", "再生能源", "氣候", "環境"],
+    永續: ["永續", "esg", "淨零", "減碳", "氣候"],
+    碳費: ["碳費", "cbam", "碳權", "碳關稅", "減碳", "淨零"],
+    cbam: ["cbam", "碳關稅", "碳費", "碳權", "減碳"],
+  };
+
+  const QUOTE_SEARCH_OVERRIDES = {
+    sp500: { label: "S&P 500／美股", query: "S&P 500" },
+    nasdaq: { label: "那斯達克／美股", query: "那斯達克" },
+    sox: { label: "費半／半導體", query: "費半" },
+    dji: { label: "道瓊／美股", query: "道瓊" },
+    us10y: { label: "美債 10Y", query: "US 10Y" },
+    us2y: { label: "美債 2Y", query: "US 2Y" },
+    us30y: { label: "美債 30Y", query: "US 30Y" },
+    jp10y: { label: "日債／日銀", query: "日債" },
+    dxy: { label: "美元指數", query: "DXY" },
+    usdtwd: { label: "台幣匯率", query: "台幣" },
+    usdjpy: { label: "日圓匯率", query: "日圓" },
+    eurusd: { label: "歐元匯率", query: "歐元" },
+    wti: { label: "WTI 原油", query: "WTI" },
+    brent: { label: "布蘭特原油", query: "原油" },
+    natgas: { label: "天然氣", query: "天然氣" },
+    gold: { label: "黃金", query: "黃金" },
+    silver: { label: "白銀", query: "白銀" },
+    copper: { label: "期銅", query: "期銅" },
+    corn: { label: "玉米", query: "玉米" },
+    soybean: { label: "黃豆", query: "黃豆" },
+    vix: { label: "VIX 波動", query: "VIX" },
+    move: { label: "美債波動", query: "MOVE" },
+    btc: { label: "比特幣", query: "比特幣" },
+    ndc: { label: "台灣景氣", query: "景氣" },
+    twii: { label: "台股大盤", query: "台股" },
+    twoii: { label: "櫃買／台股", query: "台股" },
+    "2330": { label: "台積電", query: "台積電" },
+    tsm: { label: "台積電", query: "台積電" },
+    nvda: { label: "輝達 NVIDIA", query: "輝達" },
+    aapl: { label: "蘋果 Apple", query: "蘋果" },
+    msft: { label: "微軟", query: "微軟" },
+    goog: { label: "Google", query: "Google" },
+    amzn: { label: "亞馬遜", query: "亞馬遜" },
+    tsla: { label: "特斯拉", query: "特斯拉" },
+    avgo: { label: "博通", query: "博通" },
+    mu: { label: "美光", query: "美光" },
+    amd: { label: "超微 AMD", query: "超微" },
+    intc: { label: "英特爾", query: "英特爾" },
+    asml: { label: "艾司摩爾", query: "ASML" },
+  };
+
+  function getQuoteSearchSpec(item) {
+    if (!item) return null;
+    const idKey = String(item.id || "").toLowerCase();
+    if (QUOTE_SEARCH_OVERRIDES[idKey]) return QUOTE_SEARCH_OVERRIDES[idKey];
+    if (item.category === "tw_etf") {
+      const code = String(item.symbol || item.id || "").replace(/\.TWO?$/i, "").trim();
+      return { label: `${item.label || code}`, query: code || item.label };
+    }
+    const fallback = String(item.label || "")
+      .replace(/\s*\([^)]*\)/g, "")
+      .replace(/\*|期貨|殖利率|恐慌指數|紐約|CBOT|大盤/g, "")
+      .trim()
+      .split(/\s+/)[0];
+    return fallback ? { label: fallback, query: fallback } : null;
+  }
+
+  function buildSearchMatcher(rawQuery) {
+    const q = String(rawQuery || "").trim().toLowerCase();
+    if (!q) return null;
+    const norm = q.replace(/\.two?$/i, "");
+    const directAliases = SEARCH_ALIASES[q] || SEARCH_ALIASES[norm];
+    if (directAliases) {
+      const group = Array.from(new Set([q, norm, ...directAliases]));
+      return (hay) => group.some((term) => hay.includes(term));
+    }
+    const tokens = q.split(/\s+/).filter(Boolean);
+    if (tokens.length <= 1) {
+      return (hay) => hay.includes(q);
+    }
+    const tokenGroups = tokens.map((tok) => {
+      const cleanTok = tok.replace(/\.two?$/i, "");
+      const aliases = SEARCH_ALIASES[tok] || SEARCH_ALIASES[cleanTok];
+      return aliases ? Array.from(new Set([tok, cleanTok, ...aliases])) : [tok];
+    });
+    return (hay) => tokenGroups.every((grp) => grp.some((term) => hay.includes(term)));
+  }
+
+  function preparePayloadIndex(payload) {
+    if (!payload || typeof payload !== "object") return;
+    if (Array.isArray(payload.stories)) {
+      for (const s of payload.stories) {
+        if (!s || typeof s !== "object") continue;
+        s._searchHay = [
+          s.title,
+          s.summary,
+          s.source,
+          s.section,
+          getSectionLabel(s.section),
+          ...(Array.isArray(s.esgDimensions) ? s.esgDimensions : []),
+          ...(Array.isArray(s.impactCategories) ? s.impactCategories : []),
+          ...(Array.isArray(s.core_facts) ? s.core_facts.map((f) => f.text) : []),
+          ...(Array.isArray(s.media_perspectives)
+            ? s.media_perspectives.map((p) => `${p.media} ${p.headline} ${p.focus}`)
+            : []),
+        ]
+          .join(" ")
+          .toLowerCase();
+      }
+    }
+    for (const it of getAllMarketItems(payload)) {
+      it._searchHay = `${it.id || ""} ${it.label || ""} ${it.symbol || ""} ${it.light || ""} ${it.market || ""} ${it.categoryLabel || ""}`.toLowerCase();
+    }
+  }
+
+  function prepareArchiveIndex(archive) {
+    const days = Array.isArray(archive?.days) ? archive.days : [];
+    for (const day of days) {
+      const dateStr = String(day.date || "");
+      const items = Array.isArray(day.items) ? day.items : [];
+      for (const it of items) {
+        it._searchHay = `${it.title || ""} ${it.outline || ""} ${it.source || ""} ${it.section || ""} ${getSectionLabel(it.section)} ${dateStr}`.toLowerCase();
+      }
+    }
+  }
+
+  function fetchJsonWithTimeout(url, { cache = "default", timeoutMs = 10000, signal = null } = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const onAbort = () => controller.abort();
+    if (signal) {
+      if (signal.aborted) {
+        clearTimeout(timer);
+        return Promise.reject(new DOMException("Aborted", "AbortError"));
+      }
+      signal.addEventListener("abort", onAbort, { once: true });
+    }
+    return fetch(url, { cache, signal: controller.signal })
+      .then((resp) => {
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return resp.json();
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        if (signal) signal.removeEventListener("abort", onAbort);
+      });
+  }
+
   function loadReadSet() {
     try {
       const raw = JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || "[]");
@@ -91,7 +416,6 @@
     editionMarketsCache: {},
     tab: "all",
     focusMarket: getDefaultFocusMarket(),
-    focusStocksMobileOpen: false,
     marketScope: "all",
     heatmapSource: getDefaultFocusMarket() === "evening" ? "tw_stocks" : "AllUSA",
     heatmapPinned: false,
@@ -107,6 +431,7 @@
     archiveExpandAll: false,
     marketsCollapsed: getStoredMarketsCollapsed(),
     savedOnly: false,
+    savedVersion: 0,
     readUrls: loadReadSet(),
     savedStories: loadSavedMap(),
     kbdStoryIndex: -1,
@@ -114,8 +439,25 @@
     lastQuoteSyncAt: null,
     quoteSyncInFlight: false,
     cloudRefreshPolling: false,
-    cloudAutoTriggered: false,
   };
+
+  const renderCache = {
+    colophonKey: "",
+    yutinghaoKey: "",
+    frontTickerKey: "",
+    execBriefingKey: "",
+    marketsKey: "",
+    frontStoriesKey: "",
+    pureGridKey: "",
+    archiveKey: "",
+  };
+
+  let newsFetchController = null;
+  let archiveFetchController = null;
+  let archiveFetchPromise = null;
+  let pollTimeoutId = null;
+  let lastFocusedBeforeModal = null;
+  let scheduleScrollUiSync = () => {};
 
   function getClockInTz(tz) {
     try {
@@ -180,12 +522,9 @@
     if (!btn) return;
     const count = Object.keys(state.savedStories).length;
     btn.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
-    btn.textContent = count > 0 ? `★ 收藏 (${count})` : "☆ 收藏";
-  }
-
-  function getStoryKey(storyOrUrl, fallbackId) {
-    if (typeof storyOrUrl === "string") return storyOrUrl || fallbackId || "";
-    return storyOrUrl?.url || storyOrUrl?.id || fallbackId || "";
+    btn.textContent = count > 0 ? "★ 收藏" : "☆ 收藏";
+    btn.setAttribute("aria-label", count > 0 ? `僅檢視已收藏的報導（目前 ${count} 篇）` : "僅檢視已收藏的報導");
+    btn.setAttribute("title", count > 0 ? `查看我的收藏（目前 ${count} 篇）` : "查看我的收藏");
   }
 
   function isStorySaved(url, id) {
@@ -498,6 +837,16 @@
       btn.setAttribute("aria-pressed", mk === key ? "true" : "false");
     });
 
+    const tickerKey = `${payload.generatedAt || ""}|${key}|${state.lastQuoteSyncAt?.getTime() || 0}`;
+    if (state.marketsCollapsed) {
+      section.hidden = true;
+      return;
+    }
+    if (renderCache.frontTickerKey === tickerKey && rail.childElementCount > 0) {
+      section.hidden = false;
+      return;
+    }
+
     const byId = new Map();
     for (const it of getAllMarketItems(payload)) {
       if (it.id) byId.set(it.id, it);
@@ -511,8 +860,9 @@
       section.hidden = true;
       return;
     }
-    section.hidden = state.marketsCollapsed;
+    section.hidden = false;
     rail.innerHTML = picked.map((it) => renderTickerChip(it)).join("");
+    renderCache.frontTickerKey = tickerKey;
   }
 
   function renderSearchMarketMatches(payload, newsCount) {
@@ -554,6 +904,11 @@
     if (!sec || !brief || !brief.latest) return;
 
     const latest = brief.latest;
+    const ytKey = `${latest.videoId || ""}|${latest.title || ""}|${latest.publishedAt || ""}`;
+    if (renderCache.yutinghaoKey === ytKey && sec.childElementCount > 0) {
+      return;
+    }
+    renderCache.yutinghaoKey = ytKey;
     const chUrl = brief.channelUrl || "https://www.youtube.com/@yutinghaofinance";
     const liveUrl = brief.liveStreamUrl || `${chUrl}/streams`;
     const podUrl =
@@ -760,12 +1115,39 @@
     </div>`;
   }
 
+  function inferEsgPillar(label) {
+    const text = String(label || "").trim();
+    if (!text) return "E";
+    if (/^S\b|勞工|人權|職場|社會|多元|DEI|社區|公正轉型|工安/i.test(text)) return "S";
+    if (/^G\b|IFRS|TCFD|揭露|治理|董事|漂綠|永續金融|綠色債券|法規|合規|確信|評等/i.test(text)) return "G";
+    return "E";
+  }
+
+  function renderEsgPillars(story) {
+    if (!story) return "";
+    const dims =
+      Array.isArray(story.esgDimensions) && story.esgDimensions.length
+        ? story.esgDimensions
+        : story.section === "esg" && Array.isArray(story.impactCategories)
+        ? story.impactCategories
+        : [];
+    const cleaned = dims.map((d) => String(d || "").trim()).filter(Boolean).slice(0, 3);
+    if (!cleaned.length) return "";
+    return `<ul class="esg-pillars" aria-label="ESG 永續構面">${cleaned
+      .map(
+        (tag) =>
+          `<li class="esg-pillar" data-pillar="${inferEsgPillar(tag)}">${escapeHtml(tag)}</li>`
+      )
+      .join("")}</ul>`;
+  }
+
   function renderLeadStory(story, idx) {
     const facts = Array.isArray(story.core_facts) ? story.core_facts : [];
     const perspectives = Array.isArray(story.media_perspectives) ? story.media_perspectives : [];
     const isOpen = state.expandedIds.has(story.id);
     const isPerspOpen = state.expandedPerspectives.has(story.id);
-    const sectionLabel = story.section === "deep" ? "深度專題" : "商業與科技";
+    const isEsg = story.section === "esg";
+    const sectionLabel = getSectionLabel(story.section);
     const perspBodyId = `persp-${story.id}`;
 
     const factsDisclosureHtml = facts.length
@@ -792,7 +1174,11 @@
     const isSaved = isStorySaved(story.url, story.id);
     const isRead = isStoryRead(story.url, story.id);
     const sb = story.scoreBreakdown || {};
-    const impTagsHtml = (story.impactCategories || [])
+    const impTagsSource =
+      Array.isArray(story.esgDimensions) && story.esgDimensions.length
+        ? story.esgDimensions
+        : story.impactCategories || [];
+    const impTagsHtml = impTagsSource
       .slice(0, 4)
       .map((c) => `<span class="context-tag">${escapeHtml(c)}</span>`)
       .join("");
@@ -844,18 +1230,19 @@
           ${contextFactsHtml}
         </div>`;
 
-    return `<article class="lead-story${isRead ? " is-read" : ""}" data-story-id="${escapeHtml(story.id)}" data-story-url="${escapeHtml(story.url)}">
+    return `<article class="lead-story${isEsg ? " lead-story--esg" : ""}${isRead ? " is-read" : ""}" data-story-id="${escapeHtml(story.id)}" data-story-url="${escapeHtml(story.url)}" data-section="${escapeHtml(story.section || "business_tech")}">
       <div class="lead-story__primary">
         <h3 class="lead-story__headline">
           <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer" data-story-link="${escapeHtml(story.id)}">${escapeHtml(story.title)}</a>
         </h3>
         <div class="story-meta">
-          <span class="story-meta__item story-meta__score" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
+          <span class="story-meta__item story-meta__score" role="button" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
           <span class="story-meta__item">${escapeHtml(story.source)}</span>
           <span class="story-meta__item">${escapeHtml(sectionLabel)}</span>
           <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
           <button type="button" class="bookmark-btn" data-bookmark-story="${escapeHtml(story.id)}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? "取消收藏" : "收藏此篇報導"}" title="${isSaved ? "取消收藏" : "收藏此篇報導"}">${isSaved ? "★" : "☆"}</button>
         </div>
+        ${isEsg ? renderEsgPillars(story) : ""}
         ${renderLeadMedia(story)}
         <p class="lead-story__summary">${escapeHtml(story.summary)}</p>
         ${factsDisclosureHtml}
@@ -894,12 +1281,14 @@
     </article>`;
   }
 
-  function renderSecondaryCard(story, isDeep) {
+  function renderSecondaryCard(story, sectionHint) {
     const isOpen = state.expandedIds.has(story.id);
     const isSaved = isStorySaved(story.url, story.id);
     const isRead = isStoryRead(story.url, story.id);
     const hasImg = Boolean(story.imageUrl);
-    const cardClass = `${isDeep ? "story-card story-card--deep" : "story-card"}${isRead ? " is-read" : ""}`;
+    const secKey = normalizeSectionKey(sectionHint !== undefined ? sectionHint : story.section);
+    const cardClass = getStoryCardClass(secKey, isRead);
+    const esgPillarsHtml = secKey === "esg" ? renderEsgPillars(story) : "";
 
     const bodyHtml = hasImg
       ? `<div class="story-card__body-split">
@@ -910,17 +1299,18 @@
         </div>`
       : `<p class="story-card__summary">${escapeHtml(story.summary)}</p>`;
 
-    return `<article class="${cardClass}" data-story-id="${escapeHtml(story.id)}" data-story-url="${escapeHtml(story.url)}">
+    return `<article class="${cardClass}" data-story-id="${escapeHtml(story.id)}" data-story-url="${escapeHtml(story.url)}" data-section="${escapeHtml(secKey)}">
       <h3 class="story-card__headline">
         <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer" data-story-link="${escapeHtml(story.id)}">${escapeHtml(story.title)}</a>
       </h3>
       <div class="story-meta">
-        <span class="story-meta__item story-meta__score" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
+        <span class="story-meta__item story-meta__score" role="button" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
         <span class="story-meta__item">${escapeHtml(story.mediaCount)} 家報導</span>
         <span class="story-meta__item">${escapeHtml(story.source)}</span>
         <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
         <button type="button" class="bookmark-btn" data-bookmark-story="${escapeHtml(story.id)}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? "取消收藏" : "收藏此篇報導"}" title="${isSaved ? "取消收藏" : "收藏此篇報導"}">${isSaved ? "★" : "☆"}</button>
       </div>
+      ${esgPillarsHtml}
       ${bodyHtml}
       ${
         story.unverified_notice
@@ -934,29 +1324,37 @@
   }
 
   function filterStories(stories, sectionOnly) {
-    const q = state.query.trim().toLowerCase();
+    const matcher = buildSearchMatcher(state.query);
     return stories.filter((s) => {
       if (sectionOnly && s.section !== sectionOnly) return false;
-      if (!q) return true;
-      const hay = [
-        s.title,
-        s.summary,
-        s.source,
-        ...(s.core_facts || []).map((f) => f.text),
-        ...(s.media_perspectives || []).map((p) => `${p.media} ${p.headline} ${p.focus}`),
-      ]
-        .join(" ")
-        .toLowerCase();
-      return hay.includes(q);
+      if (!matcher) return true;
+      const hay =
+        s._searchHay ||
+        [
+          s.title,
+          s.summary,
+          s.source,
+          s.section,
+          getSectionLabel(s.section),
+          ...(s.esgDimensions || []),
+          ...(s.impactCategories || []),
+          ...(s.core_facts || []).map((f) => f.text),
+          ...(s.media_perspectives || []).map((p) => `${p.media} ${p.headline} ${p.focus}`),
+        ]
+          .join(" ")
+          .toLowerCase();
+      return matcher(hay);
     });
   }
 
   function filterMarketItems(items) {
-    const q = state.query.trim().toLowerCase();
-    if (!q) return items;
+    const matcher = buildSearchMatcher(state.query);
+    if (!matcher) return items;
     return items.filter((it) => {
-      const hay = `${it.label || ""} ${it.symbol || ""} ${it.light || ""} ${it.market || ""} ${it.categoryLabel || ""}`.toLowerCase();
-      return hay.includes(q);
+      const hay =
+        it._searchHay ||
+        `${it.id || ""} ${it.label || ""} ${it.symbol || ""} ${it.light || ""} ${it.market || ""} ${it.categoryLabel || ""}`.toLowerCase();
+      return matcher(hay);
     });
   }
 
@@ -1335,12 +1733,9 @@
   }
 
   function renderAllMarketsTab(payload) {
-    const macroSec = document.getElementById("macro-section");
     const allMktsSec = document.getElementById("all-markets-section");
     const emptyState = document.getElementById("empty-state");
     if (!allMktsSec) return;
-
-    if (macroSec) macroSec.hidden = true;
 
     const edMap =
       payload.edition_markets ||
@@ -1349,6 +1744,21 @@
       {};
     if (edMap && (edMap.morning || edMap.evening)) {
       state.editionMarketsCache = { ...state.editionMarketsCache, ...edMap };
+    }
+
+    const heatmapSources = getHeatmapSourcesForScope(state.marketScope);
+    if (!state.heatmapPinned && state.marketScope === "all") {
+      state.heatmapSource = state.focusMarket === "evening" ? "tw_stocks" : "AllUSA";
+    }
+    if (!heatmapSources.some((s) => s.id === state.heatmapSource)) {
+      state.heatmapSource = heatmapSources[0]?.id || "tw_stocks";
+    }
+
+    const marketsKey = `${payload.generatedAt || ""}|${state.lastQuoteSyncAt?.getTime() || 0}|${state.marketScope}|${state.heatmapSource}|${state.heatmapCollapsed}|${state.query.trim()}`;
+    if (renderCache.marketsKey === marketsKey && allMktsSec.childElementCount > 0) {
+      allMktsSec.hidden = false;
+      if (emptyState) emptyState.hidden = allMktsSec.dataset.empty === "true" ? false : true;
+      return;
     }
 
     const { boards, twData } = getBoardsForScope(payload, state.marketScope);
@@ -1366,14 +1776,6 @@
         <button type="button" class="utility-btn" data-toggle-heatmap aria-pressed="${state.heatmapCollapsed ? "true" : "false"}">${state.heatmapCollapsed ? "展開股票熱圖" : "收合股票熱圖"}</button>
       </div>
     </div>`;
-
-    const heatmapSources = getHeatmapSourcesForScope(state.marketScope);
-    if (!state.heatmapPinned && state.marketScope === "all") {
-      state.heatmapSource = state.focusMarket === "evening" ? "tw_stocks" : "AllUSA";
-    }
-    if (!heatmapSources.some((s) => s.id === state.heatmapSource)) {
-      state.heatmapSource = heatmapSources[0]?.id || "tw_stocks";
-    }
 
     const isTwHeatmap = state.heatmapSource.startsWith("tw_");
     const heatmapHeading = isTwHeatmap ? "台股股票熱圖" : "美股股票熱圖";
@@ -1419,17 +1821,25 @@
 
     if (renderedBoards.hits === 0 && state.query.trim()) {
       allMktsSec.hidden = false;
+      allMktsSec.dataset.empty = "true";
       allMktsSec.innerHTML = scopeToolbarHtml;
-      if (emptyState) emptyState.hidden = false;
+      renderCache.marketsKey = marketsKey;
+      showEmptyState({
+        title: "無符合條件之市場標的",
+        message: "目前檢索字詞下沒有相符的台美股或總經報價，請重設檢索以瀏覽完整行情。",
+        showArchiveJump: false,
+      });
       return;
     }
 
     if (emptyState) emptyState.hidden = true;
     allMktsSec.hidden = false;
+    allMktsSec.dataset.empty = "false";
     allMktsSec.innerHTML =
       scopeToolbarHtml +
       (state.marketScope !== "macro" ? heatmapPanelHtml : "") +
       `<div data-markets-boards-container>${renderedBoards.html}</div>`;
+    renderCache.marketsKey = marketsKey;
 
     bindTradingViewIframeLoader();
   }
@@ -1461,11 +1871,14 @@
       sec.hidden = true;
       return;
     }
+    const key = `${payload.generatedAt || ""}|${pts.length}`;
     sec.hidden = false;
+    if (renderCache.execBriefingKey === key && list.childElementCount > 0) return;
     list.innerHTML = pts
       .slice(0, 3)
       .map((pt, i) => `<li><span class="exec-briefing__idx">0${i + 1}</span><span>${escapeHtml(pt)}</span></li>`)
       .join("");
+    renderCache.execBriefingKey = key;
   }
 
   function buildLargeChartSvg(history, isUp, market) {
@@ -1524,12 +1937,9 @@
       : `${sign}${formatNumber(chg, digits)} (${sign}${pct.toFixed(2)}%)`;
     const { svg, min, max } = buildLargeChartSvg(item.history, chg >= 0, item.market);
     const tvUrl = buildTradingViewSymbolUrl(item);
-    const searchKey = String(item.label || "")
-      .replace(/\s*\([^)]*\)/g, "")
-      .replace(/期貨|殖利率|恐慌指數|紐約|CBOT|大盤/g, "")
-      .trim()
-      .split(/\s+/)[0];
+    const searchSpec = getQuoteSearchSpec(item);
 
+    lastFocusedBeforeModal = document.activeElement;
     body.setAttribute("data-market", item.market || "us");
     body.innerHTML = `<div class="editorial-modal__head">
       <div>
@@ -1562,8 +1972,8 @@
     <div class="quote-modal__actions">
       <a class="yutinghao-btn" href="${escapeHtml(tvUrl)}" target="_blank" rel="noopener noreferrer">${item.symbol === "NDC" ? "前往國發會景氣專頁 ↗" : "開啟 TradingView 進階線圖 ↗"}</a>
       ${
-        searchKey
-          ? `<button type="button" class="yutinghao-btn yutinghao-btn--secondary" data-search-from-quote="${escapeHtml(searchKey)}">搜尋「${escapeHtml(searchKey)}」相關新聞</button>`
+        searchSpec
+          ? `<button type="button" class="yutinghao-btn yutinghao-btn--secondary" data-search-from-quote="${escapeHtml(searchSpec.query)}">搜尋「${escapeHtml(searchSpec.label)}」相關新聞</button>`
           : ""
       }
     </div>`;
@@ -1583,16 +1993,28 @@
       km.hidden = true;
       closed = true;
     }
+    if (closed && lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function" && lastFocusedBeforeModal.isConnected) {
+      lastFocusedBeforeModal.focus();
+      lastFocusedBeforeModal = null;
+    }
     return closed;
+  }
+
+  function syncTabPressedState() {
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      const t = btn.getAttribute("data-tab");
+      btn.setAttribute("aria-pressed", t === state.tab ? "true" : "false");
+    });
   }
 
   function updateMasthead(payload) {
     const dateNode = document.getElementById("masthead-date");
     const issueNode = document.getElementById("masthead-issue");
     const statsNode = document.getElementById("masthead-stats");
-    document.title = "Kyle’s News｜現代商業與深度時事新聞";
-    if (issueNode && payload?.archiveMeta?.totalDays) {
-      issueNode.textContent = `Vol. 1 · No. ${Math.max(1, Number(payload.archiveMeta.totalDays))}`;
+    document.title = "Kyle’s News｜現代商業、ESG 永續與深度時事新聞";
+    const totalDays = payload?.archiveMeta?.totalDays || state.archive?.days?.length;
+    if (issueNode && totalDays) {
+      issueNode.textContent = `Vol. 1 · No. ${Math.max(1, Number(totalDays))}`;
     }
     if (dateNode) {
       const compactUpdated = formatCompactUpdated(payload.date || "", payload.updatedAt || "");
@@ -1604,22 +2026,56 @@
     if (statsNode && payload.stats) {
       statsNode.textContent = `本期收錄 ${payload.stats.passed} 則報導（>=${payload.threshold || 80} 分）｜ 即時掃描 ${payload.stats.articlesAnalysed} 篇來源文章`;
     }
-
-    document.querySelectorAll("[data-tab]").forEach((btn) => {
-      const t = btn.getAttribute("data-tab");
-      btn.setAttribute("aria-pressed", t === state.tab ? "true" : "false");
-    });
+    syncTabPressedState();
   }
 
   function renderColophon(payload) {
     const list = document.getElementById("source-status-list");
     if (!list || !Array.isArray(payload.sourcesStatus)) return;
+    const key = `${payload.generatedAt || ""}|${payload.sourcesStatus.length}`;
+    if (renderCache.colophonKey === key && list.childElementCount > 0) return;
+    renderCache.colophonKey = key;
     list.innerHTML = payload.sourcesStatus
       .map((s) => {
         const statusLabel = s.ok ? `${s.count} 篇` : "備援快取";
-        return `<li class="source-status-item">${escapeHtml(s.name)}（${escapeHtml(s.section || s.group)}）：${escapeHtml(statusLabel)}</li>`;
+        const rawSec = s.section || s.group || "";
+        const secLabel = SECTION_LABELS[rawSec] || rawSec;
+        return `<li class="source-status-item">${escapeHtml(s.name)}（${escapeHtml(secLabel)}）：${escapeHtml(statusLabel)}</li>`;
       })
       .join("");
+  }
+
+  function showEmptyState({ title, message, showArchiveJump = false } = {}) {
+    const emptyState = document.getElementById("empty-state");
+    if (!emptyState) return;
+    emptyState.hidden = false;
+    const h3 = emptyState.querySelector("h3");
+    const p = emptyState.querySelector("p");
+    if (h3) h3.textContent = title || "無符合條件之報導";
+    if (p) p.textContent = message || "目前分類或檢索字詞下沒有相符的新聞，請重設篩選以瀏覽本期完整內容。";
+    let actions = emptyState.querySelector(".empty-state__actions");
+    const resetBtn = emptyState.querySelector("[data-reset-filters]");
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "empty-state__actions";
+      if (resetBtn) actions.appendChild(resetBtn);
+      emptyState.appendChild(actions);
+    }
+    let jumpBtn = actions.querySelector("[data-search-in-archive]");
+    const q = state.query.trim();
+    if (showArchiveJump && q) {
+      if (!jumpBtn) {
+        jumpBtn = document.createElement("button");
+        jumpBtn.type = "button";
+        jumpBtn.className = "yutinghao-btn yutinghao-btn--secondary";
+        jumpBtn.setAttribute("data-search-in-archive", "");
+        actions.appendChild(jumpBtn);
+      }
+      jumpBtn.textContent = `在歷史歸檔搜尋「${q}」 →`;
+      jumpBtn.hidden = false;
+    } else if (jumpBtn) {
+      jumpBtn.hidden = true;
+    }
   }
 
   function syncTabVisibility() {
@@ -1632,6 +2088,9 @@
       "all-markets-section",
       "yutinghao-section",
       "lead-section",
+      "biz-section",
+      "esg-section",
+      "deep-section",
       "secondary-section",
       "pure-grid-section",
       "archive-section",
@@ -1644,9 +2103,14 @@
       if (el) el.hidden = true;
     });
 
+    const leadSec = document.getElementById("lead-section");
+    if (leadSec) leadSec.classList.toggle("news-section--esg", tab === "esg" && !state.savedOnly);
+    const pureSec = document.getElementById("pure-grid-section");
+    if (pureSec) pureSec.classList.toggle("news-section--esg", tab === "esg" && !state.savedOnly);
+
     const marketsBtn = document.getElementById("toggle-markets-btn");
     if (marketsBtn) {
-      marketsBtn.hidden = tab !== "all";
+      marketsBtn.hidden = tab !== "all" || state.savedOnly;
       marketsBtn.setAttribute("aria-pressed", state.marketsCollapsed ? "true" : "false");
       marketsBtn.textContent = state.marketsCollapsed ? "展開行情" : "收合行情";
     }
@@ -1657,13 +2121,14 @@
         all: "搜尋新聞或代碼 ( / )",
         markets: "篩選名稱、代碼或市場",
         business_tech: "搜尋商業與科技報導",
+        esg: "搜尋 ESG、淨零與環境報導",
         deep: "搜尋深度專題報導",
         archive: "搜尋歷日標題或來源",
       };
       searchInput.placeholder = placeholders[tab] || placeholders.all;
     }
 
-    if (tab === "archive") {
+    if (tab === "archive" && !state.savedOnly) {
       const archSec = document.getElementById("archive-section");
       if (archSec) archSec.hidden = false;
     }
@@ -1726,8 +2191,16 @@
       return;
     }
 
+    const archiveKey = `${state.archive?.updatedAt || state.archive?.days?.length || 0}|${state.archiveMonth}|${state.archiveSection}|${state.archiveExpandAll}|${state.query.trim()}`;
+    if (renderCache.archiveKey === archiveKey && container.childElementCount > 0) {
+      applySavedAndReadClassesToDom();
+      scheduleScrollUiSync();
+      return;
+    }
+
     const allDays = Array.isArray(state.archive?.days) ? state.archive.days : [];
-    const q = state.query.trim().toLowerCase();
+    const q = state.query.trim();
+    const matcher = buildSearchMatcher(q);
     const filteredDays = [];
     let matchedItems = 0;
 
@@ -1740,9 +2213,11 @@
         if (state.archiveSection !== "all" && it.section !== state.archiveSection) {
           return false;
         }
-        if (!q) return true;
-        const hay = `${it.title || ""} ${it.outline || ""} ${it.source || ""} ${dateStr}`.toLowerCase();
-        return hay.includes(q);
+        if (!matcher) return true;
+        const hay =
+          it._searchHay ||
+          `${it.title || ""} ${it.outline || ""} ${it.source || ""} ${it.section || ""} ${getSectionLabel(it.section)} ${dateStr}`.toLowerCase();
+        return matcher(hay);
       });
       if (items.length > 0) {
         filteredDays.push({ ...day, items });
@@ -1764,6 +2239,8 @@
         <p>目前搜尋字詞或月份篩選條件下沒有相符紀錄，請清除篩選以瀏覽完整歷史列表。</p>
         <button type="button" class="yutinghao-btn" data-reset-archive>清除歷史篩選</button>
       </div>`;
+      renderCache.archiveKey = archiveKey;
+      scheduleScrollUiSync();
       return;
     }
 
@@ -1773,10 +2250,11 @@
         const isOpen = shouldOpenAll || idx < 10;
         const itemsHtml = day.items
           .map((it) => {
-            const secLabel = it.section === "deep" ? "深度專題" : "商業與科技";
+            const secKey = normalizeSectionKey(it.section);
+            const secLabel = getSectionLabel(secKey);
             const saved = isStorySaved(it.url, "");
             const read = isStoryRead(it.url, "");
-            return `<li class="archive-item${read ? " is-read" : ""}" data-archive-url="${escapeHtml(it.url)}">
+            return `<li class="archive-item${read ? " is-read" : ""}" data-archive-url="${escapeHtml(it.url)}" data-section="${escapeHtml(secKey)}">
               <div class="archive-item__head">
                 <h4 class="archive-item__title">
                   <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" data-archive-link="${escapeHtml(it.url)}">${escapeHtml(it.title)}</a>
@@ -1784,8 +2262,8 @@
                 <div class="archive-item__meta">
                   <span>${escapeHtml(it.source || "")}</span>
                   <span aria-hidden="true">·</span>
-                  <span class="archive-item__section">${escapeHtml(secLabel)}</span>
-                  <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(it.url)}" data-arch-title="${escapeHtml(it.title)}" data-arch-source="${escapeHtml(it.source || "")}" data-arch-section="${escapeHtml(it.section || "business_tech")}" data-arch-outline="${escapeHtml(it.outline || "")}" aria-pressed="${saved ? "true" : "false"}" aria-label="${saved ? "取消收藏" : "收藏此篇歸檔報導"}" title="${saved ? "取消收藏" : "收藏此篇歸檔報導"}">${saved ? "★" : "☆"}</button>
+                  <span class="archive-item__section${secKey === "esg" ? " archive-item__section--esg" : ""}">${escapeHtml(secLabel)}</span>
+                  <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(it.url)}" data-arch-title="${escapeHtml(it.title)}" data-arch-source="${escapeHtml(it.source || "")}" data-arch-section="${escapeHtml(secKey)}" data-arch-outline="${escapeHtml(it.outline || "")}" aria-pressed="${saved ? "true" : "false"}" aria-label="${saved ? "取消收藏" : "收藏此篇歸檔報導"}" title="${saved ? "取消收藏" : "收藏此篇歸檔報導"}">${saved ? "★" : "☆"}</button>
                 </div>
               </div>
               <p class="archive-item__outline">${escapeHtml(it.outline || "")}</p>
@@ -1804,38 +2282,62 @@
         </details>`;
       })
       .join("");
+    renderCache.archiveKey = archiveKey;
+    scheduleScrollUiSync();
   }
 
   async function loadArchiveData(forceRefresh) {
-    if (state.archiveLoading) return;
     if (state.archive && !forceRefresh) {
       renderArchive();
       return;
     }
+    if (archiveFetchPromise && !forceRefresh) {
+      return archiveFetchPromise;
+    }
+    if (archiveFetchController) {
+      archiveFetchController.abort();
+    }
+    archiveFetchController = new AbortController();
+    const myController = archiveFetchController;
     state.archiveLoading = true;
     state.archiveError = "";
+    renderCache.archiveKey = "";
     renderArchive();
 
-    try {
-      const url = forceRefresh ? `./news_archive.json?t=${Date.now()}` : "./news_archive.json";
-      const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
-      state.archive = data;
-      state.archiveLoading = false;
-      populateArchiveMonths();
-      if (state.payload) updateMasthead(state.payload);
-      renderArchive();
-    } catch (err) {
-      state.archiveLoading = false;
-      state.archiveError = `無法讀取 ./news_archive.json（${err.message || "連線異常"}）。請稍後再試。`;
-      renderArchive();
-    }
+    archiveFetchPromise = (async () => {
+      try {
+        const url = forceRefresh ? `./news_archive.json?t=${Date.now()}` : "./news_archive.json";
+        const data = await fetchJsonWithTimeout(url, {
+          cache: "no-store",
+          timeoutMs: 12000,
+          signal: myController.signal,
+        });
+        if (myController.signal.aborted) return;
+        prepareArchiveIndex(data);
+        state.archive = data;
+        state.archiveLoading = false;
+        renderCache.archiveKey = "";
+        populateArchiveMonths();
+        if (state.payload) updateMasthead(state.payload);
+        renderArchive();
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        state.archiveLoading = false;
+        state.archiveError = `無法讀取 ./news_archive.json（${err.message || "連線異常"}）。請稍後再試。`;
+        renderCache.archiveKey = "";
+        renderArchive();
+      } finally {
+        if (archiveFetchController === myController) {
+          archiveFetchPromise = null;
+        }
+      }
+    })();
+    return archiveFetchPromise;
   }
 
   function setTab(targetTab) {
-    const valid = ["all", "markets", "business_tech", "deep", "archive"];
-    state.tab = valid.includes(targetTab) ? targetTab : "all";
+    state.tab = VALID_TABS.includes(targetTab) ? targetTab : "all";
+    state.kbdStoryIndex = -1;
     syncUrlState();
     renderAll();
     if (state.tab === "archive" && !state.archive && !state.archiveLoading) {
@@ -1846,12 +2348,14 @@
   function renderAll() {
     const payload = state.payload;
     if (!payload) {
+      syncTabPressedState();
       syncTabVisibility();
       if (state.tab === "archive") renderArchive();
+      scheduleScrollUiSync();
       return;
     }
 
-    updateMasthead(payload);
+    syncTabPressedState();
     syncTabVisibility();
     renderColophon(payload);
 
@@ -1872,40 +2376,44 @@
       const pureHeading = document.getElementById("pure-grid-heading");
       const pureDesc = document.getElementById("pure-grid-desc");
       const pureContainer = document.getElementById("pure-grid-container");
-      const emptyState = document.getElementById("empty-state");
       if (!savedEntries.length) {
-        if (emptyState) {
-          emptyState.hidden = false;
-          const h3 = emptyState.querySelector("h3");
-          const p = emptyState.querySelector("p");
-          if (h3) h3.textContent = "目前尚未收藏任何報導";
-          if (p) p.textContent = "點擊任一新聞卡片右側的「☆」即可加入離線收藏，方便稍後細讀。";
-        }
+        showEmptyState({
+          title: "目前尚未收藏任何報導",
+          message: "點擊任一新聞卡片右側的「☆」即可加入離線收藏，方便稍後細讀。",
+          showArchiveJump: false,
+        });
+        scheduleScrollUiSync();
         return;
       }
       const liveByUrl = new Map((payload.stories || []).map((s) => [s.url, s]));
+      const savedKey = `saved|${payload.generatedAt || ""}|${state.savedVersion}`;
       if (pureSection && pureContainer) {
         pureSection.hidden = false;
         if (pureHeading) pureHeading.textContent = "已收藏報導";
         if (pureDesc) pureDesc.textContent = "包含本期收藏與過往歷史歸檔收藏文章";
-        pureContainer.innerHTML = savedEntries
-          .map((item) => {
-            const live = liveByUrl.get(item.url);
-            if (live) return renderSecondaryCard(live, live.section === "deep");
-            const isRead = isStoryRead(item.url, item.id);
-            return `<article class="story-card${item.section === "deep" ? " story-card--deep" : ""}${isRead ? " is-read" : ""}" data-story-id="${escapeHtml(item.id || item.url)}" data-story-url="${escapeHtml(item.url)}">
-              <h3 class="story-card__headline"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-story-link="${escapeHtml(item.id || item.url)}">${escapeHtml(item.title)}</a></h3>
-              <div class="story-meta">
-                <span class="story-meta__item">${escapeHtml(item.source || "歷史歸檔")}</span>
-                <span class="story-meta__item">${item.section === "deep" ? "深度專題" : "商業與科技"}</span>
-                <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(item.url)}" aria-pressed="true" aria-label="取消收藏" title="取消收藏">★</button>
-              </div>
-              <p class="story-card__summary">${escapeHtml(item.outline || "")}</p>
-            </article>`;
-          })
-          .join("");
+        if (renderCache.pureGridKey !== savedKey) {
+          pureContainer.innerHTML = savedEntries
+            .map((item) => {
+              const live = liveByUrl.get(item.url);
+              if (live) return renderSecondaryCard(live, live.section);
+              const secKey = normalizeSectionKey(item.section);
+              const isRead = isStoryRead(item.url, item.id);
+              return `<article class="${getStoryCardClass(secKey, isRead)}" data-story-id="${escapeHtml(item.id || item.url)}" data-story-url="${escapeHtml(item.url)}" data-section="${escapeHtml(secKey)}">
+                <h3 class="story-card__headline"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-story-link="${escapeHtml(item.id || item.url)}">${escapeHtml(item.title)}</a></h3>
+                <div class="story-meta">
+                  <span class="story-meta__item">${escapeHtml(item.source || "歷史歸檔")}</span>
+                  <span class="story-meta__item">${escapeHtml(getSectionLabel(secKey))}</span>
+                  <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(item.url)}" aria-pressed="true" aria-label="取消收藏" title="取消收藏">★</button>
+                </div>
+                <p class="story-card__summary">${escapeHtml(item.outline || "")}</p>
+              </article>`;
+            })
+            .join("");
+          renderCache.pureGridKey = savedKey;
+          bindImageFallbacks();
+        }
       }
-      bindImageFallbacks();
+      scheduleScrollUiSync();
       return;
     }
 
@@ -1916,6 +2424,7 @@
 
     if (state.tab === "markets") {
       renderAllMarketsTab(payload);
+      scheduleScrollUiSync();
       return;
     }
 
@@ -1923,74 +2432,137 @@
     const leadSection = document.getElementById("lead-section");
     const leadHeading = document.getElementById("lead-heading");
     const leadContainer = document.getElementById("lead-stories-container");
+    const bizSection = document.getElementById("biz-section");
+    const esgSection = document.getElementById("esg-section");
+    const deepSection = document.getElementById("deep-section");
     const secondarySection = document.getElementById("secondary-section");
     const bizContainer = document.getElementById("biz-stories-container");
+    const esgContainer = document.getElementById("esg-stories-container");
     const deepContainer = document.getElementById("deep-stories-container");
     const pureSection = document.getElementById("pure-grid-section");
     const pureHeading = document.getElementById("pure-grid-heading");
     const pureDesc = document.getElementById("pure-grid-desc");
     const pureContainer = document.getElementById("pure-grid-container");
-    const emptyState = document.getElementById("empty-state");
 
-    // 純商業與科技新聞分頁（不含任何數據列、財經皓角與深度專題）
+    // 純商業與科技新聞分頁（不含任何數據列、財經皓角、ESG 與深度專題）
     if (state.tab === "business_tech") {
       const filtered = filterStories(allStories, "business_tech");
       if (filtered.length === 0) {
-        if (emptyState) emptyState.hidden = false;
+        showEmptyState({
+          title: "無符合條件之商業與科技報導",
+          message: "目前檢索字詞下沒有相符的商業與科技報導，可重設篩選或前往歷史歸檔搜尋。",
+          showArchiveJump: true,
+        });
+        scheduleScrollUiSync();
         return;
       }
       const leads = filtered.slice(0, 2);
       const rest = filtered.slice(2);
+      const bizTabKey = `tab:business_tech|${payload.generatedAt || ""}|${state.query.trim()}`;
       if (leadSection && leadContainer) {
         leadSection.hidden = false;
         if (leadHeading) leadHeading.textContent = "商業與科技焦點頭條";
-        leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
+        if (renderCache.pureGridKey !== bizTabKey) {
+          leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
+        }
       }
       if (rest.length > 0 && pureSection && pureContainer) {
         pureSection.hidden = false;
         if (pureHeading) pureHeading.textContent = "商業與科技供應鏈報導";
         if (pureDesc) pureDesc.textContent = "財報動態、資本支出、算力基建與總經定價";
-        pureContainer.innerHTML = rest.map((s) => renderSecondaryCard(s, false)).join("");
+        if (renderCache.pureGridKey !== bizTabKey) {
+          pureContainer.innerHTML = rest.map((s) => renderSecondaryCard(s, "business_tech")).join("");
+        }
       }
-      bindImageFallbacks();
+      if (renderCache.pureGridKey !== bizTabKey) {
+        renderCache.pureGridKey = bizTabKey;
+        renderCache.frontStoriesKey = "";
+        bindImageFallbacks();
+      } else {
+        applySavedAndReadClassesToDom();
+      }
+      scheduleScrollUiSync();
       return;
     }
 
-    // 純深度專題分頁（不含任何數據列、財經皓角與商業新聞）
+    // 純 ESG 與環境分頁（不含任何數據列、財經皓角、商業與深度專題）
+    if (state.tab === "esg") {
+      const filtered = filterStories(allStories, "esg");
+      if (filtered.length === 0) {
+        showEmptyState({
+          title: "無符合條件之 ESG 與環境報導",
+          message: "目前檢索字詞下沒有相符的 ESG、淨零與環境報導，可重設篩選或前往歷史歸檔搜尋。",
+          showArchiveJump: true,
+        });
+        scheduleScrollUiSync();
+        return;
+      }
+      const esgTabKey = `tab:esg|${payload.generatedAt || ""}|${state.query.trim()}`;
+      if (pureSection && pureContainer) {
+        pureSection.hidden = false;
+        if (pureHeading) pureHeading.textContent = "ESG 與環境永續";
+        if (pureDesc) pureDesc.textContent = "氣候風險、碳費與 CBAM、能源轉型、永續揭露（IFRS S1/S2）與公司治理";
+        if (renderCache.pureGridKey !== esgTabKey) {
+          pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, "esg")).join("");
+          renderCache.pureGridKey = esgTabKey;
+          bindImageFallbacks();
+        } else {
+          applySavedAndReadClassesToDom();
+        }
+      }
+      scheduleScrollUiSync();
+      return;
+    }
+
+    // 純深度專題分頁（不含任何數據列、財經皓角、商業與 ESG）
     if (state.tab === "deep") {
       const filtered = filterStories(allStories, "deep");
       if (filtered.length === 0) {
-        if (emptyState) emptyState.hidden = false;
+        showEmptyState({
+          title: "無符合條件之深度專題",
+          message: "目前檢索字詞下沒有相符的深度專題報導，可重設篩選或前往歷史歸檔搜尋。",
+          showArchiveJump: true,
+        });
+        scheduleScrollUiSync();
         return;
       }
+      const deepTabKey = `tab:deep|${payload.generatedAt || ""}|${state.query.trim()}`;
       if (pureSection && pureContainer) {
         pureSection.hidden = false;
         if (pureHeading) pureHeading.textContent = "深度專題與公共議題";
         if (pureDesc) pureDesc.textContent = "產業結構轉型、能源政策、地緣政經與深度調查報導";
-        pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, true)).join("");
+        if (renderCache.pureGridKey !== deepTabKey) {
+          pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, "deep")).join("");
+          renderCache.pureGridKey = deepTabKey;
+          bindImageFallbacks();
+        } else {
+          applySavedAndReadClassesToDom();
+        }
       }
-      bindImageFallbacks();
+      scheduleScrollUiSync();
       return;
     }
 
-    // 全部總覽（方案 A：單列精簡快覽報價帶 → 30 秒今日速讀 → 今日焦點頭條 → 財經皓角 → 商業與深度專題）
+    // 全部總覽（單列精簡快覽報價帶 → 30 秒今日速讀 → 今日焦點頭條 → 財經皓角 → 商業與科技 → ESG 與環境 → 深度專題）
     renderFrontTicker(payload, state.focusMarket);
     renderExecBriefing(payload);
 
+    const q = state.query.trim();
     const filtered = filterStories(allStories, null);
     const marketHitsCount = renderSearchMarketMatches(payload, filtered.length);
     const ytSec = document.getElementById("yutinghao-section");
-    if (ytSec) ytSec.hidden = Boolean(state.query.trim());
-    if (!state.query.trim()) renderYutinghaoBriefing(payload);
+    if (ytSec) ytSec.hidden = Boolean(q);
+    if (!q) renderYutinghaoBriefing(payload);
 
     if (filtered.length === 0) {
-      if (emptyState) {
-        const h3 = emptyState.querySelector("h3");
-        const p = emptyState.querySelector("p");
-        if (h3) h3.textContent = "無符合條件之報導";
-        if (p) p.textContent = "目前分類或檢索字詞下沒有相符的新聞，請重設篩選以瀏覽本期完整內容。";
-        emptyState.hidden = marketHitsCount > 0;
+      if (marketHitsCount === 0) {
+        showEmptyState({
+          title: "無符合條件之報導",
+          message: "目前分類或檢索字詞下沒有相符的新聞，請重設篩選或改由歷史歸檔檢索。",
+          showArchiveJump: true,
+        });
       }
+      scheduleScrollUiSync();
       return;
     }
 
@@ -1998,34 +2570,68 @@
     const leadIds = new Set(leads.map((s) => s.id));
     const rest = filtered.filter((s) => !leadIds.has(s.id));
 
+    const bizStories = rest.filter((s) => s.section === "business_tech");
+    const esgRest = rest.filter((s) => s.section === "esg");
+    const esgStories = esgRest.length > 0 || q ? esgRest : filtered.filter((s) => s.section === "esg");
+    const deepRest = rest.filter((s) => s.section === "deep");
+    const deepStories = deepRest.length > 0 || q ? deepRest : filtered.filter((s) => s.section === "deep");
+
+    const frontStoriesKey = `tab:all|${payload.generatedAt || ""}|${q}`;
+    const needsDomRender = renderCache.frontStoriesKey !== frontStoriesKey;
+
     if (leadSection && leadContainer) {
       leadSection.hidden = false;
       if (leadHeading) leadHeading.textContent = "今日焦點頭條";
-      leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
+      if (needsDomRender) {
+        leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
+      }
     }
 
-    const bizStories = rest.filter((s) => s.section === "business_tech");
-    const deepStories = rest.filter((s) => s.section === "deep");
-    const deepForColumn =
-      deepStories.length > 0
-        ? deepStories
-        : filtered.filter((s) => s.section === "deep");
+    const hasStackedContract = Boolean(bizSection || esgSection || deepSection);
+    if (hasStackedContract) {
+      if (bizSection) {
+        bizSection.hidden = bizStories.length === 0;
+        if (needsDomRender && bizContainer) {
+          bizContainer.innerHTML = bizStories.map((s) => renderSecondaryCard(s, "business_tech")).join("");
+        }
+      }
+      if (esgSection) {
+        esgSection.hidden = esgStories.length === 0;
+        if (needsDomRender && esgContainer) {
+          esgContainer.innerHTML = esgStories.map((s) => renderSecondaryCard(s, "esg")).join("");
+        }
+      }
+      if (deepSection) {
+        deepSection.hidden = deepStories.length === 0;
+        if (needsDomRender && deepContainer) {
+          deepContainer.innerHTML = deepStories.map((s) => renderSecondaryCard(s, "deep")).join("");
+        }
+      }
+    } else if (secondarySection) {
+      // 向下相容舊版雙欄 HTML（重跑 fetch_news.py 重建 index.html 前之平穩降級）
+      secondarySection.hidden = bizStories.length === 0 && deepStories.length === 0;
+      if (needsDomRender) {
+        if (bizContainer) {
+          bizContainer.innerHTML = bizStories.length
+            ? bizStories.map((s) => renderSecondaryCard(s, "business_tech")).join("")
+            : `<div class="state-banner"><h3>商業與科技供應鏈新聞已列於上方雙頭條</h3><p>目前篩選條件下的高分商業與科技報導已於「今日焦點頭條」完整展開。</p></div>`;
+        }
+        if (deepContainer) {
+          deepContainer.innerHTML = deepStories.length
+            ? deepStories.map((s) => renderSecondaryCard(s, "deep")).join("")
+            : `<div class="state-banner"><h3>無符合篩選條件之深度專題</h3><p>請清除檢索字詞以瀏覽本期完整深度專題。</p></div>`;
+        }
+      }
+    }
 
-    if (secondarySection) {
-      secondarySection.hidden = bizStories.length === 0 && deepForColumn.length === 0;
+    if (needsDomRender) {
+      renderCache.frontStoriesKey = frontStoriesKey;
+      renderCache.pureGridKey = "";
+      bindImageFallbacks();
+    } else {
+      applySavedAndReadClassesToDom();
     }
-    if (bizContainer) {
-      bizContainer.innerHTML = bizStories.length
-        ? bizStories.map((s) => renderSecondaryCard(s, false)).join("")
-        : `<div class="state-banner"><h3>商業與科技供應鏈新聞已列於上方雙頭條</h3><p>目前篩選條件下的高分商業與科技報導已於「今日焦點頭條」完整展開。</p></div>`;
-    }
-    if (deepContainer) {
-      deepContainer.innerHTML = deepForColumn.length
-        ? deepForColumn.map((s) => renderSecondaryCard(s, true)).join("")
-        : `<div class="state-banner"><h3>無符合篩選條件之深度專題</h3><p>請清除檢索字詞以瀏覽本期完整深度專題。</p></div>`;
-    }
-
-    bindImageFallbacks();
+    scheduleScrollUiSync();
   }
 
   function bindImageFallbacks() {
@@ -2097,13 +2703,13 @@
     try {
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get("tab");
-      if (tabParam && ["all", "markets", "business_tech", "deep", "archive"].includes(tabParam)) {
+      if (tabParam && VALID_TABS.includes(tabParam)) {
         state.tab = tabParam;
       } else if (params.get("view") === "archive") {
         state.tab = "archive";
       } else {
         const sec = params.get("section");
-        if (sec && ["markets", "business_tech", "deep"].includes(sec)) {
+        if (sec && ["markets", "business_tech", "esg", "deep"].includes(sec)) {
           state.tab = sec;
         }
       }
@@ -2230,6 +2836,7 @@
       if (boardsBox) {
         boardsBox.innerHTML = renderMarketBoardsHtml(boards).html;
       }
+      renderCache.marketsKey = `${p.generatedAt || ""}|${state.lastQuoteSyncAt?.getTime() || 0}|${state.marketScope}|${state.heatmapSource}|${state.heatmapCollapsed}|${state.query.trim()}`;
     }
   }
 
@@ -2259,13 +2866,15 @@
             `https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol` +
             `?symbols=${encodeURIComponent(chunk.join("|"))}` +
             `&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1&_=${Date.now()}`;
-          const resp = await fetch(url, { cache: "no-store" });
-          if (!resp.ok) return;
-          const json = await resp.json();
-          const rawList = json?.FormattedQuoteResult?.FormattedQuote;
-          const arr = Array.isArray(rawList) ? rawList : rawList ? [rawList] : [];
-          for (const q of arr) {
-            if (q && q.symbol) quoteMap.set(q.symbol, q);
+          try {
+            const json = await fetchJsonWithTimeout(url, { cache: "no-store", timeoutMs: 8000 });
+            const rawList = json?.FormattedQuoteResult?.FormattedQuote;
+            const arr = Array.isArray(rawList) ? rawList : rawList ? [rawList] : [];
+            for (const q of arr) {
+              if (q && q.symbol) quoteMap.set(q.symbol, q);
+            }
+          } catch (_chunkErr) {
+            // 單批超時不影響其他批次完成
           }
         })
       );
@@ -2329,6 +2938,8 @@
 
       if (updatedAny) {
         state.lastQuoteSyncAt = new Date();
+        renderCache.frontTickerKey = "";
+        renderCache.marketsKey = "";
         refreshMarketsDomInPlace();
         if (changedDirections.size > 0) {
           changedDirections.forEach((dir, qid) => {
@@ -2384,6 +2995,10 @@
 
   function pollForFreshCloudNews(prevGeneratedAt) {
     if (state.cloudRefreshPolling) return;
+    if (pollTimeoutId) {
+      clearTimeout(pollTimeoutId);
+      pollTimeoutId = null;
+    }
     state.cloudRefreshPolling = true;
     let attempts = 0;
     const maxAttempts = 15;
@@ -2391,31 +3006,35 @@
     const tick = async () => {
       attempts += 1;
       try {
-        const resp = await fetch(`./daily_news.json?t=${Date.now()}`, { cache: "no-store" });
-        if (resp.ok) {
-          const fresh = await resp.json();
-          if (fresh && fresh.generatedAt && fresh.generatedAt !== prevGeneratedAt) {
-            state.payload = fresh;
-            state.lastCheckedAt = Date.now();
-            state.cloudRefreshPolling = false;
-            renderAll();
-            await refreshLiveMarketQuotes({ silent: true });
-            showSyncBanner("✓ 雲端最新新聞與即時報價已自動換上", { tone: "info", autoHideMs: 4500 });
-            return;
-          }
+        const fresh = await fetchJsonWithTimeout(`./daily_news.json?t=${Date.now()}`, {
+          cache: "no-store",
+          timeoutMs: 10000,
+        });
+        if (fresh && fresh.generatedAt && fresh.generatedAt !== prevGeneratedAt) {
+          preparePayloadIndex(fresh);
+          state.payload = fresh;
+          state.lastCheckedAt = Date.now();
+          state.cloudRefreshPolling = false;
+          pollTimeoutId = null;
+          updateMasthead(fresh);
+          renderAll();
+          await refreshLiveMarketQuotes({ silent: true });
+          showSyncBanner("✓ 雲端最新新聞與即時報價已自動換上", { tone: "info", autoHideMs: 4500 });
+          return;
         }
       } catch (_err) {
         // continue polling
       }
       if (attempts >= maxAttempts) {
         state.cloudRefreshPolling = false;
+        pollTimeoutId = null;
         showSyncBanner("雲端排程仍在部署中，稍後將自動同步最新新聞", { tone: "info", autoHideMs: 4000 });
         return;
       }
-      setTimeout(tick, 10 * 1000);
+      pollTimeoutId = setTimeout(tick, 10 * 1000);
     };
 
-    setTimeout(tick, 12 * 1000);
+    pollTimeoutId = setTimeout(tick, 12 * 1000);
   }
 
   async function triggerCloudNewsRefresh({ manual = false } = {}) {
@@ -2456,15 +3075,27 @@
       btn.disabled = true;
       btn.textContent = "同步中…";
     }
+    if (newsFetchController) {
+      newsFetchController.abort();
+    }
+    newsFetchController = new AbortController();
+    const myController = newsFetchController;
     try {
-      const resp = await fetch(`./daily_news.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const fresh = await resp.json();
+      const fresh = await fetchJsonWithTimeout(`./daily_news.json?t=${Date.now()}`, {
+        cache: "no-store",
+        timeoutMs: 10000,
+        signal: myController.signal,
+      });
+      if (myController.signal.aborted) return;
       const changed = !state.payload || fresh.generatedAt !== state.payload.generatedAt;
+      preparePayloadIndex(fresh);
       state.payload = fresh;
       state.lastCheckedAt = Date.now();
       if (!silent && (state.tab === "archive" || state.archive)) {
         await loadArchiveData(true);
+      }
+      if (changed) {
+        updateMasthead(fresh);
       }
       if (!silent || changed) {
         renderAll();
@@ -2481,7 +3112,14 @@
           btn.disabled = false;
         }, 1800);
       }
-    } catch (_err) {
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        if (!silent && btn) {
+          btn.textContent = "↻ 更新";
+          btn.disabled = false;
+        }
+        return;
+      }
       if (!silent && btn) {
         btn.textContent = "↻ 重試";
         btn.disabled = false;
@@ -2508,6 +3146,7 @@
       if (kbdHelpBtn) {
         const km = document.getElementById("kbd-modal");
         if (km) {
+          lastFocusedBeforeModal = document.activeElement;
           km.hidden = false;
           km.querySelector("[data-close-modal]")?.focus();
         }
@@ -2535,6 +3174,14 @@
         if (input) input.value = kw;
         syncUrlState();
         renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const searchInArchiveBtn = ev.target.closest("[data-search-in-archive]");
+      if (searchInArchiveBtn) {
+        state.savedOnly = false;
+        setTab("archive");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -2586,6 +3233,7 @@
             };
           }
           persistSavedMap(state.savedStories);
+          state.savedVersion += 1;
           if (state.savedOnly) renderAll();
           else applySavedAndReadClassesToDom();
         }
@@ -2610,6 +3258,7 @@
             };
           }
           persistSavedMap(state.savedStories);
+          state.savedVersion += 1;
           if (state.savedOnly) renderAll();
           else applySavedAndReadClassesToDom();
         }
@@ -2780,6 +3429,7 @@
         if (cardToggleBtn) cardToggleBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
         if (drawer) drawer.setAttribute("data-open", willOpen ? "true" : "false");
         if (label) label.textContent = willOpen ? "收合" : "展開";
+        scheduleScrollUiSync();
         return;
       }
 
@@ -2796,13 +3446,43 @@
 
     const searchInput = document.getElementById("news-search");
     if (searchInput) {
-      searchInput.addEventListener("input", (ev) => {
-        state.query = ev.target.value || "";
+      let searchDebounceTimer = null;
+      let isComposing = false;
+      const applySearchQuery = (nextVal) => {
+        if (searchDebounceTimer) {
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = null;
+        }
+        state.query = nextVal;
         syncUrlState();
         if (state.tab === "archive") {
           renderArchive();
         } else {
           renderAll();
+        }
+      };
+      searchInput.addEventListener("compositionstart", () => {
+        isComposing = true;
+      });
+      searchInput.addEventListener("compositionend", (ev) => {
+        isComposing = false;
+        applySearchQuery(ev.target.value || "");
+      });
+      searchInput.addEventListener("input", (ev) => {
+        if (isComposing) return;
+        const val = ev.target.value || "";
+        if (!val.trim()) {
+          applySearchQuery("");
+          return;
+        }
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+          applySearchQuery(val);
+        }, 120);
+      });
+      searchInput.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          applySearchQuery(searchInput.value || "");
         }
       });
     }
@@ -2856,6 +3536,33 @@
         return;
       }
 
+      if (ev.key === "Tab") {
+        const openModal = document.querySelector(".editorial-modal:not([hidden])");
+        if (openModal) {
+          const focusables = Array.from(
+            openModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          );
+          if (focusables.length > 0) {
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (ev.shiftKey && document.activeElement === first) {
+              ev.preventDefault();
+              last.focus();
+            } else if (!ev.shiftKey && document.activeElement === last) {
+              ev.preventDefault();
+              first.focus();
+            }
+          }
+          return;
+        }
+      }
+
+      if ((ev.key === "Enter" || ev.key === " ") && document.activeElement?.matches?.("[data-toggle-story]:not(button)")) {
+        ev.preventDefault();
+        document.activeElement.click();
+        return;
+      }
+
       if (inField || ev.metaKey || ev.ctrlKey || ev.altKey) return;
 
       if (ev.key === "/" && input) {
@@ -2869,13 +3576,26 @@
         ev.preventDefault();
         const km = document.getElementById("kbd-modal");
         if (km) {
-          km.hidden = !km.hidden;
-          if (!km.hidden) km.querySelector("[data-close-modal]")?.focus();
+          const willShow = km.hidden;
+          if (willShow) {
+            lastFocusedBeforeModal = document.activeElement;
+            km.hidden = false;
+            km.querySelector("[data-close-modal]")?.focus();
+          } else {
+            closeAllModals();
+          }
         }
         return;
       }
 
-      const tabKeys = { "1": "all", "2": "markets", "3": "business_tech", "4": "deep", "5": "archive" };
+      const tabKeys = {
+        "1": "all",
+        "2": "markets",
+        "3": "business_tech",
+        "4": "esg",
+        "5": "deep",
+        "6": "archive",
+      };
       if (tabKeys[ev.key]) {
         ev.preventDefault();
         state.savedOnly = false;
@@ -2934,20 +3654,17 @@
       }
       if (progressEl) {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.max(0, Math.min(100, (y / maxScroll) * 100));
+        const pct = maxScroll <= 1 ? 0 : Math.max(0, Math.min(100, (y / maxScroll) * 100));
         progressEl.style.inlineSize = `${pct.toFixed(1)}%`;
       }
     };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!scrollRaf) {
-          scrollRaf = true;
-          window.requestAnimationFrame(syncScrollUi);
-        }
-      },
-      { passive: true }
-    );
+    scheduleScrollUiSync = () => {
+      if (!scrollRaf) {
+        scrollRaf = true;
+        window.requestAnimationFrame(syncScrollUi);
+      }
+    };
+    window.addEventListener("scroll", scheduleScrollUiSync, { passive: true });
     syncScrollUi();
 
     // 自訂即時熱圖 Tooltip（取代延遲的瀏覽器原生 title）
@@ -3054,10 +3771,17 @@
     }
 
     const ssrGeneratedAt = document.body?.dataset?.generatedAt || "";
+    if (newsFetchController) newsFetchController.abort();
+    newsFetchController = new AbortController();
+    const myController = newsFetchController;
     try {
-      const resp = await fetch("./daily_news.json", { cache: "default" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const fresh = await resp.json();
+      const fresh = await fetchJsonWithTimeout("./daily_news.json", {
+        cache: "default",
+        timeoutMs: 10000,
+        signal: myController.signal,
+      });
+      if (myController.signal.aborted) return;
+      preparePayloadIndex(fresh);
       state.payload = fresh;
       state.lastCheckedAt = Date.now();
       const ssrMatchesDefault =
@@ -3070,13 +3794,22 @@
         updateMasthead(fresh);
         renderFrontTicker(fresh, state.focusMarket);
         renderExecBriefing(fresh);
+        const latestYt = fresh?.yutinghaoBriefing?.latest;
+        if (latestYt) {
+          renderCache.yutinghaoKey = `${latestYt.videoId || ""}|${latestYt.title || ""}|${latestYt.publishedAt || ""}`;
+        }
+        renderCache.colophonKey = `${fresh.generatedAt || ""}|${(fresh.sourcesStatus || []).length}`;
+        renderCache.frontStoriesKey = `tab:all|${fresh.generatedAt || ""}|`;
         applySavedAndReadClassesToDom();
         bindImageFallbacks();
+        scheduleScrollUiSync();
       } else {
+        updateMasthead(fresh);
         renderAll();
       }
       refreshLiveMarketQuotes({ silent: true });
     } catch (err) {
+      if (err && err.name === "AbortError") return;
       if (!state.payload && state.tab !== "archive") {
         const errBox = document.getElementById("error-state");
         if (errBox) {
