@@ -16,11 +16,10 @@
   const state = {
     payload: null,
     editionMarketsCache: {},
-    filter: "all",
+    tab: "all",
     query: "",
     editionOverride: null,
     expandedIds: new Set(),
-    view: "today",
     archive: null,
     archiveLoading: false,
     archiveError: "",
@@ -573,12 +572,10 @@
     </article>`;
   }
 
-  function filterStories(stories) {
+  function filterStories(stories, sectionOnly) {
     const q = state.query.trim().toLowerCase();
     return stories.filter((s) => {
-      if (state.filter === "business_tech" && s.section !== "business_tech") return false;
-      if (state.filter === "deep" && s.section !== "deep") return false;
-      if (state.filter === "unverified" && !s.unverified_notice) return false;
+      if (sectionOnly && s.section !== sectionOnly) return false;
       if (!q) return true;
       const hay = [
         s.title,
@@ -591,6 +588,116 @@
         .toLowerCase();
       return hay.includes(q);
     });
+  }
+
+  function filterMarketItems(items) {
+    const q = state.query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter((it) => {
+      const hay = `${it.label || ""} ${it.symbol || ""} ${it.light || ""} ${it.market || ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function renderAllMarketsTab(payload) {
+    const macroSec = document.getElementById("macro-section");
+    const macroGrid = document.getElementById("macro-grid");
+    const allMktsSec = document.getElementById("all-markets-section");
+    const emptyState = document.getElementById("empty-state");
+    if (!allMktsSec) return;
+
+    const macroItems =
+      payload?.macro_indicators ||
+      payload?.macro?.macro_indicators ||
+      payload?.macro?.items ||
+      [];
+    const filteredMacro = filterMarketItems(Array.isArray(macroItems) ? macroItems : []);
+    if (macroSec && macroGrid) {
+      if (filteredMacro.length > 0) {
+        macroSec.hidden = false;
+        macroGrid.innerHTML = filteredMacro.map((item) => renderMarketCell(item, "macro-cell")).join("");
+      } else {
+        macroSec.hidden = true;
+      }
+    }
+
+    const edMap =
+      payload.edition_markets ||
+      payload.macro?.edition_markets ||
+      state.editionMarketsCache ||
+      {};
+    if (edMap && (edMap.morning || edMap.evening)) {
+      state.editionMarketsCache = { ...state.editionMarketsCache, ...edMap };
+    }
+
+    const boards = [
+      { key: "evening", conv: "tw", fallbackTitle: "台股收盤與核心權值表現", fallbackDesc: "涵蓋台灣加權、櫃買指數與核心 ETF／權值股（台股慣例：漲紅跌綠）" },
+      { key: "morning", conv: "us", fallbackTitle: "美股收盤與科技巨頭表現", fallbackDesc: "涵蓋標普 500、那斯達克、費半、道瓊指數與美股科技 ADR（+ 上漲 / - 下跌）" },
+    ];
+
+    let totalMarketHits = filteredMacro.length;
+    const htmlBlocks = [];
+
+    for (const b of boards) {
+      const groupData = edMap[b.key] || state.editionMarketsCache[b.key];
+      if (!groupData || !Array.isArray(groupData.items) || groupData.items.length === 0) continue;
+      const rawIndices = Array.isArray(groupData.indices)
+        ? groupData.indices
+        : groupData.items.filter((x) => x.group === "index");
+      const rawStocks = Array.isArray(groupData.stocks)
+        ? groupData.stocks
+        : groupData.items.filter((x) => x.group !== "index");
+
+      const indices = filterMarketItems(rawIndices);
+      const stocks = filterMarketItems(rawStocks);
+      totalMarketHits += indices.length + stocks.length;
+      if (indices.length === 0 && stocks.length === 0) continue;
+
+      const idxCols = indices.length <= 2 ? "2" : "4";
+      const stkCols = stocks.length === 6 ? "3" : stocks.length <= 2 ? "2" : "4";
+      const title = groupData.title || b.fallbackTitle;
+      const desc = groupData.description || b.fallbackDesc;
+
+      htmlBlocks.push(`<section class="macro-section market-focus-section" data-market-convention="${b.conv}">
+        <div class="macro-section__head">
+          <h2>${escapeHtml(title)}</h2>
+          <p class="macro-section__note">${escapeHtml(desc)}</p>
+        </div>
+        <div class="market-ledger-groups">
+          ${
+            indices.length
+              ? `<div class="market-ledger-group">
+                  <h3>主要指數</h3>
+                  <div class="market-grid" data-cols="${idxCols}">
+                    ${indices.map((item) => renderMarketCell(item, "market-cell")).join("")}
+                  </div>
+                </div>`
+              : ""
+          }
+          ${
+            stocks.length
+              ? `<div class="market-ledger-group">
+                  <h3>重點標的</h3>
+                  <div class="market-grid" data-cols="${stkCols}">
+                    ${stocks.map((item) => renderMarketCell(item, "market-cell")).join("")}
+                  </div>
+                </div>`
+              : ""
+          }
+        </div>
+      </section>`);
+    }
+
+    if (totalMarketHits === 0) {
+      allMktsSec.hidden = true;
+      allMktsSec.innerHTML = "";
+      if (emptyState) emptyState.hidden = false;
+      return;
+    }
+
+    if (emptyState) emptyState.hidden = true;
+    allMktsSec.hidden = htmlBlocks.length === 0;
+    allMktsSec.innerHTML = htmlBlocks.join("");
   }
 
   function updateMasthead(payload) {
@@ -624,24 +731,26 @@
       btn.setAttribute("aria-pressed", k === ed.key ? "true" : "false");
     });
 
-    document.querySelectorAll("[data-view-switch]").forEach((btn) => {
-      const v = btn.getAttribute("data-view-switch");
-      btn.setAttribute("aria-pressed", v === state.view ? "true" : "false");
-    });
-
     const stories = Array.isArray(payload.stories) ? payload.stories : [];
+    const macroItems = payload.macro_indicators || payload.macro?.items || [];
+    const edMap = payload.edition_markets || payload.macro?.edition_markets || state.editionMarketsCache || {};
+    const twCnt = (edMap.evening?.items || []).length;
+    const usCnt = (edMap.morning?.items || []).length;
+    const mktCount = macroItems.length + (twCnt && usCnt ? twCnt + usCnt : (payload.market_focus || []).length);
+
     const counts = {
       all: stories.length,
+      markets: mktCount,
       business_tech: stories.filter((s) => s.section === "business_tech").length,
       deep: stories.filter((s) => s.section === "deep").length,
-      unverified: stories.filter((s) => Boolean(s.unverified_notice)).length,
     };
-    document.querySelectorAll("[data-filter]").forEach((btn) => {
-      const f = btn.getAttribute("data-filter");
-      btn.setAttribute("aria-pressed", state.view === "today" && f === state.filter ? "true" : "false");
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      const t = btn.getAttribute("data-tab");
+      btn.setAttribute("aria-pressed", t === state.tab ? "true" : "false");
       const badge = btn.querySelector(".filter-btn__count");
-      if (badge && Object.prototype.hasOwnProperty.call(counts, f)) {
-        badge.textContent = `(${counts[f]})`;
+      if (badge && Object.prototype.hasOwnProperty.call(counts, t)) {
+        badge.textContent = `(${counts[t]})`;
       }
     });
   }
@@ -657,46 +766,48 @@
       .join("");
   }
 
-  function syncViewVisibility() {
-    const isArchive = state.view === "archive";
-    const todaySectionIds = [
+  function syncTabVisibility() {
+    const tab = state.tab;
+    const allIds = [
       "macro-section",
       "market-focus-section",
+      "all-markets-section",
       "yutinghao-section",
       "lead-section",
       "secondary-section",
+      "pure-grid-section",
+      "archive-section",
       "empty-state",
       "error-state",
     ];
-    const archiveSec = document.getElementById("archive-section");
-    if (archiveSec) archiveSec.hidden = !isArchive;
+
+    allIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
 
     const marketsBtn = document.getElementById("toggle-markets-btn");
     if (marketsBtn) {
-      marketsBtn.disabled = isArchive;
+      marketsBtn.hidden = tab !== "all";
       marketsBtn.setAttribute("aria-pressed", state.marketsCollapsed ? "true" : "false");
       marketsBtn.textContent = state.marketsCollapsed ? "展開行情" : "收合行情";
     }
 
-    if (isArchive) {
-      todaySectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.hidden = true;
-      });
-    } else {
-      const macroSec = document.getElementById("macro-section");
-      const mktSec = document.getElementById("market-focus-section");
-      const ytSec = document.getElementById("yutinghao-section");
-      if (macroSec) macroSec.hidden = state.marketsCollapsed;
-      if (mktSec && state.marketsCollapsed) mktSec.hidden = true;
-      if (ytSec) ytSec.hidden = false;
-    }
-
     const searchInput = document.getElementById("news-search");
     if (searchInput) {
-      searchInput.placeholder = isArchive
-        ? "搜尋歷日新聞標題、大綱或來源…"
-        : "搜尋新聞（按 / 快捷檢索）…";
+      const placeholders = {
+        all: "搜尋新聞（按 / 快捷檢索）…",
+        markets: "篩選指數、股票名稱或代號（如 2330、NVDA、VIX）…",
+        business_tech: "搜尋商業與科技供應鏈報導…",
+        deep: "搜尋深度專題與公共議題…",
+        archive: "搜尋歷日新聞標題、大綱或來源…",
+      };
+      searchInput.placeholder = placeholders[tab] || placeholders.all;
+    }
+
+    if (tab === "archive") {
+      const archSec = document.getElementById("archive-section");
+      if (archSec) archSec.hidden = false;
     }
   }
 
@@ -861,11 +972,12 @@
     }
   }
 
-  function setView(targetView) {
-    state.view = targetView === "archive" ? "archive" : "today";
+  function setTab(targetTab) {
+    const valid = ["all", "markets", "business_tech", "deep", "archive"];
+    state.tab = valid.includes(targetTab) ? targetTab : "all";
     syncUrlState();
     renderAll();
-    if (state.view === "archive" && !state.archive && !state.archiveLoading) {
+    if (state.tab === "archive" && !state.archive && !state.archiveLoading) {
       loadArchiveData(false);
     }
   }
@@ -873,47 +985,96 @@
   function renderAll() {
     const payload = state.payload;
     if (!payload) {
-      syncViewVisibility();
-      if (state.view === "archive") renderArchive();
+      syncTabVisibility();
+      if (state.tab === "archive") renderArchive();
       return;
     }
 
     const activeEditionKey = state.editionOverride || payload.edition?.key || "morning";
     updateMasthead(payload);
-    syncViewVisibility();
+    syncTabVisibility();
     renderColophon(payload);
 
-    if (state.view === "archive") {
+    if (state.tab === "archive") {
       renderArchive();
       return;
     }
 
-    renderMacroBar(payload);
-    renderMarketFocus(payload, activeEditionKey);
-    if (state.marketsCollapsed) {
-      const mktSec = document.getElementById("market-focus-section");
-      if (mktSec) mktSec.hidden = true;
-    }
-    renderYutinghaoBriefing(payload);
-
-    const allStories = Array.isArray(payload.stories) ? payload.stories : [];
-    const filtered = filterStories(allStories);
-
-    const leadContainer = document.getElementById("lead-stories-container");
-    const leadSection = document.getElementById("lead-section");
-    const secondarySection = document.getElementById("secondary-section");
-    const bizContainer = document.getElementById("biz-stories-container");
-    const deepContainer = document.getElementById("deep-stories-container");
-    const emptyState = document.getElementById("empty-state");
-
-    if (filtered.length === 0) {
-      if (leadSection) leadSection.hidden = true;
-      if (secondarySection) secondarySection.hidden = true;
-      if (emptyState) emptyState.hidden = false;
+    if (state.tab === "markets") {
+      renderAllMarketsTab(payload);
       return;
     }
 
-    if (emptyState) emptyState.hidden = true;
+    const allStories = Array.isArray(payload.stories) ? payload.stories : [];
+    const leadSection = document.getElementById("lead-section");
+    const leadHeading = document.getElementById("lead-heading");
+    const leadContainer = document.getElementById("lead-stories-container");
+    const secondarySection = document.getElementById("secondary-section");
+    const bizContainer = document.getElementById("biz-stories-container");
+    const deepContainer = document.getElementById("deep-stories-container");
+    const pureSection = document.getElementById("pure-grid-section");
+    const pureHeading = document.getElementById("pure-grid-heading");
+    const pureDesc = document.getElementById("pure-grid-desc");
+    const pureContainer = document.getElementById("pure-grid-container");
+    const emptyState = document.getElementById("empty-state");
+
+    // 純商業與科技新聞分頁（不含任何數據列、財經皓角與深度專題）
+    if (state.tab === "business_tech") {
+      const filtered = filterStories(allStories, "business_tech");
+      if (filtered.length === 0) {
+        if (emptyState) emptyState.hidden = false;
+        return;
+      }
+      const leads = filtered.slice(0, 2);
+      const rest = filtered.slice(2);
+      if (leadSection && leadContainer) {
+        leadSection.hidden = false;
+        if (leadHeading) leadHeading.textContent = "商業與科技焦點頭條";
+        leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
+      }
+      if (rest.length > 0 && pureSection && pureContainer) {
+        pureSection.hidden = false;
+        if (pureHeading) pureHeading.textContent = "商業與科技供應鏈報導";
+        if (pureDesc) pureDesc.textContent = "財報動態、資本支出、算力基建與總經定價";
+        pureContainer.innerHTML = rest.map((s) => renderSecondaryCard(s, false)).join("");
+      }
+      bindImageFallbacks();
+      return;
+    }
+
+    // 純深度專題分頁（不含任何數據列、財經皓角與商業新聞）
+    if (state.tab === "deep") {
+      const filtered = filterStories(allStories, "deep");
+      if (filtered.length === 0) {
+        if (emptyState) emptyState.hidden = false;
+        return;
+      }
+      if (pureSection && pureContainer) {
+        pureSection.hidden = false;
+        if (pureHeading) pureHeading.textContent = "深度專題與公共議題";
+        if (pureDesc) pureDesc.textContent = "產業結構轉型、能源政策、地緣政經與深度調查報導";
+        pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, true)).join("");
+      }
+      bindImageFallbacks();
+      return;
+    }
+
+    // 全部總覽（完整涵蓋總經與當期股市數據 ＋ 財經皓角 ＋ 新聞與深度專題）
+    const macroSec = document.getElementById("macro-section");
+    const mktSec = document.getElementById("market-focus-section");
+    const ytSec = document.getElementById("yutinghao-section");
+    if (macroSec) macroSec.hidden = state.marketsCollapsed;
+    renderMacroBar(payload);
+    renderMarketFocus(payload, activeEditionKey);
+    if (mktSec && state.marketsCollapsed) mktSec.hidden = true;
+    if (ytSec) ytSec.hidden = false;
+    renderYutinghaoBriefing(payload);
+
+    const filtered = filterStories(allStories, null);
+    if (filtered.length === 0) {
+      if (emptyState) emptyState.hidden = false;
+      return;
+    }
 
     const leads = filtered.slice(0, 2);
     const leadIds = new Set(leads.map((s) => s.id));
@@ -921,13 +1082,12 @@
 
     if (leadSection && leadContainer) {
       leadSection.hidden = false;
+      if (leadHeading) leadHeading.textContent = "今日焦點頭條";
       leadContainer.innerHTML = leads.map((s, i) => renderLeadStory(s, i)).join("");
     }
 
     const bizStories = rest.filter((s) => s.section === "business_tech");
     const deepStories = rest.filter((s) => s.section === "deep");
-
-    // 若深度專題已被選入雙頭條，也在深度專題欄保留完整呈現，確保讀者能直接對照閱讀
     const deepForColumn =
       deepStories.length > 0
         ? deepStories
@@ -939,12 +1099,12 @@
     if (bizContainer) {
       bizContainer.innerHTML = bizStories.length
         ? bizStories.map((s) => renderSecondaryCard(s, false)).join("")
-        : `<div class="state-banner"><h3>商業與科技供應鏈新聞已列於上方雙頭條</h3><p>目前篩選條件下的高分商業與科技報導已於「今日深度雙頭條」完整展開。</p></div>`;
+        : `<div class="state-banner"><h3>商業與科技供應鏈新聞已列於上方雙頭條</h3><p>目前篩選條件下的高分商業與科技報導已於「今日焦點頭條」完整展開。</p></div>`;
     }
     if (deepContainer) {
       deepContainer.innerHTML = deepForColumn.length
         ? deepForColumn.map((s) => renderSecondaryCard(s, true)).join("")
-        : `<div class="state-banner"><h3>無符合篩選條件之深度專題</h3><p>請切換至「全部高價值新聞」或清除檢索關鍵字以檢視報導者與公視新聞網專題。</p></div>`;
+        : `<div class="state-banner"><h3>無符合篩選條件之深度專題</h3><p>請清除檢索字詞以瀏覽本期完整深度專題。</p></div>`;
     }
 
     bindImageFallbacks();
@@ -982,20 +1142,17 @@
   function syncUrlState() {
     try {
       const url = new URL(window.location.href);
-      if (state.view === "archive") {
-        url.searchParams.set("view", "archive");
+      url.searchParams.delete("view");
+      url.searchParams.delete("section");
+      if (state.tab && state.tab !== "all") {
+        url.searchParams.set("tab", state.tab);
       } else {
-        url.searchParams.delete("view");
+        url.searchParams.delete("tab");
       }
       if (state.archiveMonth && state.archiveMonth !== "all") {
         url.searchParams.set("month", state.archiveMonth);
       } else {
         url.searchParams.delete("month");
-      }
-      if (state.filter && state.filter !== "all") {
-        url.searchParams.set("section", state.filter);
-      } else {
-        url.searchParams.delete("section");
       }
       if (state.query.trim()) {
         url.searchParams.set("q", state.query.trim());
@@ -1011,16 +1168,20 @@
   function readUrlState() {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("view") === "archive") {
-        state.view = "archive";
+      const tabParam = params.get("tab");
+      if (tabParam && ["all", "markets", "business_tech", "deep", "archive"].includes(tabParam)) {
+        state.tab = tabParam;
+      } else if (params.get("view") === "archive") {
+        state.tab = "archive";
+      } else {
+        const sec = params.get("section");
+        if (sec && ["markets", "business_tech", "deep"].includes(sec)) {
+          state.tab = sec;
+        }
       }
       const m = params.get("month");
       if (m && /^\d{4}-\d{2}$/.test(m)) {
         state.archiveMonth = m;
-      }
-      const sec = params.get("section");
-      if (sec && ["all", "business_tech", "deep", "unverified"].includes(sec)) {
-        state.filter = sec;
       }
       const q = params.get("q");
       if (q) {
@@ -1052,7 +1213,7 @@
       const fresh = await resp.json();
       state.payload = fresh;
       state.lastCheckedAt = Date.now();
-      if (state.view === "archive" || state.archive) {
+      if (state.tab === "archive" || state.archive) {
         await loadArchiveData(true);
       }
       renderAll();
@@ -1104,9 +1265,9 @@
         return;
       }
 
-      const viewBtn = ev.target.closest("[data-view-switch]");
-      if (viewBtn) {
-        setView(viewBtn.getAttribute("data-view-switch") || "today");
+      const tabBtn = ev.target.closest("[data-tab]");
+      if (tabBtn) {
+        setTab(tabBtn.getAttribute("data-tab") || "all");
         return;
       }
 
@@ -1161,19 +1322,12 @@
         return;
       }
 
-      const filterBtn = ev.target.closest("[data-filter]");
-      if (filterBtn) {
-        state.filter = filterBtn.getAttribute("data-filter") || "all";
-        state.view = "today";
-        syncUrlState();
-        renderAll();
-        return;
-      }
-
       const editionBtn = ev.target.closest("[data-edition-switch]");
       if (editionBtn) {
         const targetEd = editionBtn.getAttribute("data-edition-switch");
-        state.view = "today";
+        if (state.tab === "archive") {
+          state.tab = "all";
+        }
         syncUrlState();
         loadEdition(targetEd);
         return;
@@ -1181,7 +1335,6 @@
 
       const resetBtn = ev.target.closest("[data-reset-filters]");
       if (resetBtn) {
-        state.filter = "all";
         state.query = "";
         const input = document.getElementById("news-search");
         if (input) input.value = "";
@@ -1195,7 +1348,7 @@
       searchInput.addEventListener("input", (ev) => {
         state.query = ev.target.value || "";
         syncUrlState();
-        if (state.view === "archive") {
+        if (state.tab === "archive") {
           renderArchive();
         } else {
           renderAll();
@@ -1238,7 +1391,7 @@
           input.value = "";
           state.query = "";
           syncUrlState();
-          if (state.view === "archive") {
+          if (state.tab === "archive") {
             renderArchive();
           } else {
             renderAll();
@@ -1308,7 +1461,7 @@
       }
     }
 
-    if (state.view === "archive") {
+    if (state.tab === "archive") {
       loadArchiveData(false);
     }
 
@@ -1320,7 +1473,7 @@
       state.lastCheckedAt = Date.now();
       renderAll();
     } catch (err) {
-      if (!state.payload && state.view === "today") {
+      if (!state.payload && state.tab !== "archive") {
         const errBox = document.getElementById("error-state");
         if (errBox) {
           errBox.hidden = false;

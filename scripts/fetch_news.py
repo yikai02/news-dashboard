@@ -55,6 +55,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "public" / "daily_news.json"
 DEFAULT_HTML = ROOT / "public" / "index.html"
 DEFAULT_ARCHIVE = ROOT / "public" / "news_archive.json"
+DEFAULT_TARGET_COUNT = 18
 SCHEMA_VERSION = 1
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 WEEKDAY_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
@@ -2284,7 +2285,14 @@ def _pick_representative(arts: list[Article], sec: str) -> Article:
     return max(pool, key=_rep_score)
 
 
-def build_stories(articles: list[Article], threshold: int, target_count: int = 12) -> tuple[list[dict], dict[str, list[Article]], dict]:
+def _series_prefix(title: str) -> str:
+    """偵測單一媒體系列專題前綴（如「AI鬧錢荒》」「企業生日快樂/」），避免同系列洗版。"""
+    t = (title or "").strip()
+    m = re.match(r"^([^》]{2,14})》", t) or re.match(r"^([^/／:：｜|]{2,10})[/／]", t)
+    return m.group(1).strip().lower() if m else ""
+
+
+def build_stories(articles: list[Article], threshold: int, target_count: int = DEFAULT_TARGET_COUNT) -> tuple[list[dict], dict[str, list[Article]], dict]:
     annotate(articles, _compile(STRONG_ENTITIES), _compile(WEAK_ENTITIES))
     groups = cluster(articles)
     candidates: list[dict] = []
@@ -2343,27 +2351,36 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = 1
     today_pool = [s for s in candidates if (s.get("publishedAt") or "").startswith(today_prefix)]
     overnight_pool = [s for s in candidates if not (s.get("publishedAt") or "").startswith(today_prefix)]
 
-    # 嚴格優先挑選當日新聞，不足 12 則才由昨夜 24 小時內隔夜新聞補齊，並保留專題與深度配額
+    # 嚴格優先挑選當日新聞，確保深度專題配額（預設 4 則）與系列專題多樣性（同系列最多 2 則）
     selected: list[dict] = []
     selected_ids: set[str] = set()
+    series_counts: dict[str, int] = {}
 
     def _add_picks(pool: list[dict], limit: int) -> None:
         taken = 0
         for st in pool:
             if st["id"] in selected_ids:
                 continue
+            pfx = _series_prefix(st.get("title") or "")
+            if pfx and series_counts.get(pfx, 0) >= 2:
+                continue
             selected.append(st)
             selected_ids.add(st["id"])
+            if pfx:
+                series_counts[pfx] = series_counts.get(pfx, 0) + 1
             taken += 1
             if taken >= limit or len(selected) >= target_count:
                 break
 
+    deep_quota = min(4, max(2, round(target_count * 4 / 18)))
     _add_picks([s for s in today_pool if s.get("isStrategicTopic")], 2)
-    _add_picks([s for s in today_pool if s.get("section") == "deep"], 2)
-    _add_picks(today_pool, target_count)
+    _add_picks([s for s in today_pool if s.get("section") == "deep"], deep_quota)
+    cur_deep = sum(1 for s in selected if s.get("section") == "deep")
+    if cur_deep < deep_quota:
+        _add_picks([s for s in overnight_pool if s.get("section") == "deep"], deep_quota - cur_deep)
+    _add_picks([s for s in today_pool if s.get("section") != "deep"], target_count)
     if len(selected) < target_count:
         _add_picks([s for s in overnight_pool if s.get("isStrategicTopic")], 1)
-        _add_picks([s for s in overnight_pool if s.get("section") == "deep"], 2)
         _add_picks(overnight_pool, target_count)
 
     selected.sort(key=lambda s: (0 if (s.get("publishedAt") or "").startswith(today_prefix) else 1, -s["score"], -s["mediaCount"], s["title"]))
@@ -2618,7 +2635,7 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
             if len(entry["outline"]) > len(prev.get("outline", "")):
                 prev["outline"] = entry["outline"]
 
-    merged_items = sorted(by_key.values(), key=lambda x: (-int(x.get("score") or 0), x.get("title", "")))[:24]
+    merged_items = sorted(by_key.values(), key=lambda x: (-int(x.get("score") or 0), x.get("title", "")))[:32]
     if merged_items:
         existing_day["items"] = merged_items
         days_map[date_str] = existing_day
@@ -3006,7 +3023,11 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     cnt_all = len(stories)
     cnt_biz = sum(1 for s in stories if s.get("section") == "business_tech")
     cnt_deep = sum(1 for s in stories if s.get("section") == "deep")
-    cnt_unv = sum(1 for s in stories if s.get("unverified_notice"))
+    ed_mkts_all = payload.get("edition_markets") or (payload.get("macro") or {}).get("edition_markets") or {}
+    macro_cnt = len(payload.get("macro_indicators") or (payload.get("macro") or {}).get("items") or [])
+    tw_cnt = len((ed_mkts_all.get("evening") or {}).get("items") or [])
+    us_cnt = len((ed_mkts_all.get("morning") or {}).get("items") or [])
+    cnt_markets = macro_cnt + (tw_cnt + us_cnt if (tw_cnt and us_cnt) else len(focus_items))
 
     src_status_html = "\n".join(
         f'<li class="source-status-item">{esc(s["name"])}（{esc(s.get("section") or s.get("group"))}）：{"%d 篇" % s["count"] if s.get("ok") else "備援快取"}</li>'
@@ -3171,26 +3192,23 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
       </div>
 
       <div class="masthead__controls">
-        <nav class="filter-nav" aria-label="新聞版面分類篩選">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
-            全部頭條<span class="filter-btn__count">({cnt_all})</span>
+        <nav class="primary-tabs" aria-label="網站主分區導覽">
+          <button type="button" class="filter-btn" data-tab="all" aria-pressed="true">
+            全部總覽<span class="filter-btn__count">({cnt_all})</span>
           </button>
-          <button type="button" class="filter-btn" data-filter="business_tech" aria-pressed="false">
+          <button type="button" class="filter-btn" data-tab="markets" aria-pressed="false">
+            市場數據<span class="filter-btn__count">({cnt_markets})</span>
+          </button>
+          <button type="button" class="filter-btn" data-tab="business_tech" aria-pressed="false">
             商業與科技<span class="filter-btn__count">({cnt_biz})</span>
           </button>
-          <button type="button" class="filter-btn" data-filter="deep" aria-pressed="false">
+          <button type="button" class="filter-btn" data-tab="deep" aria-pressed="false">
             深度專題<span class="filter-btn__count">({cnt_deep})</span>
           </button>
-          <button type="button" class="filter-btn" data-filter="unverified" aria-pressed="false">
-            單源提示<span class="filter-btn__count">({cnt_unv})</span>
-          </button>
-        </nav>
-        <div class="view-switch" role="group" aria-label="切換今日報版與歷日新聞歸檔">
-          <button type="button" class="view-btn" data-view-switch="today" aria-pressed="true">今日報版</button>
-          <button type="button" class="view-btn" data-view-switch="archive" aria-pressed="false">
+          <button type="button" class="filter-btn" data-tab="archive" aria-pressed="false">
             歷史歸檔<span id="archive-days-count" class="filter-btn__count">{esc(archive_days_badge)}</span>
           </button>
-        </div>
+        </nav>
       </div>
     </header>
 
@@ -3225,6 +3243,8 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           </div>
         </div>
       </section>
+
+      <section id="all-markets-section" class="dual-markets-stack" hidden aria-label="台股與美股完整市場數據"></section>
 
       {render_yutinghao(payload.get("yutinghaoBriefing"))}
 
@@ -3270,6 +3290,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           </div>
         </section>
       </div>
+
+      <section id="pure-grid-section" class="news-section" hidden aria-labelledby="pure-grid-heading">
+        <div class="section-header">
+          <h2 id="pure-grid-heading">分類專區報導</h2>
+          <p id="pure-grid-desc" class="section-header__desc"></p>
+        </div>
+        <div id="pure-grid-container" class="pure-story-grid"></div>
+      </section>
 
       <section id="archive-section" class="news-section archive-section" hidden aria-labelledby="archive-heading">
         <div class="section-header">
@@ -3363,7 +3391,7 @@ def run(args: argparse.Namespace) -> int:
             yutinghao_briefing = fut_yt.result()
         translate_articles(live_articles, existing_cache)
         # 正式環境 100% 僅使用真實 RSS/API 抓取之即時新聞，絕不混入任何 Seed 假資料或假網址
-        stories, story_articles, stats = build_stories(live_articles, args.threshold, target_count=12)
+        stories, story_articles, stats = build_stories(live_articles, args.threshold, target_count=args.count)
         attach_images(stories, story_articles, existing_cache.get("images_by_url"))
         analysed_count = len(live_articles)
     else:
@@ -3373,7 +3401,7 @@ def run(args: argparse.Namespace) -> int:
              "ok": True, "count": sum(1 for a in seed_articles if a.source.id == s.id), "error": None}
             for s in SOURCES
         ]
-        stories, story_articles, stats = build_stories(seed_articles, args.threshold, target_count=12)
+        stories, story_articles, stats = build_stories(seed_articles, args.threshold, target_count=args.count)
         attach_images(stories, story_articles)
         macro = collect_macro(args, edition_key=ed_key, sample_only=True)
         yutinghao_briefing = fetch_yutinghao_briefing(sample_only=True)
@@ -3482,6 +3510,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--archive", default="", help="永久歷史歸檔 JSON 路徑，預設為與 --out 同目錄之 news_archive.json")
     ap.add_argument("--backfill-git", action="store_true", help="從 Git 歷史提交回溯補齊過往每日新聞歸檔")
     ap.add_argument("--edition", choices=["auto", "morning", "evening"], default="auto")
+    ap.add_argument("--count", type=int, default=DEFAULT_TARGET_COUNT, help="每期精選新聞總則數，預設 18")
     ap.add_argument("--threshold", type=int, default=80, help="重要性分數門檻，預設 80")
     ap.add_argument("--sample", action="store_true", help="僅使用內建驗證資料（離線可用）")
     ap.add_argument("--ndc-score", type=int, default=None, help="手動指定景氣對策信號分數")

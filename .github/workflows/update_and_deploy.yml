@@ -179,7 +179,7 @@ jobs:
             PRIORITY="default"
             MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 準點排程超過 2.2 小時未觸發，請檢查 GitHub Token 是否到期。"
           else
-            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已更新並部署完畢，點擊直接查看最新 12 則頭條與財經皓角重點！"
+            MSG="Kyle's News（${EDITION_LABEL}，${DEPLOY_TIME}）已更新並部署完畢，點擊直接查看最新 18 則精選報導與台美市場數據！"
           fi
           curl -4 -fsS --retry 2 --max-time 10 \
             -H "Title: Dashboard Updated" \
