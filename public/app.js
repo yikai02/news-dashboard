@@ -1232,7 +1232,7 @@
     const usList = [
       { id: "AllUSA", label: "美股市值" },
       { id: "SPX500", label: "美股S&P" },
-      { id: "NASDAQ100", label: "美股 Nasdaq" },
+      { id: "NASDAQ100", label: "美股 NASDAQ" },
     ];
 
     if (scope === "tw") return twList;
