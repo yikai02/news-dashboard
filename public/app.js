@@ -973,6 +973,7 @@
             const digits = typeof it.digits === "number" ? it.digits : 2;
             const valStr = formatNumber(it.value, digits);
             const isHero = idx === 0 && (weight / totalW >= 0.16 || sorted.length % 2 === 1);
+            const priceText = isHero && it.mktcapView ? `${valStr} · ${it.mktcapView}` : valStr;
             return `<a class="tw-mobile-tile${isHero ? " tw-mobile-tile--hero" : ""}" data-heat="${bucket}" href="${escapeHtml(buildTradingViewSymbolUrl(it))}" target="_blank" rel="noopener noreferrer">
               <div class="tw-mobile-tile__top">
                 <span class="tw-mobile-tile__name">${escapeHtml(it.label)}</span>
@@ -980,7 +981,7 @@
               </div>
               <div class="tw-mobile-tile__bottom">
                 <span class="tw-mobile-tile__pct">${sign}${pct.toFixed(2)}%</span>
-                <span class="tw-mobile-tile__price">${escapeHtml(valStr)}${it.mktcapView ? ` · ${escapeHtml(it.mktcapView)}` : ""}</span>
+                <span class="tw-mobile-tile__price">${escapeHtml(priceText)}</span>
               </div>
             </a>`;
           })
@@ -1659,7 +1660,7 @@
       } else {
         url.searchParams.delete("scope");
       }
-      if (state.tab === "markets" && state.heatmapPinned && state.heatmapSource) {
+      if (state.tab === "markets" && state.marketScope !== "macro" && state.heatmapPinned && state.heatmapSource) {
         url.searchParams.set("heatmap", state.heatmapSource);
       } else {
         url.searchParams.delete("heatmap");
@@ -2437,9 +2438,12 @@
 
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator) || window.location.protocol === "file:") return;
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+    const doReg = () => navigator.serviceWorker.register("./sw.js").catch(() => {});
+    if (document.readyState === "complete") {
+      doReg();
+    } else {
+      window.addEventListener("load", doReg, { once: true });
+    }
   }
 
   applyTheme(getEffectiveTheme(), false);

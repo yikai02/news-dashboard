@@ -1838,6 +1838,7 @@ a.macro-cell:hover .market-cell__ext {
   min-block-size: 4.5rem;
   padding: 8px 10px;
   min-width: 0;
+  overflow: hidden;
   text-decoration: none;
   color: var(--color-heat-ink);
   background: var(--color-heat-flat);
@@ -1882,6 +1883,7 @@ a.macro-cell:hover .market-cell__ext {
   align-items: baseline;
   justify-content: space-between;
   gap: 6px;
+  min-width: 0;
 }
 
 .tw-mobile-tile__pct {
@@ -1889,6 +1891,7 @@ a.macro-cell:hover .market-cell__ext {
   font-size: var(--text-md);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 .tw-mobile-tile--hero .tw-mobile-tile__pct {
@@ -1901,6 +1904,9 @@ a.macro-cell:hover .market-cell__ext {
   opacity: 0.92;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .story-card {
