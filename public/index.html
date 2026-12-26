@@ -6,6 +6,7 @@
   <title>Kyle’s News｜現代商業與深度時事新聞</title>
   <meta name="description" content="Kyle’s News：現代商業、科技供應鏈與深度財經時事報版，整合台美股即時報價、板塊熱圖、全球總經原物料與永久歷日新聞歸檔。" />
   <link rel="canonical" href="https://yikai02.github.io/news-dashboard/" />
+  <link rel="alternate" type="application/rss+xml" title="Kyle’s News RSS 訂閱" href="./feed.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="Kyle’s News" />
@@ -43,33 +44,37 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Source+Serif+4:opsz,wght@8..60,600..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./tokens.css?v=df595cc8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css?v=2e772360" />
   <link rel="stylesheet" href="./base.css?v=2e98a9b1" />
-  <link rel="stylesheet" href="./styles.css?v=62ac3b43" />
+  <link rel="stylesheet" href="./styles.css?v=74a9fb3e" />
 </head>
-<body data-generated-at="2026-12-27T01:22:59+08:00">
+<body data-generated-at="2026-12-27T01:37:31+08:00">
   <a class="skip-link" href="#main-content">跳至主要新聞內容</a>
 
   <div class="page-frame">
     <header class="masthead" role="banner">
       <div class="masthead__utility">
         <div class="masthead__dateline">
-          <span id="masthead-date">2026-12-27 星期日 · 01:22 更新</span>
+          <span class="masthead__issue" id="masthead-issue">Vol. 1 · No. 37</span>
+          <span id="masthead-date">2026-12-27 星期日 · 01:37 更新</span>
           <span id="masthead-freshness" class="masthead__freshness"></span>
+          <span id="market-session-pills" class="session-pills" aria-label="台美股開盤狀態"></span>
         </div>
         <div class="search-tools">
           <div class="search-field">
             <label for="news-search">檢索</label>
             <input id="news-search" type="search" placeholder="搜尋新聞或代碼 ( / )" autocomplete="off" />
           </div>
-          <div class="utility-actions" role="group" aria-label="行情收合、即時更新與切換主題">
+          <div class="utility-actions" role="group" aria-label="收藏、行情收合、即時更新、快捷鍵與切換主題">
+            <button type="button" id="saved-filter-btn" class="utility-btn" data-toggle-saved-view aria-pressed="false" aria-label="僅檢視已收藏的報導" title="查看我的收藏">☆ 收藏</button>
             <button type="button" id="toggle-markets-btn" class="utility-btn" data-toggle-markets aria-pressed="false" aria-label="收合或展開首頁快覽報價帶">收合行情</button>
             <button type="button" id="refresh-news-btn" class="utility-btn" data-refresh-news aria-label="立即同步即時報價與雲端最新新聞">↻ 更新</button>
             <button type="button" id="theme-toggle" class="utility-btn" data-theme-toggle aria-label="切換深色或淺色主題" aria-pressed="false">
               <span data-theme-icon aria-hidden="true">☾</span>
               <span data-theme-label>深色</span>
             </button>
+            <button type="button" id="kbd-help-btn" class="utility-btn utility-btn--icon" data-open-kbd-help aria-label="鍵盤快捷鍵說明" title="鍵盤快捷鍵 ( ? )">?</button>
           </div>
         </div>
       </div>
@@ -88,6 +93,7 @@
         <button type="button" class="filter-btn" data-tab="archive" aria-pressed="false">歷史歸檔</button>
       </nav>
       <button type="button" id="sticky-top-btn" class="sticky-top-btn" data-back-to-top hidden aria-label="回到頁面頂部" title="回到頂部">↑</button>
+      <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
     </div>
 
     <main id="main-content">
@@ -105,18 +111,28 @@
           <button type="button" class="ticker-more-btn" data-open-markets-tab>完整市場與熱圖 →</button>
         </div>
         <div id="front-ticker-rail" class="front-ticker-rail">
-          <a class="ticker-chip" href="https://tw.tradingview.com/symbols/SP-SPX/" target="_blank" rel="noopener noreferrer" data-market="us" title="S&amp;P 500（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name">S&amp;P 500</span><span class="ticker-chip__val">7430.93</span><span class="ticker-chip__delta" data-trend="up">+0.71%</span></a>
-<a class="ticker-chip" href="https://tw.tradingview.com/symbols/NASDAQ-IXIC/" target="_blank" rel="noopener noreferrer" data-market="us" title="那斯達克指數（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name">那斯達克指數</span><span class="ticker-chip__val">25187.15</span><span class="ticker-chip__delta" data-trend="up">+0.63%</span></a>
-<a class="ticker-chip" href="https://tw.tradingview.com/symbols/NASDAQ-SOX/" target="_blank" rel="noopener noreferrer" data-market="us" title="費城半導體指數（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name">費城半導體指數</span><span class="ticker-chip__val">9743.25</span><span class="ticker-chip__delta" data-trend="down">-0.90%</span></a>
-<a class="ticker-chip" href="https://tw.tradingview.com/symbols/NVDA/" target="_blank" rel="noopener noreferrer" data-market="us" title="輝達 NVIDIA（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name">輝達 <abbr>NVIDIA</abbr></span><span class="ticker-chip__val">141.83</span><span class="ticker-chip__delta" data-trend="up">+0.72%</span></a>
-<a class="ticker-chip" href="https://tw.tradingview.com/symbols/TSM/" target="_blank" rel="noopener noreferrer" data-market="us" title="台積電 ADR（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name">台積電 <abbr>ADR</abbr></span><span class="ticker-chip__val">348.11</span><span class="ticker-chip__delta" data-trend="down">-0.50%</span></a>
-<a class="ticker-chip" href="https://tw.tradingview.com/symbols/TVC-US10Y/" target="_blank" rel="noopener noreferrer" data-market="us" title="US 10Y 殖利率（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name"><abbr>US</abbr> 10Y</span><span class="ticker-chip__val">5.028%</span><span class="ticker-chip__delta" data-trend="flat">0.00%</span></a>
-<a class="ticker-chip" href="https://tw.tradingview.com/symbols/TVC-DXY/" target="_blank" rel="noopener noreferrer" data-market="us" title="美元指數 (DXY)（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name">美元指數</span><span class="ticker-chip__val">106.06</span><span class="ticker-chip__delta" data-trend="down">-0.28%</span></a>
-<a class="ticker-chip" href="https://tw.tradingview.com/symbols/COMEX-GC1!/" target="_blank" rel="noopener noreferrer" data-market="us" title="紐約黃金期貨（點擊開啟 TradingView 走勢圖）"><span class="ticker-chip__name">黃金</span><span class="ticker-chip__val">3651.50</span><span class="ticker-chip__delta" data-trend="up">+0.91%</span></a>
+          <a class="ticker-chip" href="https://tw.tradingview.com/symbols/SP-SPX/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="sp500" title="S&amp;P 500（點擊檢視走勢圖）"><span class="ticker-chip__name">S&amp;P 500</span><span class="ticker-chip__val">7430.93</span><span class="ticker-chip__delta" data-trend="up">+0.71%</span></a>
+<a class="ticker-chip" href="https://tw.tradingview.com/symbols/NASDAQ-IXIC/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="nasdaq" title="那斯達克指數（點擊檢視走勢圖）"><span class="ticker-chip__name">那斯達克指數</span><span class="ticker-chip__val">25187.15</span><span class="ticker-chip__delta" data-trend="up">+0.63%</span></a>
+<a class="ticker-chip" href="https://tw.tradingview.com/symbols/NASDAQ-SOX/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="sox" title="費城半導體指數（點擊檢視走勢圖）"><span class="ticker-chip__name">費城半導體指數</span><span class="ticker-chip__val">9743.25</span><span class="ticker-chip__delta" data-trend="down">-0.90%</span></a>
+<a class="ticker-chip" href="https://tw.tradingview.com/symbols/NVDA/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="nvda" title="輝達 NVIDIA（點擊檢視走勢圖）"><span class="ticker-chip__name">輝達 <abbr>NVIDIA</abbr></span><span class="ticker-chip__val">141.83</span><span class="ticker-chip__delta" data-trend="up">+0.72%</span></a>
+<a class="ticker-chip" href="https://tw.tradingview.com/symbols/TSM/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="tsm" title="台積電 ADR（點擊檢視走勢圖）"><span class="ticker-chip__name">台積電 <abbr>ADR</abbr></span><span class="ticker-chip__val">348.11</span><span class="ticker-chip__delta" data-trend="down">-0.50%</span></a>
+<a class="ticker-chip" href="https://tw.tradingview.com/symbols/TVC-US10Y/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="us10y" title="US 10Y 殖利率（點擊檢視走勢圖）"><span class="ticker-chip__name"><abbr>US</abbr> 10Y</span><span class="ticker-chip__val">5.028%</span><span class="ticker-chip__delta" data-trend="flat">0.00%</span></a>
+<a class="ticker-chip" href="https://tw.tradingview.com/symbols/TVC-DXY/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="dxy" title="美元指數 (DXY)（點擊檢視走勢圖）"><span class="ticker-chip__name">美元指數</span><span class="ticker-chip__val">106.06</span><span class="ticker-chip__delta" data-trend="down">-0.28%</span></a>
+<a class="ticker-chip" href="https://tw.tradingview.com/symbols/COMEX-GC1!/" target="_blank" rel="noopener noreferrer" data-market="us" data-quote-id="gold" title="紐約黃金期貨（點擊檢視走勢圖）"><span class="ticker-chip__name">黃金</span><span class="ticker-chip__val">3651.50</span><span class="ticker-chip__delta" data-trend="up">+0.91%</span></a>
         </div>
       </section>
 
+      <section id="exec-briefing-section" class="exec-briefing" aria-labelledby="exec-briefing-heading">
+        <div class="exec-briefing__head">
+          <h2 id="exec-briefing-heading">30 秒今日速讀</h2>
+          <p class="exec-briefing__note">今日頭條主軸與台美市場脈動提煉</p>
+        </div>
+        <ol id="exec-briefing-list" class="exec-briefing__list"><li><span class="exec-briefing__idx">01</span><span>焦點主軸：外資2027年展望!通膨壓力未退、美股多空分歧 <abbr>AI</abbr>資本支出飆至9250億美元。</span></li><li><span class="exec-briefing__idx">02</span><span>深度焦點：7年來查逾60件中藉挖角竊機密 學者籲政府強化跨部會合作。</span></li><li><span class="exec-briefing__idx">03</span><span>市場脈動：台股加權 38,040.02（+2.06%）、S&amp;P 500 7,430.93（+0.71%）、美債10Y 5.028%（0.00%）、黃金 3,651.50（+0.91%）。</span></li></ol>
+      </section>
+
       <section id="search-market-matches" class="search-market-matches" hidden aria-label="相符市場即時報價"></section>
+
+      <section id="saved-banner" class="saved-banner" hidden aria-live="polite"></section>
 
       <section id="all-markets-section" class="dual-markets-stack" hidden aria-label="台股、美股與總經完整市場數據"></section>
 
@@ -137,103 +153,15 @@
           <p class="section-header__desc">左側呈現核心摘要與核實事實，右側並陳跨媒體報導視角</p>
         </div>
         <div id="lead-stories-container" class="lead-stack">
-          <article class="lead-story" data-story-id="s85c84311">
+          <article class="lead-story" data-story-id="s7067d1ad" data-story-url="https://news.cnyes.com/news/id/6705371">
           <div class="lead-story__primary">
-            <h3 class="lead-story__headline"><a href="https://money.udn.com/money/story/5603/9963976" target="_blank" rel="noopener noreferrer">前11月外資投資大陸金額年減4.6%</a></h3>
-            <div class="story-meta">
-              <span class="story-meta__item story-meta__score" data-toggle-story="s85c84311" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 81</span>
-              <span class="story-meta__item">經濟日報</span>
-              <span class="story-meta__item">商業與科技</span>
-              <time class="story-meta__item" datetime="2026-12-27T00:55:45+08:00">12/27 00:55</time>
-            </div>
-            <div class="fact-ledger-figure" role="group" aria-label="核心數據摘要">
-      <p class="fact-ledger-figure__title">核心數據摘要</p>
-      <dl class="fact-ledger-figure__grid"><div class="fact-ledger-figure__cell">
-          <dt>交叉核實：經濟日報</dt>
-          <dd>6616.3億元</dd>
-        </div></dl>
-    </div>
-            <p class="lead-story__summary">大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。</p>
-            <details class="inline-disclosure">
-              <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
-              <div class="inline-disclosure__body">
-                <div class="core-facts-box">
-                  <ul class="core-facts-list"><li>大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。<span class="core-facts-list__sources">［經濟日報］</span></li></ul>
-                </div>
-              </div>
-            </details>
-            <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="s85c84311" aria-expanded="false" aria-controls="drawer-s85c84311">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-s85c84311" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>28 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>6 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。<span class="core-facts-list__sources">［經濟日報］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">經濟日報</span>
-                <span class="perspective-item__angle">市場定價與外資籌碼</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://money.udn.com/money/story/5603/9963976" target="_blank" rel="noopener noreferrer">前11月外資投資大陸金額年減4.6%</a></p>
-              <p class="perspective-item__focus">大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>經濟日報</strong>：前11月外資投資大陸金額年減4.6%</span><a href="https://money.udn.com/money/story/5603/9963976" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-          </div>
-          <aside class="perspective-panel" aria-label="頭條 1 媒體視角對照">
-            <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="s85c84311" aria-expanded="false" aria-controls="persp-s85c84311">
-              <span>媒體視角對照</span>
-              <span data-toggle-label>展開</span>
-            </button>
-            <div id="persp-s85c84311" class="perspective-panel__body" data-open="false">
-              <div class="perspective-panel__inner">
-                <div>
-                  <div class="perspective-panel__head">
-                    <h4>媒體視角對照</h4>
-                    <p class="perspective-panel__sub">跨媒體報導角度對照</p>
-                  </div>
-                  <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">經濟日報</span>
-                <span class="perspective-item__angle">市場定價與外資籌碼</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://money.udn.com/money/story/5603/9963976" target="_blank" rel="noopener noreferrer">前11月外資投資大陸金額年減4.6%</a></p>
-              <p class="perspective-item__focus">大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。</p>
-            </li></ul>
-                </div>
-                <div class="unverified-callout" role="note"><strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。</div>
-              </div>
-            </div>
-          </aside>
-        </article><article class="lead-story" data-story-id="s7067d1ad">
-          <div class="lead-story__primary">
-            <h3 class="lead-story__headline"><a href="https://news.cnyes.com/news/id/6705371" target="_blank" rel="noopener noreferrer">外資2027年展望!通膨壓力未退、美股多空分歧 <abbr>AI</abbr>資本支出飆至9250億美元</a></h3>
+            <h3 class="lead-story__headline"><a href="https://news.cnyes.com/news/id/6705371" target="_blank" rel="noopener noreferrer" data-story-link="s7067d1ad">外資2027年展望!通膨壓力未退、美股多空分歧 <abbr>AI</abbr>資本支出飆至9250億美元</a></h3>
             <div class="story-meta">
               <span class="story-meta__item story-meta__score" data-toggle-story="s7067d1ad" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 93</span>
               <span class="story-meta__item">鉅亨網 Anue</span>
               <span class="story-meta__item">商業與科技</span>
               <time class="story-meta__item" datetime="2026-12-26T18:10:04+08:00">12/26 18:10</time>
+              <button type="button" class="bookmark-btn" data-bookmark-story="s7067d1ad" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
             </div>
             <figure class="lead-story__media">
               <img src="https://cimg.cnyes.cool/prod/news/6705371/xl/f9cc465cda13e9e87a09aa4d8647bb32.jpg" alt="外資2027年展望!通膨壓力未退、美股多空分歧 AI資本支出飆至9250億美元" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback-story="s7067d1ad" />
@@ -244,7 +172,7 @@
               <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
               <div class="inline-disclosure__body">
                 <div class="core-facts-box">
-                  <ul class="core-facts-list"><li>大摩看標普500仍有約20%上漲空間,小摩則將目標由8200點下調至7700點。<span class="core-facts-list__sources">［鉅亨網 Anue、工商時報 / Yahoo 財經］</span></li><li>Bernstein估四大科技2027年資本支出達9250億美元,<abbr>AI</abbr>投資壓力加重自由現金流。<span class="core-facts-list__sources">［鉅亨網 Anue、工商時報 / Yahoo 財經］</span></li><li>高盛、野村預期Fed 2027年仍有升息空間,短期借貸成本恐難明顯下降。<span class="core-facts-list__sources">［鉅亨網 Anue、工商時報 / Yahoo 財經］</span></li></ul>
+                  <ul class="core-facts-list"><li>大摩看標普500仍有約20%上漲空間,小摩則將目標由8200點下調至7700點。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>Bernstein估四大科技2027年資本支出達9250億美元,<abbr>AI</abbr>投資壓力加重自由現金流。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>高盛、野村預期Fed 2027年仍有升息空間,短期借貸成本恐難明顯下降。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li></ul>
                 </div>
               </div>
             </details>
@@ -264,7 +192,7 @@
             </dl>
             <div class="core-facts-box">
               <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>大摩看標普500仍有約20%上漲空間,小摩則將目標由8200點下調至7700點。<span class="core-facts-list__sources">［鉅亨網 Anue、工商時報 / Yahoo 財經］</span></li><li>Bernstein估四大科技2027年資本支出達9250億美元,<abbr>AI</abbr>投資壓力加重自由現金流。<span class="core-facts-list__sources">［鉅亨網 Anue、工商時報 / Yahoo 財經］</span></li><li>高盛、野村預期Fed 2027年仍有升息空間,短期借貸成本恐難明顯下降。<span class="core-facts-list__sources">［鉅亨網 Anue、工商時報 / Yahoo 財經］</span></li></ul>
+              <ul class="core-facts-list"><li>大摩看標普500仍有約20%上漲空間,小摩則將目標由8200點下調至7700點。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>Bernstein估四大科技2027年資本支出達9250億美元,<abbr>AI</abbr>投資壓力加重自由現金流。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>高盛、野村預期Fed 2027年仍有升息空間,短期借貸成本恐難明顯下降。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li></ul>
             </div>
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
@@ -287,28 +215,133 @@
       </div>
     </div>
           </div>
-          <aside class="perspective-panel" aria-label="頭條 2 媒體視角對照">
+          <aside class="perspective-panel" aria-label="頭條 1 編輯脈絡與數據卡">
             <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="s7067d1ad" aria-expanded="false" aria-controls="persp-s7067d1ad">
-              <span>媒體視角對照</span>
+              <span>編輯脈絡與數據卡</span>
               <span data-toggle-label>展開</span>
             </button>
             <div id="persp-s7067d1ad" class="perspective-panel__body" data-open="false">
               <div class="perspective-panel__inner">
                 <div>
                   <div class="perspective-panel__head">
-                    <h4>媒體視角對照</h4>
-                    <p class="perspective-panel__sub">跨媒體報導角度對照</p>
+                    <h4>編輯脈絡與數據卡</h4>
+                    <p class="perspective-panel__sub">綜合評分 93 / 100 · 核心事實與影響維度</p>
                   </div>
-                  <ul class="perspective-list"><li class="perspective-item">
+                  <div class="context-panel">
+              <div class="context-tags"><span class="context-tag">財報與資本配置</span><span class="context-tag">利率與法規政策</span><span class="context-tag">供應鏈與整併</span></div>
+              <div class="context-meters"><div class="context-meter">
+              <div class="context-meter__row"><span>跨媒體共鳴</span><code>30/35</code></div>
+              <div class="context-meter__track"><span style="inline-size:86%"></span></div>
+            </div><div class="context-meter">
+              <div class="context-meter__row"><span>實質結構影響</span><code>35/35</code></div>
+              <div class="context-meter__track"><span style="inline-size:100%"></span></div>
+            </div><div class="context-meter">
+              <div class="context-meter__row"><span>數據事實密度</span><code>20/20</code></div>
+              <div class="context-meter__track"><span style="inline-size:100%"></span></div>
+            </div><div class="context-meter">
+              <div class="context-meter__row"><span>時效持久度</span><code>8/10</code></div>
+              <div class="context-meter__track"><span style="inline-size:80%"></span></div>
+            </div></div>
+              <ul class="context-facts"><li>大摩看標普500仍有約20%上漲空間,小摩則將目標由8200點下調至7700點。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>Bernstein估四大科技2027年資本支出達9250億美元,<abbr>AI</abbr>投資壓力加重自由現金流。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>高盛、野村預期Fed 2027年仍有升息空間,短期借貸成本恐難明顯下降。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li></ul>
+            </div>
+                </div>
+                <div class="unverified-callout" role="note"><strong>編輯核實：</strong>由 鉅亨網 Anue 具名報導，含完整公開數據與事件脈絡。</div>
+              </div>
+            </div>
+          </aside>
+        </article><article class="lead-story" data-story-id="s6496eacf" data-story-url="https://news.cnyes.com/news/id/6704992">
+          <div class="lead-story__primary">
+            <h3 class="lead-story__headline"><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer" data-story-link="s6496eacf">輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</a></h3>
+            <div class="story-meta">
+              <span class="story-meta__item story-meta__score" data-toggle-story="s6496eacf" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 89</span>
+              <span class="story-meta__item">鉅亨網 Anue</span>
+              <span class="story-meta__item">商業與科技</span>
+              <time class="story-meta__item" datetime="2026-12-26T21:10:02+08:00">12/26 21:10</time>
+              <button type="button" class="bookmark-btn" data-bookmark-story="s6496eacf" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+            </div>
+            <figure class="lead-story__media">
+              <img src="https://cimg.cnyes.cool/prod/news/6704992/xl/f5ee16d658b4198e64a6e9adcccbfdc5.jpg" alt="輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年AI 20大趨勢" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback-story="s6496eacf" />
+              <figcaption>圖／鉅亨網 Anue</figcaption>
+            </figure>
+            <p class="lead-story__summary">矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。 企業端將迎來商業模式轉型,<abbr>AI</abbr>代理、資安、財會及支付規則可能重塑營收與責任。 Google、OpenAI、Anthropic與輝達等競爭升溫,開放模型、算力與晶片格局恐重分配。</p>
+            <details class="inline-disclosure">
+              <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
+              <div class="inline-disclosure__body">
+                <div class="core-facts-box">
+                  <ul class="core-facts-list"><li>矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>企業端將迎來商業模式轉型,<abbr>AI</abbr>代理、資安、財會及支付規則可能重塑營收與責任。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>Google、OpenAI、Anthropic與輝達等競爭升溫,開放模型、算力與晶片格局恐重分配。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
+                </div>
+              </div>
+            </details>
+            <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="s6496eacf" aria-expanded="false" aria-controls="drawer-s6496eacf">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-s6496eacf" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>30 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
+            </dl>
+            <div class="core-facts-box">
+              <h4>核心核實事實</h4>
+              <ul class="core-facts-list"><li>矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>企業端將迎來商業模式轉型,<abbr>AI</abbr>代理、資安、財會及支付規則可能重塑營收與責任。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>Google、OpenAI、Anthropic與輝達等競爭升溫,開放模型、算力與晶片格局恐重分配。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
+            </div>
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">資本預算與財報配置</span>
+                <span class="perspective-item__angle">先進技術與算力規格</span>
               </div>
-              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705371" target="_blank" rel="noopener noreferrer">外資2027年展望!通膨壓力未退、美股多空分歧 <abbr>AI</abbr>資本支出飆至9250億美元</a></p>
-              <p class="perspective-item__focus">高盛、野村預期Fed 2027年仍有升息空間,短期借貸成本恐難明顯下降。</p>
+              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer">輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</a></p>
+              <p class="perspective-item__focus">矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。</p>
             </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</span><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>工商時報 / Yahoo 財經</strong>：輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</span><a href="https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%B8%82%E5%8D%A0%E7%8E%87%E6%81%90%E9%99%8D%E8%87%B350-openai%E5%B0%87%E6%8F%9B%E5%B8%A5-%E7%9F%BD%E8%B0%B7%E6%8A%95%E8%B3%87%E4%BA%BA%E9%A0%90%E6%B8%AC2027%E5%B9%B4ai-20%E5%A4%A7%E8%B6%A8%E5%8B%A2-131002293.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+          </div>
+          <aside class="perspective-panel" aria-label="頭條 2 編輯脈絡與數據卡">
+            <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="s6496eacf" aria-expanded="false" aria-controls="persp-s6496eacf">
+              <span>編輯脈絡與數據卡</span>
+              <span data-toggle-label>展開</span>
+            </button>
+            <div id="persp-s6496eacf" class="perspective-panel__body" data-open="false">
+              <div class="perspective-panel__inner">
+                <div>
+                  <div class="perspective-panel__head">
+                    <h4>編輯脈絡與數據卡</h4>
+                    <p class="perspective-panel__sub">綜合評分 89 / 100 · 核心事實與影響維度</p>
+                  </div>
+                  <div class="context-panel">
+              <div class="context-tags"><span class="context-tag">財報與資本配置</span><span class="context-tag">供應鏈與整併</span><span class="context-tag">技術與算力突破</span></div>
+              <div class="context-meters"><div class="context-meter">
+              <div class="context-meter__row"><span>跨媒體共鳴</span><code>30/35</code></div>
+              <div class="context-meter__track"><span style="inline-size:86%"></span></div>
+            </div><div class="context-meter">
+              <div class="context-meter__row"><span>實質結構影響</span><code>35/35</code></div>
+              <div class="context-meter__track"><span style="inline-size:100%"></span></div>
+            </div><div class="context-meter">
+              <div class="context-meter__row"><span>數據事實密度</span><code>14/20</code></div>
+              <div class="context-meter__track"><span style="inline-size:70%"></span></div>
+            </div><div class="context-meter">
+              <div class="context-meter__row"><span>時效持久度</span><code>10/10</code></div>
+              <div class="context-meter__track"><span style="inline-size:100%"></span></div>
+            </div></div>
+              <ul class="context-facts"><li>矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經、鉅亨網 Anue］</span></li><li>企業端將迎來商業模式轉型,<abbr>AI</abbr>代理、資安、財會及支付規則可能重塑營收與責任。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>Google、OpenAI、Anthropic與輝達等競爭升溫,開放模型、算力與晶片格局恐重分配。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
+            </div>
                 </div>
-                <div class="unverified-callout" role="note"><strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。</div>
+                <div class="unverified-callout" role="note"><strong>編輯核實：</strong>由 鉅亨網 Anue 具名報導，含完整公開數據與事件脈絡。</div>
               </div>
             </div>
           </aside>
@@ -323,6 +356,12 @@
         </div>
         <div class="yutinghao-grid">
           <article class="yutinghao-lead">
+            <div class="yt-lite-player" data-yt-embed="PCE88SNb_r8">
+              <button type="button" class="yt-lite-player__btn" data-yt-play="PCE88SNb_r8" aria-label="站內播放游庭皓本集影片：2026/12/24(四)年底聖誕劫 多頭能翻身?月線連三黑 美股到底了?">
+                <img src="https://i.ytimg.com/vi/PCE88SNb_r8/hqdefault.jpg" alt="2026/12/24(四)年底聖誕劫 多頭能翻身?月線連三黑 美股到底了?" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="yt-lite-player__badge"><span aria-hidden="true">▶</span> 站內即時播放</span>
+              </button>
+            </div>
             <h3><a href="https://www.youtube.com/watch?v=PCE88SNb_r8" target="_blank" rel="noopener noreferrer">2026/12/24(四)年底聖誕劫 多頭能翻身?月線連三黑 美股到底了?</a></h3>
             <p class="yutinghao-meta">發布：2026-12-24 09:08 ｜ 游庭皓的財經皓角</p>
             <p class="yutinghao-outline">本集《早晨財經速解讀》主要聚焦「年底聖誕劫 多頭能翻身?」與「月線連三黑 美股到底了?」。游庭皓先從隔夜美股四大指數與總經資金水位切入，接續研判台股防線、護盤政策與籌碼結構。</p>
@@ -362,66 +401,14 @@
             <p class="section-header__desc">財報動態、資本支出、算力基建與總經定價</p>
           </div>
           <div id="biz-stories-container" class="story-grid">
-            <article class="story-card" data-story-id="s6496eacf">
-          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer">輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s6496eacf" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 89</span>
-            <span class="story-meta__item">2 家報導</span>
-            <span class="story-meta__item">鉅亨網 Anue</span>
-            <time class="story-meta__item" datetime="2026-12-26T21:10:02+08:00">12/26 21:10</time>
-          </div>
-          <div class="story-card__body-split">
-              <p class="story-card__summary">矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。 企業端將迎來商業模式轉型,<abbr>AI</abbr>代理、資安、財會及支付規則可能重塑營收與責任。 Google、OpenAI、Anthropic與輝達等競爭升溫,開放模型、算力與晶片格局恐重分配。</p>
-              <figure class="story-card__thumb">
-                <img src="https://cimg.cnyes.cool/prod/news/6704992/xl/f5ee16d658b4198e64a6e9adcccbfdc5.jpg" alt="輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年AI 20大趨勢" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s6496eacf" />
-              </figure>
-            </div>
-          
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="s6496eacf" aria-expanded="false" aria-controls="drawer-s6496eacf">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-s6496eacf" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>30 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。<span class="core-facts-list__sources">［鉅亨網 Anue、工商時報 / Yahoo 財經］</span></li><li>企業端將迎來商業模式轉型,<abbr>AI</abbr>代理、資安、財會及支付規則可能重塑營收與責任。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>Google、OpenAI、Anthropic與輝達等競爭升溫,開放模型、算力與晶片格局恐重分配。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer">輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</a></p>
-              <p class="perspective-item__focus">矽谷投資人預測2027年<abbr>AI</abbr>將劇變,從自主研發、代理集群到端側運算都將加速。</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</span><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>工商時報 / Yahoo 財經</strong>：輝達市占率恐降至50%、OpenAI將換帥?矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</span><a href="https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%B8%82%E5%8D%A0%E7%8E%87%E6%81%90%E9%99%8D%E8%87%B350-openai%E5%B0%87%E6%8F%9B%E5%B8%A5-%E7%9F%BD%E8%B0%B7%E6%8A%95%E8%B3%87%E4%BA%BA%E9%A0%90%E6%B8%AC2027%E5%B9%B4ai-20%E5%A4%A7%E8%B6%A8%E5%8B%A2-131002293.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-        </article><article class="story-card" data-story-id="s0d47b209">
-          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705341" target="_blank" rel="noopener noreferrer">軟銀<abbr>SB</abbr> Energy <abbr>IPO</abbr>無限期喊停!OpenAI星際之門5000億美元資料中心面臨融資危機</a></h3>
+            <article class="story-card" data-story-id="s0d47b209" data-story-url="https://news.cnyes.com/news/id/6705341">
+          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705341" target="_blank" rel="noopener noreferrer" data-story-link="s0d47b209">軟銀<abbr>SB</abbr> Energy <abbr>IPO</abbr>無限期喊停!OpenAI星際之門5000億美元資料中心面臨融資危機</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="s0d47b209" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 88</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">鉅亨網 Anue</span>
             <time class="story-meta__item" datetime="2026-12-26T14:10:02+08:00">12/26 14:10</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s0d47b209" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">軟銀暫停<abbr>SB</abbr> Energy <abbr>IPO</abbr>,OpenAI俄亥俄州星際之門資料中心融資承壓,2028年投運目標面臨挑戰。 輝達30億美元投資及最高30億美元信貸額度均與<abbr>IPO</abbr>掛鉤,<abbr>SB</abbr>現金僅9.97億美元、負債達46億美元。 園區投資規模5000億美元,2027年租約、電力及審批期限增添變數。</p>
@@ -468,13 +455,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="sc9b22c9c">
-          <h3 class="story-card__headline"><a href="https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E9%80%BC%E8%BF%9197-%E5%A4%96%E5%AA%92%E7%88%86%E6%98%8E%E5%B9%B4q1%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E6%BC%B2%E5%83%B95%E8%87%B310-124100183.html" target="_blank" rel="noopener noreferrer">台積電產能利用率逼近97%!外媒爆明年Q1先進製程漲價5至10%</a></h3>
+        </article><article class="story-card" data-story-id="sc9b22c9c" data-story-url="https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E9%80%BC%E8%BF%9197-%E5%A4%96%E5%AA%92%E7%88%86%E6%98%8E%E5%B9%B4q1%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E6%BC%B2%E5%83%B95%E8%87%B310-124100183.html">
+          <h3 class="story-card__headline"><a href="https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E9%80%BC%E8%BF%9197-%E5%A4%96%E5%AA%92%E7%88%86%E6%98%8E%E5%B9%B4q1%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E6%BC%B2%E5%83%B95%E8%87%B310-124100183.html" target="_blank" rel="noopener noreferrer" data-story-link="sc9b22c9c">台積電產能利用率逼近97%!外媒爆明年Q1先進製程漲價5至10%</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="sc9b22c9c" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">工商時報 / Yahoo 財經</span>
             <time class="story-meta__item" datetime="2026-12-26T20:41:00+08:00">12/26 20:41</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sc9b22c9c" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">全球<abbr>AI</abbr>熱潮推升資料中心需求,台積電產能利用率飆升至97%逼近滿載。市場傳出,台積電不僅握有定價主導權,最快更將於2027年起調漲先進製程價格5至10%,急單與<abbr>HPC</abbr>額外訂單恐加收高額附加費。同時,台積電2奈米需求強勁,設計定案量達3奈米1.5倍,今年資本支出更上看640億美元,全力擴產以應對爆發性成長。</p>
@@ -521,13 +509,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="sfa9c3bca">
-          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705389" target="_blank" rel="noopener noreferrer">國家隊成形!無人機產值3年翻4倍 龔明鑫揭5年砸逾440億元採購5萬架</a></h3>
+        </article><article class="story-card" data-story-id="sfa9c3bca" data-story-url="https://news.cnyes.com/news/id/6705389">
+          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705389" target="_blank" rel="noopener noreferrer" data-story-link="sfa9c3bca">國家隊成形!無人機產值3年翻4倍 龔明鑫揭5年砸逾440億元採購5萬架</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="sfa9c3bca" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">鉅亨網 Anue</span>
             <time class="story-meta__item" datetime="2026-12-26T12:18:15+08:00">12/26 12:18</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sfa9c3bca" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">首屆2026總統盃無人機競賽決賽登場,龔明鑫指台灣無人機產值3年翻倍,今年估破200億元 經濟部未來5年擬編逾440億元,結合公部門約5萬架採購需求,打造非紅供應鏈國家隊 經濟部將投入逾100億元研發、建20餘處場域並鬆綁法規,推動台灣成亞太無人機中心</p>
@@ -574,66 +563,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="s1ccb0f8b">
-          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6704991" target="_blank" rel="noopener noreferrer">孫正義看好<abbr>AI</abbr>革命!估2040年產業規模達46兆美元、未來14年成長50倍</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s1ccb0f8b" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
-            <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item">鉅亨網 Anue</span>
-            <time class="story-meta__item" datetime="2026-12-26T11:10:02+08:00">12/26 11:10</time>
-          </div>
-          <div class="story-card__body-split">
-              <p class="story-card__summary">孫正義看好<abbr>AI</abbr>長期前景,稱現在是絕佳投資時機,<abbr>AI</abbr>泡沫疑慮與2000年網路泡沫相似。 他預估2040年超級智慧結合具身機器人產業規模達46兆美元,占全球<abbr>GDP</abbr> 20%,年利潤約25兆美元。 孫正義籲加強<abbr>AI</abbr>監管,並看好Arm、OpenAI與機器人布局;中國機器人供應鏈具優勢,美中市場將割裂。</p>
-              <figure class="story-card__thumb">
-                <img src="https://cimg.cnyes.cool/prod/news/6704991/xl/dfa25d2789f5446635a14018d4d67e33.jpg" alt="孫正義看好AI革命!估2040年產業規模達46兆美元、未來14年成長50倍" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s1ccb0f8b" />
-              </figure>
-            </div>
-          
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="s1ccb0f8b" aria-expanded="false" aria-controls="drawer-s1ccb0f8b">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-s1ccb0f8b" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>30 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>他預估2040年超級智慧結合具身機器人產業規模達46兆美元,占全球<abbr>GDP</abbr> 20%,年利潤約25兆美元。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>孫正義看好<abbr>AI</abbr>長期前景,稱現在是絕佳投資時機,<abbr>AI</abbr>泡沫疑慮與2000年網路泡沫相似。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>孫正義籲加強<abbr>AI</abbr>監管,並看好Arm、OpenAI與機器人布局;中國機器人供應鏈具優勢,美中市場將割裂。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6704991" target="_blank" rel="noopener noreferrer">孫正義看好<abbr>AI</abbr>革命!估2040年產業規模達46兆美元、未來14年成長50倍</a></p>
-              <p class="perspective-item__focus">孫正義看好<abbr>AI</abbr>長期前景,稱現在是絕佳投資時機,<abbr>AI</abbr>泡沫疑慮與2000年網路泡沫相似。</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：孫正義看好<abbr>AI</abbr>革命!估2040年產業規模達46兆美元、未來14年成長50倍</span><a href="https://news.cnyes.com/news/id/6704991" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-        </article><article class="story-card" data-story-id="s09aa3704">
-          <h3 class="story-card__headline"><a href="https://money.udn.com/money/story/5612/9963592" target="_blank" rel="noopener noreferrer">日月光投控11月營收月、年雙增 分析師持續看好後市營運表現</a></h3>
+        </article><article class="story-card" data-story-id="s09aa3704" data-story-url="https://money.udn.com/money/story/5612/9963592">
+          <h3 class="story-card__headline"><a href="https://money.udn.com/money/story/5612/9963592" target="_blank" rel="noopener noreferrer" data-story-link="s09aa3704">日月光投控11月營收月、年雙增 分析師持續看好後市營運表現</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="s09aa3704" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">經濟日報</span>
             <time class="story-meta__item" datetime="2026-12-26T15:13:29+08:00">12/26 15:13</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s09aa3704" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <p class="story-card__summary">日月光投控(3711)11月營收月增7.2%、年增61.5%,續創歷史新高,展望後市,法人機構表示,由於先進封測產能吃緊,且將延續至2027年,先進封測<abbr>ATM</abbr>需求大幅增長將有助未來營運表現。</p>
           
@@ -675,13 +612,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="sf3a0fa22">
-          <h3 class="story-card__headline"><a href="https://money.udn.com/money/story/5612/9963589" target="_blank" rel="noopener noreferrer">智伸科11月營收雙增 法人估明年 每股純益 進一步成長至13.7元</a></h3>
+        </article><article class="story-card" data-story-id="sf3a0fa22" data-story-url="https://money.udn.com/money/story/5612/9963589">
+          <h3 class="story-card__headline"><a href="https://money.udn.com/money/story/5612/9963589" target="_blank" rel="noopener noreferrer" data-story-link="sf3a0fa22">智伸科11月營收雙增 法人估明年 每股純益 進一步成長至13.7元</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="sf3a0fa22" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">經濟日報</span>
             <time class="story-meta__item" datetime="2026-12-26T15:11:44+08:00">12/26 15:11</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sf3a0fa22" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <p class="story-card__summary">智伸科(4551)11月營收月增0.8%、年增17.2%,營收表現符合市場預期;分析師表示,受惠於既有產品出貨穩定增長、半導體產品出貨倍增,2026年營運動能向上,看好成長動能將延續至2027年,預估每股獲利(每股純益)將進一步成長至13.7元。</p>
           
@@ -723,119 +661,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="sadaec7b4">
-          <h3 class="story-card__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682446" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="sadaec7b4" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 86</span>
-            <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item">自由財經</span>
-            <time class="story-meta__item" datetime="2026-12-26T07:40:00+08:00">12/26 07:40</time>
-          </div>
-          <div class="story-card__body-split">
-              <p class="story-card__summary">台股多數<abbr>AI</abbr>伺服器組裝與通路廠因備料周轉等壓力,營業與自由現金流轉負,<abbr>AI</abbr>供應鏈領頭羊台積電與關鍵零組件族群,展現截然不同的強大印鈔實力;根據2026年前三季財報……</p>
-              <figure class="story-card__thumb">
-                <img src="https://img.ltn.com.tw/Upload/business/page/800/2026/12/24/5682446_1.jpg" alt="AI鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="sadaec7b4" />
-              </figure>
-            </div>
-          
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="sadaec7b4" aria-expanded="false" aria-controls="drawer-sadaec7b4">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-sadaec7b4" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>18 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>8 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>台股多數<abbr>AI</abbr>伺服器組裝與通路廠因備料周轉等壓力,營業與自由現金流轉負,<abbr>AI</abbr>供應鏈領頭羊台積電與關鍵零組件族群,展現截然不同的強大印鈔實力;根據2026年前三季財報……<span class="core-facts-list__sources">［自由財經］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">自由財經</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682446" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成</a></p>
-              <p class="perspective-item__focus">台股多數<abbr>AI</abbr>伺服器組裝與通路廠因備料周轉等壓力,營業與自由現金流轉負,<abbr>AI</abbr>供應鏈領頭羊台積電與關鍵零組件族群,展現截然不同的強大印鈔實力;根據2026年前三季財報………</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>自由財經</strong>：<abbr>AI</abbr>鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成</span><a href="https://ec.ltn.com.tw/article/breakingnews/5682446" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-        </article><article class="story-card" data-story-id="scb6e30c7">
-          <h3 class="story-card__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682444" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>鬧錢荒》點名台股12檔指標股 央行示警:<abbr>AI</abbr>榮景缺現金</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="scb6e30c7" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 86</span>
-            <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item">自由財經</span>
-            <time class="story-meta__item" datetime="2026-12-26T07:30:00+08:00">12/26 07:30</time>
-          </div>
-          <div class="story-card__body-split">
-              <p class="story-card__summary">中央銀行最新研究報告指出,台灣12家主要<abbr>AI</abbr>伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%……</p>
-              <figure class="story-card__thumb">
-                <img src="https://img.ltn.com.tw/Upload/business/page/800/2026/12/24/5682444_1.jpg" alt="AI鬧錢荒》點名台股12檔指標股 央行示警:AI榮景缺現金" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="scb6e30c7" />
-              </figure>
-            </div>
-          
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="scb6e30c7" aria-expanded="false" aria-controls="drawer-scb6e30c7">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-scb6e30c7" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>4 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>中央銀行最新研究報告指出,台灣12家主要<abbr>AI</abbr>伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%……<span class="core-facts-list__sources">［自由財經］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">自由財經</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682444" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>鬧錢荒》點名台股12檔指標股 央行示警:<abbr>AI</abbr>榮景缺現金</a></p>
-              <p class="perspective-item__focus">中央銀行最新研究報告指出,台灣12家主要<abbr>AI</abbr>伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%………</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>自由財經</strong>：<abbr>AI</abbr>鬧錢荒》點名台股12檔指標股 央行示警:<abbr>AI</abbr>榮景缺現金</span><a href="https://ec.ltn.com.tw/article/breakingnews/5682444" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-        </article><article class="story-card" data-story-id="saa528f29">
-          <h3 class="story-card__headline"><a href="https://www.cna.com.tw/news/afe/202612260072.aspx" target="_blank" rel="noopener noreferrer">打造主權基金強化經濟安全 專家建議:300億國家自有資本起步</a></h3>
+        </article><article class="story-card" data-story-id="saa528f29" data-story-url="https://www.cna.com.tw/news/afe/202612260072.aspx">
+          <h3 class="story-card__headline"><a href="https://www.cna.com.tw/news/afe/202612260072.aspx" target="_blank" rel="noopener noreferrer" data-story-link="saa528f29">打造主權基金強化經濟安全 專家建議:300億國家自有資本起步</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="saa528f29" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 86</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">中央社 <abbr>CNA</abbr></span>
             <time class="story-meta__item" datetime="2026-12-26T14:26:33+08:00">12/26 14:26</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="saa528f29" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">因應全球地緣政治變動、國際供應鏈重組,台灣智庫日前發布「台灣主權財富基金政策白皮書」,倡議以新台幣300億元國家自有資本起步,透過海外投資取得關鍵資源、技術與通路,強化經濟安全,為下一世代累積產業發展所需的資源與機會。</p>
@@ -882,13 +715,68 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="sc1a434cb">
-          <h3 class="story-card__headline"><a href="https://tw.stock.yahoo.com/news/2026%E5%8F%B0%E8%82%A1etf%E7%B8%BE%E6%95%88%E6%8E%92%E8%A1%8C%E6%A6%9C-%E5%8D%8A%E5%B0%8E%E9%AB%94%E4%B8%BB%E9%A1%8C%E5%9E%8B%E5%8C%85%E8%BE%A6%E5%89%8D5%E5%90%8D-023155660.html" target="_blank" rel="noopener noreferrer">2026台股<abbr>ETF</abbr>績效排行榜 半導體主題型包辦前5名</a></h3>
+        </article><article class="story-card" data-story-id="s1ccb0f8b" data-story-url="https://news.cnyes.com/news/id/6704991">
+          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6704991" target="_blank" rel="noopener noreferrer" data-story-link="s1ccb0f8b">孫正義看好<abbr>AI</abbr>革命!估2040年產業規模達46兆美元、未來14年成長50倍</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="s1ccb0f8b" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">鉅亨網 Anue</span>
+            <time class="story-meta__item" datetime="2026-12-26T11:10:02+08:00">12/26 11:10</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s1ccb0f8b" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          <div class="story-card__body-split">
+              <p class="story-card__summary">孫正義看好<abbr>AI</abbr>長期前景,稱現在是絕佳投資時機,<abbr>AI</abbr>泡沫疑慮與2000年網路泡沫相似。 他預估2040年超級智慧結合具身機器人產業規模達46兆美元,占全球<abbr>GDP</abbr> 20%,年利潤約25兆美元。 孫正義籲加強<abbr>AI</abbr>監管,並看好Arm、OpenAI與機器人布局;中國機器人供應鏈具優勢,美中市場將割裂。</p>
+              <figure class="story-card__thumb">
+                <img src="https://cimg.cnyes.cool/prod/news/6704991/xl/dfa25d2789f5446635a14018d4d67e33.jpg" alt="孫正義看好AI革命!估2040年產業規模達46兆美元、未來14年成長50倍" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s1ccb0f8b" />
+              </figure>
+            </div>
+          
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="s1ccb0f8b" aria-expanded="false" aria-controls="drawer-s1ccb0f8b">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-s1ccb0f8b" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>30 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
+            </dl>
+            <div class="core-facts-box">
+              <h4>核心核實事實</h4>
+              <ul class="core-facts-list"><li>他預估2040年超級智慧結合具身機器人產業規模達46兆美元,占全球<abbr>GDP</abbr> 20%,年利潤約25兆美元。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>孫正義看好<abbr>AI</abbr>長期前景,稱現在是絕佳投資時機,<abbr>AI</abbr>泡沫疑慮與2000年網路泡沫相似。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>孫正義籲加強<abbr>AI</abbr>監管,並看好Arm、OpenAI與機器人布局;中國機器人供應鏈具優勢,美中市場將割裂。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
+            </div>
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">鉅亨網 Anue</span>
+                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6704991" target="_blank" rel="noopener noreferrer">孫正義看好<abbr>AI</abbr>革命!估2040年產業規模達46兆美元、未來14年成長50倍</a></p>
+              <p class="perspective-item__focus">孫正義看好<abbr>AI</abbr>長期前景,稱現在是絕佳投資時機,<abbr>AI</abbr>泡沫疑慮與2000年網路泡沫相似。</p>
+            </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：孫正義看好<abbr>AI</abbr>革命!估2040年產業規模達46兆美元、未來14年成長50倍</span><a href="https://news.cnyes.com/news/id/6704991" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        </article><article class="story-card" data-story-id="sc1a434cb" data-story-url="https://tw.stock.yahoo.com/news/2026%E5%8F%B0%E8%82%A1etf%E7%B8%BE%E6%95%88%E6%8E%92%E8%A1%8C%E6%A6%9C-%E5%8D%8A%E5%B0%8E%E9%AB%94%E4%B8%BB%E9%A1%8C%E5%9E%8B%E5%8C%85%E8%BE%A6%E5%89%8D5%E5%90%8D-023155660.html">
+          <h3 class="story-card__headline"><a href="https://tw.stock.yahoo.com/news/2026%E5%8F%B0%E8%82%A1etf%E7%B8%BE%E6%95%88%E6%8E%92%E8%A1%8C%E6%A6%9C-%E5%8D%8A%E5%B0%8E%E9%AB%94%E4%B8%BB%E9%A1%8C%E5%9E%8B%E5%8C%85%E8%BE%A6%E5%89%8D5%E5%90%8D-023155660.html" target="_blank" rel="noopener noreferrer" data-story-link="sc1a434cb">2026台股<abbr>ETF</abbr>績效排行榜 半導體主題型包辦前5名</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="sc1a434cb" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 85</span>
             <span class="story-meta__item">3 家報導</span>
             <span class="story-meta__item">工商時報 / Yahoo 財經</span>
             <time class="story-meta__item" datetime="2026-12-26T21:00:32+08:00">12/26 21:00</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sc1a434cb" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">2026年台股只剩最後4個交易日,回顧過去1年,龐大的<abbr>AI</abbr>資本支出成為經濟成長與股市漲升主要推動力,反映在台股<abbr>ETF</abbr>績效表現上。</p>
@@ -942,13 +830,122 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="s967a2814">
-          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6704757" target="_blank" rel="noopener noreferrer">硬體狂歡正步入尾聲?高盛:<abbr>AI</abbr>投資2027需「拿出成績」、聚焦應用端、輝達遭列「待證明」名單</a></h3>
+        </article><article class="story-card" data-story-id="sadaec7b4" data-story-url="https://ec.ltn.com.tw/article/breakingnews/5682446">
+          <h3 class="story-card__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682446" target="_blank" rel="noopener noreferrer" data-story-link="sadaec7b4"><abbr>AI</abbr>鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="sadaec7b4" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 86</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">自由財經</span>
+            <time class="story-meta__item" datetime="2026-12-26T07:40:00+08:00">12/26 07:40</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sadaec7b4" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          <div class="story-card__body-split">
+              <p class="story-card__summary">台股多數<abbr>AI</abbr>伺服器組裝與通路廠因備料周轉等壓力,營業與自由現金流轉負,<abbr>AI</abbr>供應鏈領頭羊台積電與關鍵零組件族群,展現截然不同的強大印鈔實力;根據2026年前三季財報……</p>
+              <figure class="story-card__thumb">
+                <img src="https://img.ltn.com.tw/Upload/business/page/800/2026/12/24/5682446_1.jpg" alt="AI鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="sadaec7b4" />
+              </figure>
+            </div>
+          
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="sadaec7b4" aria-expanded="false" aria-controls="drawer-sadaec7b4">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-sadaec7b4" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>18 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>8 / 10</dd></div>
+            </dl>
+            <div class="core-facts-box">
+              <h4>核心核實事實</h4>
+              <ul class="core-facts-list"><li>台股多數<abbr>AI</abbr>伺服器組裝與通路廠因備料周轉等壓力,營業與自由現金流轉負,<abbr>AI</abbr>供應鏈領頭羊台積電與關鍵零組件族群,展現截然不同的強大印鈔實力;根據2026年前三季財報……<span class="core-facts-list__sources">［自由財經］</span></li></ul>
+            </div>
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">自由財經</span>
+                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682446" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成</a></p>
+              <p class="perspective-item__focus">台股多數<abbr>AI</abbr>伺服器組裝與通路廠因備料周轉等壓力,營業與自由現金流轉負,<abbr>AI</abbr>供應鏈領頭羊台積電與關鍵零組件族群,展現截然不同的強大印鈔實力;根據2026年前三季財報………</p>
+            </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>自由財經</strong>：<abbr>AI</abbr>鬧錢荒》台積帳上現金逾3.6兆 1家就占上市公司3成</span><a href="https://ec.ltn.com.tw/article/breakingnews/5682446" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        </article><article class="story-card" data-story-id="scb6e30c7" data-story-url="https://ec.ltn.com.tw/article/breakingnews/5682444">
+          <h3 class="story-card__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682444" target="_blank" rel="noopener noreferrer" data-story-link="scb6e30c7"><abbr>AI</abbr>鬧錢荒》點名台股12檔指標股 央行示警:<abbr>AI</abbr>榮景缺現金</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="scb6e30c7" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 86</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">自由財經</span>
+            <time class="story-meta__item" datetime="2026-12-26T07:30:00+08:00">12/26 07:30</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="scb6e30c7" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          <div class="story-card__body-split">
+              <p class="story-card__summary">中央銀行最新研究報告指出,台灣12家主要<abbr>AI</abbr>伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%……</p>
+              <figure class="story-card__thumb">
+                <img src="https://img.ltn.com.tw/Upload/business/page/800/2026/12/24/5682444_1.jpg" alt="AI鬧錢荒》點名台股12檔指標股 央行示警:AI榮景缺現金" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="scb6e30c7" />
+              </figure>
+            </div>
+          
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="scb6e30c7" aria-expanded="false" aria-controls="drawer-scb6e30c7">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-scb6e30c7" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>4 / 10</dd></div>
+            </dl>
+            <div class="core-facts-box">
+              <h4>核心核實事實</h4>
+              <ul class="core-facts-list"><li>中央銀行最新研究報告指出,台灣12家主要<abbr>AI</abbr>伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%……<span class="core-facts-list__sources">［自由財經］</span></li></ul>
+            </div>
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">自由財經</span>
+                <span class="perspective-item__angle">先進技術與算力規格</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5682444" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>鬧錢荒》點名台股12檔指標股 央行示警:<abbr>AI</abbr>榮景缺現金</a></p>
+              <p class="perspective-item__focus">中央銀行最新研究報告指出,台灣12家主要<abbr>AI</abbr>伺服器組裝與客製化晶片(Asic)設計服務廠,2026年前三季營收與本業營業利益雖分別大增51%與54.7%………</p>
+            </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>自由財經</strong>：<abbr>AI</abbr>鬧錢荒》點名台股12檔指標股 央行示警:<abbr>AI</abbr>榮景缺現金</span><a href="https://ec.ltn.com.tw/article/breakingnews/5682444" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        </article><article class="story-card" data-story-id="s967a2814" data-story-url="https://news.cnyes.com/news/id/6704757">
+          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6704757" target="_blank" rel="noopener noreferrer" data-story-link="s967a2814">硬體狂歡正步入尾聲?高盛:<abbr>AI</abbr>投資2027需「拿出成績」、聚焦應用端、輝達遭列「待證明」名單</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="s967a2814" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 85</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">鉅亨網 Anue</span>
             <time class="story-meta__item" datetime="2026-12-26T08:10:05+08:00">12/26 08:10</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s967a2814" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">高盛稱<abbr>AI</abbr>行情從半導體轉向應用端,2027年企業須以營收與獲利證明<abbr>AI</abbr>價值。 半導體看似便宜但獲利未必轉成現金流;超大型雲端商2026年Q3自由現金流合計負310億美元。 網路安全受惠<abbr>AI</abbr>普及,Panw、<abbr>OKTA</abbr>等大漲;輝達未列首選,高盛轉看Meta、Twlo、<abbr>PLTR</abbr>等。</p>
@@ -995,6 +992,55 @@
         </div>
       </div>
     </div>
+        </article><article class="story-card" data-story-id="s85c84311" data-story-url="https://money.udn.com/money/story/5603/9963976">
+          <h3 class="story-card__headline"><a href="https://money.udn.com/money/story/5603/9963976" target="_blank" rel="noopener noreferrer" data-story-link="s85c84311">前11月外資投資大陸金額年減4.6%</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="s85c84311" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 81</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">經濟日報</span>
+            <time class="story-meta__item" datetime="2026-12-27T00:55:45+08:00">12/27 00:55</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s85c84311" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          <p class="story-card__summary">大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。</p>
+          
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="s85c84311" aria-expanded="false" aria-controls="drawer-s85c84311">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-s85c84311" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>28 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>6 / 10</dd></div>
+            </dl>
+            <div class="core-facts-box">
+              <h4>核心核實事實</h4>
+              <ul class="core-facts-list"><li>大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。<span class="core-facts-list__sources">［經濟日報］</span></li></ul>
+            </div>
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">經濟日報</span>
+                <span class="perspective-item__angle">市場定價與外資籌碼</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://money.udn.com/money/story/5603/9963976" target="_blank" rel="noopener noreferrer">前11月外資投資大陸金額年減4.6%</a></p>
+              <p class="perspective-item__focus">大陸今年前11個月全國實際使用外資(<abbr>FDI</abbr>)金額人民幣6,616.3億元(約新台幣3.2兆元、986.6億美元),較去年同期下降4.6%,且較今年前十個月累計降幅有所擴大。</p>
+            </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>經濟日報</strong>：前11月外資投資大陸金額年減4.6%</span><a href="https://money.udn.com/money/story/5603/9963976" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
         </article>
           </div>
         </section>
@@ -1005,13 +1051,14 @@
             <p class="section-header__desc">產業結構轉型、能源政策與深度調查</p>
           </div>
           <div id="deep-stories-container" class="story-grid">
-            <article class="story-card story-card--deep" data-story-id="s6158aa48">
-          <h3 class="story-card__headline"><a href="https://news.pts.org.tw/article/841766" target="_blank" rel="noopener noreferrer">7年來查逾60件中藉挖角竊機密 學者籲政府強化跨部會合作</a></h3>
+            <article class="story-card story-card--deep" data-story-id="s6158aa48" data-story-url="https://news.pts.org.tw/article/841766">
+          <h3 class="story-card__headline"><a href="https://news.pts.org.tw/article/841766" target="_blank" rel="noopener noreferrer" data-story-link="s6158aa48">7年來查逾60件中藉挖角竊機密 學者籲政府強化跨部會合作</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="s6158aa48" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 85</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">公視新聞網</span>
             <time class="story-meta__item" datetime="2026-12-26T20:03:27+08:00">12/26 20:03</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s6158aa48" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">美國即將加嚴晶片出口管制,防堵違規轉運。紐約時報報導,中方透過間諜吸收人才,隱匿中資身分挖角,以及規避出口管制等3大手法,取得台灣半導體技術及晶片。光是新竹地區,檢方過去7年就處理超過60起相關案件。學者示警,中小型科技企業恐成為防堵破口,建議政府強化跨部會合作,企業也應共享高風險交易資訊,防止技術外流。經濟部回應,正研議擴大高科技貨品出口管制,並加強法規宣導。</p>
@@ -1058,13 +1105,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card story-card--deep" data-story-id="s939c5955">
-          <h3 class="story-card__headline"><a href="https://news.pts.org.tw/article/841760" target="_blank" rel="noopener noreferrer">非洲民主剛果暴雨引發洪災 釀115死12失蹤</a></h3>
+        </article><article class="story-card story-card--deep" data-story-id="s939c5955" data-story-url="https://news.pts.org.tw/article/841760">
+          <h3 class="story-card__headline"><a href="https://news.pts.org.tw/article/841760" target="_blank" rel="noopener noreferrer" data-story-link="s939c5955">非洲民主剛果暴雨引發洪災 釀115死12失蹤</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="s939c5955" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 83</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">公視新聞網</span>
             <time class="story-meta__item" datetime="2026-12-26T13:39:15+08:00">12/26 13:39</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s939c5955" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">全球各地在耶誕佳節前後,頻傳極端氣候災情。非洲的剛果民主共和國,首都金夏沙暴雨成災,本週已奪走115條人命;南半球的澳洲雪梨,則遭遇罕見強風暴雨,迎來近20年最冷耶誕節。南美洲受到聖嬰現象影響,巴拉圭河水位創下歷史新高,淹沒首都亞松森大片社區,當局已宣布進入氣候災難狀態。</p>
@@ -1111,13 +1159,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card story-card--deep" data-story-id="sfcadb986">
-          <h3 class="story-card__headline"><a href="https://www.thenewslens.com/article/271925" target="_blank" rel="noopener noreferrer">李在明「務實親中」的結構困局:韓國左右逢源背後的地緣與經貿矛盾</a></h3>
+        </article><article class="story-card story-card--deep" data-story-id="sfcadb986" data-story-url="https://www.thenewslens.com/article/271925">
+          <h3 class="story-card__headline"><a href="https://www.thenewslens.com/article/271925" target="_blank" rel="noopener noreferrer" data-story-link="sfcadb986">李在明「務實親中」的結構困局:韓國左右逢源背後的地緣與經貿矛盾</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="sfcadb986" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 82</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">關鍵評論網</span>
             <time class="story-meta__item" datetime="2026-12-26T17:00:00+08:00">12/26 17:00</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sfcadb986" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">本文剖析,韓國在地緣結構下權衡美國安全與中國經濟。其親中政策僅為權宜之計,致使韓中關係脆弱。因與台灣在晶片供應鏈及地緣安全利益高度連結,首爾難以實質犧牲對台關係。</p>
@@ -1164,13 +1213,14 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card story-card--deep" data-story-id="se97f1636">
-          <h3 class="story-card__headline"><a href="https://www.thenewslens.com/article/271958" target="_blank" rel="noopener noreferrer">比飛彈打航母更致命?從<abbr>AWS</abbr>機房遭襲到阿聯「星際之門」被點名,伊朗為何鎖定<abbr>AI</abbr>設施?</a></h3>
+        </article><article class="story-card story-card--deep" data-story-id="se97f1636" data-story-url="https://www.thenewslens.com/article/271958">
+          <h3 class="story-card__headline"><a href="https://www.thenewslens.com/article/271958" target="_blank" rel="noopener noreferrer" data-story-link="se97f1636">比飛彈打航母更致命?從<abbr>AWS</abbr>機房遭襲到阿聯「星際之門」被點名,伊朗為何鎖定<abbr>AI</abbr>設施?</a></h3>
           <div class="story-meta">
             <span class="story-meta__item story-meta__score" data-toggle-story="se97f1636" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 82</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">關鍵評論網</span>
             <time class="story-meta__item" datetime="2026-12-26T20:21:00+08:00">12/26 20:21</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="se97f1636" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <div class="story-card__body-split">
               <p class="story-card__summary">伊朗革命衛隊警告,若美國再度攻擊,將鎖定中東的 <abbr>AI</abbr> 中心與資料中心。此舉使美國與波灣國家合作的鉅額投資,直接暴露於攻擊風險,升高區域衝突與經濟不確定性。</p>
@@ -1284,7 +1334,7 @@
         <p>Kyle’s News 依「跨媒體共鳴 35%」、「實質結構影響 35%」、「數據事實密度 20%」與「時效持久度 10%」量化篩選 24 小時內高價值報導，嚴格排除八卦與瑣碎社會案件；涉及單一匿名引述之內容皆主動標示提示。</p>
       </div>
       <div class="colophon__legal">
-        <p><strong>資料歸屬與免責聲明：</strong>本站收錄之報導標題、摘要與外部連結版權均歸原新聞媒體所有，點擊標題可直達原站閱讀全文；台美股、匯率與全球總經原物料數據源自公開市場報價介面，可能存在短暫延遲，僅供資訊研究參考，不構成任何投資建議。</p>
+        <p><strong>資料歸屬與免責聲明：</strong>本站收錄之報導標題、摘要與外部連結版權均歸原新聞媒體所有，點擊標題可直達原站閱讀全文；台美股、匯率與全球總經原物料數據源自公開市場報價介面，可能存在短暫延遲，僅供資訊研究參考，不構成任何投資建議。｜ <a class="colophon__rss" href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 2.0 訂閱源</a></p>
       </div>
     </footer>
   </div>
@@ -1292,6 +1342,29 @@
   <button type="button" id="back-to-top-btn" class="back-to-top" data-back-to-top hidden aria-label="回到頁面頂部"><span aria-hidden="true">↑</span><span class="back-to-top__label"> 頂部</span></button>
   <div id="treemap-tooltip" class="treemap-tooltip" role="tooltip" hidden></div>
 
-  <script src="./app.js?v=9d8122c1" defer></script>
+  <div id="quote-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" hidden>
+    <div class="editorial-modal__backdrop" data-close-modal></div>
+    <div class="editorial-modal__card" id="quote-modal-body"></div>
+  </div>
+
+  <div id="kbd-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="kbd-modal-title" hidden>
+    <div class="editorial-modal__backdrop" data-close-modal></div>
+    <div class="editorial-modal__card editorial-modal__card--narrow">
+      <div class="editorial-modal__head">
+        <h2 id="kbd-modal-title">鍵盤快捷鍵導覽</h2>
+        <button type="button" class="editorial-modal__close" data-close-modal aria-label="關閉視窗">✕</button>
+      </div>
+      <dl class="kbd-list">
+        <div><dt><kbd>/</kbd></dt><dd>快速聚焦全站檢索（新聞與股票代碼）</dd></div>
+        <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>移至下一篇／上一篇報導</dd></div>
+        <div><dt><kbd>o</kbd></dt><dd>在新分頁開啟目前選中報導原文</dd></div>
+        <div><dt><kbd>s</kbd></dt><dd>收藏／取消收藏目前選中報導</dd></div>
+        <div><dt><kbd>1</kbd> – <kbd>5</kbd></dt><dd>快速切換五大主分頁</dd></div>
+        <div><dt><kbd>?</kbd> / <kbd>Esc</kbd></dt><dd>開啟快捷鍵說明／關閉彈窗或清除搜尋</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <script src="./app.js?v=820088d7" defer></script>
 </body>
 </html>

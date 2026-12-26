@@ -4,9 +4,45 @@
 
   const THEME_STORAGE_KEY = "kyles-news-theme";
   const MARKETS_STORAGE_KEY = "kyles-news-hide-markets";
+  const READ_STORAGE_KEY = "kyles-news-read-v1";
+  const SAVED_STORAGE_KEY = "kyles-news-saved-v1";
   const CLOUD_REFRESH_API = "https://news-dashboard-cron.yikai02.workers.dev/api/refresh";
   const SCORE_TOOLTIP =
     "綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，點擊展開四維度評分拆解";
+
+  function loadReadSet() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || "[]");
+      return new Set(Array.isArray(raw) ? raw.slice(-250) : []);
+    } catch (_err) {
+      return new Set();
+    }
+  }
+
+  function persistReadSet(setObj) {
+    try {
+      localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(Array.from(setObj).slice(-250)));
+    } catch (_err) {
+      // ignore
+    }
+  }
+
+  function loadSavedMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVED_STORAGE_KEY) || "{}");
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch (_err) {
+      return {};
+    }
+  }
+
+  function persistSavedMap(mapObj) {
+    try {
+      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(mapObj));
+    } catch (_err) {
+      // ignore
+    }
+  }
 
   const TV_SPECIAL_URLS = {
     "^TWII": "https://tw.tradingview.com/symbols/TWSE-TAIEX/",
@@ -70,12 +106,122 @@
     archiveSection: "all",
     archiveExpandAll: false,
     marketsCollapsed: getStoredMarketsCollapsed(),
+    savedOnly: false,
+    readUrls: loadReadSet(),
+    savedStories: loadSavedMap(),
+    kbdStoryIndex: -1,
     lastCheckedAt: Date.now(),
     lastQuoteSyncAt: null,
     quoteSyncInFlight: false,
     cloudRefreshPolling: false,
     cloudAutoTriggered: false,
   };
+
+  function getClockInTz(tz) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      const map = {};
+      for (const p of parts) map[p.type] = p.value;
+      const wd = map.weekday || "";
+      const hh = Number(map.hour || 0) % 24;
+      const mm = Number(map.minute || 0);
+      return { isWeekend: wd === "Sat" || wd === "Sun", mins: hh * 60 + mm };
+    } catch (_err) {
+      return { isWeekend: true, mins: 0 };
+    }
+  }
+
+  function renderMarketSessionPills() {
+    const el = document.getElementById("market-session-pills");
+    if (!el) return;
+    const tw = getClockInTz("Asia/Taipei");
+    const us = getClockInTz("America/New_York");
+
+    let twStatus = "休市";
+    let twState = "closed";
+    if (!tw.isWeekend) {
+      if (tw.mins >= 9 * 60 && tw.mins <= 13 * 60 + 30) {
+        twStatus = "盤中";
+        twState = "open";
+      } else if (tw.mins > 13 * 60 + 30 && tw.mins <= 14 * 60 + 30) {
+        twStatus = "盤後";
+        twState = "extended";
+      }
+    }
+
+    let usStatus = "休市";
+    let usState = "closed";
+    if (!us.isWeekend) {
+      if (us.mins >= 9 * 60 + 30 && us.mins < 16 * 60) {
+        usStatus = "開盤";
+        usState = "open";
+      } else if (us.mins >= 4 * 60 && us.mins < 9 * 60 + 30) {
+        usStatus = "盤前";
+        usState = "extended";
+      } else if (us.mins >= 16 * 60 && us.mins < 20 * 60) {
+        usStatus = "盤後";
+        usState = "extended";
+      }
+    }
+
+    el.innerHTML =
+      `<span class="session-pill" data-live="${twState}" title="台灣證交所正常交易時段 09:00–13:30 (台北時間)"><span class="session-pill__dot" aria-hidden="true"></span>台股 ${twStatus}</span>` +
+      `<span class="session-pill" data-live="${usState}" title="美股正規交易時段 09:30–16:00 (美東時間)"><span class="session-pill__dot" aria-hidden="true"></span>美股 ${usStatus}</span>`;
+  }
+
+  function updateSavedFilterButton() {
+    const btn = document.getElementById("saved-filter-btn");
+    if (!btn) return;
+    const count = Object.keys(state.savedStories).length;
+    btn.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
+    btn.textContent = count > 0 ? `★ 收藏 (${count})` : "☆ 收藏";
+  }
+
+  function getStoryKey(storyOrUrl, fallbackId) {
+    if (typeof storyOrUrl === "string") return storyOrUrl || fallbackId || "";
+    return storyOrUrl?.url || storyOrUrl?.id || fallbackId || "";
+  }
+
+  function isStorySaved(url, id) {
+    const k = url || id;
+    return Boolean(k && state.savedStories[k]);
+  }
+
+  function isStoryRead(url, id) {
+    return Boolean((url && state.readUrls.has(url)) || (id && state.readUrls.has(id)));
+  }
+
+  function markStoryReadByIdOrUrl(url, id) {
+    const k = url || id;
+    if (!k) return;
+    state.readUrls.add(k);
+    persistReadSet(state.readUrls);
+    document.querySelectorAll(`[data-story-url="${CSS.escape(k)}"], [data-story-id="${CSS.escape(id || "")}"]`).forEach((el) => {
+      el.classList.add("is-read");
+    });
+  }
+
+  function applySavedAndReadClassesToDom() {
+    document.querySelectorAll("article[data-story-id], li[data-archive-url]").forEach((el) => {
+      const url = el.getAttribute("data-story-url") || el.getAttribute("data-archive-url") || "";
+      const sid = el.getAttribute("data-story-id") || "";
+      el.classList.toggle("is-read", isStoryRead(url, sid));
+      const bbtn = el.querySelector("[data-bookmark-story], [data-bookmark-archive]");
+      if (bbtn) {
+        const saved = isStorySaved(url, sid);
+        bbtn.setAttribute("aria-pressed", saved ? "true" : "false");
+        bbtn.textContent = saved ? "★" : "☆";
+        bbtn.setAttribute("title", saved ? "取消收藏" : "收藏此篇報導");
+      }
+    });
+    updateSavedFilterButton();
+  }
 
   function getStoredTheme() {
     try {
@@ -251,9 +397,9 @@
     const href = buildTradingViewSymbolUrl(item);
     const titleHint =
       item.symbol === "NDC"
-        ? `${item.label}（點擊前往國發會景氣燈號專頁）`
-        : `${item.label}（點擊開啟 TradingView 走勢圖）`;
-    return `<a class="${escapeHtml(cellClass)}"${marketAttr} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(titleHint)}">
+        ? `${item.label}（點擊檢視走勢與指標詳情）`
+        : `${item.label}（點擊檢視站內走勢圖，Cmd/Ctrl+點擊直開 TradingView）`;
+    return `<a class="${escapeHtml(cellClass)}"${marketAttr} data-quote-id="${escapeHtml(item.id || "")}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(titleHint)}">
       <div class="macro-cell__main">
         <div class="macro-cell__title-row">
           <p class="market-cell__name">${escapeHtml(item.label)}</p>
@@ -327,7 +473,7 @@
       .replace(/期貨|殖利率| \(DXY\)|恐慌指數|紐約/g, "")
       .trim();
     const href = buildTradingViewSymbolUrl(item);
-    return `<a class="ticker-chip" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-market="${escapeHtml(item.market || "us")}" title="${escapeHtml(item.label)}（點擊開啟 TradingView 走勢圖）">
+    return `<a class="ticker-chip" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-market="${escapeHtml(item.market || "us")}" data-quote-id="${escapeHtml(item.id || "")}" title="${escapeHtml(item.label)}（點擊檢視走勢圖）">
       <span class="ticker-chip__name">${escapeHtml(shortLabel)}</span>
       <span class="ticker-chip__val">${escapeHtml(valStr)}${unit === "%" ? "%" : ""}</span>
       <span class="ticker-chip__delta" data-trend="${trend}">${escapeHtml(deltaText)}</span>
@@ -433,12 +579,23 @@
       )
       .join("");
 
+    const vid = String(latest.videoId || "").trim();
+    const litePlayerHtml = vid
+      ? `<div class="yt-lite-player" data-yt-embed="${escapeHtml(vid)}">
+          <button type="button" class="yt-lite-player__btn" data-yt-play="${escapeHtml(vid)}" aria-label="站內播放游庭皓本集影片：${escapeHtml(latest.title)}">
+            <img src="https://i.ytimg.com/vi/${escapeHtml(vid)}/hqdefault.jpg" alt="${escapeHtml(latest.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <span class="yt-lite-player__badge"><span aria-hidden="true">▶</span> 站內即時播放</span>
+          </button>
+        </div>`
+      : "";
+
     sec.innerHTML = `<div class="macro-section__head">
       <h2 id="yutinghao-heading">游庭皓的財經皓角｜早晨財經速解讀</h2>
       <p class="macro-section__note">${escapeHtml(brief.programName || "平日 08:30 至 09:00 直播")}</p>
     </div>
     <div class="yutinghao-grid">
       <article class="yutinghao-lead">
+        ${litePlayerHtml}
         <h3><a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(latest.title)}</a></h3>
         <p class="yutinghao-meta">發布：${escapeHtml(latest.publishedAt || "")} ｜ ${escapeHtml(brief.channelName || "游庭皓的財經皓角")}</p>
         ${outlineHtml}
@@ -631,58 +788,104 @@
         </details>`
       : "";
 
-    return `<article class="lead-story" data-story-id="${escapeHtml(story.id)}">
+    const hasMultiPersp = perspectives.length >= 2;
+    const isSaved = isStorySaved(story.url, story.id);
+    const isRead = isStoryRead(story.url, story.id);
+    const sb = story.scoreBreakdown || {};
+    const impTagsHtml = (story.impactCategories || [])
+      .slice(0, 4)
+      .map((c) => `<span class="context-tag">${escapeHtml(c)}</span>`)
+      .join("");
+    const meterRows = [
+      ["跨媒體共鳴", Number(sb.resonance || 0), 35],
+      ["實質結構影響", Number(sb.impact || 0), 35],
+      ["數據事實密度", Number(sb.data || 0), 20],
+      ["時效持久度", Number(sb.durability || 0), 10],
+    ];
+    const metersHtml = meterRows
+      .map(
+        ([lbl, val, mx]) => `<div class="context-meter">
+          <div class="context-meter__row"><span>${lbl}</span><code>${val}/${mx}</code></div>
+          <div class="context-meter__track"><span style="inline-size:${Math.min(100, Math.round((val / mx) * 100))}%"></span></div>
+        </div>`
+      )
+      .join("");
+    const contextFactsHtml = facts.length
+      ? `<ul class="context-facts">${facts
+          .map(
+            (f) => `<li>${escapeHtml(f.text)}<span class="core-facts-list__sources">［${escapeHtml((f.confirmed_by || []).join("、"))}］</span></li>`
+          )
+          .join("")}</ul>`
+      : "";
+    const asideTitle = hasMultiPersp ? "媒體視角對照" : "編輯脈絡與數據卡";
+    const asideSub = hasMultiPersp
+      ? "跨媒體報導角度對照"
+      : `綜合評分 ${story.score} / 100 · 核心事實與影響維度`;
+    const asideBodyHtml = hasMultiPersp
+      ? `<ul class="perspective-list">
+          ${perspectives
+            .map(
+              (p) => `<li class="perspective-item">
+                <div class="perspective-item__header">
+                  <span class="perspective-item__media">${escapeHtml(p.media)}</span>
+                  <span class="perspective-item__angle">${escapeHtml(p.angle)}</span>
+                </div>
+                <p class="perspective-item__headline">
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.headline)}</a>
+                </p>
+                <p class="perspective-item__focus">${escapeHtml(p.focus || p.excerpt || "")}</p>
+              </li>`
+            )
+            .join("")}
+        </ul>`
+      : `<div class="context-panel">
+          ${impTagsHtml ? `<div class="context-tags">${impTagsHtml}</div>` : ""}
+          <div class="context-meters">${metersHtml}</div>
+          ${contextFactsHtml}
+        </div>`;
+
+    return `<article class="lead-story${isRead ? " is-read" : ""}" data-story-id="${escapeHtml(story.id)}" data-story-url="${escapeHtml(story.url)}">
       <div class="lead-story__primary">
         <h3 class="lead-story__headline">
-          <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(story.title)}</a>
+          <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer" data-story-link="${escapeHtml(story.id)}">${escapeHtml(story.title)}</a>
         </h3>
         <div class="story-meta">
           <span class="story-meta__item story-meta__score" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
           <span class="story-meta__item">${escapeHtml(story.source)}</span>
           <span class="story-meta__item">${escapeHtml(sectionLabel)}</span>
           <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
+          <button type="button" class="bookmark-btn" data-bookmark-story="${escapeHtml(story.id)}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? "取消收藏" : "收藏此篇報導"}" title="${isSaved ? "取消收藏" : "收藏此篇報導"}">${isSaved ? "★" : "☆"}</button>
         </div>
         ${renderLeadMedia(story)}
         <p class="lead-story__summary">${escapeHtml(story.summary)}</p>
         ${factsDisclosureHtml}
         ${renderFactcheckDrawer(story, isOpen)}
       </div>
-      <aside class="perspective-panel" aria-label="頭條 ${idx + 1} 媒體視角對照">
+      <aside class="perspective-panel" aria-label="頭條 ${idx + 1} ${asideTitle}">
         <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="${escapeHtml(story.id)}" aria-expanded="${isPerspOpen ? "true" : "false"}" aria-controls="${escapeHtml(perspBodyId)}">
-          <span>媒體視角對照</span>
+          <span>${asideTitle}</span>
           <span data-toggle-label>${isPerspOpen ? "收合" : "展開"}</span>
         </button>
         <div id="${escapeHtml(perspBodyId)}" class="perspective-panel__body" data-open="${isPerspOpen ? "true" : "false"}">
           <div class="perspective-panel__inner">
             <div>
               <div class="perspective-panel__head">
-                <h4>媒體視角對照</h4>
-                <p class="perspective-panel__sub">跨媒體報導角度對照</p>
+                <h4>${asideTitle}</h4>
+                <p class="perspective-panel__sub">${escapeHtml(asideSub)}</p>
               </div>
-              <ul class="perspective-list">
-                ${perspectives
-                  .map(
-                    (p) => `<li class="perspective-item">
-                      <div class="perspective-item__header">
-                        <span class="perspective-item__media">${escapeHtml(p.media)}</span>
-                        <span class="perspective-item__angle">${escapeHtml(p.angle)}</span>
-                      </div>
-                      <p class="perspective-item__headline">
-                        <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.headline)}</a>
-                      </p>
-                      <p class="perspective-item__focus">${escapeHtml(p.focus || p.excerpt || "")}</p>
-                    </li>`
-                  )
-                  .join("")}
-              </ul>
+              ${asideBodyHtml}
             </div>
             ${
               story.unverified_notice
                 ? `<div class="unverified-callout unverified-callout--warn" role="note">
                     <strong>單源提示：</strong>${escapeHtml(story.unverified_notice)}
                   </div>`
-                : `<div class="unverified-callout" role="note">
+                : hasMultiPersp
+                ? `<div class="unverified-callout" role="note">
                     <strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。
+                  </div>`
+                : `<div class="unverified-callout" role="note">
+                    <strong>編輯核實：</strong>由 ${escapeHtml(story.source)} 具名報導，含完整公開數據與事件脈絡。
                   </div>`
             }
           </div>
@@ -693,8 +896,10 @@
 
   function renderSecondaryCard(story, isDeep) {
     const isOpen = state.expandedIds.has(story.id);
+    const isSaved = isStorySaved(story.url, story.id);
+    const isRead = isStoryRead(story.url, story.id);
     const hasImg = Boolean(story.imageUrl);
-    const cardClass = isDeep ? "story-card story-card--deep" : "story-card";
+    const cardClass = `${isDeep ? "story-card story-card--deep" : "story-card"}${isRead ? " is-read" : ""}`;
 
     const bodyHtml = hasImg
       ? `<div class="story-card__body-split">
@@ -705,15 +910,16 @@
         </div>`
       : `<p class="story-card__summary">${escapeHtml(story.summary)}</p>`;
 
-    return `<article class="${cardClass}" data-story-id="${escapeHtml(story.id)}">
+    return `<article class="${cardClass}" data-story-id="${escapeHtml(story.id)}" data-story-url="${escapeHtml(story.url)}">
       <h3 class="story-card__headline">
-        <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(story.title)}</a>
+        <a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer" data-story-link="${escapeHtml(story.id)}">${escapeHtml(story.title)}</a>
       </h3>
       <div class="story-meta">
         <span class="story-meta__item story-meta__score" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
         <span class="story-meta__item">${escapeHtml(story.mediaCount)} 家報導</span>
         <span class="story-meta__item">${escapeHtml(story.source)}</span>
         <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
+        <button type="button" class="bookmark-btn" data-bookmark-story="${escapeHtml(story.id)}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? "取消收藏" : "收藏此篇報導"}" title="${isSaved ? "取消收藏" : "收藏此篇報導"}">${isSaved ? "★" : "☆"}</button>
       </div>
       ${bodyHtml}
       ${
@@ -1246,15 +1452,155 @@
     }, 7000);
   }
 
+  function renderExecBriefing(payload) {
+    const sec = document.getElementById("exec-briefing-section");
+    const list = document.getElementById("exec-briefing-list");
+    if (!sec || !list) return;
+    const pts = Array.isArray(payload?.dailyBriefing?.points) ? payload.dailyBriefing.points : [];
+    if (!pts.length || state.tab !== "all" || state.query.trim() || state.savedOnly) {
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    list.innerHTML = pts
+      .slice(0, 3)
+      .map((pt, i) => `<li><span class="exec-briefing__idx">0${i + 1}</span><span>${escapeHtml(pt)}</span></li>`)
+      .join("");
+  }
+
+  function buildLargeChartSvg(history, isUp, market) {
+    const pts = Array.isArray(history) ? history.map(Number).filter((n) => Number.isFinite(n)) : [];
+    if (pts.length < 2) {
+      return { svg: "", min: null, max: null };
+    }
+    const w = 460;
+    const h = 140;
+    const padX = 12;
+    const padY = 14;
+    const min = Math.min(...pts);
+    const max = Math.max(...pts);
+    const span = max - min || 1;
+    const coords = pts.map((v, i) => {
+      const x = padX + (i / (pts.length - 1)) * (w - padX * 2);
+      const y = h - padY - ((v - min) / span) * (h - padY * 2);
+      return [x, y];
+    });
+    const linePts = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+    const areaPts = `${padX},${h - padY} ${linePts} ${w - padX},${h - padY}`;
+    const last = coords[coords.length - 1];
+    const strokeVar =
+      market === "tw"
+        ? isUp
+          ? "var(--color-error)"
+          : "var(--color-accent)"
+        : isUp
+        ? "var(--color-accent)"
+        : "var(--color-error)";
+    const svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="近期 15 筆走勢折線圖">
+      <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="var(--color-rule)" stroke-dasharray="3 3" stroke-width="1" />
+      <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--color-rule)" stroke-dasharray="3 3" stroke-width="1" />
+      <polygon points="${areaPts}" fill="${strokeVar}" opacity="0.12" />
+      <polyline fill="none" stroke="${strokeVar}" stroke-width="2.2" points="${linePts}" />
+      <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="${strokeVar}" />
+    </svg>`;
+    return { svg, min, max };
+  }
+
+  function openQuoteModal(quoteId) {
+    const modal = document.getElementById("quote-modal");
+    const body = document.getElementById("quote-modal-body");
+    if (!modal || !body || !state.payload) return;
+    const item = getAllMarketItems(state.payload).find((x) => x.id === quoteId);
+    if (!item) return;
+
+    const digits = typeof item.digits === "number" ? item.digits : 2;
+    const valStr = formatNumber(item.value, digits);
+    const chg = Number(item.change || 0);
+    const pct = Number(item.changePct || 0);
+    const sign = chg > 0 ? "+" : "";
+    const trend = chg > 0 ? "up" : chg < 0 ? "down" : "flat";
+    const deltaText = item.light
+      ? `${item.light}（${sign}${formatNumber(chg, digits)} ${item.unit || ""}）`
+      : `${sign}${formatNumber(chg, digits)} (${sign}${pct.toFixed(2)}%)`;
+    const { svg, min, max } = buildLargeChartSvg(item.history, chg >= 0, item.market);
+    const tvUrl = buildTradingViewSymbolUrl(item);
+    const searchKey = String(item.label || "")
+      .replace(/\s*\([^)]*\)/g, "")
+      .replace(/期貨|殖利率|恐慌指數|紐約|CBOT|大盤/g, "")
+      .trim()
+      .split(/\s+/)[0];
+
+    body.setAttribute("data-market", item.market || "us");
+    body.innerHTML = `<div class="editorial-modal__head">
+      <div>
+        <h2 id="quote-modal-title">${escapeHtml(item.label)}</h2>
+        <div class="editorial-modal__sub">${escapeHtml(item.symbol || "")}${item.categoryLabel ? ` · ${escapeHtml(item.categoryLabel)}` : ""}</div>
+      </div>
+      <button type="button" class="editorial-modal__close" data-close-modal aria-label="關閉走勢視窗">✕</button>
+    </div>
+    <div class="quote-modal__hero">
+      <div class="quote-modal__price">${escapeHtml(valStr)}${item.unit ? ` <span class="macro-cell__unit">${escapeHtml(item.unit)}</span>` : ""}</div>
+      <div class="quote-modal__delta" data-trend="${trend}">${escapeHtml(deltaText)}</div>
+    </div>
+    ${
+      svg
+        ? `<div class="quote-modal__chart">
+            ${svg}
+            <div class="quote-modal__range">
+              <span>區間低點：${escapeHtml(formatNumber(min, digits))}</span>
+              <span>區間高點：${escapeHtml(formatNumber(max, digits))}</span>
+              <span>資料日：${escapeHtml(item.asOf || "—")}</span>
+            </div>
+          </div>`
+        : ""
+    }
+    <dl class="quote-modal__stats">
+      <div><dt>資料來源</dt><dd>${escapeHtml(item.source || "即時報價")}</dd></div>
+      <div><dt>${item.mktcapView ? "市值規模" : "漲跌慣例"}</dt><dd>${escapeHtml(item.mktcapView || (item.market === "tw" ? "台股漲紅跌綠" : "美股漲綠跌紅"))}</dd></div>
+      <div><dt>資料日期</dt><dd>${escapeHtml(item.asOf || "—")}</dd></div>
+    </dl>
+    <div class="quote-modal__actions">
+      <a class="yutinghao-btn" href="${escapeHtml(tvUrl)}" target="_blank" rel="noopener noreferrer">${item.symbol === "NDC" ? "前往國發會景氣專頁 ↗" : "開啟 TradingView 進階線圖 ↗"}</a>
+      ${
+        searchKey
+          ? `<button type="button" class="yutinghao-btn yutinghao-btn--secondary" data-search-from-quote="${escapeHtml(searchKey)}">搜尋「${escapeHtml(searchKey)}」相關新聞</button>`
+          : ""
+      }
+    </div>`;
+    modal.hidden = false;
+    body.querySelector("[data-close-modal]")?.focus();
+  }
+
+  function closeAllModals() {
+    const qm = document.getElementById("quote-modal");
+    const km = document.getElementById("kbd-modal");
+    let closed = false;
+    if (qm && !qm.hidden) {
+      qm.hidden = true;
+      closed = true;
+    }
+    if (km && !km.hidden) {
+      km.hidden = true;
+      closed = true;
+    }
+    return closed;
+  }
+
   function updateMasthead(payload) {
     const dateNode = document.getElementById("masthead-date");
+    const issueNode = document.getElementById("masthead-issue");
     const statsNode = document.getElementById("masthead-stats");
     document.title = "Kyle’s News｜現代商業與深度時事新聞";
+    if (issueNode && payload?.archiveMeta?.totalDays) {
+      issueNode.textContent = `Vol. 1 · No. ${Math.max(1, Number(payload.archiveMeta.totalDays))}`;
+    }
     if (dateNode) {
       const compactUpdated = formatCompactUpdated(payload.date || "", payload.updatedAt || "");
       dateNode.textContent = `${payload.date || ""} ${payload.weekday || ""}${compactUpdated ? ` · ${compactUpdated}` : ""}`;
     }
     updateFreshnessLabel();
+    renderMarketSessionPills();
+    updateSavedFilterButton();
     if (statsNode && payload.stats) {
       statsNode.textContent = `本期收錄 ${payload.stats.passed} 則報導（>=${payload.threshold || 80} 分）｜ 即時掃描 ${payload.stats.articlesAnalysed} 篇來源文章`;
     }
@@ -1280,7 +1626,9 @@
     const tab = state.tab;
     const allIds = [
       "front-ticker-section",
+      "exec-briefing-section",
       "search-market-matches",
+      "saved-banner",
       "all-markets-section",
       "yutinghao-section",
       "lead-section",
@@ -1426,15 +1774,18 @@
         const itemsHtml = day.items
           .map((it) => {
             const secLabel = it.section === "deep" ? "深度專題" : "商業與科技";
-            return `<li class="archive-item">
+            const saved = isStorySaved(it.url, "");
+            const read = isStoryRead(it.url, "");
+            return `<li class="archive-item${read ? " is-read" : ""}" data-archive-url="${escapeHtml(it.url)}">
               <div class="archive-item__head">
                 <h4 class="archive-item__title">
-                  <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.title)}</a>
+                  <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" data-archive-link="${escapeHtml(it.url)}">${escapeHtml(it.title)}</a>
                 </h4>
                 <div class="archive-item__meta">
                   <span>${escapeHtml(it.source || "")}</span>
                   <span aria-hidden="true">·</span>
                   <span class="archive-item__section">${escapeHtml(secLabel)}</span>
+                  <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(it.url)}" data-arch-title="${escapeHtml(it.title)}" data-arch-source="${escapeHtml(it.source || "")}" data-arch-section="${escapeHtml(it.section || "business_tech")}" data-arch-outline="${escapeHtml(it.outline || "")}" aria-pressed="${saved ? "true" : "false"}" aria-label="${saved ? "取消收藏" : "收藏此篇歸檔報導"}" title="${saved ? "取消收藏" : "收藏此篇歸檔報導"}">${saved ? "★" : "☆"}</button>
                 </div>
               </div>
               <p class="archive-item__outline">${escapeHtml(it.outline || "")}</p>
@@ -1504,6 +1855,60 @@
     syncTabVisibility();
     renderColophon(payload);
 
+    if (state.savedOnly) {
+      const savedBanner = document.getElementById("saved-banner");
+      const savedEntries = Object.values(state.savedStories).sort((a, b) =>
+        String(b.savedAt || "").localeCompare(String(a.savedAt || ""))
+      );
+      if (savedBanner) {
+        savedBanner.hidden = false;
+        savedBanner.innerHTML = `<span><strong>我的收藏清單</strong>（共 ${savedEntries.length} 篇，本機離線保存）</span>
+          <div class="saved-banner__actions">
+            ${state.readUrls.size > 0 ? `<button type="button" class="utility-btn" data-clear-read>清除已讀標記</button>` : ""}
+            <button type="button" class="utility-btn" data-toggle-saved-view>返回正常檢視</button>
+          </div>`;
+      }
+      const pureSection = document.getElementById("pure-grid-section");
+      const pureHeading = document.getElementById("pure-grid-heading");
+      const pureDesc = document.getElementById("pure-grid-desc");
+      const pureContainer = document.getElementById("pure-grid-container");
+      const emptyState = document.getElementById("empty-state");
+      if (!savedEntries.length) {
+        if (emptyState) {
+          emptyState.hidden = false;
+          const h3 = emptyState.querySelector("h3");
+          const p = emptyState.querySelector("p");
+          if (h3) h3.textContent = "目前尚未收藏任何報導";
+          if (p) p.textContent = "點擊任一新聞卡片右側的「☆」即可加入離線收藏，方便稍後細讀。";
+        }
+        return;
+      }
+      const liveByUrl = new Map((payload.stories || []).map((s) => [s.url, s]));
+      if (pureSection && pureContainer) {
+        pureSection.hidden = false;
+        if (pureHeading) pureHeading.textContent = "已收藏報導";
+        if (pureDesc) pureDesc.textContent = "包含本期收藏與過往歷史歸檔收藏文章";
+        pureContainer.innerHTML = savedEntries
+          .map((item) => {
+            const live = liveByUrl.get(item.url);
+            if (live) return renderSecondaryCard(live, live.section === "deep");
+            const isRead = isStoryRead(item.url, item.id);
+            return `<article class="story-card${item.section === "deep" ? " story-card--deep" : ""}${isRead ? " is-read" : ""}" data-story-id="${escapeHtml(item.id || item.url)}" data-story-url="${escapeHtml(item.url)}">
+              <h3 class="story-card__headline"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-story-link="${escapeHtml(item.id || item.url)}">${escapeHtml(item.title)}</a></h3>
+              <div class="story-meta">
+                <span class="story-meta__item">${escapeHtml(item.source || "歷史歸檔")}</span>
+                <span class="story-meta__item">${item.section === "deep" ? "深度專題" : "商業與科技"}</span>
+                <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(item.url)}" aria-pressed="true" aria-label="取消收藏" title="取消收藏">★</button>
+              </div>
+              <p class="story-card__summary">${escapeHtml(item.outline || "")}</p>
+            </article>`;
+          })
+          .join("");
+      }
+      bindImageFallbacks();
+      return;
+    }
+
     if (state.tab === "archive") {
       renderArchive();
       return;
@@ -1568,8 +1973,9 @@
       return;
     }
 
-    // 全部總覽（方案 A：單列精簡快覽報價帶 → 今日焦點頭條 → 財經皓角 → 商業與深度專題）
+    // 全部總覽（方案 A：單列精簡快覽報價帶 → 30 秒今日速讀 → 今日焦點頭條 → 財經皓角 → 商業與深度專題）
     renderFrontTicker(payload, state.focusMarket);
+    renderExecBriefing(payload);
 
     const filtered = filterStories(allStories, null);
     const marketHitsCount = renderSearchMarketMatches(payload, filtered.length);
@@ -1578,7 +1984,13 @@
     if (!state.query.trim()) renderYutinghaoBriefing(payload);
 
     if (filtered.length === 0) {
-      if (emptyState) emptyState.hidden = marketHitsCount > 0;
+      if (emptyState) {
+        const h3 = emptyState.querySelector("h3");
+        const p = emptyState.querySelector("p");
+        if (h3) h3.textContent = "無符合條件之報導";
+        if (p) p.textContent = "目前分類或檢索字詞下沒有相符的新聞，請重設篩選以瀏覽本期完整內容。";
+        emptyState.hidden = marketHitsCount > 0;
+      }
       return;
     }
 
@@ -1859,6 +2271,7 @@
       );
 
       let updatedAny = false;
+      const changedDirections = new Map();
       for (const it of refs) {
         if (!it.cnbcSymbol || !quoteMap.has(it.cnbcSymbol)) continue;
         const q = quoteMap.get(it.cnbcSymbol);
@@ -1886,7 +2299,12 @@
         const keepHolidayDelta =
           isUnch && (!qAsOf || qAsOf === it.asOf) && Math.abs(Number(it.change || 0)) > 1e-6;
 
-        it.value = Number(val.toFixed(4));
+        const oldVal = Number(it.value);
+        const nextVal = Number(val.toFixed(4));
+        if (Number.isFinite(oldVal) && Math.abs(nextVal - oldVal) > 1e-6 && it.id) {
+          changedDirections.set(it.id, nextVal > oldVal ? "up" : "down");
+        }
+        it.value = nextVal;
         if (!keepHolidayDelta && chg !== null) {
           it.change = Number(chg.toFixed(4));
           it.changePct = Number((pct ?? 0).toFixed(2));
@@ -1912,6 +2330,16 @@
       if (updatedAny) {
         state.lastQuoteSyncAt = new Date();
         refreshMarketsDomInPlace();
+        if (changedDirections.size > 0) {
+          changedDirections.forEach((dir, qid) => {
+            document.querySelectorAll(`[data-quote-id="${CSS.escape(qid)}"]`).forEach((node) => {
+              node.classList.remove("tick-flash-up", "tick-flash-down");
+              void node.offsetWidth;
+              node.classList.add(dir === "up" ? "tick-flash-up" : "tick-flash-down");
+              setTimeout(() => node.classList.remove("tick-flash-up", "tick-flash-down"), 820);
+            });
+          });
+        }
       }
       if (!silent && quoteBtn) {
         quoteBtn.textContent = `✓ 已同步`;
@@ -2070,6 +2498,137 @@
         return;
       }
 
+      const closeModalEl = ev.target.closest("[data-close-modal]");
+      if (closeModalEl) {
+        closeAllModals();
+        return;
+      }
+
+      const kbdHelpBtn = ev.target.closest("[data-open-kbd-help]");
+      if (kbdHelpBtn) {
+        const km = document.getElementById("kbd-modal");
+        if (km) {
+          km.hidden = false;
+          km.querySelector("[data-close-modal]")?.focus();
+        }
+        return;
+      }
+
+      const quoteLink = ev.target.closest("[data-quote-id]");
+      if (quoteLink && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && ev.button === 0) {
+        const qid = quoteLink.getAttribute("data-quote-id");
+        if (qid && state.payload) {
+          ev.preventDefault();
+          openQuoteModal(qid);
+          return;
+        }
+      }
+
+      const searchFromQuoteBtn = ev.target.closest("[data-search-from-quote]");
+      if (searchFromQuoteBtn) {
+        const kw = searchFromQuoteBtn.getAttribute("data-search-from-quote") || "";
+        closeAllModals();
+        state.savedOnly = false;
+        state.tab = "all";
+        state.query = kw;
+        const input = document.getElementById("news-search");
+        if (input) input.value = kw;
+        syncUrlState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const ytPlayBtn = ev.target.closest("[data-yt-play]");
+      if (ytPlayBtn) {
+        const vid = ytPlayBtn.getAttribute("data-yt-play");
+        const box = ytPlayBtn.closest(".yt-lite-player");
+        if (vid && box) {
+          box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0" title="游庭皓的財經皓角 YouTube 播放器" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+        return;
+      }
+
+      const savedViewBtn = ev.target.closest("[data-toggle-saved-view]");
+      if (savedViewBtn) {
+        state.savedOnly = !state.savedOnly;
+        renderAll();
+        return;
+      }
+
+      const clearReadBtn = ev.target.closest("[data-clear-read]");
+      if (clearReadBtn) {
+        state.readUrls.clear();
+        persistReadSet(state.readUrls);
+        applySavedAndReadClassesToDom();
+        if (state.savedOnly) renderAll();
+        return;
+      }
+
+      const bmStoryBtn = ev.target.closest("[data-bookmark-story]");
+      if (bmStoryBtn) {
+        const sid = bmStoryBtn.getAttribute("data-bookmark-story");
+        const story = (state.payload?.stories || []).find((s) => s.id === sid);
+        const card = bmStoryBtn.closest("article[data-story-id]");
+        const url = story?.url || card?.getAttribute("data-story-url") || sid;
+        if (url) {
+          if (state.savedStories[url]) {
+            delete state.savedStories[url];
+          } else {
+            state.savedStories[url] = {
+              id: sid,
+              url,
+              title: story?.title || card?.querySelector("h3")?.textContent?.trim() || "",
+              source: story?.source || "",
+              section: story?.section || "business_tech",
+              outline: story?.summary || "",
+              savedAt: new Date().toISOString(),
+            };
+          }
+          persistSavedMap(state.savedStories);
+          if (state.savedOnly) renderAll();
+          else applySavedAndReadClassesToDom();
+        }
+        return;
+      }
+
+      const bmArchBtn = ev.target.closest("[data-bookmark-archive]");
+      if (bmArchBtn) {
+        const url = bmArchBtn.getAttribute("data-bookmark-archive") || "";
+        if (url) {
+          if (state.savedStories[url]) {
+            delete state.savedStories[url];
+          } else {
+            state.savedStories[url] = {
+              id: url,
+              url,
+              title: bmArchBtn.getAttribute("data-arch-title") || "",
+              source: bmArchBtn.getAttribute("data-arch-source") || "",
+              section: bmArchBtn.getAttribute("data-arch-section") || "business_tech",
+              outline: bmArchBtn.getAttribute("data-arch-outline") || "",
+              savedAt: new Date().toISOString(),
+            };
+          }
+          persistSavedMap(state.savedStories);
+          if (state.savedOnly) renderAll();
+          else applySavedAndReadClassesToDom();
+        }
+        return;
+      }
+
+      const storyLink = ev.target.closest("[data-story-link]");
+      if (storyLink) {
+        const sid = storyLink.getAttribute("data-story-link") || "";
+        const href = storyLink.getAttribute("href") || "";
+        markStoryReadByIdOrUrl(href, sid);
+      }
+
+      const archLink = ev.target.closest("[data-archive-link]");
+      if (archLink) {
+        const href = archLink.getAttribute("data-archive-link") || "";
+        markStoryReadByIdOrUrl(href, "");
+      }
+
       const marketsBtn = ev.target.closest("[data-toggle-markets]");
       if (marketsBtn) {
         state.marketsCollapsed = !state.marketsCollapsed;
@@ -2127,6 +2686,7 @@
 
       const tabBtn = ev.target.closest("[data-tab]");
       if (tabBtn) {
+        state.savedOnly = false;
         setTab(tabBtn.getAttribute("data-tab") || "all");
         return;
       }
@@ -2225,6 +2785,7 @@
 
       const resetBtn = ev.target.closest("[data-reset-filters]");
       if (resetBtn) {
+        state.savedOnly = false;
         state.query = "";
         const input = document.getElementById("news-search");
         if (input) input.value = "";
@@ -2269,39 +2830,125 @@
 
     document.addEventListener("keydown", (ev) => {
       const input = document.getElementById("news-search");
-      if (!input) return;
       const tag = (document.activeElement?.tagName || "").toLowerCase();
       const inField = tag === "input" || tag === "textarea" || tag === "select";
-      if (ev.key === "/" && !inField && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+
+      if (ev.key === "Escape") {
+        if (closeAllModals()) {
+          ev.preventDefault();
+          return;
+        }
+        if (document.activeElement === input && input) {
+          if (input.value) {
+            input.value = "";
+            state.query = "";
+            syncUrlState();
+            if (state.tab === "archive") renderArchive();
+            else renderAll();
+          }
+          input.blur();
+          return;
+        }
+        if (state.savedOnly) {
+          state.savedOnly = false;
+          renderAll();
+        }
+        return;
+      }
+
+      if (inField || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+
+      if (ev.key === "/" && input) {
         ev.preventDefault();
         input.focus();
         input.select();
-      } else if (ev.key === "Escape" && document.activeElement === input) {
-        if (input.value) {
-          input.value = "";
-          state.query = "";
-          syncUrlState();
-          if (state.tab === "archive") {
-            renderArchive();
-          } else {
-            renderAll();
-          }
+        return;
+      }
+
+      if (ev.key === "?") {
+        ev.preventDefault();
+        const km = document.getElementById("kbd-modal");
+        if (km) {
+          km.hidden = !km.hidden;
+          if (!km.hidden) km.querySelector("[data-close-modal]")?.focus();
         }
-        input.blur();
+        return;
+      }
+
+      const tabKeys = { "1": "all", "2": "markets", "3": "business_tech", "4": "deep", "5": "archive" };
+      if (tabKeys[ev.key]) {
+        ev.preventDefault();
+        state.savedOnly = false;
+        state.kbdStoryIndex = -1;
+        setTab(tabKeys[ev.key]);
+        return;
+      }
+
+      if (ev.key === "j" || ev.key === "k") {
+        const cards = Array.from(document.querySelectorAll("article[data-story-id]")).filter(
+          (el) => el.offsetParent !== null
+        );
+        if (!cards.length) return;
+        ev.preventDefault();
+        document.querySelectorAll(".story-kbd-focus").forEach((el) => el.classList.remove("story-kbd-focus"));
+        if (ev.key === "j") {
+          state.kbdStoryIndex = Math.min(cards.length - 1, state.kbdStoryIndex + 1);
+        } else {
+          state.kbdStoryIndex = state.kbdStoryIndex <= 0 ? 0 : state.kbdStoryIndex - 1;
+        }
+        const active = cards[state.kbdStoryIndex];
+        if (active) {
+          active.classList.add("story-kbd-focus");
+          active.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      if (ev.key === "o" || ev.key === "s") {
+        const active = document.querySelector("article.story-kbd-focus[data-story-id]");
+        if (!active) return;
+        ev.preventDefault();
+        if (ev.key === "o") {
+          const link = active.querySelector("[data-story-link]");
+          if (link && link.href) {
+            markStoryReadByIdOrUrl(link.href, active.getAttribute("data-story-id") || "");
+            window.open(link.href, "_blank", "noopener,noreferrer");
+          }
+        } else if (ev.key === "s") {
+          active.querySelector("[data-bookmark-story], [data-bookmark-archive]")?.click();
+        }
       }
     });
 
     const backTopBtns = document.querySelectorAll("[data-back-to-top]");
-    if (backTopBtns.length) {
-      const syncBackTop = () => {
-        const show = window.scrollY > 420;
+    const progressEl = document.getElementById("reading-progress");
+    let scrollRaf = false;
+    const syncScrollUi = () => {
+      scrollRaf = false;
+      const y = window.scrollY;
+      if (backTopBtns.length) {
+        const show = y > 420;
         backTopBtns.forEach((btn) => {
           btn.hidden = !show;
         });
-      };
-      window.addEventListener("scroll", syncBackTop, { passive: true });
-      syncBackTop();
-    }
+      }
+      if (progressEl) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (y / maxScroll) * 100));
+        progressEl.style.inlineSize = `${pct.toFixed(1)}%`;
+      }
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollRaf) {
+          scrollRaf = true;
+          window.requestAnimationFrame(syncScrollUi);
+        }
+      },
+      { passive: true }
+    );
+    syncScrollUi();
 
     // 自訂即時熱圖 Tooltip（取代延遲的瀏覽器原生 title）
     const tooltipEl = document.getElementById("treemap-tooltip");
@@ -2385,7 +3032,10 @@
       }
     });
 
-    setInterval(updateFreshnessLabel, 60 * 1000);
+    setInterval(() => {
+      updateFreshnessLabel();
+      renderMarketSessionPills();
+    }, 60 * 1000);
     setInterval(() => {
       if (document.visibilityState === "visible") {
         refreshLiveMarketQuotes({ silent: true });
@@ -2419,6 +3069,8 @@
       if (ssrMatchesDefault) {
         updateMasthead(fresh);
         renderFrontTicker(fresh, state.focusMarket);
+        renderExecBriefing(fresh);
+        applySavedAndReadClassesToDom();
         bindImageFallbacks();
       } else {
         renderAll();
@@ -2447,8 +3099,10 @@
   }
 
   applyTheme(getEffectiveTheme(), false);
+  renderMarketSessionPills();
   readUrlState();
   bindEvents();
+  applySavedAndReadClassesToDom();
   loadNewsData();
   registerServiceWorker();
 })();

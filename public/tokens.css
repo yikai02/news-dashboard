@@ -15,7 +15,7 @@
   --color-rule: oklch(87% 0.008 82); --color-rule-2: oklch(68% 0.010 80);
   --color-accent: oklch(44% 0.115 155); --color-accent-ink: oklch(98.5% 0.004 88); --color-focus: oklch(48% 0.125 155);
   --font-display: "Source Serif 4", "Noto Serif TC", "Songti TC", Georgia, ui-serif, serif;
-  --font-body: "Inter", "Noto Sans TC", "PingFang TC", "Heiti TC", ui-sans-serif, sans-serif;
+  --font-body: "Inter", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 3px; --shadow-card: none;
   --tracking-display: -0.02em; --display-weight: 700;
