@@ -940,8 +940,20 @@ def _translate_gtx_single(text: str) -> str:
         return normalize_tw_terms(translated.strip())
 
 
+_GTX_SENTINEL = "|||987654|||"
+_GTX_SEP_RE = re.compile(r"\s*(?:\|{2,3}\s*987654\s*\|{2,3}|\[+\s*(?:SEP|九月)\s*\]+)\s*", re.I)
+
+
+def _sanitize_tr_text(text: str) -> str:
+    """清除 GTX 分隔標記殘留（含舊版 [[SEP]]/[[九月]] 造成的開頭 '] '）並套用台灣正體詞彙校準。"""
+    s = _GTX_SEP_RE.sub(" ", str(text or ""))
+    s = re.sub(r"^[\]】\|｜\s]+", "", s)
+    s = re.sub(r"[\[【\|｜\s]+$", "", s)
+    return normalize_tw_terms(s.strip())
+
+
 def apply_translation_cache(articles: list[Article], cache: dict | None = None) -> int:
-    """從既有快取即時套用外電台灣正體中文譯文（零網路請求）。"""
+    """從既有快取即時套用外電台灣正體中文譯文（零網路請求，同步自我修復分隔殘留與用語）。"""
     if not cache:
         return 0
     tr_by_url = cache.get("translations_by_url") or {}
@@ -952,11 +964,13 @@ def apply_translation_cache(articles: list[Article], cache: dict | None = None) 
             continue
         hit = tr_by_url.get(a.url) or tr_by_orig.get(a.title_orig.strip().lower())
         if hit and hit[0]:
-            a.title = hit[0]
-            if hit[1]:
-                a.summary = hit[1]
-            a.translated = True
-            reused += 1
+            t_clean = _sanitize_tr_text(hit[0])
+            if t_clean:
+                a.title = t_clean
+                if hit[1]:
+                    a.summary = _sanitize_tr_text(hit[1])
+                a.translated = True
+                reused += 1
     if reused:
         log.info("外電翻譯快取命中 %d 篇（跳過重複 API 請求）。", reused)
     return reused
@@ -1011,16 +1025,17 @@ def translate_articles(articles: list[Article], cache: dict | None = None) -> No
     def _tr_one(art: Article) -> None:
         try:
             if art.summary_orig:
-                combined = f"{art.title_orig}\n[[SEP]]\n{art.summary_orig[:750]}"
+                combined = f"{art.title_orig}\n{_GTX_SENTINEL}\n{art.summary_orig[:750]}"
                 zh_all = _translate_gtx_single(combined)
-                if "[[SEP]]" in zh_all:
-                    t_zh, s_zh = [p.strip() for p in zh_all.split("[[SEP]]", 1)]
+                parts = _GTX_SEP_RE.split(zh_all, maxsplit=1)
+                if len(parts) == 2:
+                    t_zh, s_zh = _sanitize_tr_text(parts[0]), _sanitize_tr_text(parts[1])
                 else:
-                    lines = [ln.strip() for ln in zh_all.splitlines() if ln.strip()]
-                    t_zh = lines[0] if lines else zh_all
+                    lines = [_sanitize_tr_text(ln) for ln in zh_all.splitlines() if _sanitize_tr_text(ln)]
+                    t_zh = lines[0] if lines else _sanitize_tr_text(zh_all)
                     s_zh = " ".join(lines[1:]) if len(lines) > 1 else ""
             else:
-                t_zh = _translate_gtx_single(art.title_orig)
+                t_zh = _sanitize_tr_text(_translate_gtx_single(art.title_orig))
                 s_zh = ""
             if t_zh:
                 art.title = t_zh
@@ -3577,8 +3592,8 @@ def load_existing_cache(out_dir: Path) -> dict:
 
         for st in data.get("stories") or []:
             u = st.get("url")
-            t = (st.get("title") or "").strip()
-            s = (st.get("summary") or "").strip()
+            t = _sanitize_tr_text(st.get("title") or "")
+            s = _sanitize_tr_text(st.get("summary") or "")
             t_orig = (st.get("titleOriginal") or "").strip()
             if u and st.get("imageUrl"):
                 images_by_url.setdefault(u, st["imageUrl"])
@@ -3591,7 +3606,7 @@ def load_existing_cache(out_dir: Path) -> dict:
                     translations_by_orig.setdefault(t_orig.lower(), (t, s))
             for src in st.get("sources") or []:
                 su = src.get("url")
-                sh = (src.get("headline") or "").strip()
+                sh = _sanitize_tr_text(src.get("headline") or "")
                 if su and sh and src.get("media") in EN_SOURCE_NAMES:
                     translations_by_url.setdefault(su, (sh, ""))
 
