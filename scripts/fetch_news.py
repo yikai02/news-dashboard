@@ -665,6 +665,9 @@ def score_article_angle(text: str, title: str = "", used_angles: set[str] | None
 
 IMAGE_REJECT_RE = re.compile(
     r"default[-_]?(?:img|image|logo|thumb|avatar)|moneyudn\.jpg|/static/img/|placeholder|favicon|sprite|blank|logo[_.-]|"
+    r"pic_fb\.(?:jpg|jpeg|png|webp)|/www/images/pic_fb|/assets/images/og[-_]?image|og[-_]?image\.(?:jpg|jpeg|png|webp)|"
+    r"cnyes\.com/assets/images/|ltn\.com\.tw/assets/images/|chinatimes\.com/images/|ctee\.com\.tw/wp-content/themes/|"
+    r"s\.yimg\.com/cv/apiv2/social/|yahoo_default_logo|no[-_]?image|site[-_]?icon|"
     r"shutterstock|istock|gettyimages|unsplash|pexels|pixabay",
     re.I,
 )
@@ -1936,6 +1939,8 @@ def attach_images(
     for sid, arts in story_articles.items():
         top_candidates = sorted(arts, key=lambda x: x.source.priority)[:2]
         for a in top_candidates:
+            if a.image and IMAGE_REJECT_RE.search(a.image):
+                a.image = None
             if not a.image and a.url in img_cache and not IMAGE_REJECT_RE.search(img_cache[a.url]):
                 a.image = img_cache[a.url]
             if a.url in sum_cache and len(sum_cache[a.url]) > len(a.summary) + 10:
@@ -1990,10 +1995,13 @@ def attach_images(
                         a.ev_facts = extract_quant_facts(f"{a.title_orig} {a.text}")
                         enriched = True
 
+        if story.get("imageUrl") and IMAGE_REJECT_RE.search(story["imageUrl"]):
+            story["imageUrl"] = None
+            story["imageCredit"] = None
         for a in sorted(arts, key=lambda x: x.source.priority):
             if a.image and not IMAGE_REJECT_RE.search(a.image):
                 story["imageUrl"] = a.image
-                story["imageCredit"] = a.source.name
+                story["imageCredit"] = a.display_source
                 break
 
         if enriched:
@@ -3931,7 +3939,7 @@ def load_existing_cache(out_dir: Path) -> dict:
             t = _sanitize_tr_text(st.get("title") or "")
             s = _sanitize_tr_text(st.get("summary") or "")
             t_orig = (st.get("titleOriginal") or "").strip()
-            if u and st.get("imageUrl"):
+            if u and st.get("imageUrl") and not IMAGE_REJECT_RE.search(st["imageUrl"]):
                 images_by_url.setdefault(u, st["imageUrl"])
             if u and s and len(s) >= 90:
                 summaries_by_url.setdefault(u, s)

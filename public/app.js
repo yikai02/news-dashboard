@@ -2934,32 +2934,31 @@
     scheduleScrollUiSync();
   }
 
+  function handleBrokenImage(img) {
+    if (!img || img.tagName !== "IMG") return;
+    const leadSid = img.getAttribute("data-fallback-story");
+    if (leadSid) {
+      const story = (state.payload?.stories || []).find((s) => s.id === leadSid);
+      const fig = img.closest("figure");
+      if (fig && story) {
+        fig.outerHTML = renderFactLedgerFigure(story);
+        return;
+      }
+    }
+    const split = img.closest(".story-card__body-split");
+    const fig = img.closest("figure");
+    if (fig) fig.remove();
+    else img.remove();
+    if (split) split.classList.remove("story-card__body-split");
+  }
+
   function bindImageFallbacks() {
-    document.querySelectorAll("img[data-fallback-story]").forEach((img) => {
-      img.addEventListener(
-        "error",
-        () => {
-          const sid = img.getAttribute("data-fallback-story");
-          const story = (state.payload?.stories || []).find((s) => s.id === sid);
-          const fig = img.closest("figure");
-          if (fig && story) {
-            fig.outerHTML = renderFactLedgerFigure(story);
-          }
-        },
-        { once: true }
-      );
-    });
-    document.querySelectorAll("img[data-fallback-thumb]").forEach((img) => {
-      img.addEventListener(
-        "error",
-        () => {
-          const split = img.closest(".story-card__body-split");
-          const fig = img.closest("figure");
-          if (fig) fig.remove();
-          if (split) split.classList.remove("story-card__body-split");
-        },
-        { once: true }
-      );
+    document.querySelectorAll("img[data-fallback-story], img[data-fallback-thumb]").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) {
+        handleBrokenImage(img);
+        return;
+      }
+      img.addEventListener("error", () => handleBrokenImage(img), { once: true });
     });
   }
 
@@ -4466,31 +4465,7 @@
     } catch (err) {
       if (err && err.name === "AbortError") return;
       if (!state.payload && state.tab !== "archive") {
-        // 全站外部縮圖防破圖攔截（Capture 階段捕捉所有動態載入或防盜鏈失敗圖片，零破圖框）
-    document.addEventListener(
-      "error",
-      (ev) => {
-        const target = ev.target;
-        if (!target || target.tagName !== "IMG") return;
-        const leadSid = target.getAttribute("data-fallback-story");
-        if (leadSid) {
-          const story = (state.payload?.stories || []).find((s) => s.id === leadSid);
-          const fig = target.closest("figure");
-          if (fig && story) {
-            fig.outerHTML = renderFactLedgerFigure(story);
-            return;
-          }
-        }
-        const fig = target.closest("figure");
-        const split = target.closest(".story-card__body-split");
-        if (fig) fig.remove();
-        else target.remove();
-        if (split) split.classList.remove("story-card__body-split");
-      },
-      true
-    );
-
-    const errBox = document.getElementById("error-state");
+        const errBox = document.getElementById("error-state");
         if (errBox) {
           setRegionVisible(errBox, true);
           const msg = errBox.querySelector("[data-error-msg]");
@@ -4509,6 +4484,17 @@
       window.addEventListener("load", doReg, { once: true });
     }
   }
+
+  // 全站外部縮圖防破圖攔截（Capture 階段捕捉所有動態載入或防盜鏈失敗圖片，零破圖框）
+  document.addEventListener(
+    "error",
+    (ev) => {
+      if (ev.target && ev.target.tagName === "IMG") {
+        handleBrokenImage(ev.target);
+      }
+    },
+    true
+  );
 
   applyTheme(getEffectiveTheme(), false);
   renderMarketSessionPills();
