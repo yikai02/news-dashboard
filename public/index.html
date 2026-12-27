@@ -47,9 +47,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./tokens.css?v=1e2714d2" />
   <link rel="stylesheet" href="./base.css?v=e6a1d798" />
-  <link rel="stylesheet" href="./styles.css?v=7357ac1f" />
+  <link rel="stylesheet" href="./styles.css?v=814135b3" />
 </head>
-<body data-generated-at="2026-12-27T20:30:46+08:00">
+<body data-generated-at="2026-12-27T20:42:54+08:00">
   <a class="skip-link" href="#main-content">跳至主要新聞內容</a>
 
   <div class="page-frame">
@@ -57,7 +57,7 @@
       <div class="masthead__utility">
         <div class="masthead__dateline">
           <span class="masthead__issue" id="masthead-issue">Vol. 1 · No. 37</span>
-          <span id="masthead-date">2026-12-27 星期日 · 20:30 更新</span>
+          <span id="masthead-date">2026-12-27 星期日 · 20:42 更新</span>
           <span id="masthead-freshness" class="masthead__freshness"></span>
           <span id="market-session-pills" class="session-pills" aria-label="台美股開盤狀態"></span>
         </div>
@@ -93,17 +93,18 @@
         <button type="button" class="filter-btn" data-tab="deep" aria-pressed="false">深度專題</button>
         <button type="button" class="filter-btn" data-tab="archive" aria-pressed="false">歷史歸檔</button>
       </nav>
-      <button type="button" id="sticky-top-btn" class="sticky-top-btn" data-back-to-top hidden aria-label="回到頁面頂部" title="回到頂部">↑</button>
+      <button type="button" id="sticky-top-btn" class="sticky-top-btn" data-back-to-top hidden aria-hidden="true" aria-label="回到頁面頂部" title="回到頂部">↑</button>
       <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
     </div>
 
     <main id="main-content">
-      <div id="sync-banner" class="sync-banner" role="status" aria-live="polite" hidden></div>
+      <div id="sync-banner" class="sync-banner" role="status" aria-live="polite" hidden aria-hidden="true"></div>
 
       <section id="front-ticker-section" class="front-ticker-strip" data-market-convention="us" aria-labelledby="front-ticker-heading">
         <div class="front-ticker-strip__bar">
           <div class="front-ticker-strip__left">
             <h2 id="front-ticker-heading">即時市場快覽</h2>
+            <span id="front-ticker-status" class="ticker-status-badge" data-closed="true">休市中・資料截至 12/25 收盤</span>
             <div class="focus-market-switch" role="group" aria-label="切換首頁快覽市場">
               <button type="button" class="ticker-mode-btn" data-focus-market="evening" aria-pressed="false">台股</button>
               <button type="button" class="ticker-mode-btn" data-focus-market="morning" aria-pressed="true">美股</button>
@@ -128,21 +129,21 @@
           <h2 id="exec-briefing-heading">30 秒今日速讀</h2>
           <p class="exec-briefing__note">今日頭條主軸與台美市場脈動提煉</p>
         </div>
-        <ol id="exec-briefing-list" class="exec-briefing__list"><li><span class="exec-briefing__idx">01</span><span>焦點主軸：<abbr>SK</abbr>海力士宣布提前量產<abbr>HBM</abbr>4E記憶體 搶攻輝達<abbr>AI</abbr>商機（關鍵數據：20%）。</span></li><li><span class="exec-briefing__idx">02</span><span>永續焦點：維也納第二座地熱發電廠將於 2030 年為 7 萬戶家庭供暖（關鍵數據：2.03億美元）。</span></li><li><span class="exec-briefing__idx">03</span><span>休市收盤脈動（12/24）：台股加權 38,040.02（+2.06%）、S&amp;P 500 7,430.93（+0.71%）、美債10Y 5.028%（0.00%）、黃金 3,651.50（+0.91%）。</span></li></ol>
+        <ol id="exec-briefing-list" class="exec-briefing__list"><li><span class="exec-briefing__idx">01</span><span>焦點主軸：<abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量。</span></li><li><span class="exec-briefing__idx">02</span><span>永續焦點：維也納第二座深層地熱供暖廠將於 2030 年為 7 萬戶家庭供暖。</span></li><li><span class="exec-briefing__idx">03</span><span>休市收盤脈動（12/24）：台股加權 38,040.02（+2.06%）、S&amp;P 500 7,430.93（+0.71%）、美債10Y 5.028%（0.00%）、黃金 3,651.50（+0.91%）。</span></li></ol>
       </section>
 
-      <section id="search-market-matches" class="search-market-matches" hidden aria-label="相符市場即時報價"></section>
+      <section id="search-market-matches" class="search-market-matches" hidden aria-hidden="true" aria-label="相符市場即時報價"></section>
 
-      <section id="saved-banner" class="saved-banner" hidden aria-live="polite"></section>
+      <section id="saved-banner" class="saved-banner" hidden aria-hidden="true" aria-live="polite"></section>
 
-      <section id="all-markets-section" class="dual-markets-stack" hidden aria-label="台股、美股與總經完整市場數據"></section>
+      <section id="all-markets-section" class="dual-markets-stack" hidden aria-hidden="true" aria-label="台股、美股與總經完整市場數據"></section>
 
-      <section id="error-state" class="state-banner" hidden aria-labelledby="error-heading">
+      <section id="error-state" class="state-banner" hidden aria-hidden="true" aria-labelledby="error-heading">
         <h3 id="error-heading">資料讀取異常</h3>
         <p data-error-msg>暫時無法載入新聞資料，請稍後重新整理頁面。</p>
       </section>
 
-      <section id="empty-state" class="state-banner" hidden aria-labelledby="empty-heading">
+      <section id="empty-state" class="state-banner" hidden aria-hidden="true" aria-labelledby="empty-heading">
         <h3 id="empty-heading">無符合條件之報導</h3>
         <p>目前分類或檢索字詞下沒有相符的新聞，請重設篩選以瀏覽本期完整內容。</p>
         <button type="button" class="yutinghao-btn" data-reset-filters>顯示全部頭條</button>
@@ -151,80 +152,78 @@
       <section id="lead-section" class="news-section news-section--lead" aria-labelledby="lead-heading">
         <div class="section-header">
           <h2 id="lead-heading">今日焦點頭條</h2>
-          <p class="section-header__desc">左側呈現核心摘要與核實事實，右側並陳跨媒體報導視角</p>
+          <p class="section-header__desc">優先遴選多源獨立報導且具完整事實與視覺脈絡之結構性新聞（排除純短線盤勢）</p>
         </div>
         <div id="lead-stories-container" class="lead-stack">
-          <article class="lead-story" data-story-id="s6ec0c2e6" data-story-url="https://tw.news.yahoo.com/sk%E6%B5%B7%E5%8A%9B%E5%A3%AB%E5%AE%A3%E5%B8%83%E6%8F%90%E5%89%8D%E9%87%8F%E7%94%A2hbm4e%E8%A8%98%E6%86%B6%E9%AB%94-%E6%90%B6%E6%94%BB%E8%BC%9D%E9%81%94ai%E5%95%86%E6%A9%9F-011326803.html">
+          <article class="lead-story" data-story-id="s77a3ab68" data-story-url="https://news.cnyes.com/news/id/6705752">
           <div class="lead-story__primary">
-            <h3 class="lead-story__headline"><a href="https://tw.news.yahoo.com/sk%E6%B5%B7%E5%8A%9B%E5%A3%AB%E5%AE%A3%E5%B8%83%E6%8F%90%E5%89%8D%E9%87%8F%E7%94%A2hbm4e%E8%A8%98%E6%86%B6%E9%AB%94-%E6%90%B6%E6%94%BB%E8%BC%9D%E9%81%94ai%E5%95%86%E6%A9%9F-011326803.html" target="_blank" rel="noopener noreferrer" data-story-link="s6ec0c2e6"><abbr>SK</abbr>海力士宣布提前量產<abbr>HBM</abbr>4E記憶體 搶攻輝達<abbr>AI</abbr>商機</a></h3>
+            <h3 class="lead-story__headline"><a href="https://news.cnyes.com/news/id/6705752" target="_blank" rel="noopener noreferrer" data-story-link="s77a3ab68"><abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量</a></h3>
             <div class="story-meta">
-              <span class="story-meta__item story-meta__score" data-toggle-story="s6ec0c2e6" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 93</span>
-              <span class="story-meta__item">工商時報 / Yahoo 財經</span>
+              <span class="story-meta__item story-meta__score" data-toggle-story="s77a3ab68" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 89</span>
+              <span class="story-meta__item">鉅亨網 Anue</span>
               <span class="story-meta__item">商業與科技</span>
+              
               <time class="story-meta__item" datetime="2026-12-27T13:10:04+08:00">12/27 13:10</time>
-              <button type="button" class="bookmark-btn" data-bookmark-story="s6ec0c2e6" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+              <button type="button" class="bookmark-btn" data-bookmark-story="s77a3ab68" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
             </div>
             
             <figure class="lead-story__media">
-              <img src="https://cimg.cnyes.cool/prod/news/6705752/xl/325730990342f455e8ee3f94bfb5252d.jpg" alt="SK海力士宣布提前量產HBM4E記憶體 搶攻輝達AI商機" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback-story="s6ec0c2e6" />
-              <figcaption>圖／鉅亨網 Anue</figcaption>
+              <img src="https://imgcdn.cna.com.tw/www/images/pic_fb.jpg" alt="SK海力士搶跑HBM4E劍指三星！完成開發並啟動量產、輝達下一代AI晶片成關鍵變量" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback-story="s77a3ab68" />
+              <figcaption>圖／中央社 <abbr>CNA</abbr></figcaption>
             </figure>
-            <p class="lead-story__summary">南韓記憶體大廠<abbr>SK</abbr>海力士今日(27日)表示，已開始量產新一代8層<abbr>HBM</abbr>4E晶片。作為人工智慧(<abbr>AI</abbr>)晶片大廠輝達的供應商，<abbr>SK</abbr>海力士在供應<abbr>AI</abbr>資料中心關鍵元件方面與三星電子的激烈競爭愈演愈烈。</p>
+            <p class="lead-story__summary"><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。公司稱客戶需求正轉向8層、32<abbr>GB</abbr>容量，8層<abbr>HBM</abbr>4E單接腳速度逾16Gbps、能效提升逾20%。量產先供客戶認證，實際大規模出貨時程或看輝達Vera Rubin Ultra進度，最快2027年下半年。</p>
             <details class="inline-disclosure">
               <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
               <div class="inline-disclosure__body">
                 <div class="core-facts-box">
-                  <ul class="core-facts-list"><li>公司稱客戶需求正轉向8層、32<abbr>GB</abbr>容量，8層<abbr>HBM</abbr>4E單接腳速度逾16Gbps、能效提升逾20%。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>南韓記憶體大廠<abbr>SK</abbr>海力士今日(27日)表示，已開始量產新一代8層<abbr>HBM</abbr>4E晶片。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
+                  <ul class="core-facts-list"><li>公司稱客戶需求正轉向8層、32<abbr>GB</abbr>容量，8層<abbr>HBM</abbr>4E單接腳速度逾16Gbps、能效提升逾20%。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>量產先供客戶認證，實際大規模出貨時程或看輝達Vera Rubin Ultra進度，最快2027年下半年。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
                 </div>
               </div>
             </details>
             <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="s6ec0c2e6" aria-expanded="false" aria-controls="drawer-lead-s6ec0c2e6">
+      <button type="button" class="factcheck-toggle" data-toggle-story="s77a3ab68" aria-expanded="false" aria-controls="drawer-lead-s77a3ab68">
         <span>檢視事實查核與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
-      <div id="drawer-lead-s6ec0c2e6" class="factcheck-drawer" data-open="false">
+      <div id="drawer-lead-s77a3ab68" class="factcheck-drawer" data-open="false">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>35 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>31 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>16 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>公司稱客戶需求正轉向8層、32<abbr>GB</abbr>容量，8層<abbr>HBM</abbr>4E單接腳速度逾16Gbps、能效提升逾20%。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>南韓記憶體大廠<abbr>SK</abbr>海力士今日(27日)表示，已開始量產新一代8層<abbr>HBM</abbr>4E晶片。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
+            <div class="core-facts-box"><h4>核心核實事實</h4><ul class="core-facts-list"><li>公司稱客戶需求正轉向8層、32<abbr>GB</abbr>容量，8層<abbr>HBM</abbr>4E單接腳速度逾16Gbps、能效提升逾20%。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>量產先供客戶認證，實際大規模出貨時程或看輝達Vera Rubin Ultra進度，最快2027年下半年。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul></div>
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705752" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量</a></p>
-              <p class="perspective-item__focus"><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。</p>
-            </li><li class="perspective-item">
-              <div class="perspective-item__header">
                 <span class="perspective-item__media">中央社 <abbr>CNA</abbr></span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
               <p class="perspective-item__headline"><a href="https://www.cna.com.tw/news/afe/202612270025.aspx" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士開始生產<abbr>HBM</abbr>4E 迎戰三星追趕</a></p>
               <p class="perspective-item__focus">韓國半導體大廠<abbr>SK</abbr>海力士(<abbr>SK</abbr> Hynix)今天表示，已開始生產新一代8層堆疊高頻寬記憶體(<abbr>HBM</abbr>)晶片<abbr>HBM</abbr>4E。</p>
             </li><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">TechNews 科技新報</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__media">鉅亨網 Anue</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
-              <p class="perspective-item__headline"><a href="https://finance.technews.tw/2026/12/27/skhynix-hbm4e/" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr> 海力士提前量產 <abbr>HBM</abbr>4E，韓系記憶體雙雄競爭升溫</a></p>
-              <p class="perspective-item__focus">隨著 <abbr>AI</abbr> 晶片大廠加速推進新一代運算平台，高頻寬記憶體(<abbr>HBM</abbr>)市場競爭也逐漸進入新階段。</p>
+              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705752" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量</a></p>
+              <p class="perspective-item__focus"><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。</p>
+            </li><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">Yahoo 奇摩財經</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://tw.news.yahoo.com/sk%E6%B5%B7%E5%8A%9B%E5%A3%AB%E5%AE%A3%E5%B8%83%E6%8F%90%E5%89%8D%E9%87%8F%E7%94%A2hbm4e%E8%A8%98%E6%86%B6%E9%AB%94-%E6%90%B6%E6%94%BB%E8%BC%9D%E9%81%94ai%E5%95%86%E6%A9%9F-011326803.html" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士宣布提前量產<abbr>HBM</abbr>4E記憶體 搶攻輝達<abbr>AI</abbr>商機</a></p>
+              <p class="perspective-item__focus">南韓記憶體大廠<abbr>SK</abbr>海力士今日(27日)表示，已開始量產新一代8層<abbr>HBM</abbr>4E晶片。</p>
             </li></ul>
             </div>
             
             <div class="source-links-block">
               <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：<abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量</span><a href="https://news.cnyes.com/news/id/6705752" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>中央社 <abbr>CNA</abbr></strong>：<abbr>SK</abbr>海力士開始生產<abbr>HBM</abbr>4E 迎戰三星追趕</span><a href="https://www.cna.com.tw/news/afe/202612270025.aspx" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>TechNews 科技新報</strong>：<abbr>SK</abbr> 海力士提前量產 <abbr>HBM</abbr>4E，韓系記憶體雙雄競爭升溫</span><a href="https://finance.technews.tw/2026/12/27/skhynix-hbm4e/" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>工商時報 / Yahoo 財經</strong>：<abbr>SK</abbr>海力士宣布提前量產<abbr>HBM</abbr>4E記憶體 搶攻輝達<abbr>AI</abbr>商機</span><a href="https://tw.news.yahoo.com/sk%E6%B5%B7%E5%8A%9B%E5%A3%AB%E5%AE%A3%E5%B8%83%E6%8F%90%E5%89%8D%E9%87%8F%E7%94%A2hbm4e%E8%A8%98%E6%86%B6%E9%AB%94-%E6%90%B6%E6%94%BB%E8%BC%9D%E9%81%94ai%E5%95%86%E6%A9%9F-011326803.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+              <ul class="source-links-list"><li><span><strong>中央社 <abbr>CNA</abbr></strong>：<abbr>SK</abbr>海力士開始生產<abbr>HBM</abbr>4E 迎戰三星追趕</span><a href="https://www.cna.com.tw/news/afe/202612270025.aspx" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>鉅亨網 Anue</strong>：<abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量</span><a href="https://news.cnyes.com/news/id/6705752" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>Yahoo 奇摩財經</strong>：<abbr>SK</abbr>海力士宣布提前量產<abbr>HBM</abbr>4E記憶體 搶攻輝達<abbr>AI</abbr>商機</span><a href="https://tw.news.yahoo.com/sk%E6%B5%B7%E5%8A%9B%E5%A3%AB%E5%AE%A3%E5%B8%83%E6%8F%90%E5%89%8D%E9%87%8F%E7%94%A2hbm4e%E8%A8%98%E6%86%B6%E9%AB%94-%E6%90%B6%E6%94%BB%E8%BC%9D%E9%81%94ai%E5%95%86%E6%A9%9F-011326803.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
             </div>
           </div>
         </div>
@@ -232,11 +231,11 @@
     </div>
           </div>
           <aside class="perspective-panel" aria-label="頭條 1 媒體視角對照">
-            <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="s6ec0c2e6" aria-expanded="false" aria-controls="persp-lead-s6ec0c2e6">
+            <button type="button" class="perspective-mobile-toggle" data-toggle-perspective="s77a3ab68" aria-expanded="false" aria-controls="persp-lead-s77a3ab68">
               <span>媒體視角對照</span>
               <span data-toggle-label>展開</span>
             </button>
-            <div id="persp-lead-s6ec0c2e6" class="perspective-panel__body" data-open="false">
+            <div id="persp-lead-s77a3ab68" class="perspective-panel__body" data-open="false">
               <div class="perspective-panel__inner">
                 <div>
                   <div class="perspective-panel__head">
@@ -245,25 +244,25 @@
                   </div>
                   <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705752" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量</a></p>
-              <p class="perspective-item__focus"><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。</p>
-            </li><li class="perspective-item">
-              <div class="perspective-item__header">
                 <span class="perspective-item__media">中央社 <abbr>CNA</abbr></span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
               <p class="perspective-item__headline"><a href="https://www.cna.com.tw/news/afe/202612270025.aspx" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士開始生產<abbr>HBM</abbr>4E 迎戰三星追趕</a></p>
               <p class="perspective-item__focus">韓國半導體大廠<abbr>SK</abbr>海力士(<abbr>SK</abbr> Hynix)今天表示，已開始生產新一代8層堆疊高頻寬記憶體(<abbr>HBM</abbr>)晶片<abbr>HBM</abbr>4E。</p>
             </li><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">TechNews 科技新報</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__media">鉅亨網 Anue</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
-              <p class="perspective-item__headline"><a href="https://finance.technews.tw/2026/12/27/skhynix-hbm4e/" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr> 海力士提前量產 <abbr>HBM</abbr>4E，韓系記憶體雙雄競爭升溫</a></p>
-              <p class="perspective-item__focus">隨著 <abbr>AI</abbr> 晶片大廠加速推進新一代運算平台，高頻寬記憶體(<abbr>HBM</abbr>)市場競爭也逐漸進入新階段。</p>
+              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705752" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士搶跑<abbr>HBM</abbr>4E劍指三星！完成開發並啟動量產、輝達下一代<abbr>AI</abbr>晶片成關鍵變量</a></p>
+              <p class="perspective-item__focus"><abbr>SK</abbr>海力士宣布完成<abbr>HBM</abbr>4E開發並啟動量產，首波推出8層、採32Gb <abbr>DRAM</abbr>版本。</p>
+            </li><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">Yahoo 奇摩財經</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://tw.news.yahoo.com/sk%E6%B5%B7%E5%8A%9B%E5%A3%AB%E5%AE%A3%E5%B8%83%E6%8F%90%E5%89%8D%E9%87%8F%E7%94%A2hbm4e%E8%A8%98%E6%86%B6%E9%AB%94-%E6%90%B6%E6%94%BB%E8%BC%9D%E9%81%94ai%E5%95%86%E6%A9%9F-011326803.html" target="_blank" rel="noopener noreferrer"><abbr>SK</abbr>海力士宣布提前量產<abbr>HBM</abbr>4E記憶體 搶攻輝達<abbr>AI</abbr>商機</a></p>
+              <p class="perspective-item__focus">南韓記憶體大廠<abbr>SK</abbr>海力士今日(27日)表示，已開始量產新一代8層<abbr>HBM</abbr>4E晶片。</p>
             </li></ul>
                 </div>
                 <div class="unverified-callout" role="note"><strong>多源核實：</strong>核心數據已經具名媒體或公開資料交叉確認。</div>
@@ -274,9 +273,10 @@
           <div class="lead-story__primary">
             <h3 class="lead-story__headline"><a href="https://tw.stock.yahoo.com/news/%E9%83%AD%E6%98%8E%E9%8C%A4%E8%AD%A6%E5%91%8A%E8%82%A1%E5%B8%822%E5%A4%A7%E8%AE%8A%E6%95%B8-%E6%8B%86%E8%A7%A3%E5%B7%9D%E6%99%AE-%E7%B0%BD%E7%BD%B2%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E7%AE%97%E8%A8%88-085530219.html" target="_blank" rel="noopener noreferrer" data-story-link="s7ace79eb">郭明錤警告股市2大變數！拆解川普「簽署晶片管制」算計</a></h3>
             <div class="story-meta">
-              <span class="story-meta__item story-meta__score" data-toggle-story="s7ace79eb" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 89</span>
-              <span class="story-meta__item">工商時報 / Yahoo 財經</span>
+              <span class="story-meta__item story-meta__score" data-toggle-story="s7ace79eb" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 81</span>
+              <span class="story-meta__item">Yahoo 奇摩財經</span>
               <span class="story-meta__item">商業與科技</span>
+              
               <time class="story-meta__item" datetime="2026-12-27T19:27:30+08:00">12/27 19:27</time>
               <button type="button" class="bookmark-btn" data-bookmark-story="s7ace79eb" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
             </div>
@@ -290,7 +290,7 @@
               <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
               <div class="inline-disclosure__body">
                 <div class="core-facts-box">
-                  <ul class="core-facts-list"><li>知名分析師郭明錤認為，後續存在牽動股市的2大變數，關注執行力道與更嚴格的出口管制提案。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li>美國國會通過史上最嚴格的晶片管制法案，美國總統川普擬簽署，引發北京反制警告與盟友的強烈反彈，恐擾亂供應鏈運作。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li>〔財經頻道/綜合報導〕美國總統川普24日表示，將簽署國會通過的「現代化出口管制法案」，進一步收緊中國取得先進<abbr>AI</abbr>晶片的管道。<span class="core-facts-list__sources">［自由財經］</span></li></ul>
+                  <ul class="core-facts-list"><li>知名分析師郭明錤認為，後續存在牽動股市的2大變數，關注執行力道與更嚴格的出口管制提案。<span class="core-facts-list__sources">［Yahoo 奇摩財經］</span></li><li>美國國會通過史上最嚴格的晶片管制法案，美國總統川普擬簽署，引發北京反制警告與盟友的強烈反彈，恐擾亂供應鏈運作。<span class="core-facts-list__sources">［Yahoo 奇摩財經］</span></li><li>〔財經頻道/綜合報導〕美國總統川普24日表示，將簽署國會通過的「現代化出口管制法案」，進一步收緊中國取得先進<abbr>AI</abbr>晶片的管道。<span class="core-facts-list__sources">［自由財經］</span></li></ul>
                 </div>
               </div>
             </details>
@@ -303,28 +303,25 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>32 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>24 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>12 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>知名分析師郭明錤認為，後續存在牽動股市的2大變數，關注執行力道與更嚴格的出口管制提案。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li>美國國會通過史上最嚴格的晶片管制法案，美國總統川普擬簽署，引發北京反制警告與盟友的強烈反彈，恐擾亂供應鏈運作。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li>〔財經頻道/綜合報導〕美國總統川普24日表示，將簽署國會通過的「現代化出口管制法案」，進一步收緊中國取得先進<abbr>AI</abbr>晶片的管道。<span class="core-facts-list__sources">［自由財經］</span></li></ul>
-            </div>
+            <div class="core-facts-box"><h4>核心核實事實</h4><ul class="core-facts-list"><li>知名分析師郭明錤認為，後續存在牽動股市的2大變數，關注執行力道與更嚴格的出口管制提案。<span class="core-facts-list__sources">［Yahoo 奇摩財經］</span></li><li>美國國會通過史上最嚴格的晶片管制法案，美國總統川普擬簽署，引發北京反制警告與盟友的強烈反彈，恐擾亂供應鏈運作。<span class="core-facts-list__sources">［Yahoo 奇摩財經］</span></li><li>〔財經頻道/綜合報導〕美國總統川普24日表示，將簽署國會通過的「現代化出口管制法案」，進一步收緊中國取得先進<abbr>AI</abbr>晶片的管道。<span class="core-facts-list__sources">［自由財經］</span></li></ul></div>
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">自由財經</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__angle">地緣與外交</span>
               </div>
               <p class="perspective-item__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5685254" target="_blank" rel="noopener noreferrer">投資人皮繃緊？川普點頭簽晶片管制法 郭明錤示警股市2變數</a></p>
               <p class="perspective-item__focus">〔財經頻道/綜合報導〕美國總統川普24日表示，將簽署國會通過的「現代化出口管制法案」，進一步收緊中國取得先進<abbr>AI</abbr>晶片的管道。</p>
             </li><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">工商時報 / Yahoo 財經</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
+                <span class="perspective-item__media">Yahoo 奇摩財經</span>
+                <span class="perspective-item__angle">地緣與外交</span>
               </div>
               <p class="perspective-item__headline"><a href="https://tw.stock.yahoo.com/news/%E9%83%AD%E6%98%8E%E9%8C%A4%E8%AD%A6%E5%91%8A%E8%82%A1%E5%B8%822%E5%A4%A7%E8%AE%8A%E6%95%B8-%E6%8B%86%E8%A7%A3%E5%B7%9D%E6%99%AE-%E7%B0%BD%E7%BD%B2%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E7%AE%97%E8%A8%88-085530219.html" target="_blank" rel="noopener noreferrer">郭明錤警告股市2大變數！拆解川普「簽署晶片管制」算計</a></p>
               <p class="perspective-item__focus">美國國會通過史上最嚴格的晶片管制法案，美國總統川普擬簽署，引發北京反制警告與盟友的強烈反彈，恐擾亂供應鏈運作。</p>
@@ -333,7 +330,7 @@
             
             <div class="source-links-block">
               <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>自由財經</strong>：投資人皮繃緊？川普點頭簽晶片管制法 郭明錤示警股市2變數</span><a href="https://ec.ltn.com.tw/article/breakingnews/5685254" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>工商時報 / Yahoo 財經</strong>：郭明錤警告股市2大變數！拆解川普「簽署晶片管制」算計</span><a href="https://tw.stock.yahoo.com/news/%E9%83%AD%E6%98%8E%E9%8C%A4%E8%AD%A6%E5%91%8A%E8%82%A1%E5%B8%822%E5%A4%A7%E8%AE%8A%E6%95%B8-%E6%8B%86%E8%A7%A3%E5%B7%9D%E6%99%AE-%E7%B0%BD%E7%BD%B2%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E7%AE%97%E8%A8%88-085530219.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+              <ul class="source-links-list"><li><span><strong>自由財經</strong>：投資人皮繃緊？川普點頭簽晶片管制法 郭明錤示警股市2變數</span><a href="https://ec.ltn.com.tw/article/breakingnews/5685254" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>Yahoo 奇摩財經</strong>：郭明錤警告股市2大變數！拆解川普「簽署晶片管制」算計</span><a href="https://tw.stock.yahoo.com/news/%E9%83%AD%E6%98%8E%E9%8C%A4%E8%AD%A6%E5%91%8A%E8%82%A1%E5%B8%822%E5%A4%A7%E8%AE%8A%E6%95%B8-%E6%8B%86%E8%A7%A3%E5%B7%9D%E6%99%AE-%E7%B0%BD%E7%BD%B2%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E7%AE%97%E8%A8%88-085530219.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
             </div>
           </div>
         </div>
@@ -355,14 +352,14 @@
                   <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">自由財經</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__angle">地緣與外交</span>
               </div>
               <p class="perspective-item__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5685254" target="_blank" rel="noopener noreferrer">投資人皮繃緊？川普點頭簽晶片管制法 郭明錤示警股市2變數</a></p>
               <p class="perspective-item__focus">〔財經頻道/綜合報導〕美國總統川普24日表示，將簽署國會通過的「現代化出口管制法案」，進一步收緊中國取得先進<abbr>AI</abbr>晶片的管道。</p>
             </li><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">工商時報 / Yahoo 財經</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
+                <span class="perspective-item__media">Yahoo 奇摩財經</span>
+                <span class="perspective-item__angle">地緣與外交</span>
               </div>
               <p class="perspective-item__headline"><a href="https://tw.stock.yahoo.com/news/%E9%83%AD%E6%98%8E%E9%8C%A4%E8%AD%A6%E5%91%8A%E8%82%A1%E5%B8%822%E5%A4%A7%E8%AE%8A%E6%95%B8-%E6%8B%86%E8%A7%A3%E5%B7%9D%E6%99%AE-%E7%B0%BD%E7%BD%B2%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6-%E7%AE%97%E8%A8%88-085530219.html" target="_blank" rel="noopener noreferrer">郭明錤警告股市2大變數！拆解川普「簽署晶片管制」算計</a></p>
               <p class="perspective-item__focus">美國國會通過史上最嚴格的晶片管制法案，美國總統川普擬簽署，引發北京反制警告與盟友的強烈反彈，恐擾亂供應鏈運作。</p>
@@ -430,15 +427,16 @@
           <article class="story-card" data-story-id="s3579d586" data-story-url="https://news.cnyes.com/news/id/6705803">
           <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705803" target="_blank" rel="noopener noreferrer" data-story-link="s3579d586">2027年當美國新資料中心受阻 誰將受益？</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s3579d586" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 89</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s3579d586" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 81</span>
             <span class="story-meta__item">2 家報導</span>
             <span class="story-meta__item">鉅亨網 碳費與綠能</span>
+            
             <time class="story-meta__item" datetime="2026-12-27T14:00:14+08:00">12/27 14:00</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s3579d586" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           
           <div class="story-card__body-split">
-              <p class="story-card__summary">Ranch建設486<abbr>MW</abbr>燃氣發電及儲能設施，項目使用當地</p>
+              <p class="story-card__summary">Ranch建設486<abbr>MW</abbr>燃氣發電及儲能設施，項目使用當地。</p>
               <figure class="story-card__thumb">
                 <img src="https://news.cnyes.com/assets/images/og-image.png" alt="2027年當美國新資料中心受阻 誰將受益？" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s3579d586" />
               </figure>
@@ -453,28 +451,25 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>32 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>24 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>34 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>16 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>〔財經頻道/綜合報導〕<abbr>AI</abbr>基礎建設投資持續擴張，但資料中心容量日益吃緊，對部分企業而言，未必是壞消息。<span class="core-facts-list__sources">［自由財經］</span></li></ul>
-            </div>
+            <div class="core-facts-box"><h4>核心核實事實</h4><ul class="core-facts-list"><li>Ranch建設486<abbr>MW</abbr>燃氣發電及儲能設施，項目使用當地。<span class="core-facts-list__sources">［鉅亨網 碳費與綠能］</span></li><li>〔財經頻道/綜合報導〕<abbr>AI</abbr>基礎建設投資持續擴張，但資料中心容量日益吃緊，對部分企業而言，未必是壞消息。<span class="core-facts-list__sources">［自由財經］</span></li></ul></div>
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">鉅亨網 碳費與綠能</span>
-                <span class="perspective-item__angle">能源轉型與資源韌性</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
               <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705803" target="_blank" rel="noopener noreferrer">2027年當美國新資料中心受阻 誰將受益？</a></p>
-              <p class="perspective-item__focus">Ranch建設486<abbr>MW</abbr>燃氣發電及儲能設施，項目使用當地</p>
+              <p class="perspective-item__focus">Ranch建設486<abbr>MW</abbr>燃氣發電及儲能設施，項目使用當地。</p>
             </li><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">自由財經</span>
-                <span class="perspective-item__angle">產業動態與市場焦點</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
               <p class="perspective-item__headline"><a href="https://ec.ltn.com.tw/article/breakingnews/5684983" target="_blank" rel="noopener noreferrer">美國<abbr>AI</abbr>資料中心擴建受阻「誰受益」？華爾街點名「3公司」</a></p>
               <p class="perspective-item__focus">〔財經頻道/綜合報導〕<abbr>AI</abbr>基礎建設投資持續擴張，但資料中心容量日益吃緊，對部分企業而言，未必是壞消息。</p>
@@ -492,9 +487,10 @@
         </article><article class="story-card" data-story-id="sfcc70889" data-story-url="https://tw.stock.yahoo.com/news/ai%E7%AE%97%E5%8A%9B%E5%A4%A7%E6%B4%97%E7%89%8C-%E7%A7%91%E6%8A%80%E5%A4%A7%E5%BB%A0%E5%8A%A0%E9%80%9F%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E9%96%8B%E7%99%BC-%E5%B0%8F%E6%91%A9-%E8%BC%9D%E9%81%94%E5%8D%A0%E6%AF%94%E5%83%8528-045500749.html">
           <h3 class="story-card__headline"><a href="https://tw.stock.yahoo.com/news/ai%E7%AE%97%E5%8A%9B%E5%A4%A7%E6%B4%97%E7%89%8C-%E7%A7%91%E6%8A%80%E5%A4%A7%E5%BB%A0%E5%8A%A0%E9%80%9F%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E9%96%8B%E7%99%BC-%E5%B0%8F%E6%91%A9-%E8%BC%9D%E9%81%94%E5%8D%A0%E6%AF%94%E5%83%8528-045500749.html" target="_blank" rel="noopener noreferrer" data-story-link="sfcc70889"><abbr>AI</abbr>算力大洗牌！科技大廠加速自研晶片開發 小摩：輝達占比僅28%</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="sfcc70889" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="sfcc70889" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 79</span>
             <span class="story-meta__item">2 家報導</span>
-            <span class="story-meta__item">工商時報 / Yahoo 財經</span>
+            <span class="story-meta__item">Yahoo 奇摩財經</span>
+            
             <time class="story-meta__item" datetime="2026-12-27T12:55:00+08:00">12/27 12:55</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="sfcc70889" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
@@ -515,28 +511,25 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>32 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>24 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>28 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>摩根大通指出，主要<abbr>AI</abbr>實驗室2026年後部署協議規模約43.86<abbr>GW</abbr>，輝達<abbr>GPU</abbr>占12.11<abbr>GW</abbr>、28%居首。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>博通客製化<abbr>AI</abbr>晶片、亞馬遜Trainium及Google <abbr>TPU</abbr>三大客製化晶片合計52.4%，約為輝達<abbr>GPU</abbr>的1.9倍。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>市場關注客戶自研晶片與軟體生態對輝達高市占與溢價的影響。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
+            <div class="core-facts-box"><h4>核心核實事實</h4><ul class="core-facts-list"><li>摩根大通指出，主要<abbr>AI</abbr>實驗室2026年後部署協議規模約43.86<abbr>GW</abbr>，輝達<abbr>GPU</abbr>占12.11<abbr>GW</abbr>、28%居首。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>博通客製化<abbr>AI</abbr>晶片、亞馬遜Trainium及Google <abbr>TPU</abbr>三大客製化晶片合計52.4%，約為輝達<abbr>GPU</abbr>的1.9倍。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>市場關注客戶自研晶片與軟體生態對輝達高市占與溢價的影響。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul></div>
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
               <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705441" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>算力版圖洗牌！小摩：輝達合作占比僅28%、客製化晶片方案合計逾5成</a></p>
               <p class="perspective-item__focus">摩根大通指出，主要<abbr>AI</abbr>實驗室2026年後部署協議規模約43.86<abbr>GW</abbr>，輝達<abbr>GPU</abbr>占12.11<abbr>GW</abbr>、28%居首。</p>
             </li><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">工商時報 / Yahoo 財經</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__media">Yahoo 奇摩財經</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
               </div>
               <p class="perspective-item__headline"><a href="https://tw.stock.yahoo.com/news/ai%E7%AE%97%E5%8A%9B%E5%A4%A7%E6%B4%97%E7%89%8C-%E7%A7%91%E6%8A%80%E5%A4%A7%E5%BB%A0%E5%8A%A0%E9%80%9F%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E9%96%8B%E7%99%BC-%E5%B0%8F%E6%91%A9-%E8%BC%9D%E9%81%94%E5%8D%A0%E6%AF%94%E5%83%8528-045500749.html" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>算力大洗牌！科技大廠加速自研晶片開發 小摩：輝達占比僅28%</a></p>
               <p class="perspective-item__focus">隨著<abbr>AI</abbr>科技日新月異，許多科技大廠也紛紛投入<abbr>AI</abbr>晶片產業，市場正逐漸脫離輝達(Nvidia)一家獨大的局面。</p>
@@ -545,69 +538,7 @@
             
             <div class="source-links-block">
               <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：<abbr>AI</abbr>算力版圖洗牌！小摩：輝達合作占比僅28%、客製化晶片方案合計逾5成</span><a href="https://news.cnyes.com/news/id/6705441" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>工商時報 / Yahoo 財經</strong>：<abbr>AI</abbr>算力大洗牌！科技大廠加速自研晶片開發 小摩：輝達占比僅28%</span><a href="https://tw.stock.yahoo.com/news/ai%E7%AE%97%E5%8A%9B%E5%A4%A7%E6%B4%97%E7%89%8C-%E7%A7%91%E6%8A%80%E5%A4%A7%E5%BB%A0%E5%8A%A0%E9%80%9F%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E9%96%8B%E7%99%BC-%E5%B0%8F%E6%91%A9-%E8%BC%9D%E9%81%94%E5%8D%A0%E6%AF%94%E5%83%8528-045500749.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-        </article><article class="story-card" data-story-id="s8cd3c7c9" data-story-url="https://tw.news.yahoo.com/ai%E6%99%B6%E7%89%87%E8%82%A1%E8%B5%B0%E5%8B%A2%E5%88%86%E6%AD%A7-%E8%B2%BB%E5%8D%8A%E8%81%96%E8%AA%95%E5%A4%9C%E8%B7%8C0-9-%E7%BE%8E%E8%82%A1%E4%BB%8D%E9%80%A32%E9%80%B1%E6%94%B6%E7%B4%85-064649981.html">
-          <h3 class="story-card__headline"><a href="https://tw.news.yahoo.com/ai%E6%99%B6%E7%89%87%E8%82%A1%E8%B5%B0%E5%8B%A2%E5%88%86%E6%AD%A7-%E8%B2%BB%E5%8D%8A%E8%81%96%E8%AA%95%E5%A4%9C%E8%B7%8C0-9-%E7%BE%8E%E8%82%A1%E4%BB%8D%E9%80%A32%E9%80%B1%E6%94%B6%E7%B4%85-064649981.html" target="_blank" rel="noopener noreferrer" data-story-link="s8cd3c7c9"><abbr>AI</abbr>晶片股走勢分歧！費半聖誕夜跌0.9%，美股仍連2週收紅</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s8cd3c7c9" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 86</span>
-            <span class="story-meta__item">2 家報導</span>
-            <span class="story-meta__item">工商時報 / Yahoo 財經</span>
-            <time class="story-meta__item" datetime="2026-12-27T14:46:49+08:00">12/27 14:46</time>
-            <button type="button" class="bookmark-btn" data-bookmark-story="s8cd3c7c9" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
-          </div>
-          
-          <div class="story-card__body-split">
-              <p class="story-card__summary">美股12月24日因聖誕夜提早收盤，主要指數多數收高，美股連續第2週收紅，<abbr>AI</abbr>晶片個股則走勢分歧。展望年底盤勢，統一投顧董事長黎方國接受中央社訪問時表示，年底集團與法人作帳是市場焦點，高殖利率概念股是另一個觀察方向。</p>
-              <figure class="story-card__thumb">
-                <img src="https://s.yimg.com/lo/mysterio/api/0c8316213ea3ff199043f51edd82dcf69474b8a30739a9b0c93ae72e537b0e06/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fstormmediagroup.com%2F25e3e40e91c6f34d59cb8c951cbda702_up.jpg" alt="AI晶片股走勢分歧！費半聖誕夜跌0.9%，美股仍連2週收紅" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s8cd3c7c9" />
-              </figure>
-            </div>
-          
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="s8cd3c7c9" aria-expanded="false" aria-controls="drawer-front-s8cd3c7c9">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-front-s8cd3c7c9" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>32 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>28 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>19 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>美股24日主要指數多數收高，費城半導體指數下跌0.9%，台指期夜盤下跌299點。<span class="core-facts-list__sources">［經濟日報、工商時報 / Yahoo 財經］</span></li><li>美股12月24日因聖誕夜提早收盤，主要指數多數收高，美股連續第2週收紅，<abbr>AI</abbr>晶片個股則走勢分歧。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li>展望年底盤勢，統一投顧董事長黎方國接受中央社訪問時表示，年底集團與法人作帳是市場焦點，高殖利率概念股是另一個觀察方向。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">經濟日報</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://money.udn.com/money/story/5612/9964280" target="_blank" rel="noopener noreferrer">美股多收高台指期夜盤跌 投顧：晶片管制添變數</a></p>
-              <p class="perspective-item__focus">美股24日主要指數多數收高，費城半導體指數下跌0.9%，台指期夜盤下跌299點。</p>
-            </li><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">工商時報 / Yahoo 財經</span>
-                <span class="perspective-item__angle">利率匯率與總經政策</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://tw.news.yahoo.com/ai%E6%99%B6%E7%89%87%E8%82%A1%E8%B5%B0%E5%8B%A2%E5%88%86%E6%AD%A7-%E8%B2%BB%E5%8D%8A%E8%81%96%E8%AA%95%E5%A4%9C%E8%B7%8C0-9-%E7%BE%8E%E8%82%A1%E4%BB%8D%E9%80%A32%E9%80%B1%E6%94%B6%E7%B4%85-064649981.html" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>晶片股走勢分歧！費半聖誕夜跌0.9%，美股仍連2週收紅</a></p>
-              <p class="perspective-item__focus">美股12月24日因聖誕夜提早收盤，主要指數多數收高，美股連續第2週收紅，<abbr>AI</abbr>晶片個股則走勢分歧。</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>經濟日報</strong>：美股多收高台指期夜盤跌 投顧：晶片管制添變數</span><a href="https://money.udn.com/money/story/5612/9964280" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>工商時報 / Yahoo 財經</strong>：<abbr>AI</abbr>晶片股走勢分歧！費半聖誕夜跌0.9%，美股仍連2週收紅</span><a href="https://tw.news.yahoo.com/ai%E6%99%B6%E7%89%87%E8%82%A1%E8%B5%B0%E5%8B%A2%E5%88%86%E6%AD%A7-%E8%B2%BB%E5%8D%8A%E8%81%96%E8%AA%95%E5%A4%9C%E8%B7%8C0-9-%E7%BE%8E%E8%82%A1%E4%BB%8D%E9%80%A32%E9%80%B1%E6%94%B6%E7%B4%85-064649981.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：<abbr>AI</abbr>算力版圖洗牌！小摩：輝達合作占比僅28%、客製化晶片方案合計逾5成</span><a href="https://news.cnyes.com/news/id/6705441" target="_blank" rel="noopener noreferrer">閱讀原文</a></li><li><span><strong>Yahoo 奇摩財經</strong>：<abbr>AI</abbr>算力大洗牌！科技大廠加速自研晶片開發 小摩：輝達占比僅28%</span><a href="https://tw.stock.yahoo.com/news/ai%E7%AE%97%E5%8A%9B%E5%A4%A7%E6%B4%97%E7%89%8C-%E7%A7%91%E6%8A%80%E5%A4%A7%E5%BB%A0%E5%8A%A0%E9%80%9F%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E9%96%8B%E7%99%BC-%E5%B0%8F%E6%91%A9-%E8%BC%9D%E9%81%94%E5%8D%A0%E6%AF%94%E5%83%8528-045500749.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
             </div>
           </div>
         </div>
@@ -616,9 +547,10 @@
         </article><article class="story-card" data-story-id="se54eb887" data-story-url="https://news.cnyes.com/news/id/6705457">
           <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705457" target="_blank" rel="noopener noreferrer" data-story-link="se54eb887"><abbr>AI</abbr>需求引爆晶圓代工市場！Counterpoint：2026年營收估增37%、台積電包辦Q4近9成新增營收</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="se54eb887" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 86</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="se54eb887" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 75</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">鉅亨網 Anue</span>
+            
             <time class="story-meta__item" datetime="2026-12-27T09:10:02+08:00">12/27 09:10</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="se54eb887" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
@@ -639,21 +571,18 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>26 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>5 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>台積電第三季營收年增41%至467億美元，市占率達75%,CoWoS產能仍是<abbr>AI</abbr>出貨瓶頸。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>Counterpoint預估2026年全球純晶圓代工市場營收達2,360億美元，年增37%，台積電貢獻近9成新增營收。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li><abbr>AI</abbr>帶動先進封裝、矽光子及設備需求，全年先進封裝產能估增80%。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
+                <span class="perspective-item__angle">資本預算與財報</span>
               </div>
               <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705457" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>需求引爆晶圓代工市場！Counterpoint：2026年營收估增37%、台積電包辦Q4近9成新增營收</a></p>
               <p class="perspective-item__focus">Counterpoint預估2026年全球純晶圓代工市場營收達2,360億美元，年增37%，台積電貢獻近9成新增營收。</p>
@@ -668,67 +597,13 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="saa97cc47" data-story-url="https://news.cnyes.com/news/id/6705898">
-          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705898" target="_blank" rel="noopener noreferrer" data-story-link="saa97cc47">台股重返3萬8後停看聽！2027年迎獲利驗證期 <abbr>AI</abbr>延伸商機、高息防禦成焦點</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="saa97cc47" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 85</span>
-            <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item">鉅亨網 Anue</span>
-            <time class="story-meta__item" datetime="2026-12-27T18:32:35+08:00">12/27 18:32</time>
-            <button type="button" class="bookmark-btn" data-bookmark-story="saa97cc47" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
-          </div>
-          
-          <div class="story-card__body-split">
-              <p class="story-card__summary">台股24日強彈重返3萬8千點，但成交量縮至5,864億元，法人對現階段維持中性、審慎。 <abbr>AI</abbr>與半導體供應鏈訂單多數穩定，但<abbr>CSP</abbr>與中國相關訂單鬆動，市場檢視<abbr>AI</abbr>基建回收效益。法人看好<abbr>AI</abbr>伺服器、客製化晶片、高階<abbr>PCB</abbr>及低軌衛星，操作宜布局權值股與高息成長標的。</p>
-              <figure class="story-card__thumb">
-                <img src="https://cimg.cnyes.cool/prod/news/6705898/xl/657b844bd0c321218c5620d4773f4e66.jpg" alt="台股重返3萬8後停看聽！2027年迎獲利驗證期 AI延伸商機、高息防禦成焦點" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="saa97cc47" />
-              </figure>
-            </div>
-          
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="saa97cc47" aria-expanded="false" aria-controls="drawer-front-saa97cc47">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-front-saa97cc47" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>台股24日強彈重返3萬8千點，但成交量縮至5,864億元，法人對現階段維持中性、審慎。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li><abbr>AI</abbr>與半導體供應鏈訂單多數穩定，但<abbr>CSP</abbr>與中國相關訂單鬆動，市場檢視<abbr>AI</abbr>基建回收效益。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>法人看好<abbr>AI</abbr>伺服器、客製化晶片、高階<abbr>PCB</abbr>及低軌衛星，操作宜布局權值股與高息成長標的。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705898" target="_blank" rel="noopener noreferrer">台股重返3萬8後停看聽！2027年迎獲利驗證期 <abbr>AI</abbr>延伸商機、高息防禦成焦點</a></p>
-              <p class="perspective-item__focus">台股24日強彈重返3萬8千點，但成交量縮至5,864億元，法人對現階段維持中性、審慎。</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：台股重返3萬8後停看聽！2027年迎獲利驗證期 <abbr>AI</abbr>延伸商機、高息防禦成焦點</span><a href="https://news.cnyes.com/news/id/6705898" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
         </article><article class="story-card" data-story-id="s74f21bfc" data-story-url="https://news.cnyes.com/news/id/6705606">
           <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705606" target="_blank" rel="noopener noreferrer" data-story-link="s74f21bfc"><abbr>AI</abbr>投資若急凍將如何衝擊美國經濟？德銀估：<abbr>GDP</abbr>成長恐剩1%、Fed降息空間擴大</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s74f21bfc" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 84</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s74f21bfc" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 73</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">鉅亨網 Anue</span>
+            
             <time class="story-meta__item" datetime="2026-12-27T19:10:04+08:00">12/27 19:10</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s74f21bfc" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
@@ -749,21 +624,18 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>26 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>32 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>17 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li><abbr>AI</abbr>投資占美國名目<abbr>GDP</abbr>已升至約5.5%創高，德銀憂回報、融資與能源瓶頸將壓抑成長。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>下行情境下，Fed貨幣政策可能由升息轉向降息；若金融條件再收緊，降息幅度恐更大。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>德銀警告，若<abbr>AI</abbr>資本支出大幅降溫，美國2027年<abbr>GDP</abbr>恐逼近停滯，失業率上升、核心<abbr>PCE</abbr>回落。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">利率匯率與總經政策</span>
+                <span class="perspective-item__angle">總經與盤勢</span>
               </div>
               <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705606" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>投資若急凍將如何衝擊美國經濟？德銀估：<abbr>GDP</abbr>成長恐剩1%、Fed降息空間擴大</a></p>
               <p class="perspective-item__focus">德銀警告，若<abbr>AI</abbr>資本支出大幅降溫，美國2027年<abbr>GDP</abbr>恐逼近停滯，失業率上升、核心<abbr>PCE</abbr>回落。</p>
@@ -778,111 +650,54 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card" data-story-id="se77724aa" data-story-url="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html">
-          <h3 class="story-card__headline"><a href="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html" target="_blank" rel="noopener noreferrer" data-story-link="se77724aa"><abbr>AI</abbr>晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%</a></h3>
+        </article><article class="story-card" data-story-id="saa97cc47" data-story-url="https://news.cnyes.com/news/id/6705898">
+          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705898" target="_blank" rel="noopener noreferrer" data-story-link="saa97cc47">台股重返3萬8後停看聽！2027年迎獲利驗證期 <abbr>AI</abbr>延伸商機、高息防禦成焦點</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="se77724aa" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 84</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="saa97cc47" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 73</span>
             <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item">工商時報 / Yahoo 財經</span>
-            <time class="story-meta__item" datetime="2026-12-27T11:55:00+08:00">12/27 11:55</time>
-            <button type="button" class="bookmark-btn" data-bookmark-story="se77724aa" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+            <span class="story-meta__item">鉅亨網 Anue</span>
+            
+            <time class="story-meta__item" datetime="2026-12-27T18:32:35+08:00">12/27 18:32</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="saa97cc47" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           
           <div class="story-card__body-split">
-              <p class="story-card__summary">全球<abbr>AI</abbr>資料中心建置腳步持續加快，帶動先進晶片需求大幅攀升，晶圓代工龍頭台積電(2330)也傳出面臨產能供不應求局面。</p>
+              <p class="story-card__summary">台股24日強彈重返3萬8千點，但成交量縮至5,864億元，法人對現階段維持中性、審慎。 <abbr>AI</abbr>與半導體供應鏈訂單多數穩定，但<abbr>CSP</abbr>與中國相關訂單鬆動，市場檢視<abbr>AI</abbr>基建回收效益。法人看好<abbr>AI</abbr>伺服器、客製化晶片、高階<abbr>PCB</abbr>及低軌衛星，操作宜布局權值股與高息成長標的。</p>
               <figure class="story-card__thumb">
-                <img src="https://s.yimg.com/lo/mysterio/api/4e27dca2da258ee9ae0b853f449949647e9690aefb0b774877cf324e21820cd5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fftnn_com_tw_939%2F76bd16471249cd42928a149b811a2650.png_up.jpg" alt="AI晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="se77724aa" />
-              </figure>
-            </div>
-          <div class="unverified-callout unverified-callout--warn" role="note"><strong>單源提示：</strong>工商時報 / Yahoo 財經報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。</div>
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="se77724aa" aria-expanded="false" aria-controls="drawer-front-se77724aa">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-front-se77724aa" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>26 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>18 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>全球<abbr>AI</abbr>資料中心建置腳步持續加快，帶動先進晶片需求大幅攀升，晶圓代工龍頭台積電(2330)也傳出面臨產能供不應求局面。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media">工商時報 / Yahoo 財經</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%</a></p>
-              <p class="perspective-item__focus">全球<abbr>AI</abbr>資料中心建置腳步持續加快，帶動先進晶片需求大幅攀升，晶圓代工龍頭台積電(2330)也傳出面臨產能供不應求局面。</p>
-            </li></ul>
-            </div>
-            <div class="unverified-callout unverified-callout--warn" role="note"><strong>單一消息源提示：</strong>工商時報 / Yahoo 財經報導內含單一匿名消息源引述，其他媒體尚未獨立核實該段細節，決策時請審慎區辨。</div>
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>工商時報 / Yahoo 財經</strong>：<abbr>AI</abbr>晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%</span><a href="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-        </article><article class="story-card" data-story-id="s335bcc23" data-story-url="https://tw.news.yahoo.com/%E8%B3%87%E5%AE%89%E6%8A%95%E8%B3%87%E7%86%B12-ai%E8%82%A1%E7%81%BD%E9%9C%87%E5%87%BA%E6%96%B0%E9%BB%91%E9%A6%AC-7%E6%AA%94%E7%BE%8E%E8%82%A1%E8%B3%87%E5%AE%89etf%E5%85%A8%E8%B3%BA%E9%80%BE6%E6%88%90-%E6%9C%80%E5%BC%B71%E6%AA%94%E7%BF%BB%E5%80%8D-233000908.html">
-          <h3 class="story-card__headline"><a href="https://tw.news.yahoo.com/%E8%B3%87%E5%AE%89%E6%8A%95%E8%B3%87%E7%86%B12-ai%E8%82%A1%E7%81%BD%E9%9C%87%E5%87%BA%E6%96%B0%E9%BB%91%E9%A6%AC-7%E6%AA%94%E7%BE%8E%E8%82%A1%E8%B3%87%E5%AE%89etf%E5%85%A8%E8%B3%BA%E9%80%BE6%E6%88%90-%E6%9C%80%E5%BC%B71%E6%AA%94%E7%BF%BB%E5%80%8D-233000908.html" target="_blank" rel="noopener noreferrer" data-story-link="s335bcc23">資安投資熱2/<abbr>AI</abbr>股災震出新黑馬！7檔美股資安<abbr>ETF</abbr>全賺逾6成 最強1檔翻倍</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s335bcc23" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 84</span>
-            <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item">工商時報 / Yahoo 財經</span>
-            <time class="story-meta__item" datetime="2026-12-27T07:30:00+08:00">12/27 07:30</time>
-            <button type="button" class="bookmark-btn" data-bookmark-story="s335bcc23" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
-          </div>
-          
-          <div class="story-card__body-split">
-              <p class="story-card__summary">上半年，美股達人施雅棠一度把7、8成持股押在<abbr>AI</abbr>硬體，兩波大跌後，他將部分資金轉進資安股。盤點美股掛牌的7檔資安<abbr>ETF</abbr>，今年來股價漲幅全逾6成，領頭羊更翻了1倍。而施雅棠看上的2檔個股，買一檔<abbr>ETF</abbr>就能同時入手。</p>
-              <figure class="story-card__thumb">
-                <img src="https://s.yimg.com/lo/mysterio/api/d5dfdfd021fd2d83f84638e0e4a0fc0266684e64d296b198694ee58dd51b012f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fzh-tw%2Fmirrormedia.mg%2Fcc24b30e452432bad3457cd13de9456e.jpg" alt="資安投資熱2/AI股災震出新黑馬！7檔美股資安ETF全賺逾6成 最強1檔翻倍" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s335bcc23" />
+                <img src="https://cimg.cnyes.cool/prod/news/6705898/xl/657b844bd0c321218c5620d4773f4e66.jpg" alt="台股重返3萬8後停看聽！2027年迎獲利驗證期 AI延伸商機、高息防禦成焦點" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="saa97cc47" />
               </figure>
             </div>
           
           <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="s335bcc23" aria-expanded="false" aria-controls="drawer-front-s335bcc23">
+      <button type="button" class="factcheck-toggle" data-toggle-story="saa97cc47" aria-expanded="false" aria-controls="drawer-front-saa97cc47">
         <span>檢視事實查核與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
-      <div id="drawer-front-s335bcc23" class="factcheck-drawer" data-open="false">
+      <div id="drawer-front-saa97cc47" class="factcheck-drawer" data-open="false">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>26 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>20 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>5 / 10</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>盤點美股掛牌的7檔資安<abbr>ETF</abbr>，今年來股價漲幅全逾6成，領頭羊更翻了1倍。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li>而施雅棠看上的2檔個股，買一檔<abbr>ETF</abbr>就能同時入手。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li><li>上半年，美股達人施雅棠一度把7、8成持股押在<abbr>AI</abbr>硬體，兩波大跌後，他將部分資金轉進資安股。<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">工商時報 / Yahoo 財經</span>
-                <span class="perspective-item__angle">市場定價與外資籌碼</span>
+                <span class="perspective-item__media">鉅亨網 Anue</span>
+                <span class="perspective-item__angle">總經與盤勢</span>
               </div>
-              <p class="perspective-item__headline"><a href="https://tw.news.yahoo.com/%E8%B3%87%E5%AE%89%E6%8A%95%E8%B3%87%E7%86%B12-ai%E8%82%A1%E7%81%BD%E9%9C%87%E5%87%BA%E6%96%B0%E9%BB%91%E9%A6%AC-7%E6%AA%94%E7%BE%8E%E8%82%A1%E8%B3%87%E5%AE%89etf%E5%85%A8%E8%B3%BA%E9%80%BE6%E6%88%90-%E6%9C%80%E5%BC%B71%E6%AA%94%E7%BF%BB%E5%80%8D-233000908.html" target="_blank" rel="noopener noreferrer">資安投資熱2/<abbr>AI</abbr>股災震出新黑馬！7檔美股資安<abbr>ETF</abbr>全賺逾6成 最強1檔翻倍</a></p>
-              <p class="perspective-item__focus">上半年，美股達人施雅棠一度把7、8成持股押在<abbr>AI</abbr>硬體，兩波大跌後，他將部分資金轉進資安股。</p>
+              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705898" target="_blank" rel="noopener noreferrer">台股重返3萬8後停看聽！2027年迎獲利驗證期 <abbr>AI</abbr>延伸商機、高息防禦成焦點</a></p>
+              <p class="perspective-item__focus">台股24日強彈重返3萬8千點，但成交量縮至5,864億元，法人對現階段維持中性、審慎。</p>
             </li></ul>
             </div>
             
             <div class="source-links-block">
               <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>工商時報 / Yahoo 財經</strong>：資安投資熱2/<abbr>AI</abbr>股災震出新黑馬！7檔美股資安<abbr>ETF</abbr>全賺逾6成 最強1檔翻倍</span><a href="https://tw.news.yahoo.com/%E8%B3%87%E5%AE%89%E6%8A%95%E8%B3%87%E7%86%B12-ai%E8%82%A1%E7%81%BD%E9%9C%87%E5%87%BA%E6%96%B0%E9%BB%91%E9%A6%AC-7%E6%AA%94%E7%BE%8E%E8%82%A1%E8%B3%87%E5%AE%89etf%E5%85%A8%E8%B3%BA%E9%80%BE6%E6%88%90-%E6%9C%80%E5%BC%B71%E6%AA%94%E7%BF%BB%E5%80%8D-233000908.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：台股重返3萬8後停看聽！2027年迎獲利驗證期 <abbr>AI</abbr>延伸商機、高息防禦成焦點</span><a href="https://news.cnyes.com/news/id/6705898" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
             </div>
           </div>
         </div>
@@ -891,9 +706,10 @@
         </article><article class="story-card" data-story-id="s1c2b33c6" data-story-url="https://news.cnyes.com/news/id/6705010">
           <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705010" target="_blank" rel="noopener noreferrer" data-story-link="s1c2b33c6">奇鋐、雙鴻客製化晶片產品加速出貨 Q4與明年營運看增</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s1c2b33c6" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 83</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s1c2b33c6" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 72</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">鉅亨網 Anue</span>
+            
             <time class="story-meta__item" datetime="2026-12-27T10:10:05+08:00">12/27 10:10</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s1c2b33c6" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
@@ -914,21 +730,18 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>26 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>17 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>5 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>雙鴻本月客製化晶片營收比重估20%至30%，明年新專案加入後客製化晶片將過半並超越<abbr>GPU</abbr>。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>奇鋐第四季營收季增雙位數，且明年客製化晶片營收貢獻將超越<abbr>GPU</abbr>。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>奇鋐、雙鴻受<abbr>GPU</abbr>穩健出貨與客製化晶片出貨加速帶動，第四季營運看增。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__angle">產業與供應鏈</span>
               </div>
               <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705010" target="_blank" rel="noopener noreferrer">奇鋐、雙鴻客製化晶片產品加速出貨 Q4與明年營運看增</a></p>
               <p class="perspective-item__focus">奇鋐、雙鴻受<abbr>GPU</abbr>穩健出貨與客製化晶片出貨加速帶動，第四季營運看增。</p>
@@ -943,12 +756,66 @@
         </div>
       </div>
     </div>
+        </article><article class="story-card" data-story-id="se77724aa" data-story-url="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html">
+          <h3 class="story-card__headline"><a href="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html" target="_blank" rel="noopener noreferrer" data-story-link="se77724aa"><abbr>AI</abbr>晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="se77724aa" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 71</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">Yahoo 奇摩財經</span>
+            
+            <time class="story-meta__item" datetime="2026-12-27T11:55:00+08:00">12/27 11:55</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="se77724aa" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          
+          <div class="story-card__body-split">
+              <p class="story-card__summary">全球<abbr>AI</abbr>資料中心建置腳步持續加快，帶動先進晶片需求大幅攀升，晶圓代工龍頭台積電(2330)也傳出面臨產能供不應求局面。</p>
+              <figure class="story-card__thumb">
+                <img src="https://s.yimg.com/lo/mysterio/api/4e27dca2da258ee9ae0b853f449949647e9690aefb0b774877cf324e21820cd5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fko%2Fftnn_com_tw_939%2F76bd16471249cd42928a149b811a2650.png_up.jpg" alt="AI晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="se77724aa" />
+              </figure>
+            </div>
+          <div class="unverified-callout unverified-callout--warn" role="note"><strong>單源提示：</strong>Yahoo 奇摩財經報導含未具名消息源或市場傳聞（如「傳」「知情人士」），其他媒體尚未獨立核實，決策時請審慎區辨。</div>
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="se77724aa" aria-expanded="false" aria-controls="drawer-front-se77724aa">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-front-se77724aa" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>13 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>18 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
+            </dl>
+            
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">Yahoo 奇摩財經</span>
+                <span class="perspective-item__angle">產業與供應鏈</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html" target="_blank" rel="noopener noreferrer"><abbr>AI</abbr>晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%</a></p>
+              <p class="perspective-item__focus">全球<abbr>AI</abbr>資料中心建置腳步持續加快，帶動先進晶片需求大幅攀升，晶圓代工龍頭台積電(2330)也傳出面臨產能供不應求局面。</p>
+            </li></ul>
+            </div>
+            <div class="unverified-callout unverified-callout--warn" role="note"><strong>單一消息源提示：</strong>Yahoo 奇摩財經報導含未具名消息源或市場傳聞（如「傳」「知情人士」），其他媒體尚未獨立核實，決策時請審慎區辨。</div>
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>Yahoo 奇摩財經</strong>：<abbr>AI</abbr>晶片擠爆！台積電產能利用率衝97%、逼近滿載 明年Q1傳喊漲5%至10%</span><a href="https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E6%93%A0%E7%88%86-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%A2%E8%83%BD%E5%88%A9%E7%94%A8%E7%8E%87%E8%A1%9D97-%E9%80%BC%E8%BF%91%E6%BB%BF%E8%BC%89-%E6%98%8E%E5%B9%B4q1%E5%82%B3%E5%96%8A%E6%BC%B25-%E8%87%B310-035500459.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
         </article><article class="story-card" data-story-id="s6f636e5c" data-story-url="https://news.cnyes.com/news/id/6704992">
           <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer" data-story-link="s6f636e5c">輝達市占率恐降至50%、OpenAI將換帥？矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s6f636e5c" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 83</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s6f636e5c" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 71</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">鉅亨網 Anue</span>
+            
             <time class="story-meta__item" datetime="2026-12-26T21:10:02+08:00">12/26 21:10</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s6f636e5c" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
@@ -969,21 +836,18 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>32 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>矽谷投資人預測2027年<abbr>AI</abbr>將劇變，從自主研發、代理集群到端側運算都將加速。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>企業端將迎來商業模式轉型，<abbr>AI</abbr>代理、資安、財會及支付規則可能重塑營收與責任。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li><li>Google、OpenAI、Anthropic與輝達等競爭升溫，開放模型、算力與晶片格局恐重分配。<span class="core-facts-list__sources">［鉅亨網 Anue］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">鉅亨網 Anue</span>
-                <span class="perspective-item__angle">先進技術與算力規格</span>
+                <span class="perspective-item__angle">產業與供應鏈</span>
               </div>
               <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6704992" target="_blank" rel="noopener noreferrer">輝達市占率恐降至50%、OpenAI將換帥？矽谷投資人預測2027年<abbr>AI</abbr> 20大趨勢</a></p>
               <p class="perspective-item__focus">矽谷投資人預測2027年<abbr>AI</abbr>將劇變，從自主研發、代理集群到端側運算都將加速。</p>
@@ -998,17 +862,66 @@
         </div>
       </div>
     </div>
+        </article><article class="story-card" data-story-id="sd03eac04" data-story-url="https://money.udn.com/money/story/5612/9963989">
+          <h3 class="story-card__headline"><a href="https://money.udn.com/money/story/5612/9963989" target="_blank" rel="noopener noreferrer" data-story-link="sd03eac04">無塵室工程鏈好旺 在手訂單逾兆元</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="sd03eac04" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 70</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">經濟日報</span>
+            
+            <time class="story-meta__item" datetime="2026-12-27T01:46:00+08:00">12/27 01:46</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sd03eac04" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          
+          <p class="story-card__summary">半導體廠近年啟動海內外最強擴產潮，挹注無塵室工程供應鏈亞翔、漢唐、帆宣、洋基及聖暉*等營運大吃補，推升已訂未交在手訂單合計總金額突破兆元大關，確立今年營收及獲利創新高，展望2027年營運續旺。</p>
+          
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="sd03eac04" aria-expanded="false" aria-controls="drawer-front-sd03eac04">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-front-sd03eac04" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>35 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>11 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
+            </dl>
+            
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">經濟日報</span>
+                <span class="perspective-item__angle">產業與供應鏈</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://money.udn.com/money/story/5612/9963989" target="_blank" rel="noopener noreferrer">無塵室工程鏈好旺 在手訂單逾兆元</a></p>
+              <p class="perspective-item__focus">半導體廠近年啟動海內外最強擴產潮，挹注無塵室工程供應鏈亞翔、漢唐、帆宣、洋基及聖暉*等營運大吃補，推升已訂未交在手訂單合計總金額突破兆元大關，確立今年營收及獲利創新高，展望2027年營運續旺。</p>
+            </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>經濟日報</strong>：無塵室工程鏈好旺 在手訂單逾兆元</span><a href="https://money.udn.com/money/story/5612/9963989" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
         </article><article class="story-card" data-story-id="s8c60f199" data-story-url="https://tw.news.yahoo.com/%E9%99%B8%E5%8F%8D%E5%88%B6%E6%89%93%E5%85%89%E9%80%9A%E8%A8%8A%E5%8F%B0%E5%BB%A0-%E5%8F%B0%E8%82%A1%E5%85%83%E6%9C%88%E7%BA%8C%E4%BD%8E-201000310.html">
           <h3 class="story-card__headline"><a href="https://tw.news.yahoo.com/%E9%99%B8%E5%8F%8D%E5%88%B6%E6%89%93%E5%85%89%E9%80%9A%E8%A8%8A%E5%8F%B0%E5%BB%A0-%E5%8F%B0%E8%82%A1%E5%85%83%E6%9C%88%E7%BA%8C%E4%BD%8E-201000310.html" target="_blank" rel="noopener noreferrer" data-story-link="s8c60f199">陸反制打光通訊台廠 台股元月續低</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s8c60f199" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 83</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s8c60f199" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 70</span>
             <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item">工商時報 / Yahoo 財經</span>
+            <span class="story-meta__item">Yahoo 奇摩財經</span>
+            
             <time class="story-meta__item" datetime="2026-12-27T04:10:00+08:00">12/27 04:10</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s8c60f199" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           
-          <p class="story-card__summary">美國總統川普表態簽署<abbr>AI</abbr>晶片管制法案，引發美股英特爾、美光等半導體族群賣壓，台指期夜盤急轉直下，跌299點、38K失守；專家示警，大陸如果以管制稀土、磷化銦出口反制，光通訊供應鏈就要緊張了，最後連美國</p>
+          <p class="story-card__summary">美國總統川普表態簽署<abbr>AI</abbr>晶片管制法案，引發美股英特爾、美光等半導體族群賣壓，台指期夜盤急轉直下，跌299點、38K失守；專家示警，大陸如果以管制稀土、磷化銦出口反制，光通訊供應鏈就要緊張了，最後連美國。</p>
           
           <div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="s8c60f199" aria-expanded="false" aria-controls="drawer-front-s8c60f199">
@@ -1019,30 +932,80 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>26 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>13 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>美國總統川普表態簽署<abbr>AI</abbr>晶片管制法案，引發美股英特爾、美光等半導體族群賣壓，台指期夜盤急轉直下，跌299點、38K失守；專家示警，大陸如果以管制稀土、磷化銦出口反制，光通訊供應鏈就要緊張了，最後連美國<span class="core-facts-list__sources">［工商時報 / Yahoo 財經］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
-                <span class="perspective-item__media">工商時報 / Yahoo 財經</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
+                <span class="perspective-item__media">Yahoo 奇摩財經</span>
+                <span class="perspective-item__angle">總經與盤勢</span>
               </div>
               <p class="perspective-item__headline"><a href="https://tw.news.yahoo.com/%E9%99%B8%E5%8F%8D%E5%88%B6%E6%89%93%E5%85%89%E9%80%9A%E8%A8%8A%E5%8F%B0%E5%BB%A0-%E5%8F%B0%E8%82%A1%E5%85%83%E6%9C%88%E7%BA%8C%E4%BD%8E-201000310.html" target="_blank" rel="noopener noreferrer">陸反制打光通訊台廠 台股元月續低</a></p>
-              <p class="perspective-item__focus">美國總統川普表態簽署<abbr>AI</abbr>晶片管制法案，引發美股英特爾、美光等半導體族群賣壓，台指期夜盤急轉直下，跌299點、38K失守；專家示警，大陸如果以管制稀土、磷化銦出口反制，光通訊供應鏈就要緊張了，最後連美國</p>
+              <p class="perspective-item__focus">美國總統川普表態簽署<abbr>AI</abbr>晶片管制法案，引發美股英特爾、美光等半導體族群賣壓，台指期夜盤急轉直下，跌299點、38K失守；專家示警，大陸如果以管制稀土、磷化銦出口反制，光通訊供應鏈就要緊張了，最後連美國。</p>
             </li></ul>
             </div>
             
             <div class="source-links-block">
               <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong>工商時報 / Yahoo 財經</strong>：陸反制打光通訊台廠 台股元月續低</span><a href="https://tw.news.yahoo.com/%E9%99%B8%E5%8F%8D%E5%88%B6%E6%89%93%E5%85%89%E9%80%9A%E8%A8%8A%E5%8F%B0%E5%BB%A0-%E5%8F%B0%E8%82%A1%E5%85%83%E6%9C%88%E7%BA%8C%E4%BD%8E-201000310.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+              <ul class="source-links-list"><li><span><strong>Yahoo 奇摩財經</strong>：陸反制打光通訊台廠 台股元月續低</span><a href="https://tw.news.yahoo.com/%E9%99%B8%E5%8F%8D%E5%88%B6%E6%89%93%E5%85%89%E9%80%9A%E8%A8%8A%E5%8F%B0%E5%BB%A0-%E5%8F%B0%E8%82%A1%E5%85%83%E6%9C%88%E7%BA%8C%E4%BD%8E-201000310.html" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        </article><article class="story-card" data-story-id="see23c430" data-story-url="https://news.cnyes.com/news/id/6705344">
+          <h3 class="story-card__headline"><a href="https://news.cnyes.com/news/id/6705344" target="_blank" rel="noopener noreferrer" data-story-link="see23c430">Meta <abbr>AI</abbr>新聞授權合約曝！每年砸逾1億美元、法庭文件揭單筆授權費1559萬美元</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="see23c430" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 69</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">鉅亨網 Anue</span>
+            
+            <time class="story-meta__item" datetime="2026-12-27T08:10:05+08:00">12/27 08:10</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="see23c430" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          
+          <div class="story-card__body-split">
+              <p class="story-card__summary">Meta與未具名新聞機構簽<abbr>AI</abbr>授權，2024年10月年費1559萬美元。文件稱Meta新聞內容授權年支出已逾1億美元，另洽兩家雜誌每筆約1000萬美元。內部文件指Meta <abbr>AI</abbr>僅0.24%回答附外部引用，並承認在未分享收益下從媒體內容獲利。</p>
+              <figure class="story-card__thumb">
+                <img src="https://cimg.cnyes.cool/prod/news/6705344/xl/0382c6dd94845b7888aca89e4130e047.jpg" alt="Meta AI新聞授權合約曝！每年砸逾1億美元、法庭文件揭單筆授權費1559萬美元" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="see23c430" />
+              </figure>
+            </div>
+          <div class="unverified-callout unverified-callout--warn" role="note"><strong>單源提示：</strong>鉅亨網 Anue報導含未具名消息源或市場傳聞（如「傳」「知情人士」），其他媒體尚未獨立核實，決策時請審慎區辨。</div>
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="see23c430" aria-expanded="false" aria-controls="drawer-front-see23c430">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-front-see23c430" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>32 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>17 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>5 / 10</dd></div>
+            </dl>
+            
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">鉅亨網 Anue</span>
+                <span class="perspective-item__angle">資本預算與財報</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://news.cnyes.com/news/id/6705344" target="_blank" rel="noopener noreferrer">Meta <abbr>AI</abbr>新聞授權合約曝！每年砸逾1億美元、法庭文件揭單筆授權費1559萬美元</a></p>
+              <p class="perspective-item__focus">Meta與未具名新聞機構簽<abbr>AI</abbr>授權，2024年10月年費1559萬美元。</p>
+            </li></ul>
+            </div>
+            <div class="unverified-callout unverified-callout--warn" role="note"><strong>單一消息源提示：</strong>鉅亨網 Anue報導含未具名消息源或市場傳聞（如「傳」「知情人士」），其他媒體尚未獨立核實，決策時請審慎區辨。</div>
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>鉅亨網 Anue</strong>：Meta <abbr>AI</abbr>新聞授權合約曝！每年砸逾1億美元、法庭文件揭單筆授權費1559萬美元</span><a href="https://news.cnyes.com/news/id/6705344" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
             </div>
           </div>
         </div>
@@ -1058,56 +1021,54 @@
           <p class="section-header__desc">氣候風險、碳費與淨零法規、能源轉型、供應鏈人權與永續金融揭露</p>
         </div>
         <div id="esg-stories-container" class="pure-story-grid">
-          <article class="story-card story-card--esg" data-story-id="se868fc13" data-story-url="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/">
-          <h3 class="story-card__headline"><a href="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/" target="_blank" rel="noopener noreferrer" data-story-link="se868fc13">維也納第二座地熱發電廠將於 2030 年為 7 萬戶家庭供暖</a></h3>
+          <article class="story-card story-card--esg" data-story-id="sab47953b" data-story-url="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/">
+          <h3 class="story-card__headline"><a href="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/" target="_blank" rel="noopener noreferrer" data-story-link="sab47953b">維也納第二座深層地熱供暖廠將於 2030 年為 7 萬戶家庭供暖</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="se868fc13" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 87</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="sab47953b" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 75</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item"><abbr>ESG</abbr> News</span>
-            <time class="story-meta__item" datetime="2026-12-23T23:37:12+08:00">12/23 23:37</time>
-            <button type="button" class="bookmark-btn" data-bookmark-story="se868fc13" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+            
+            <time class="story-meta__item" datetime="2026-12-23T23:37:12+08:00">12/23 23:37 · 3 天前</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="sab47953b" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <ul class="esg-pillars" aria-label="ESG 永續構面"><li class="esg-pillar" data-pillar="E">E 能源轉型與資源</li></ul>
           <div class="story-card__body-split">
-              <p class="story-card__summary"><abbr>OMV</abbr> 和 Wien Energie 將斥資 2.03 億美元在維也納 Donaustadt 發電廠建造一座 70 <abbr>MW</abbr> 深層地熱發電廠，從 2030 年開始供應熱量。</p>
+              <p class="story-card__summary"><abbr>OMV</abbr> 和 Wien Energie 將斥資 2.03 億美元在維也納 Donaustadt 發電廠建造一座 70 <abbr>MW</abbr> 深層深層地熱供暖廠，從 2030 年開始供應熱量。</p>
               <figure class="story-card__thumb">
-                <img src="https://esgnews.com/wp-content/uploads/2026/12/deeep-geothermal-drilling-vienna.jpg" alt="維也納第二座地熱發電廠將於 2030 年為 7 萬戶家庭供暖" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="se868fc13" />
+                <img src="https://esgnews.com/wp-content/uploads/2026/12/deeep-geothermal-drilling-vienna.jpg" alt="維也納第二座深層地熱供暖廠將於 2030 年為 7 萬戶家庭供暖" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="sab47953b" />
               </figure>
             </div>
           
           <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="se868fc13" aria-expanded="false" aria-controls="drawer-front-se868fc13">
+      <button type="button" class="factcheck-toggle" data-toggle-story="sab47953b" aria-expanded="false" aria-controls="drawer-front-sab47953b">
         <span>檢視事實查核與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
-      <div id="drawer-front-se868fc13" class="factcheck-drawer" data-open="false">
+      <div id="drawer-front-sab47953b" class="factcheck-drawer" data-open="false">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>18 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li><abbr>OMV</abbr> 和 Wien Energie 將斥資 2.03 億美元在維也納 Donaustadt 發電廠建造一座 70 <abbr>MW</abbr> 深層地熱發電廠，從 2030 年開始供應熱量。<span class="core-facts-list__sources">［<abbr>ESG</abbr> News］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media"><abbr>ESG</abbr> News</span>
-                <span class="perspective-item__angle">產業動態與市場焦點</span>
+                <span class="perspective-item__angle">氣候與能源轉型</span>
               </div>
-              <p class="perspective-item__headline"><a href="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/" target="_blank" rel="noopener noreferrer">維也納第二座地熱發電廠將於 2030 年為 7 萬戶家庭供暖</a></p>
-              <p class="perspective-item__focus"><abbr>OMV</abbr> 和 Wien Energie 將斥資 2.03 億美元在維也納 Donaustadt 發電廠建造一座 70 <abbr>MW</abbr> 深層地熱發電廠，從 2030 年開始供應熱量。</p>
+              <p class="perspective-item__headline"><a href="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/" target="_blank" rel="noopener noreferrer">維也納第二座深層地熱供暖廠將於 2030 年為 7 萬戶家庭供暖</a></p>
+              <p class="perspective-item__focus"><abbr>OMV</abbr> 和 Wien Energie 將斥資 2.03 億美元在維也納 Donaustadt 發電廠建造一座 70 <abbr>MW</abbr> 深層深層地熱供暖廠，從 2030 年開始供應熱量。</p>
             </li></ul>
             </div>
             
             <div class="source-links-block">
               <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong><abbr>ESG</abbr> News</strong>：維也納第二座地熱發電廠將於 2030 年為 7 萬戶家庭供暖</span><a href="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+              <ul class="source-links-list"><li><span><strong><abbr>ESG</abbr> News</strong>：維也納第二座深層地熱供暖廠將於 2030 年為 7 萬戶家庭供暖</span><a href="https://esgnews.com/vienna-geothermal-plant-donaustadt-omv-wien-energie/" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
             </div>
           </div>
         </div>
@@ -1171,9 +1132,10 @@
         </article><article class="story-card story-card--esg" data-story-id="s069f76c4" data-story-url="https://esgnews.com/masdar-bilasuvar-solar-plant-azerbaijan/">
           <h3 class="story-card__headline"><a href="https://esgnews.com/masdar-bilasuvar-solar-plant-azerbaijan/" target="_blank" rel="noopener noreferrer" data-story-link="s069f76c4">馬斯達爾在亞塞拜然啟用 445 <abbr>MW</abbr>太陽能發電廠</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s069f76c4" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 84</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s069f76c4" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 72</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item"><abbr>ESG</abbr> News</span>
+            
             <time class="story-meta__item" datetime="2026-12-27T05:37:24+08:00">12/27 05:37</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s069f76c4" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
@@ -1194,21 +1156,18 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>17 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>Masdar 和 Socar Green 啟動了 445 <abbr>MW</abbr> Bilasuvar 太陽能發電廠，該發電廠是歐洲復興開發銀行、亞洲開發銀行和亞投行支持的 1 <abbr>GW</abbr> 亞塞拜然投資組合的一部分。<span class="core-facts-list__sources">［<abbr>ESG</abbr> News］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media"><abbr>ESG</abbr> News</span>
-                <span class="perspective-item__angle">能源轉型與資源韌性</span>
+                <span class="perspective-item__angle">氣候與能源轉型</span>
               </div>
               <p class="perspective-item__headline"><a href="https://esgnews.com/masdar-bilasuvar-solar-plant-azerbaijan/" target="_blank" rel="noopener noreferrer">馬斯達爾在亞塞拜然啟用 445 <abbr>MW</abbr>太陽能發電廠</a></p>
               <p class="perspective-item__focus">Masdar 和 Socar Green 啟動了 445 <abbr>MW</abbr> Bilasuvar 太陽能發電廠，該發電廠是歐洲復興開發銀行、亞洲開發銀行和亞投行支持的 1 <abbr>GW</abbr> 亞塞拜然投資組合的一部分。</p>
@@ -1223,72 +1182,18 @@
         </div>
       </div>
     </div>
-        </article><article class="story-card story-card--esg" data-story-id="sf88ffd55" data-story-url="https://esgnews.com/grips-energy-oikocredit-loan-solar/">
-          <h3 class="story-card__headline"><a href="https://esgnews.com/grips-energy-oikocredit-loan-solar/" target="_blank" rel="noopener noreferrer" data-story-link="sf88ffd55">Oikocredit 向非洲商業太陽能公司 Grips Energy 提供 350 萬美元貸款</a></h3>
-          <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="sf88ffd55" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 84</span>
-            <span class="story-meta__item">1 家報導</span>
-            <span class="story-meta__item"><abbr>ESG</abbr> News</span>
-            <time class="story-meta__item" datetime="2026-12-24T01:08:05+08:00">12/24 01:08</time>
-            <button type="button" class="bookmark-btn" data-bookmark-story="sf88ffd55" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
-          </div>
-          <ul class="esg-pillars" aria-label="ESG 永續構面"><li class="esg-pillar" data-pillar="E">E 能源轉型與資源</li></ul>
-          <div class="story-card__body-split">
-              <p class="story-card__summary">Oikocredit 向 Grips Energy 提供 350 萬美元貸款，用於支持 20 個非洲項目約 10 <abbr>MW</abbr>的商業太陽能專案。</p>
-              <figure class="story-card__thumb">
-                <img src="https://esgnews.com/wp-content/uploads/2026/12/grips-energy-rooftop-solar-africa.jpg" alt="Oikocredit 向非洲商業太陽能公司 Grips Energy 提供 350 萬美元貸款" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="sf88ffd55" />
-              </figure>
-            </div>
-          
-          <div class="factcheck-disclosure">
-      <button type="button" class="factcheck-toggle" data-toggle-story="sf88ffd55" aria-expanded="false" aria-controls="drawer-front-sf88ffd55">
-        <span>檢視事實查核與原始出處</span>
-        <span data-toggle-label>展開</span>
-      </button>
-      <div id="drawer-front-sf88ffd55" class="factcheck-drawer" data-open="false">
-        <div class="factcheck-drawer__inner">
-          <div class="factcheck-drawer__content">
-            <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
-              <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
-              <div><dt>數據事實密度 (20%)</dt><dd>17 / 20</dd></div>
-              <div><dt>時效持久度 (10%)</dt><dd>7 / 10</dd></div>
-            </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>Oikocredit 向 Grips Energy 提供 350 萬美元貸款，用於支持 20 個非洲項目約 10 <abbr>MW</abbr>的商業太陽能專案。<span class="core-facts-list__sources">［<abbr>ESG</abbr> News］</span></li></ul>
-            </div>
-            <div class="source-links-block">
-              <h5>媒體視角對照</h5>
-              <ul class="perspective-list"><li class="perspective-item">
-              <div class="perspective-item__header">
-                <span class="perspective-item__media"><abbr>ESG</abbr> News</span>
-                <span class="perspective-item__angle">能源轉型與資源韌性</span>
-              </div>
-              <p class="perspective-item__headline"><a href="https://esgnews.com/grips-energy-oikocredit-loan-solar/" target="_blank" rel="noopener noreferrer">Oikocredit 向非洲商業太陽能公司 Grips Energy 提供 350 萬美元貸款</a></p>
-              <p class="perspective-item__focus">Oikocredit 向 Grips Energy 提供 350 萬美元貸款，用於支持 20 個非洲項目約 10 <abbr>MW</abbr>的商業太陽能專案。</p>
-            </li></ul>
-            </div>
-            
-            <div class="source-links-block">
-              <h5>原始報導連結</h5>
-              <ul class="source-links-list"><li><span><strong><abbr>ESG</abbr> News</strong>：Oikocredit 向非洲商業太陽能公司 Grips Energy 提供 350 萬美元貸款</span><a href="https://esgnews.com/grips-energy-oikocredit-loan-solar/" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
         </article><article class="story-card story-card--esg" data-story-id="s832dde15" data-story-url="https://www.ft.com/content/8a4c8c75-318d-418b-99e5-7bea57f635ce?syn-25a6b1a6=1">
           <h3 class="story-card__headline"><a href="https://www.ft.com/content/8a4c8c75-318d-418b-99e5-7bea57f635ce?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer" data-story-link="s832dde15">今年夏天氣候變遷對倫敦經濟造成了 25 億英鎊的損失</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s832dde15" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 80</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s832dde15" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 68</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item"><abbr>FT</abbr> Climate Capital</span>
-            <time class="story-meta__item" datetime="2026-12-24T13:00:09+08:00">12/24 13:00</time>
+            
+            <time class="story-meta__item" datetime="2026-12-24T13:00:09+08:00">12/24 13:00 · 3 天前</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s832dde15" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           <ul class="esg-pillars" aria-label="ESG 永續構面"><li class="esg-pillar" data-pillar="E">E 氣候與減碳</li></ul>
-          <p class="story-card__summary">市長薩迪克汗 (Sadiq Khan) 表示，山洪暴發是最大的威脅之一，32 萬戶家庭和企業面臨高風險</p>
+          <p class="story-card__summary">市長薩迪克汗 (Sadiq Khan) 表示，山洪暴發是最大的威脅之一，32 萬戶家庭和企業面臨高風險。</p>
           
           <div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="s832dde15" aria-expanded="false" aria-controls="drawer-front-s832dde15">
@@ -1299,30 +1204,133 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>27 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>26 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>18 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>市長薩迪克汗 (Sadiq Khan) 表示，山洪暴發是最大的威脅之一，32 萬戶家庭和企業面臨高風險<span class="core-facts-list__sources">［<abbr>FT</abbr> Climate Capital］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media"><abbr>FT</abbr> Climate Capital</span>
-                <span class="perspective-item__angle">產業動態與市場焦點</span>
+                <span class="perspective-item__angle">氣候與能源轉型</span>
               </div>
               <p class="perspective-item__headline"><a href="https://www.ft.com/content/8a4c8c75-318d-418b-99e5-7bea57f635ce?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">今年夏天氣候變遷對倫敦經濟造成了 25 億英鎊的損失</a></p>
-              <p class="perspective-item__focus">市長薩迪克汗 (Sadiq Khan) 表示，山洪暴發是最大的威脅之一，32 萬戶家庭和企業面臨高風險</p>
+              <p class="perspective-item__focus">市長薩迪克汗 (Sadiq Khan) 表示，山洪暴發是最大的威脅之一，32 萬戶家庭和企業面臨高風險。</p>
             </li></ul>
             </div>
             
             <div class="source-links-block">
               <h5>原始報導連結</h5>
               <ul class="source-links-list"><li><span><strong><abbr>FT</abbr> Climate Capital</strong>：今年夏天氣候變遷對倫敦經濟造成了 25 億英鎊的損失</span><a href="https://www.ft.com/content/8a4c8c75-318d-418b-99e5-7bea57f635ce?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        </article><article class="story-card story-card--esg" data-story-id="s3dbb6355" data-story-url="https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/">
+          <h3 class="story-card__headline"><a href="https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/" target="_blank" rel="noopener noreferrer" data-story-link="s3dbb6355">加拿大土著獵人幫助科學家發現馴鹿疾病，這種疾病可能因氣候變遷而惡化</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="s3dbb6355" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 66</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">Mongabay</span>
+            
+            <time class="story-meta__item" datetime="2026-12-25T12:37:44+08:00">12/25 12:37 · 2 天前</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s3dbb6355" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          <ul class="esg-pillars" aria-label="ESG 永續構面"><li class="esg-pillar" data-pillar="E">E 氣候與減碳</li><li class="esg-pillar" data-pillar="E">E 能源轉型與資源</li></ul>
+          <div class="story-card__body-split">
+              <p class="story-card__summary">2023 年 9 月 11 日，來自加拿大北部努納武特地區庫格魯克圖克社區（居住著約 1,300 人）的五名因紐特獵人驚慌地敲開了當地野生動物保護辦公室的大門。他們的主要食物來源，貧瘠的馴鹿，似乎正處於危險之中。</p>
+              <figure class="story-card__thumb">
+                <img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2026/12/22233406/BGC1-768x512.jpg" alt="加拿大土著獵人幫助科學家發現馴鹿疾病，這種疾病可能因氣候變遷而惡化" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s3dbb6355" />
+              </figure>
+            </div>
+          
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="s3dbb6355" aria-expanded="false" aria-controls="drawer-front-s3dbb6355">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-front-s3dbb6355" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>28 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
+            </dl>
+            
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">Mongabay</span>
+                <span class="perspective-item__angle">氣候與能源轉型</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/" target="_blank" rel="noopener noreferrer">加拿大土著獵人幫助科學家發現馴鹿疾病，這種疾病可能因氣候變遷而惡化</a></p>
+              <p class="perspective-item__focus">2023 年 9 月 11 日，來自加拿大北部努納武特地區庫格魯克圖克社區(居住著約 1,300 人)的五名因紐特獵人驚慌地敲開了當地野生動物保護辦公室的大門。</p>
+            </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>Mongabay</strong>：加拿大土著獵人幫助科學家發現馴鹿疾病，這種疾病可能因氣候變遷而惡化</span><a href="https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        </article><article class="story-card story-card--esg" data-story-id="s11c5dfb0" data-story-url="https://technews.tw/2026/12/26/fast-code-halves-energy-consumption-ai-data-centers/">
+          <h3 class="story-card__headline"><a href="https://technews.tw/2026/12/26/fast-code-halves-energy-consumption-ai-data-centers/" target="_blank" rel="noopener noreferrer" data-story-link="s11c5dfb0">幫程式碼「瘦身」能解決 <abbr>AI</abbr> 吃電怪獸危機，<abbr>MIT</abbr> 學者揭資料中心減碳新解方</a></h3>
+          <div class="story-meta">
+            <span class="story-meta__item story-meta__score" data-toggle-story="s11c5dfb0" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 66</span>
+            <span class="story-meta__item">1 家報導</span>
+            <span class="story-meta__item">TechNews 綠能與減碳</span>
+            
+            <time class="story-meta__item" datetime="2026-12-26T16:30:06+08:00">12/26 16:30 · 1 天前</time>
+            <button type="button" class="bookmark-btn" data-bookmark-story="s11c5dfb0" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+          </div>
+          <ul class="esg-pillars" aria-label="ESG 永續構面"><li class="esg-pillar" data-pillar="E">E 氣候與減碳</li></ul>
+          <div class="story-card__body-split">
+              <p class="story-card__summary">隨著 <abbr>AI</abbr> 資料中心在美國各地大舉興建，龐大的能源消耗與地方反彈正引發熱議。</p>
+              <figure class="story-card__thumb">
+                <img src="https://img.technews.tw/wp-content/uploads/2026/06/12080828/ai-data-center.jpg" alt="幫程式碼「瘦身」能解決 AI 吃電怪獸危機，MIT 學者揭資料中心減碳新解方" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-thumb="s11c5dfb0" />
+              </figure>
+            </div>
+          
+          <div class="factcheck-disclosure">
+      <button type="button" class="factcheck-toggle" data-toggle-story="s11c5dfb0" aria-expanded="false" aria-controls="drawer-front-s11c5dfb0">
+        <span>檢視事實查核與原始出處</span>
+        <span data-toggle-label>展開</span>
+      </button>
+      <div id="drawer-front-s11c5dfb0" class="factcheck-drawer" data-open="false">
+        <div class="factcheck-drawer__inner">
+          <div class="factcheck-drawer__content">
+            <dl class="score-breakdown" aria-label="四維度評分拆解">
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
+              <div><dt>實質結構影響 (35%)</dt><dd>33 / 35</dd></div>
+              <div><dt>數據事實密度 (20%)</dt><dd>8 / 20</dd></div>
+              <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
+            </dl>
+            
+            <div class="source-links-block">
+              <h5>媒體視角對照</h5>
+              <ul class="perspective-list"><li class="perspective-item">
+              <div class="perspective-item__header">
+                <span class="perspective-item__media">TechNews 綠能與減碳</span>
+                <span class="perspective-item__angle">算力與先進技術</span>
+              </div>
+              <p class="perspective-item__headline"><a href="https://technews.tw/2026/12/26/fast-code-halves-energy-consumption-ai-data-centers/" target="_blank" rel="noopener noreferrer">幫程式碼「瘦身」能解決 <abbr>AI</abbr> 吃電怪獸危機，<abbr>MIT</abbr> 學者揭資料中心減碳新解方</a></p>
+              <p class="perspective-item__focus">隨著 <abbr>AI</abbr> 資料中心在美國各地大舉興建，龐大的能源消耗與地方反彈正引發熱議。</p>
+            </li></ul>
+            </div>
+            
+            <div class="source-links-block">
+              <h5>原始報導連結</h5>
+              <ul class="source-links-list"><li><span><strong>TechNews 綠能與減碳</strong>：幫程式碼「瘦身」能解決 <abbr>AI</abbr> 吃電怪獸危機，<abbr>MIT</abbr> 學者揭資料中心減碳新解方</span><a href="https://technews.tw/2026/12/26/fast-code-halves-energy-consumption-ai-data-centers/" target="_blank" rel="noopener noreferrer">閱讀原文</a></li></ul>
             </div>
           </div>
         </div>
@@ -1341,10 +1349,11 @@
           <article class="story-card story-card--deep" data-story-id="s16d8054f" data-story-url="https://www.thenewslens.com/article/271925">
           <h3 class="story-card__headline"><a href="https://www.thenewslens.com/article/271925" target="_blank" rel="noopener noreferrer" data-story-link="s16d8054f">李在明「務實親中」的結構困局：韓國左右逢源背後的地緣與經貿矛盾</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s16d8054f" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 82</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s16d8054f" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 69</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">關鍵評論網</span>
-            <time class="story-meta__item" datetime="2026-12-26T17:00:00+08:00">12/26 17:00</time>
+            <span class="story-meta__item story-meta__opinion">評論觀點</span>
+            <time class="story-meta__item" datetime="2026-12-26T17:00:00+08:00">12/26 17:00 · 1 天前</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s16d8054f" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           
@@ -1357,28 +1366,25 @@
           
           <div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="s16d8054f" aria-expanded="false" aria-controls="drawer-front-s16d8054f">
-        <span>檢視事實查核與原始出處</span>
+        <span>檢視論點來源與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
       <div id="drawer-front-s16d8054f" class="factcheck-drawer" data-open="false">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>28 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>30 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>10 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>其親中政策僅為權宜之計，致使韓中關係脆弱。<span class="core-facts-list__sources">［關鍵評論網］</span></li><li>本文剖析，韓國在地緣結構下權衡美國安全與中國經濟。<span class="core-facts-list__sources">［關鍵評論網］</span></li><li>因與台灣在晶片供應鏈及地緣安全利益高度連結，首爾難以實質犧牲對台關係。<span class="core-facts-list__sources">［關鍵評論網］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">關鍵評論網</span>
-                <span class="perspective-item__angle">供應鏈產能與建廠動向</span>
+                <span class="perspective-item__angle">地緣與外交</span>
               </div>
               <p class="perspective-item__headline"><a href="https://www.thenewslens.com/article/271925" target="_blank" rel="noopener noreferrer">李在明「務實親中」的結構困局：韓國左右逢源背後的地緣與經貿矛盾</a></p>
               <p class="perspective-item__focus">本文剖析，韓國在地緣結構下權衡美國安全與中國經濟。</p>
@@ -1396,10 +1402,11 @@
         </article><article class="story-card story-card--deep" data-story-id="s421630a3" data-story-url="https://www.thenewslens.com/article/271958">
           <h3 class="story-card__headline"><a href="https://www.thenewslens.com/article/271958" target="_blank" rel="noopener noreferrer" data-story-link="s421630a3">比飛彈打航母更致命？從<abbr>AWS</abbr>機房遭襲到阿聯「星際之門」被點名，伊朗為何鎖定<abbr>AI</abbr>設施？</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s421630a3" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 81</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s421630a3" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 68</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">關鍵評論網</span>
-            <time class="story-meta__item" datetime="2026-12-26T20:21:00+08:00">12/26 20:21</time>
+            <span class="story-meta__item story-meta__opinion">評論觀點</span>
+            <time class="story-meta__item" datetime="2026-12-26T20:21:00+08:00">12/26 20:21 · 1 天前</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s421630a3" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           
@@ -1412,28 +1419,25 @@
           
           <div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="s421630a3" aria-expanded="false" aria-controls="drawer-front-s421630a3">
-        <span>檢視事實查核與原始出處</span>
+        <span>檢視論點來源與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
       <div id="drawer-front-s421630a3" class="factcheck-drawer" data-open="false">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>28 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>30 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>伊朗革命衛隊警告，若美國再度攻擊，將鎖定中東的 <abbr>AI</abbr> 中心與資料中心。<span class="core-facts-list__sources">［關鍵評論網］</span></li><li>此舉使美國與波灣國家合作的鉅額投資，直接暴露於攻擊風險，升高區域衝突與經濟不確定性。<span class="core-facts-list__sources">［關鍵評論網］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">關鍵評論網</span>
-                <span class="perspective-item__angle">產業動態與市場焦點</span>
+                <span class="perspective-item__angle">地緣與外交</span>
               </div>
               <p class="perspective-item__headline"><a href="https://www.thenewslens.com/article/271958" target="_blank" rel="noopener noreferrer">比飛彈打航母更致命？從<abbr>AWS</abbr>機房遭襲到阿聯「星際之門」被點名，伊朗為何鎖定<abbr>AI</abbr>設施？</a></p>
               <p class="perspective-item__focus">伊朗革命衛隊警告，若美國再度攻擊，將鎖定中東的 <abbr>AI</abbr> 中心與資料中心。</p>
@@ -1451,9 +1455,10 @@
         </article><article class="story-card story-card--deep" data-story-id="s0e6b66b5" data-story-url="https://www.thenewslens.com/article/271804">
           <h3 class="story-card__headline"><a href="https://www.thenewslens.com/article/271804" target="_blank" rel="noopener noreferrer" data-story-link="s0e6b66b5">緬甸軍政府不再孤立？從馬來西亞接待敏昂萊看東南亞外交變化</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s0e6b66b5" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 80</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s0e6b66b5" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 67</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">關鍵評論網</span>
+            <span class="story-meta__item story-meta__opinion">評論觀點</span>
             <time class="story-meta__item" datetime="2026-12-27T12:20:00+08:00">12/27 12:20</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s0e6b66b5" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
@@ -1467,28 +1472,25 @@
           
           <div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="s0e6b66b5" aria-expanded="false" aria-controls="drawer-front-s0e6b66b5">
-        <span>檢視事實查核與原始出處</span>
+        <span>檢視論點來源與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
       <div id="drawer-front-s0e6b66b5" class="factcheck-drawer" data-open="false">
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>28 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>29 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>在本集《阿峇卡巴東南亞電台》節目中，我們就要來看看：釋出善意的馬來西亞，究竟有什麼考量？<span class="core-facts-list__sources">［關鍵評論網］</span></li><li>緬甸軍政府從政變後遭東協限制代表權，到今年逐漸展開與部分國家的外交互動，中國又在其中扮演什麼角色？<span class="core-facts-list__sources">［關鍵評論網］</span></li><li>今年10月8日，緬甸軍政府領導人敏昂萊訪問馬來西亞，馬來西亞首相安華更親自接待，而這個舉動也引發人權團體的批評。<span class="core-facts-list__sources">［關鍵評論網］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">關鍵評論網</span>
-                <span class="perspective-item__angle">政策法規與公共治理</span>
+                <span class="perspective-item__angle">地緣與外交</span>
               </div>
               <p class="perspective-item__headline"><a href="https://www.thenewslens.com/article/271804" target="_blank" rel="noopener noreferrer">緬甸軍政府不再孤立？從馬來西亞接待敏昂萊看東南亞外交變化</a></p>
               <p class="perspective-item__focus">今年10月8日，緬甸軍政府領導人敏昂萊訪問馬來西亞，馬來西亞首相安華更親自接待，而這個舉動也引發人權團體的批評。</p>
@@ -1506,10 +1508,11 @@
         </article><article class="story-card story-card--deep" data-story-id="s6f31064b" data-story-url="https://www.twreporter.org/a/glp-1-gip-side-effects-and-underestimated-risks">
           <h3 class="story-card__headline"><a href="https://www.twreporter.org/a/glp-1-gip-side-effects-and-underestimated-risks" target="_blank" rel="noopener noreferrer" data-story-link="s6f31064b">「瘦瘦針」引爆美國矽膠隆乳後大規模產品責任訴訟，台灣仍缺安全用藥指引與專業監測</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="s6f31064b" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 80</span>
+            <span class="story-meta__item story-meta__score" data-toggle-story="s6f31064b" title="綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，展開下方「事實查核」可檢視完整拆解" tabindex="0">重要性 67</span>
             <span class="story-meta__item">1 家報導</span>
             <span class="story-meta__item">報導者</span>
-            <time class="story-meta__item" datetime="2026-12-24T00:00:00+08:00">12/24 00:00</time>
+            
+            <time class="story-meta__item" datetime="2026-12-24T00:00:00+08:00">12/24 00:00 · 3 天前</time>
             <button type="button" class="bookmark-btn" data-bookmark-story="s6f31064b" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
           </div>
           
@@ -1529,21 +1532,18 @@
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
-              <div><dt>跨媒體共鳴 (35%)</dt><dd>28 / 35</dd></div>
+              <div><dt>跨媒體共鳴 (35%)</dt><dd>15 / 35</dd></div>
               <div><dt>實質結構影響 (35%)</dt><dd>29 / 35</dd></div>
               <div><dt>數據事實密度 (20%)</dt><dd>14 / 20</dd></div>
               <div><dt>時效持久度 (10%)</dt><dd>9 / 10</dd></div>
             </dl>
-            <div class="core-facts-box">
-              <h4>核心核實事實</h4>
-              <ul class="core-facts-list"><li>瘦瘦針未被警示的嚴重副作用已在全球湧現：全美出現腸胃道傷害與視神經病變的訴訟逾4,600件；在台灣亦有全麻胃鏡檢查引發吸入性肺炎個案。<span class="core-facts-list__sources">［報導者］</span></li><li>但國內醫療院所的麻醉術前評估對瘦瘦針的問診用詞分歧、標準不一，迄今相關監測與指引相當不足。<span class="core-facts-list__sources">［報導者］</span></li></ul>
-            </div>
+            
             <div class="source-links-block">
               <h5>媒體視角對照</h5>
               <ul class="perspective-list"><li class="perspective-item">
               <div class="perspective-item__header">
                 <span class="perspective-item__media">報導者</span>
-                <span class="perspective-item__angle">政策法規與公共治理</span>
+                <span class="perspective-item__angle">公共治理與法制</span>
               </div>
               <p class="perspective-item__headline"><a href="https://www.twreporter.org/a/glp-1-gip-side-effects-and-underestimated-risks" target="_blank" rel="noopener noreferrer">「瘦瘦針」引爆美國矽膠隆乳後大規模產品責任訴訟，台灣仍缺安全用藥指引與專業監測</a></p>
               <p class="perspective-item__focus">瘦瘦針未被警示的嚴重副作用已在全球湧現：全美出現腸胃道傷害與視神經病變的訴訟逾4,600件；在台灣亦有全麻胃鏡檢查引發吸入性肺炎個案。</p>
@@ -1562,12 +1562,12 @@
         </div>
       </section>
 
-      <section id="pure-grid-section" class="news-section" hidden aria-labelledby="pure-grid-heading">
+      <section id="pure-grid-section" class="news-section" hidden aria-hidden="true" aria-labelledby="pure-grid-heading">
         <div class="section-header">
           <h2 id="pure-grid-heading">分類報導</h2>
           <p id="pure-grid-desc" class="section-header__desc"></p>
         </div>
-        <div id="esg-research-toolbar" class="esg-research-toolbar" hidden aria-label="ESG 學術構面篩選與論文研究匯出">
+        <div id="esg-research-toolbar" class="esg-research-toolbar" hidden aria-hidden="true" aria-label="ESG 學術構面篩選與論文研究匯出">
           <div class="esg-pillar-filters" role="group" aria-label="依 ESG 四大構面篩選">
             <button type="button" class="archive-sec-btn" data-esg-pillar="all" aria-pressed="true">全部構面</button>
             <button type="button" class="archive-sec-btn" data-esg-pillar="E 氣候與減碳" aria-pressed="false">E 氣候與減碳</button>
@@ -1583,7 +1583,7 @@
         <div id="pure-grid-container" class="pure-story-grid"></div>
       </section>
 
-      <section id="archive-section" class="news-section archive-section" hidden aria-labelledby="archive-heading">
+      <section id="archive-section" class="news-section archive-section" hidden aria-hidden="true" aria-labelledby="archive-heading">
         <div class="section-header">
           <h2 id="archive-heading">歷日新聞永久歸檔</h2>
           <p class="section-header__desc">永久記錄每日入選新聞之標題與精簡大綱，可直接搭配上方檢索框跨日期搜尋過往報導</p>
@@ -1604,13 +1604,13 @@
             </div>
           </div>
           <div class="archive-toolbar__right">
-            <p id="archive-stats" class="archive-stats">載入歷史歸檔中…</p>
+            <p id="archive-stats" class="archive-stats"></p>
             <button type="button" id="archive-expand-btn" class="utility-btn" data-archive-expand-all>展開全部日期</button>
             <button type="button" class="utility-btn" data-export-research="csv" data-export-scope="archive" title="匯出目前篩選之歷史歸檔為 UTF-8 CSV（適用 Excel / Stata / Python）">↓ 匯出 CSV</button>
             <button type="button" class="utility-btn" data-export-research="md" data-export-scope="archive" title="匯出目前篩選之歷史歸檔為 Markdown 文獻筆記">↓ 匯出 Markdown</button>
           </div>
         </div>
-        <div id="archive-esg-toolbar" class="esg-research-toolbar esg-research-toolbar--archive" hidden aria-label="歷史歸檔 ESG 構面細分篩選">
+        <div id="archive-esg-toolbar" class="esg-research-toolbar esg-research-toolbar--archive" hidden aria-hidden="true" aria-label="歷史歸檔 ESG 構面細分篩選">
           <div class="esg-pillar-filters" role="group" aria-label="依歷史 ESG 四大構面篩選">
             <button type="button" class="archive-sec-btn" data-esg-pillar="all" aria-pressed="true">全部構面</button>
             <button type="button" class="archive-sec-btn" data-esg-pillar="E 氣候與減碳" aria-pressed="false">E 氣候與減碳</button>
@@ -1626,19 +1626,19 @@
     <footer class="colophon" role="contentinfo">
       <div>
         <h2>媒體來源與即時收錄狀態</h2>
-        <p id="masthead-stats" class="colophon__telemetry">本期收錄 22 則報導（&gt;=80 分）｜ 即時掃描 408 篇來源文章</p>
+        <p id="masthead-stats" class="colophon__telemetry">原始掃描 528 篇 → 去重篩選 416 篇 → 本期收錄 22 則（&gt;=66 分）</p>
         <ul id="source-status-list" class="source-status-list">
           <li class="source-status-item">經濟日報（產業與科技）：74 篇</li>
 <li class="source-status-item">鉅亨網 Anue（頭條要聞）：38 篇</li>
-<li class="source-status-item">鉅亨網專題追蹤（主權基金與國家資本）：備援快取</li>
-<li class="source-status-item">工商時報 / Yahoo 財經（台股市場與總經）：164 篇</li>
+<li class="source-status-item">鉅亨網專題追蹤（主權基金與國家資本）：0 篇（近期無新稿）</li>
+<li class="source-status-item">Yahoo 奇摩財經（台股市場與總經）：163 篇</li>
 <li class="source-status-item">中央社 <abbr>CNA</abbr>（產經與財經政策）：29 篇</li>
 <li class="source-status-item">自由財經（財經政策與產業）：38 篇</li>
 <li class="source-status-item"><abbr>WSJ</abbr> 華爾街日報（Markets）：7 篇</li>
-<li class="source-status-item"><abbr>CNBC</abbr>（Finance &amp; Markets）：備援快取</li>
+<li class="source-status-item"><abbr>CNBC</abbr>（Top News）：10 篇</li>
 <li class="source-status-item">TechNews 科技新報（科技與半導體供應鏈）：21 篇</li>
-<li class="source-status-item">iThome 電腦報（企業科技、雲端與資安）：備援快取</li>
-<li class="source-status-item">科技報橘（<abbr>AI</abbr> 應用與數位轉型）：備援快取</li>
+<li class="source-status-item">iThome 電腦報（企業科技、雲端與資安）：1 篇</li>
+<li class="source-status-item">科技報橘（<abbr>AI</abbr> 應用與數位轉型）：1 篇</li>
 <li class="source-status-item"><abbr>FT</abbr> Climate Capital（氣候資本與淨零金融）：4 篇</li>
 <li class="source-status-item"><abbr>ESG</abbr> Today（全球永續揭露與企業轉型）：1 篇</li>
 <li class="source-status-item"><abbr>ESG</abbr> Dive（企業合規與永續監管）：2 篇</li>
@@ -1657,7 +1657,7 @@
       </div>
       <div>
         <h2>編採評分與查核原則</h2>
-        <p>Kyle’s News 依「跨媒體共鳴 35%」、「實質結構影響 35%」、「數據事實密度 20%」與「時效持久度 10%」量化篩選 24 小時內高價值報導，嚴格排除八卦與瑣碎社會案件；涉及單一匿名引述之內容皆主動標示提示。</p>
+        <p>Kyle’s News 依「跨媒體共鳴 35%（嚴格綁定去重後獨立媒體數）」、「實質結構影響 35%」、「數據事實密度 20%」與「時效持久度 10%」量化評分。商業與科技報導採 24 小時滾動視窗（週末與國定假日彈性放寬至 48 小時）；ESG 與深度專題因追蹤週期較長，採 72–96 小時視窗。涉及單一匿名引述或市場傳聞（「傳」、「知情人士」等）皆主動標示提示，並嚴格區分客觀新聞事實與投書評論觀點。</p>
       </div>
       <div class="colophon__legal">
         <p><strong>資料歸屬與免責聲明：</strong>本站收錄之報導標題、摘要與外部連結版權均歸原新聞媒體所有，點擊標題可直達原站閱讀全文；台美股、匯率與全球總經原物料數據源自公開市場報價介面，可能存在短暫延遲，僅供資訊研究參考，不構成任何投資建議。｜ <a class="colophon__rss" href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 2.0 訂閱源</a></p>
@@ -1665,15 +1665,15 @@
     </footer>
   </div>
 
-  <button type="button" id="back-to-top-btn" class="back-to-top" data-back-to-top hidden aria-label="回到頁面頂部"><span aria-hidden="true">↑</span><span class="back-to-top__label"> 頂部</span></button>
-  <div id="treemap-tooltip" class="treemap-tooltip" role="tooltip" hidden></div>
+  <button type="button" id="back-to-top-btn" class="back-to-top" data-back-to-top hidden aria-hidden="true" aria-label="回到頁面頂部"><span aria-hidden="true">↑</span><span class="back-to-top__label"> 頂部</span></button>
+  <div id="treemap-tooltip" class="treemap-tooltip" role="tooltip" hidden aria-hidden="true"></div>
 
-  <div id="quote-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" hidden>
+  <div id="quote-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title" hidden aria-hidden="true">
     <div class="editorial-modal__backdrop" data-close-modal></div>
     <div class="editorial-modal__card" id="quote-modal-body"></div>
   </div>
 
-  <div id="kbd-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="kbd-modal-title" hidden>
+  <div id="kbd-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="kbd-modal-title" hidden aria-hidden="true">
     <div class="editorial-modal__backdrop" data-close-modal></div>
     <div class="editorial-modal__card editorial-modal__card--narrow">
       <div class="editorial-modal__head">
@@ -1691,6 +1691,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=c605f164" defer></script>
+  <script src="./app.js?v=a22dadc4" defer></script>
 </body>
 </html>

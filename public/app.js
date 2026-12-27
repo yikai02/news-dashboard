@@ -491,6 +491,8 @@
     expandedIds: new Set(),
     expandedPerspectives: new Set(),
     archive: null,
+    archiveIndex: null,
+    archiveMonthCache: new Map(),
     archiveLoading: false,
     archiveError: "",
     archiveMonth: "all",
@@ -745,7 +747,9 @@
       const dd = String(d.getDate()).padStart(2, "0");
       const hh = String(d.getHours()).padStart(2, "0");
       const min = String(d.getMinutes()).padStart(2, "0");
-      return `${mm}/${dd} ${hh}:${min}`;
+      const ageH = (Date.now() - d.getTime()) / 3600000;
+      const base = `${mm}/${dd} ${hh}:${min}`;
+      return ageH >= 24 ? `${base} · ${Math.floor(ageH / 24)} 天前` : base;
     } catch (_err) {
       return String(isoStr);
     }
@@ -944,6 +948,32 @@
       section.hidden = true;
       return;
     }
+    const statusBadge = document.getElementById("front-ticker-status");
+    if (statusBadge) {
+      const twClock = getClockInTz("Asia/Taipei");
+      const usClock = getClockInTz("America/New_York");
+      const twOpen = !twClock.isWeekend && twClock.mins >= 9 * 60 && twClock.mins <= 13 * 60 + 30;
+      const usOpen = !usClock.isWeekend && usClock.mins >= 9 * 60 + 30 && usClock.mins < 16 * 60;
+      const latestAsOf = picked
+        .map((x) => String(x.asOf || ""))
+        .filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s))
+        .sort()
+        .pop() || "";
+      const todayIso = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      const isClosed = (!twOpen && !usOpen) || (latestAsOf && latestAsOf < todayIso && !twOpen && !usOpen);
+      if (isClosed) {
+        const md = latestAsOf ? `${latestAsOf.slice(5, 7)}/${latestAsOf.slice(8, 10)}` : "";
+        statusBadge.textContent = md ? `休市中・資料截至 ${md} 收盤` : "休市中";
+        statusBadge.hidden = false;
+        statusBadge.setAttribute("aria-hidden", "false");
+        statusBadge.setAttribute("data-closed", "true");
+      } else {
+        statusBadge.textContent = "";
+        statusBadge.hidden = true;
+        statusBadge.setAttribute("aria-hidden", "true");
+        statusBadge.removeAttribute("data-closed");
+      }
+    }
     section.hidden = false;
     rail.innerHTML = picked.map((it) => renderTickerChip(it)).join("");
     renderCache.frontTickerKey = tickerKey;
@@ -1103,13 +1133,15 @@
   function renderFactcheckDrawer(story, isOpen, idScope = "front") {
     const sb = story.scoreBreakdown || {};
     const facts = Array.isArray(story.core_facts) ? story.core_facts : [];
+    const isOpinion = story.articleType === "opinion";
+    const factsHeading = isOpinion ? "核心論點與倡議" : "核心核實事實";
     const perspectives = Array.isArray(story.media_perspectives) ? story.media_perspectives : [];
     const sources = Array.isArray(story.sources) ? story.sources : [];
     const drawerId = `drawer-${idScope}-${story.id}`;
 
     return `<div class="factcheck-disclosure">
       <button type="button" class="factcheck-toggle" data-toggle-story="${escapeHtml(story.id)}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${escapeHtml(drawerId)}">
-        <span>檢視事實查核與原始出處</span>
+        <span>檢視${isOpinion ? "論點來源" : "事實查核"}與原始出處</span>
         <span data-toggle-label>${isOpen ? "收合" : "展開"}</span>
       </button>
       <div id="${escapeHtml(drawerId)}" class="factcheck-drawer" data-open="${isOpen ? "true" : "false"}">
@@ -1136,7 +1168,7 @@
             ${
               facts.length
                 ? `<div class="core-facts-box">
-                    <h4>核心核實事實</h4>
+                    <h4>${factsHeading}</h4>
                     <ul class="core-facts-list">
                       ${facts
                         .map(
@@ -1235,9 +1267,11 @@
     const sectionLabel = getSectionLabel(story.section);
     const perspBodyId = `persp-${idScope}-${story.id}`;
 
+    const isOpinion = story.articleType === "opinion";
+    const opinionBadge = isOpinion ? `<span class="story-meta__item story-meta__opinion">評論觀點</span>` : "";
     const factsDisclosureHtml = facts.length
       ? `<details class="inline-disclosure">
-          <summary><span>關鍵事實</span><span class="inline-disclosure__hint"></span></summary>
+          <summary><span>${isOpinion ? "關鍵論點" : "關鍵事實"}</span><span class="inline-disclosure__hint"></span></summary>
           <div class="inline-disclosure__body">
             <div class="core-facts-box">
               <ul class="core-facts-list">
@@ -1324,6 +1358,7 @@
           <span class="story-meta__item story-meta__score" role="button" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
           <span class="story-meta__item">${escapeHtml(story.source)}</span>
           <span class="story-meta__item">${escapeHtml(sectionLabel)}</span>
+          ${opinionBadge}
           <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
           <button type="button" class="bookmark-btn" data-bookmark-story="${escapeHtml(story.id)}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? "取消收藏" : "收藏此篇報導"}" title="${isSaved ? "取消收藏" : "收藏此篇報導"}">${isSaved ? "★" : "☆"}</button>
         </div>
@@ -1374,6 +1409,7 @@
     const secKey = normalizeSectionKey(sectionHint !== undefined ? sectionHint : story.section);
     const cardClass = getStoryCardClass(secKey, isRead);
     const esgPillarsHtml = secKey === "esg" ? renderEsgPillars(story) : "";
+    const opinionBadge = story.articleType === "opinion" ? `<span class="story-meta__item story-meta__opinion">評論觀點</span>` : "";
 
     const bodyHtml = hasImg
       ? `<div class="story-card__body-split">
@@ -1392,6 +1428,7 @@
         <span class="story-meta__item story-meta__score" role="button" data-toggle-story="${escapeHtml(story.id)}" title="${escapeHtml(SCORE_TOOLTIP)}" tabindex="0">重要性 ${escapeHtml(story.score)}</span>
         <span class="story-meta__item">${escapeHtml(story.mediaCount)} 家報導</span>
         <span class="story-meta__item">${escapeHtml(story.source)}</span>
+        ${opinionBadge}
         <time class="story-meta__item" datetime="${escapeHtml(story.publishedAt || "")}">${escapeHtml(formatTime(story.publishedAt))}</time>
         <button type="button" class="bookmark-btn" data-bookmark-story="${escapeHtml(story.id)}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? "取消收藏" : "收藏此篇報導"}" title="${isSaved ? "取消收藏" : "收藏此篇報導"}">${isSaved ? "★" : "☆"}</button>
       </div>
@@ -2006,6 +2043,12 @@
     return { svg, min, max };
   }
 
+  function setRegionVisible(el, visible) {
+    if (!el) return;
+    el.hidden = !visible;
+    el.setAttribute("aria-hidden", visible ? "false" : "true");
+  }
+
   function openQuoteModal(quoteId) {
     const modal = document.getElementById("quote-modal");
     const body = document.getElementById("quote-modal-body");
@@ -2064,7 +2107,7 @@
           : ""
       }
     </div>`;
-    modal.hidden = false;
+    setRegionVisible(modal, true);
     body.querySelector("[data-close-modal]")?.focus();
   }
 
@@ -2073,11 +2116,11 @@
     const km = document.getElementById("kbd-modal");
     let closed = false;
     if (qm && !qm.hidden) {
-      qm.hidden = true;
+      setRegionVisible(qm, false);
       closed = true;
     }
     if (km && !km.hidden) {
-      km.hidden = true;
+      setRegionVisible(km, false);
       closed = true;
     }
     if (closed && lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function" && lastFocusedBeforeModal.isConnected) {
@@ -2088,9 +2131,42 @@
   }
 
   function syncEsgPillarButtons() {
+    // 依使用者確認（選項 B）：全站其他頁籤維持零數字，僅於 ESG 四構面篩選按鈕動態顯示當期／當前歸檔篇數
+    const inArchive = state.tab === "archive" && state.archiveSection === "esg";
+    const counts = {
+      "E 氣候與減碳": 0,
+      "E 能源轉型與資源": 0,
+      "S 勞權與公正轉型": 0,
+      "G 永續揭露與金融": 0,
+    };
+    const pool = inArchive
+      ? (Array.isArray(state.archive?.days) ? state.archive.days : []).flatMap((day) => {
+          const ds = String(day.date || "");
+          if (state.archiveMonth !== "all" && !ds.startsWith(state.archiveMonth)) return [];
+          return (Array.isArray(day.items) ? day.items : []).filter((it) => it.section === "esg");
+        })
+      : (Array.isArray(state.payload?.stories) ? state.payload.stories : []).filter((s) => s.section === "esg");
+
+    for (const item of pool) {
+      const dims = inferClientEsgPillars(item);
+      for (const d of dims) {
+        if (Object.prototype.hasOwnProperty.call(counts, d)) {
+          counts[d] += 1;
+        }
+      }
+    }
+
     document.querySelectorAll("[data-esg-pillar]").forEach((btn) => {
       const p = btn.getAttribute("data-esg-pillar") || "all";
       btn.setAttribute("aria-pressed", p === state.esgPillar ? "true" : "false");
+      if (p !== "all" && Object.prototype.hasOwnProperty.call(counts, p)) {
+        const n = counts[p];
+        btn.textContent = `${p} (${n})`;
+        btn.classList.toggle("is-zero-count", n === 0);
+      } else if (p === "all") {
+        btn.textContent = "全部構面";
+        btn.classList.remove("is-zero-count");
+      }
     });
   }
 
@@ -2119,7 +2195,12 @@
     renderMarketSessionPills();
     updateSavedFilterButton();
     if (statsNode && payload.stats) {
-      statsNode.textContent = `本期收錄 ${payload.stats.passed} 則報導（>=${payload.threshold || 80} 分）｜ 即時掃描 ${payload.stats.articlesAnalysed} 篇來源文章`;
+      const rawN =
+        payload.stats.rawFetched ||
+        (Array.isArray(payload.sourcesStatus)
+          ? payload.sourcesStatus.reduce((acc, s) => acc + Number(s.count || 0), 0)
+          : payload.stats.articlesAnalysed);
+      statsNode.textContent = `原始掃描 ${rawN} 篇 → 去重篩選 ${payload.stats.articlesAnalysed} 篇 → 本期收錄 ${payload.stats.passed} 則（>=${payload.threshold || 66} 分）`;
     }
     syncTabPressedState();
   }
@@ -2132,7 +2213,11 @@
     renderCache.colophonKey = key;
     list.innerHTML = payload.sourcesStatus
       .map((s) => {
-        const statusLabel = s.ok ? `${s.count} 篇` : "備援快取";
+        const statusLabel = s.ok
+          ? `${s.count} 篇`
+          : s.status === "idle" || !s.error
+          ? "0 篇（近期無新稿）"
+          : "連線異常";
         const rawSec = s.section || s.group || "";
         const secLabel = SECTION_LABELS[rawSec] || rawSec;
         return `<li class="source-status-item">${escapeHtml(s.name)}（${escapeHtml(secLabel)}）：${escapeHtml(statusLabel)}</li>`;
@@ -2143,7 +2228,7 @@
   function showEmptyState({ title, message, showArchiveJump = false } = {}) {
     const emptyState = document.getElementById("empty-state");
     if (!emptyState) return;
-    emptyState.hidden = false;
+    setRegionVisible(emptyState, true);
     const h3 = emptyState.querySelector("h3");
     const p = emptyState.querySelector("p");
     if (h3) h3.textContent = title || "無符合條件之報導";
@@ -2195,7 +2280,7 @@
 
     allIds.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.hidden = true;
+      if (el) setRegionVisible(el, false);
     });
 
     const leadSec = document.getElementById("lead-section");
@@ -2203,7 +2288,7 @@
     const pureSec = document.getElementById("pure-grid-section");
     if (pureSec) pureSec.classList.toggle("news-section--esg", tab === "esg" && !state.savedOnly);
     const esgToolbar = document.getElementById("esg-research-toolbar");
-    if (esgToolbar) esgToolbar.hidden = !(tab === "esg" && !state.savedOnly);
+    if (esgToolbar) setRegionVisible(esgToolbar, tab === "esg" && !state.savedOnly);
 
     const marketsBtn = document.getElementById("toggle-markets-btn");
     if (marketsBtn) {
@@ -2227,16 +2312,23 @@
 
     if (tab === "archive" && !state.savedOnly) {
       const archSec = document.getElementById("archive-section");
-      if (archSec) archSec.hidden = false;
+      if (archSec) setRegionVisible(archSec, true);
     }
   }
 
   function populateArchiveMonths() {
     const select = document.getElementById("archive-month-filter");
-    const days = Array.isArray(state.archive?.days) ? state.archive.days : [];
     if (!select) return;
+    const indexMonths = Array.isArray(state.archiveIndex?.months)
+      ? state.archiveIndex.months.map((m) => String(m.month || "")).filter((m) => /^\d{4}-\d{2}$/.test(m))
+      : [];
+    const days = Array.isArray(state.archive?.days) ? state.archive.days : [];
     const months = Array.from(
-      new Set(days.map((d) => String(d.date || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))
+      new Set(
+        indexMonths.length
+          ? indexMonths
+          : days.map((d) => String(d.date || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m))
+      )
     ).sort((a, b) => (a < b ? 1 : -1));
 
     const options = ['<option value="all">全部月份</option>'].concat(
@@ -2264,7 +2356,7 @@
     });
     const archEsgBar = document.getElementById("archive-esg-toolbar");
     if (archEsgBar) {
-      archEsgBar.hidden = state.archiveSection !== "esg";
+      setRegionVisible(archEsgBar, state.archiveSection === "esg");
     }
     syncEsgPillarButtons();
 
@@ -2394,8 +2486,60 @@
     scheduleScrollUiSync();
   }
 
+  function rebuildArchiveFromMonthCache() {
+    const allDays = [];
+    for (const days of state.archiveMonthCache.values()) {
+      if (Array.isArray(days)) allDays.push(...days);
+    }
+    allDays.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const totalDays = state.archiveIndex?.totalDays || allDays.length;
+    const totalItems = state.archiveIndex?.totalItems || allDays.reduce((acc, d) => acc + (d.items?.length || 0), 0);
+    state.archive = {
+      schemaVersion: state.archiveIndex?.schemaVersion || 1,
+      updatedAt: state.archiveIndex?.updatedAt || "",
+      totalDays,
+      totalItems,
+      days: allDays,
+    };
+  }
+
+  async function ensureArchiveMonthsLoaded(targetMonths, forceRefresh = false) {
+    const indexMonths = Array.isArray(state.archiveIndex?.months) ? state.archiveIndex.months : [];
+    if (!indexMonths.length) return;
+    const wanted = targetMonths === "all"
+      ? indexMonths.map((m) => m.month)
+      : (Array.isArray(targetMonths) ? targetMonths : [targetMonths]);
+    const missing = wanted.filter((m) => forceRefresh || !state.archiveMonthCache.has(m));
+    if (!missing.length) return;
+    await Promise.all(
+      missing.map(async (mKey) => {
+        const meta = indexMonths.find((x) => x.month === mKey);
+        const fname = meta?.file || `${mKey}.json`;
+        const url = forceRefresh ? `./archive/${fname}?t=${Date.now()}` : `./archive/${fname}`;
+        const shard = await fetchJsonWithTimeout(url, { cache: "no-store", timeoutMs: 12000 });
+        const days = Array.isArray(shard?.days) ? shard.days : [];
+        prepareArchiveIndex({ days });
+        state.archiveMonthCache.set(mKey, days);
+      })
+    );
+    rebuildArchiveFromMonthCache();
+    renderCache.archiveKey = "";
+  }
+
   async function loadArchiveData(forceRefresh) {
     if (state.archive && !forceRefresh) {
+      if (state.archiveIndex) {
+        const needAll =
+          Boolean(state.query.trim()) ||
+          state.archiveExpandAll ||
+          (state.archiveSection === "esg" && state.archiveMonth === "all");
+        const target = needAll
+          ? "all"
+          : state.archiveMonth !== "all"
+          ? [state.archiveMonth]
+          : [state.archiveIndex.months?.[0]?.month].filter(Boolean);
+        await ensureArchiveMonthsLoaded(target, false);
+      }
       renderArchive();
       return;
     }
@@ -2414,15 +2558,45 @@
 
     archiveFetchPromise = (async () => {
       try {
-        const url = forceRefresh ? `./news_archive.json?t=${Date.now()}` : "./news_archive.json";
-        const data = await fetchJsonWithTimeout(url, {
-          cache: "no-store",
-          timeoutMs: 12000,
-          signal: myController.signal,
-        });
+        // 優先讀取按月分片索引（./archive/index.json + 當月分片），大幅降低初次載入體積
+        const idxUrl = forceRefresh ? `./archive/index.json?t=${Date.now()}` : "./archive/index.json";
+        let loadedSharded = false;
+        try {
+          const idxData = await fetchJsonWithTimeout(idxUrl, {
+            cache: "no-store",
+            timeoutMs: 8000,
+            signal: myController.signal,
+          });
+          if (idxData && Array.isArray(idxData.months) && idxData.months.length > 0) {
+            state.archiveIndex = idxData;
+            if (forceRefresh) state.archiveMonthCache.clear();
+            const needAll =
+              Boolean(state.query.trim()) ||
+              state.archiveExpandAll ||
+              (state.archiveSection === "esg" && state.archiveMonth === "all");
+            const initMonths = needAll
+              ? "all"
+              : state.archiveMonth !== "all"
+              ? [state.archiveMonth]
+              : [idxData.months[0].month];
+            await ensureArchiveMonthsLoaded(initMonths, forceRefresh);
+            loadedSharded = true;
+          }
+        } catch (_shardErr) {
+          // 若尚未部署分片目錄，平滑降級回單檔 news_archive.json
+        }
         if (myController.signal.aborted) return;
-        prepareArchiveIndex(data);
-        state.archive = data;
+        if (!loadedSharded) {
+          const url = forceRefresh ? `./news_archive.json?t=${Date.now()}` : "./news_archive.json";
+          const data = await fetchJsonWithTimeout(url, {
+            cache: "no-store",
+            timeoutMs: 12000,
+            signal: myController.signal,
+          });
+          if (myController.signal.aborted) return;
+          prepareArchiveIndex(data);
+          state.archive = data;
+        }
         state.archiveLoading = false;
         renderCache.archiveKey = "";
         populateArchiveMonths();
@@ -2431,7 +2605,7 @@
       } catch (err) {
         if (err && err.name === "AbortError") return;
         state.archiveLoading = false;
-        state.archiveError = `無法讀取 ./news_archive.json（${err.message || "連線異常"}）。請稍後再試。`;
+        state.archiveError = `無法讀取歷史歸檔（${err.message || "連線異常"}）。請稍後再試。`;
         renderCache.archiveKey = "";
         renderArchive();
       } finally {
@@ -3133,10 +3307,10 @@
     }
     el.setAttribute("data-tone", tone);
     el.textContent = message;
-    el.hidden = false;
+    setRegionVisible(el, true);
     if (autoHideMs > 0) {
       syncBannerHideTimer = setTimeout(() => {
-        el.hidden = true;
+        setRegionVisible(el, false);
       }, autoHideMs);
     }
   }
@@ -3249,8 +3423,18 @@
         renderAll();
       }
       await refreshLiveMarketQuotes({ silent: true });
+      const twC = getClockInTz("Asia/Taipei");
+      const usC = getClockInTz("America/New_York");
+      const twOpenNow = !twC.isWeekend && twC.mins >= 9 * 60 && twC.mins <= 13 * 60 + 30;
+      const usOpenNow = !usC.isWeekend && usC.mins >= 9 * 60 + 30 && usC.mins < 16 * 60;
       if (triggerCloud) {
-        triggerCloudNewsRefresh({ manual: !silent });
+        const res = await triggerCloudNewsRefresh({ manual: !silent });
+        if (!silent && !twOpenNow && !usOpenNow && (!res || res.status === "cooldown")) {
+          const allItems = getAllMarketItems(state.payload);
+          const latestAsOf = allItems.map((x) => String(x.asOf || "")).filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s)).sort().pop() || "";
+          const md = latestAsOf ? `${latestAsOf.slice(5, 7)}/${latestAsOf.slice(8, 10)}` : "前次";
+          showSyncBanner(`目前台美股休市中，報價維持最近交易日（${md}）收盤價`, { tone: "info", autoHideMs: 4200 });
+        }
       }
       if (!silent && btn) {
         const hhmm = formatSyncClock(state.lastQuoteSyncAt || new Date()).slice(0, 5);
@@ -3393,8 +3577,13 @@
   }
 
   async function exportResearchDataset(format, scope) {
-    if (scope === "archive" && !state.archive) {
-      await loadArchiveData(false);
+    if (scope === "archive") {
+      if (!state.archive) {
+        await loadArchiveData(false);
+      }
+      if (state.archiveIndex) {
+        await ensureArchiveMonthsLoaded(state.archiveMonth !== "all" ? [state.archiveMonth] : "all", false);
+      }
     }
     const records = buildResearchExportRecords(scope);
     if (!records.length) {
@@ -3786,6 +3975,9 @@
         state.esgPillar = VALID_ESG_PILLARS.includes(nextPillar) ? nextPillar : "all";
         syncUrlState();
         if (state.tab === "archive") {
+          if (state.archiveIndex && nextVal.trim()) {
+            ensureArchiveMonthsLoaded("all", false).then(() => renderArchive());
+          }
           renderArchive();
         } else {
           renderAll();
@@ -3818,6 +4010,8 @@
         state.archiveSection = archSecBtn.getAttribute("data-archive-section") || "all";
         if (state.archiveSection !== "esg") {
           state.esgPillar = "all";
+        } else if (state.archiveIndex && state.archiveMonth === "all") {
+          ensureArchiveMonthsLoaded("all", false).then(() => renderArchive());
         }
         syncUrlState();
         renderArchive();
@@ -3827,6 +4021,9 @@
       const archExpandBtn = ev.target.closest("[data-archive-expand-all]");
       if (archExpandBtn) {
         state.archiveExpandAll = !state.archiveExpandAll;
+        if (state.archiveExpandAll && state.archiveIndex) {
+          ensureArchiveMonthsLoaded("all", false).then(() => renderArchive());
+        }
         renderArchive();
         return;
       }
@@ -3898,6 +4095,9 @@
         state.query = nextVal;
         syncUrlState();
         if (state.tab === "archive") {
+          if (state.archiveIndex && nextVal.trim()) {
+            ensureArchiveMonthsLoaded("all", false).then(() => renderArchive());
+          }
           renderArchive();
         } else {
           renderAll();
@@ -3933,6 +4133,10 @@
     if (monthSelect) {
       monthSelect.addEventListener("change", (ev) => {
         state.archiveMonth = ev.target.value || "all";
+        if (state.archiveIndex) {
+          const targets = state.archiveMonth === "all" ? "all" : [state.archiveMonth];
+          ensureArchiveMonthsLoaded(targets, false).then(() => renderArchive());
+        }
         syncUrlState();
         renderArchive();
       });
@@ -4100,7 +4304,7 @@
       if (backTopBtns.length) {
         const show = y > 420;
         backTopBtns.forEach((btn) => {
-          btn.hidden = !show;
+          setRegionVisible(btn, show);
         });
       }
       if (progressEl) {
@@ -4262,9 +4466,33 @@
     } catch (err) {
       if (err && err.name === "AbortError") return;
       if (!state.payload && state.tab !== "archive") {
-        const errBox = document.getElementById("error-state");
+        // 全站外部縮圖防破圖攔截（Capture 階段捕捉所有動態載入或防盜鏈失敗圖片，零破圖框）
+    document.addEventListener(
+      "error",
+      (ev) => {
+        const target = ev.target;
+        if (!target || target.tagName !== "IMG") return;
+        const leadSid = target.getAttribute("data-fallback-story");
+        if (leadSid) {
+          const story = (state.payload?.stories || []).find((s) => s.id === leadSid);
+          const fig = target.closest("figure");
+          if (fig && story) {
+            fig.outerHTML = renderFactLedgerFigure(story);
+            return;
+          }
+        }
+        const fig = target.closest("figure");
+        const split = target.closest(".story-card__body-split");
+        if (fig) fig.remove();
+        else target.remove();
+        if (split) split.classList.remove("story-card__body-split");
+      },
+      true
+    );
+
+    const errBox = document.getElementById("error-state");
         if (errBox) {
-          errBox.hidden = false;
+          setRegionVisible(errBox, true);
           const msg = errBox.querySelector("[data-error-msg]");
           if (msg) msg.textContent = `無法讀取 ./daily_news.json（${err.message || "連線異常"}）。請先執行 python3 scripts/fetch_news.py 產出資料檔。`;
         }

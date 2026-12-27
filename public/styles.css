@@ -425,6 +425,32 @@ abbr {
   border-color: var(--color-ink);
 }
 
+.ticker-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  white-space: nowrap;
+}
+
+.ticker-status-badge[hidden] {
+  display: none;
+}
+
+.story-meta__opinion {
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+}
+
 .ticker-more-btn {
   appearance: none;
   border: 0;
@@ -2646,6 +2672,15 @@ a.market-cell:hover .market-cell__ext {
   background: var(--color-esg-accent);
   color: var(--color-accent-ink);
   border-color: var(--color-esg-accent);
+}
+
+.archive-sec-btn.is-zero-count {
+  opacity: 0.58;
+}
+
+.archive-sec-btn.is-zero-count:hover,
+.archive-sec-btn.is-zero-count[aria-pressed="true"] {
+  opacity: 1;
 }
 
 /* ── ESG Academic Research Sub-Pillar Filter & Dataset Export ── */
