@@ -11,6 +11,13 @@
     "綜合重要性評分（滿分 100）：跨媒體共鳴 35%＋實質結構影響 35%＋數據密度 20%＋時效持久 10%，點擊展開四維度評分拆解";
 
   const VALID_TABS = ["all", "markets", "business_tech", "esg", "deep", "archive"];
+  const VALID_ESG_PILLARS = [
+    "all",
+    "E 氣候與減碳",
+    "E 能源轉型與資源",
+    "S 勞權與公正轉型",
+    "G 永續揭露與金融",
+  ];
   const SECTION_LABELS = {
     business_tech: "商業與科技",
     esg: "ESG 與環境",
@@ -25,6 +32,50 @@
     if (sectionOrBool === true || sectionOrBool === "deep") return "deep";
     if (sectionOrBool === "esg") return "esg";
     return "business_tech";
+  }
+
+  function inferClientEsgPillars(item) {
+    if (!item || typeof item !== "object") return [];
+    if (Array.isArray(item.esgDimensions) && item.esgDimensions.length > 0) {
+      return item.esgDimensions.map((x) => String(x || "").trim()).filter(Boolean);
+    }
+    if (normalizeSectionKey(item.section) !== "esg") return [];
+    const blob = `${item.title || ""} ${item.summary || ""} ${item.outline || ""}`;
+    const out = [];
+    if (
+      /碳費|碳稅|碳權|碳定價|碳排|碳交易|淨零|減碳|脫碳|範疇[一二三1-3]|氣候|溫室氣體|碳關稅|碳邊境|巴黎協定|\b(?:CBAM|ETS|IPCC|UNFCCC|COP\d{2}|GHG|CCUS)\b/i.test(
+        blob
+      )
+    ) {
+      out.push("E 氣候與減碳");
+    }
+    if (
+      /再生能源|綠電|綠能|離岸風電|風電|太陽能|儲能|電網|氫能|綠氫|地熱|生質能|永續航空燃料|循環經濟|水資源|微塑膠|生物多樣性|自然資本|森林|毀林|生態|海洋|藻礁|環評|\b(?:RE100|BESS|SAF|LCOE|PPA|EUDR)\b/i.test(
+        blob
+      )
+    ) {
+      out.push("E 能源轉型與資源");
+    }
+    if (
+      /強迫勞動|供應鏈人權|勞工權益|勞權|勞動人權|公正轉型|移工|職安|職業安全|社區衝擊|原住民|薪資平權|多元共融|人權盡職調查|\bUFLPA\b/i.test(
+        blob
+      )
+    ) {
+      out.push("S 勞權與公正轉型");
+    }
+    if (
+      /永續揭露|永續報告|永續分類法|綠色債券|永續債|綠色金融|永續金融|氣候金融|轉型金融|漂綠|環境監管|永續評等|永續確信|氣候揭露|\b(?:ESG|IFRS\s*S[12]|ISSB|TCFD|TNFD|CSRD|ESRS|SASB|SFDR|SBTi|GRI|DJSI)\b/i.test(
+        blob
+      )
+    ) {
+      out.push("G 永續揭露與金融");
+    }
+    return out;
+  }
+
+  function matchesEsgPillar(item, pillar) {
+    if (!pillar || pillar === "all") return true;
+    return inferClientEsgPillars(item).includes(pillar);
   }
 
   function getStoryCardClass(section, isRead) {
@@ -308,7 +359,22 @@
       const dateStr = String(day.date || "");
       const items = Array.isArray(day.items) ? day.items : [];
       for (const it of items) {
-        it._searchHay = `${it.title || ""} ${it.outline || ""} ${it.source || ""} ${it.section || ""} ${getSectionLabel(it.section)} ${dateStr}`.toLowerCase();
+        const dims = inferClientEsgPillars(it);
+        if (dims.length && !Array.isArray(it.esgDimensions)) {
+          it.esgDimensions = dims;
+        }
+        it._searchHay = [
+          it.title || "",
+          it.outline || "",
+          it.source || "",
+          it.section || "",
+          getSectionLabel(it.section),
+          dateStr,
+          ...dims,
+          ...(Array.isArray(it.metrics) ? it.metrics : []),
+        ]
+          .join(" ")
+          .toLowerCase();
       }
     }
   }
@@ -421,6 +487,7 @@
     heatmapPinned: false,
     heatmapCollapsed: false,
     query: "",
+    esgPillar: "all",
     expandedIds: new Set(),
     expandedPerspectives: new Set(),
     archive: null,
@@ -1343,8 +1410,10 @@
 
   function filterStories(stories, sectionOnly) {
     const matcher = buildSearchMatcher(state.query);
+    const applyPillar = sectionOnly === "esg" && !state.savedOnly && state.esgPillar !== "all";
     return stories.filter((s) => {
       if (sectionOnly && s.section !== sectionOnly) return false;
+      if (applyPillar && !matchesEsgPillar(s, state.esgPillar)) return false;
       if (!matcher) return true;
       const hay =
         s._searchHay ||
@@ -2018,11 +2087,19 @@
     return closed;
   }
 
+  function syncEsgPillarButtons() {
+    document.querySelectorAll("[data-esg-pillar]").forEach((btn) => {
+      const p = btn.getAttribute("data-esg-pillar") || "all";
+      btn.setAttribute("aria-pressed", p === state.esgPillar ? "true" : "false");
+    });
+  }
+
   function syncTabPressedState() {
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       const t = btn.getAttribute("data-tab");
       btn.setAttribute("aria-pressed", t === state.tab ? "true" : "false");
     });
+    syncEsgPillarButtons();
   }
 
   function updateMasthead(payload) {
@@ -2125,6 +2202,8 @@
     if (leadSec) leadSec.classList.toggle("news-section--esg", tab === "esg" && !state.savedOnly);
     const pureSec = document.getElementById("pure-grid-section");
     if (pureSec) pureSec.classList.toggle("news-section--esg", tab === "esg" && !state.savedOnly);
+    const esgToolbar = document.getElementById("esg-research-toolbar");
+    if (esgToolbar) esgToolbar.hidden = !(tab === "esg" && !state.savedOnly);
 
     const marketsBtn = document.getElementById("toggle-markets-btn");
     if (marketsBtn) {
@@ -2183,6 +2262,11 @@
       const sec = btn.getAttribute("data-archive-section");
       btn.setAttribute("aria-pressed", sec === state.archiveSection ? "true" : "false");
     });
+    const archEsgBar = document.getElementById("archive-esg-toolbar");
+    if (archEsgBar) {
+      archEsgBar.hidden = state.archiveSection !== "esg";
+    }
+    syncEsgPillarButtons();
 
     if (expandBtn) {
       expandBtn.textContent = state.archiveExpandAll ? "收合較早日期" : "展開全部日期";
@@ -2209,7 +2293,8 @@
       return;
     }
 
-    const archiveKey = `${state.archive?.updatedAt || state.archive?.days?.length || 0}|${state.archiveMonth}|${state.archiveSection}|${state.archiveExpandAll}|${state.query.trim()}`;
+    const activeArchPillar = state.archiveSection === "esg" ? state.esgPillar : "all";
+    const archiveKey = `${state.archive?.updatedAt || state.archive?.days?.length || 0}|${state.archiveMonth}|${state.archiveSection}|${activeArchPillar}|${state.archiveExpandAll}|${state.query.trim()}`;
     if (renderCache.archiveKey === archiveKey && container.childElementCount > 0) {
       applySavedAndReadClassesToDom();
       scheduleScrollUiSync();
@@ -2231,6 +2316,9 @@
         if (state.archiveSection !== "all" && it.section !== state.archiveSection) {
           return false;
         }
+        if (activeArchPillar !== "all" && !matchesEsgPillar(it, activeArchPillar)) {
+          return false;
+        }
         if (!matcher) return true;
         const hay =
           it._searchHay ||
@@ -2244,7 +2332,7 @@
     }
 
     if (statsEl) {
-      if (q || state.archiveMonth !== "all" || state.archiveSection !== "all") {
+      if (q || state.archiveMonth !== "all" || state.archiveSection !== "all" || activeArchPillar !== "all") {
         statsEl.textContent = `篩選結果：共 ${filteredDays.length} 天、${matchedItems} 則新聞（歸檔總計 ${allDays.length} 天）`;
       } else {
         statsEl.textContent = `永久歸檔累計 ${allDays.length} 天、${matchedItems} 則重點新聞`;
@@ -2254,7 +2342,7 @@
     if (filteredDays.length === 0) {
       container.innerHTML = `<div class="state-banner">
         <h3>找不到符合條件的歷史新聞</h3>
-        <p>目前搜尋字詞或月份篩選條件下沒有相符紀錄，請清除篩選以瀏覽完整歷史列表。</p>
+        <p>目前搜尋字詞、構面或月份篩選條件下沒有相符紀錄，請清除篩選以瀏覽完整歷史列表。</p>
         <button type="button" class="yutinghao-btn" data-reset-archive>清除歷史篩選</button>
       </div>`;
       renderCache.archiveKey = archiveKey;
@@ -2262,7 +2350,7 @@
       return;
     }
 
-    const shouldOpenAll = Boolean(q) || state.archiveMonth !== "all" || state.archiveExpandAll;
+    const shouldOpenAll = Boolean(q) || state.archiveMonth !== "all" || activeArchPillar !== "all" || state.archiveExpandAll;
     container.innerHTML = filteredDays
       .map((day, idx) => {
         const isOpen = shouldOpenAll || idx < 10;
@@ -2272,6 +2360,7 @@
             const secLabel = getSectionLabel(secKey);
             const saved = isStorySaved(it.url, "");
             const read = isStoryRead(it.url, "");
+            const archPillarHtml = secKey === "esg" ? renderEsgPillars({ section: "esg", esgDimensions: inferClientEsgPillars(it) }) : "";
             return `<li class="archive-item${read ? " is-read" : ""}" data-archive-url="${escapeHtml(it.url)}" data-section="${escapeHtml(secKey)}">
               <div class="archive-item__head">
                 <h4 class="archive-item__title">
@@ -2281,9 +2370,10 @@
                   <span>${escapeHtml(it.source || "")}</span>
                   <span aria-hidden="true">·</span>
                   <span class="archive-item__section${secKey === "esg" ? " archive-item__section--esg" : ""}">${escapeHtml(secLabel)}</span>
-                  <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(it.url)}" data-arch-title="${escapeHtml(it.title)}" data-arch-source="${escapeHtml(it.source || "")}" data-arch-section="${escapeHtml(secKey)}" data-arch-outline="${escapeHtml(it.outline || "")}" aria-pressed="${saved ? "true" : "false"}" aria-label="${saved ? "取消收藏" : "收藏此篇歸檔報導"}" title="${saved ? "取消收藏" : "收藏此篇歸檔報導"}">${saved ? "★" : "☆"}</button>
+                  <button type="button" class="bookmark-btn" data-bookmark-archive="${escapeHtml(it.url)}" data-arch-date="${escapeHtml(day.date || "")}" data-arch-score="${escapeHtml(it.score || "")}" data-arch-title="${escapeHtml(it.title)}" data-arch-source="${escapeHtml(it.source || "")}" data-arch-section="${escapeHtml(secKey)}" data-arch-outline="${escapeHtml(it.outline || "")}" aria-pressed="${saved ? "true" : "false"}" aria-label="${saved ? "取消收藏" : "收藏此篇歸檔報導"}" title="${saved ? "取消收藏" : "收藏此篇歸檔報導"}">${saved ? "★" : "☆"}</button>
                 </div>
               </div>
+              ${archPillarHtml}
               <p class="archive-item__outline">${escapeHtml(it.outline || "")}</p>
             </li>`;
           })
@@ -2386,6 +2476,12 @@
         savedBanner.hidden = false;
         savedBanner.innerHTML = `<span><strong>我的收藏清單</strong>（共 ${savedEntries.length} 篇，本機離線保存）</span>
           <div class="saved-banner__actions">
+            ${
+              savedEntries.length > 0
+                ? `<button type="button" class="utility-btn" data-export-research="csv" data-export-scope="saved" title="匯出收藏清單為 UTF-8 CSV">↓ 匯出 CSV</button>
+                   <button type="button" class="utility-btn" data-export-research="md" data-export-scope="saved" title="匯出收藏清單為 Markdown 論文筆記">↓ 匯出 Markdown</button>`
+                : ""
+            }
             ${state.readUrls.size > 0 ? `<button type="button" class="utility-btn" data-clear-read>清除已讀標記</button>` : ""}
             <button type="button" class="utility-btn" data-toggle-saved-view>返回正常檢視</button>
           </div>`;
@@ -2503,23 +2599,35 @@
       return;
     }
 
-    // 純 ESG 與環境分頁（不含任何數據列、財經皓角、商業與深度專題）
+    // 純 ESG 與環境分頁（不含任何數據列、財經皓角、商業與深度專題；附學術四大構面快篩與論文研究匯出）
     if (state.tab === "esg") {
+      const esgToolbar = document.getElementById("esg-research-toolbar");
+      if (esgToolbar) esgToolbar.hidden = false;
+      syncEsgPillarButtons();
       const filtered = filterStories(allStories, "esg");
-      if (filtered.length === 0) {
-        showEmptyState({
-          title: "無符合條件之 ESG 與環境報導",
-          message: "目前檢索字詞下沒有相符的 ESG、淨零與環境報導，可重設篩選或前往歷史歸檔搜尋。",
-          showArchiveJump: true,
-        });
-        scheduleScrollUiSync();
-        return;
-      }
-      const esgTabKey = `tab:esg|${payload.generatedAt || ""}|${state.query.trim()}`;
+      const esgTabKey = `tab:esg|${payload.generatedAt || ""}|${state.esgPillar}|${state.query.trim()}`;
       if (pureSection && pureContainer) {
         pureSection.hidden = false;
         if (pureHeading) pureHeading.textContent = "ESG 與環境永續";
-        if (pureDesc) pureDesc.textContent = "氣候風險、碳費與 CBAM、能源轉型、永續揭露（IFRS S1/S2）與公司治理";
+        if (pureDesc) pureDesc.textContent = "氣候風險、碳費與 CBAM、能源轉型、供應鏈人權與永續揭露（IFRS S1/S2）";
+        if (filtered.length === 0) {
+          const pillarLabel = state.esgPillar !== "all" ? `「${state.esgPillar}」` : "目前檢索條件";
+          pureContainer.innerHTML = `<div class="state-banner pure-grid-empty">
+            <h3>本期暫無符合${escapeHtml(pillarLabel)}之當日 ESG 報導</h3>
+            <p>可切換回全部構面檢視本期完整永續新聞，或一鍵前往歷日永久歸檔跨期檢索該構面報導。</p>
+            <div class="empty-state__actions">
+              ${
+                state.esgPillar !== "all" || state.query.trim()
+                  ? `<button type="button" class="yutinghao-btn" data-reset-esg-pillar>顯示全部構面</button>`
+                  : ""
+              }
+              <button type="button" class="yutinghao-btn yutinghao-btn--secondary" data-jump-archive-esg>前往歷史歸檔檢索此構面 →</button>
+            </div>
+          </div>`;
+          renderCache.pureGridKey = `${esgTabKey}|empty`;
+          scheduleScrollUiSync();
+          return;
+        }
         if (renderCache.pureGridKey !== esgTabKey) {
           pureContainer.innerHTML = filtered.map((s) => renderSecondaryCard(s, "esg", "pure")).join("");
           renderCache.pureGridKey = esgTabKey;
@@ -2706,6 +2814,20 @@
       } else {
         url.searchParams.delete("month");
       }
+      if (state.tab === "archive" && state.archiveSection && state.archiveSection !== "all") {
+        url.searchParams.set("archSec", state.archiveSection);
+      } else {
+        url.searchParams.delete("archSec");
+      }
+      if (
+        (state.tab === "esg" || (state.tab === "archive" && state.archiveSection === "esg")) &&
+        state.esgPillar &&
+        state.esgPillar !== "all"
+      ) {
+        url.searchParams.set("pillar", state.esgPillar);
+      } else {
+        url.searchParams.delete("pillar");
+      }
       if (state.query.trim()) {
         url.searchParams.set("q", state.query.trim());
       } else {
@@ -2745,6 +2867,14 @@
       const m = params.get("month");
       if (m && /^\d{4}-\d{2}$/.test(m)) {
         state.archiveMonth = m;
+      }
+      const archSec = params.get("archSec");
+      if (archSec && ["all", "business_tech", "esg", "deep"].includes(archSec)) {
+        state.archiveSection = archSec;
+      }
+      const pillar = params.get("pillar");
+      if (pillar && VALID_ESG_PILLARS.includes(pillar)) {
+        state.esgPillar = pillar;
       }
       const q = params.get("q");
       if (q) {
@@ -3145,6 +3275,236 @@
     }
   }
 
+  function buildResearchExportRecords(scope) {
+    const payload = state.payload;
+    const todayStr = payload?.date || new Date().toISOString().slice(0, 10);
+    if (scope === "esg") {
+      const allStories = Array.isArray(payload?.stories) ? payload.stories : [];
+      return filterStories(allStories, "esg").map((s) => ({
+        date: String(s.publishedAt || todayStr).slice(0, 10),
+        section: getSectionLabel(s.section),
+        esgPillars: inferClientEsgPillars(s).join("；"),
+        score: s.score ?? "",
+        mediaCount: s.mediaCount ?? 1,
+        region: s.originRegion === "intl" ? "國際外電" : "台灣／華文",
+        source: s.source || "",
+        title: s.title || "",
+        metrics: (Array.isArray(s.core_facts) ? s.core_facts : [])
+          .map((f) => String(f?.metric || "").trim())
+          .filter(Boolean)
+          .slice(0, 3)
+          .join("；"),
+        summary: s.summary || "",
+        facts: (Array.isArray(s.core_facts) ? s.core_facts : []).map((f) => String(f?.text || "").trim()).filter(Boolean),
+        url: s.url || "",
+      }));
+    }
+
+    if (scope === "saved") {
+      const liveByUrl = new Map(((payload && payload.stories) || []).map((s) => [s.url, s]));
+      const savedEntries = Object.values(state.savedStories).sort((a, b) =>
+        String(b.savedAt || "").localeCompare(String(a.savedAt || ""))
+      );
+      return savedEntries.map((item) => {
+        const live = liveByUrl.get(item.url);
+        const merged = live || item;
+        const secKey = normalizeSectionKey(merged.section);
+        return {
+          date: String(live?.publishedAt || item.date || item.savedAt || todayStr).slice(0, 10),
+          section: getSectionLabel(secKey),
+          esgPillars: inferClientEsgPillars(merged).join("；"),
+          score: live?.score ?? item.score ?? "",
+          mediaCount: live?.mediaCount ?? "",
+          region: live ? (live.originRegion === "intl" ? "國際外電" : "台灣／華文") : "",
+          source: merged.source || "歷史歸檔",
+          title: merged.title || "",
+          metrics: live
+            ? (live.core_facts || [])
+                .map((f) => String(f?.metric || "").trim())
+                .filter(Boolean)
+                .slice(0, 3)
+                .join("；")
+            : "",
+          summary: live?.summary || item.outline || "",
+          facts: live ? (live.core_facts || []).map((f) => String(f?.text || "").trim()).filter(Boolean) : [],
+          url: item.url || "",
+        };
+      });
+    }
+
+    // scope === "archive"
+    const allDays = Array.isArray(state.archive?.days) ? state.archive.days : [];
+    const q = state.query.trim();
+    const matcher = buildSearchMatcher(q);
+    const activeArchPillar = state.archiveSection === "esg" ? state.esgPillar : "all";
+    const rows = [];
+    for (const day of allDays) {
+      const dateStr = String(day.date || "");
+      if (state.archiveMonth !== "all" && !dateStr.startsWith(state.archiveMonth)) continue;
+      for (const it of Array.isArray(day.items) ? day.items : []) {
+        if (state.archiveSection !== "all" && it.section !== state.archiveSection) continue;
+        if (activeArchPillar !== "all" && !matchesEsgPillar(it, activeArchPillar)) continue;
+        if (matcher) {
+          const hay =
+            it._searchHay ||
+            `${it.title || ""} ${it.outline || ""} ${it.source || ""} ${it.section || ""} ${getSectionLabel(it.section)} ${dateStr}`.toLowerCase();
+          if (!matcher(hay)) continue;
+        }
+        rows.push({
+          date: dateStr,
+          section: getSectionLabel(normalizeSectionKey(it.section)),
+          esgPillars: inferClientEsgPillars(it).join("；"),
+          score: it.score ?? "",
+          mediaCount: "",
+          region: "",
+          source: it.source || "",
+          title: it.title || "",
+          metrics: Array.isArray(it.metrics) ? it.metrics.filter(Boolean).join("；") : "",
+          summary: it.outline || "",
+          facts: [],
+          url: it.url || "",
+        });
+      }
+    }
+    return rows;
+  }
+
+  function escapeCsvCell(val) {
+    let s = String(val ?? "")
+      .replace(/\r?\n|\r/g, " ")
+      .trim();
+    if (/^[=+\-@]/.test(s)) {
+      s = `'${s}`;
+    }
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
+  function triggerBlobDownload(filename, mimeType, content) {
+    const blob = new Blob([content], { type: mimeType });
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+  }
+
+  async function exportResearchDataset(format, scope) {
+    if (scope === "archive" && !state.archive) {
+      await loadArchiveData(false);
+    }
+    const records = buildResearchExportRecords(scope);
+    if (!records.length) {
+      showSyncBanner("目前篩選條件下沒有可匯出的報導紀錄", { tone: "warn", autoHideMs: 3200 });
+      return;
+    }
+    const dateStamp = state.payload?.date || new Date().toISOString().slice(0, 10);
+    const scopeSlug =
+      scope === "esg"
+        ? "esg"
+        : scope === "saved"
+        ? "saved"
+        : state.archiveSection === "esg"
+        ? "archive-esg"
+        : "archive";
+
+    if (format === "csv") {
+      const headers = [
+        "日期 (Date)",
+        "領域 (Section)",
+        "ESG構面 (ESG_Pillars)",
+        "重要性評分 (Score)",
+        "跨媒共鳴數 (Media_Count)",
+        "來源地區 (Region)",
+        "主來源媒體 (Primary_Source)",
+        "標題 (Title)",
+        "核心量化指標 (Key_Metrics)",
+        "摘要或大綱 (Summary_Outline)",
+        "原始連結 (URL)",
+      ];
+      const csvLines = [
+        headers.map(escapeCsvCell).join(","),
+        ...records.map((r) =>
+          [
+            r.date,
+            r.section,
+            r.esgPillars,
+            r.score,
+            r.mediaCount,
+            r.region,
+            r.source,
+            r.title,
+            r.metrics,
+            r.summary,
+            r.url,
+          ]
+            .map(escapeCsvCell)
+            .join(",")
+        ),
+      ];
+      const filename = `kyles-news-${scopeSlug}-${dateStamp}.csv`;
+      triggerBlobDownload(filename, "text/csv;charset=utf-8", "\uFEFF" + csvLines.join("\r\n") + "\r\n");
+      showSyncBanner(`✓ 已匯出 ${records.length} 筆研究資料（${filename}）`, { tone: "info", autoHideMs: 3800 });
+      return;
+    }
+
+    // Markdown 文獻摘要匯出
+    const scopeTitleMap = {
+      esg: "當期 ESG 與環境永續報導",
+      archive: "歷日永久新聞歸檔",
+      saved: "個人收藏研究清單",
+    };
+    const activePillar =
+      (scope === "esg" || (scope === "archive" && state.archiveSection === "esg")) && state.esgPillar !== "all"
+        ? state.esgPillar
+        : "全部構面";
+    const mdEsc = (s) => String(s || "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+    const lines = [
+      "---",
+      `title: "Kyle's News 研究文獻匯出 — ${scopeTitleMap[scope] || scope}"`,
+      `exported_at: "${new Date().toISOString()}"`,
+      `scope: "${scopeSlug}"`,
+      `esg_pillar: "${activePillar}"`,
+      `query: "${state.query.trim() || ""}"`,
+      `record_count: ${records.length}`,
+      "---",
+      "",
+      `# Kyle’s News 研究資料匯出：${scopeTitleMap[scope] || scope}`,
+      "",
+      `- **匯出日期**：${dateStamp}（共 **${records.length}** 筆）`,
+      `- **ESG 構面篩選**：${activePillar}${state.query.trim() ? ` ｜ **關鍵字**：「${state.query.trim()}」` : ""}`,
+      "",
+      "## 總覽索引表",
+      "",
+      "| 日期 | 領域 / ESG 構面 | 評分 | 來源 | 標題 | 核心數據 |",
+      "| :--- | :--- | :---: | :--- | :--- | :--- |",
+      ...records.map((r) => {
+        const tagCol = r.esgPillars ? `${r.section}（${r.esgPillars}）` : r.section;
+        const linkTitle = r.url ? `[${mdEsc(r.title)}](${r.url})` : mdEsc(r.title);
+        return `| ${mdEsc(r.date)} | ${mdEsc(tagCol)} | ${mdEsc(r.score || "—")} | ${mdEsc(r.source)} | ${linkTitle} | ${mdEsc(r.metrics || "—")} |`;
+      }),
+      "",
+      "## 逐篇摘要與核實事實",
+      "",
+      ...records.flatMap((r, idx) => {
+        const itemLines = [
+          `### ${idx + 1}. ${r.url ? `[${r.title}](${r.url})` : r.title}`,
+          `- **日期**：${r.date} ｜ **來源**：${r.source}${r.score ? ` ｜ **評分**：${r.score}/100` : ""}${r.esgPillars ? ` ｜ **ESG 構面**：${r.esgPillars}` : ""}`,
+          r.summary ? `- **摘要**：${r.summary}` : "",
+          ...r.facts.map((f) => `  - 核實事實：${f}`),
+          "",
+        ];
+        return itemLines.filter((ln, i) => ln !== "" || i === itemLines.length - 1);
+      }),
+    ];
+    const filename = `kyles-news-${scopeSlug}-${dateStamp}.md`;
+    triggerBlobDownload(filename, "text/markdown;charset=utf-8", lines.join("\n"));
+    showSyncBanner(`✓ 已匯出 ${records.length} 筆 Markdown 研究筆記（${filename}）`, { tone: "info", autoHideMs: 3800 });
+  }
+
   function bindEvents() {
     document.addEventListener("click", (ev) => {
       const themeBtn = ev.target.closest("[data-theme-toggle]");
@@ -3243,9 +3603,12 @@
             state.savedStories[url] = {
               id: sid,
               url,
+              date: String(story?.publishedAt || state.payload?.date || "").slice(0, 10),
+              score: story?.score || "",
               title: story?.title || card?.querySelector("h3")?.textContent?.trim() || "",
               source: story?.source || "",
               section: story?.section || "business_tech",
+              esgDimensions: inferClientEsgPillars(story),
               outline: story?.summary || "",
               savedAt: new Date().toISOString(),
             };
@@ -3265,13 +3628,19 @@
           if (state.savedStories[url]) {
             delete state.savedStories[url];
           } else {
+            const archSec = bmArchBtn.getAttribute("data-arch-section") || "business_tech";
+            const archTitle = bmArchBtn.getAttribute("data-arch-title") || "";
+            const archOutline = bmArchBtn.getAttribute("data-arch-outline") || "";
             state.savedStories[url] = {
               id: url,
               url,
-              title: bmArchBtn.getAttribute("data-arch-title") || "",
+              date: bmArchBtn.getAttribute("data-arch-date") || "",
+              score: bmArchBtn.getAttribute("data-arch-score") || "",
+              title: archTitle,
               source: bmArchBtn.getAttribute("data-arch-source") || "",
-              section: bmArchBtn.getAttribute("data-arch-section") || "business_tech",
-              outline: bmArchBtn.getAttribute("data-arch-outline") || "",
+              section: archSec,
+              esgDimensions: inferClientEsgPillars({ section: archSec, title: archTitle, outline: archOutline }),
+              outline: archOutline,
               savedAt: new Date().toISOString(),
             };
           }
@@ -3403,9 +3772,54 @@
         return;
       }
 
+      const exportBtn = ev.target.closest("[data-export-research]");
+      if (exportBtn) {
+        const fmt = exportBtn.getAttribute("data-export-research") === "md" ? "md" : "csv";
+        const scope = exportBtn.getAttribute("data-export-scope") || "esg";
+        exportResearchDataset(fmt, scope);
+        return;
+      }
+
+      const pillarBtn = ev.target.closest("[data-esg-pillar]");
+      if (pillarBtn) {
+        const nextPillar = pillarBtn.getAttribute("data-esg-pillar") || "all";
+        state.esgPillar = VALID_ESG_PILLARS.includes(nextPillar) ? nextPillar : "all";
+        syncUrlState();
+        if (state.tab === "archive") {
+          renderArchive();
+        } else {
+          renderAll();
+        }
+        return;
+      }
+
+      const resetPillarBtn = ev.target.closest("[data-reset-esg-pillar]");
+      if (resetPillarBtn) {
+        state.esgPillar = "all";
+        state.query = "";
+        const input = document.getElementById("news-search");
+        if (input) input.value = "";
+        syncUrlState();
+        renderAll();
+        return;
+      }
+
+      const jumpArchEsgBtn = ev.target.closest("[data-jump-archive-esg]");
+      if (jumpArchEsgBtn) {
+        state.savedOnly = false;
+        state.archiveSection = "esg";
+        setTab("archive");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const archSecBtn = ev.target.closest("[data-archive-section]");
       if (archSecBtn) {
         state.archiveSection = archSecBtn.getAttribute("data-archive-section") || "all";
+        if (state.archiveSection !== "esg") {
+          state.esgPillar = "all";
+        }
+        syncUrlState();
         renderArchive();
         return;
       }
@@ -3427,6 +3841,7 @@
       if (resetArchBtn) {
         state.archiveMonth = "all";
         state.archiveSection = "all";
+        state.esgPillar = "all";
         state.query = "";
         const input = document.getElementById("news-search");
         if (input) input.value = "";
@@ -3462,6 +3877,7 @@
       const resetBtn = ev.target.closest("[data-reset-filters]");
       if (resetBtn) {
         state.savedOnly = false;
+        state.esgPillar = "all";
         state.query = "";
         const input = document.getElementById("news-search");
         if (input) input.value = "";

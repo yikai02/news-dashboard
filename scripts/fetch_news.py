@@ -207,17 +207,43 @@ SOURCES: list[SourceSpec] = [
         [
             FeedSpec("https://technews.tw/tag/%E6%B8%9B%E7%A2%B3/feed/", "台灣減碳與淨零轉型"),
             FeedSpec("https://technews.tw/tag/%E7%B6%A0%E9%9B%BB/feed/", "台灣綠電與能源轉型"),
+            FeedSpec("https://technews.tw/tag/%E5%86%8D%E7%94%9F%E8%83%BD%E6%BA%90/feed/", "台灣再生能源與綠電採購"),
+            FeedSpec("https://technews.tw/tag/%E6%B7%A8%E9%9B%B6/feed/", "淨零排放與電力轉型"),
+            FeedSpec("https://technews.tw/tag/%E7%A2%B3%E8%B2%BB/feed/", "碳費與碳邊境稅"),
+            FeedSpec("https://technews.tw/tag/esg/feed/", "企業 ESG 與永續治理"),
         ],
         max_age_h=96, priority=2,
     ),
     SourceSpec(
-        "cnyes_esg", "鉅亨網 碳費與儲能", "esg", "zh", "https://news.cnyes.com",
+        "cnyes_esg", "鉅亨網 碳費與綠能", "esg", "zh", "https://news.cnyes.com",
         [
             FeedSpec("https://api.cnyes.com/media/api/v1/search?q=%E7%A2%B3%E8%B2%BB&limit=15", "台灣碳費與碳權市場"),
+            FeedSpec("https://api.cnyes.com/media/api/v1/search?q=%E7%B6%A0%E9%9B%BB&limit=15", "台灣綠電供需與 PPA"),
+            FeedSpec("https://api.cnyes.com/media/api/v1/search?q=%E6%B7%A8%E9%9B%B6&limit=15", "淨零建築與低碳轉型"),
             FeedSpec("https://api.cnyes.com/media/api/v1/search?q=%E5%84%B2%E8%83%BD&limit=15", "儲能與電網轉型"),
             FeedSpec("https://api.cnyes.com/media/api/v1/search?q=ESG&limit=15", "企業 ESG 與永續金融"),
         ],
         max_age_h=96, priority=2,
+    ),
+    SourceSpec(
+        "tw_einfo", "環境資訊中心", "esg", "zh", "https://e-info.org.tw",
+        [
+            FeedSpec(
+                "https://news.google.com/rss/search?q=site:e-info.org.tw+when:4d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+                "台灣環境政策與生態保育",
+            )
+        ],
+        max_age_h=96, aggregator=True, priority=3,
+    ),
+    SourceSpec(
+        "tw_bt_esg", "今周刊 ESG 永續台灣", "esg", "zh", "https://esg.businesstoday.com.tw",
+        [
+            FeedSpec(
+                "https://news.google.com/rss/search?q=site:esg.businesstoday.com.tw+when:4d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+                "台灣永續金融與企業淨零",
+            )
+        ],
+        max_age_h=96, aggregator=True, priority=3,
     ),
     SourceSpec(
         "esgnews", "ESG News", "esg", "en", "https://esgnews.com",
@@ -323,10 +349,11 @@ TW_TERM_MAP = {
     "发电": "發電",
     "电网": "電網",
     "设施": "設施",
+    "阿塞拜疆": "亞塞拜然",
     "...": "…",
 }
 
-# 財經、科技與 ESG 專業大寫縮寫白名單（避免 clean_text 誤轉為 Cbam/Ifrs/Tcfd/Tsmc）
+# 財經、科技與 ESG 專業大寫縮寫白名單（避免 clean_text 誤轉為 Cbam/Ifrs/Tcfd/Tsmc/Hbm）
 _ACRONYM_KEEP = frozenset({
     "CBAM", "IFRS", "TCFD", "TNFD", "SASB", "ISSB", "CSRD", "ESRS", "SFDR", "IPCC",
     "SBTI", "EUDR", "REIT", "REITS", "BESS", "CCUS", "LCOE", "UFLPA", "UNFCCC",
@@ -334,6 +361,12 @@ _ACRONYM_KEEP = frozenset({
     "ASEAN", "FTSE", "MSCI", "DJSI", "CUDA", "ASIC", "OLED", "NAND", "TWSE", "TPEX",
     "SPAC", "ETFS", "CNBC", "RE100", "EP100", "EV100", "PFAS", "PPAS", "NREL", "NOAA",
     "IRENA", "EUETS", "NDRC", "COP29", "COP30", "COP31", "CSRC", "ESG",
+    "HBM", "HBM3", "HBM3E", "HBM4", "HBM4E", "DDR", "DDR4", "DDR5", "LPDDR", "GDDR",
+    "COWOS", "FOPLP", "SOIC", "CAGR", "GAAP", "EBITDA", "CAPEX", "OPEX", "CPPA", "VPPA",
+    "CBDC", "EUV", "DUV", "GPU", "CPU", "NPU", "TPU", "ETF", "IPO", "ADR", "GDP", "CPI",
+    "PPI", "PMI", "PCE", "WMO", "IEA", "EIA", "EPA", "SEC", "FTC", "DOJ", "FDA", "WHO",
+    "WTO", "IMF", "BIS", "BOJ", "ECB", "PBOC", "MOEA", "FSC", "GRI", "CDP", "PRI",
+    "PCAF", "GFANZ", "LNG", "SAF", "PPA", "GHG", "ETS",
 })
 
 # 排除政論八卦、彩券開獎、個人理財血淚雞湯與瑣碎社會案件（避免誤傷重大地緣戰略、科技政策與司法調查）
@@ -351,7 +384,8 @@ ESG_PR_DENY_RE = re.compile(
     r"文化祭|親子|志工日|淨灘|路跑|園遊會|運動推手獎|頒獎典禮|榮獲.{0,12}獎|獲頒.{0,12}獎|"
     r"友善輔具包|失智友善|公益活動|愛心捐|馬拉松|嘉年華|音樂會|普惠金融再進化|除息\s*0|"
     r"most-read stories|year-end gratitude|christmas gifts|year in wildlife|in pictures|podcast:|"
-    r"慈善晚宴|義賣|繪畫比賽|徵件|打卡抽|永續獎項|奪大獎|獲獎肯定|金獎肯定|雙展.{0,12}登場|大展.{0,12}登場",
+    r"慈善晚宴|義賣|繪畫比賽|徵件|打卡抽|永續獎項|奪大獎|獲獎肯定|金獎肯定|雙展.{0,12}登場|大展.{0,12}登場|"
+    r"\bGCSA\b|\bTCSA\b|台灣企業永續獎|全球企業永續獎|獲獎數居冠|勇奪.{0,12}獎|蟬聯.{0,12}獎|一週回顧電子報",
     re.I,
 )
 ROUTINE_HYPE_RE = re.compile(
@@ -362,7 +396,7 @@ ROUTINE_HYPE_RE = re.compile(
 )
 _DISASTER_BRIEF_RE = re.compile(r"釀\d+死|失蹤|暴雨成災|強震釀|死傷慘重")
 TITLE_NOISE_RE = re.compile(
-    r"是買點嗎|買點到了嗎|該不該買|能進場嗎|能買嗎|可以撿嗎|台積公司董事會決議$|^盤中速報\s*[-－]|Meme幣|迷因幣|短時突破",
+    r"是買點嗎|買點到了嗎|該不該買|能進場嗎|能買嗎|可以撿嗎|台積公司董事會決議$|^盤中速報\s*[-－]|Meme幣|迷因幣|短時突破|一週回顧電子報",
     re.I,
 )
 SITE_BOILERPLATE_RE = re.compile(
@@ -394,7 +428,8 @@ ESG_PILLARS: list[tuple[str, re.Pattern]] = [
         "E 氣候與減碳",
         re.compile(
             r"碳費|碳稅|碳權|碳定價|碳排|碳交易|淨零|減碳|脫碳|去碳|零碳|範疇[一二三1-3]|氣候風險|氣候變遷|氣候危機|"
-            r"溫室氣體|碳關稅|碳邊境|極端氣候|極端天氣|聖嬰|野火|升溫|巴黎協定|氣候峰會|"
+            r"溫室氣體|碳關稅|碳邊境|極端氣候|極端天氣|聖嬰|森林野火|氣候野火|野火肆虐|野火延燒|加州野火|澳洲野火|"
+            r"全球升溫|氣溫升溫|氣候升溫|地球升溫|海洋升溫|海水升溫|暖化升溫|升溫\s*[12](?:\.\d+)?\s*(?:度|°C|℃)|巴黎協定|氣候峰會|"
             r"\bCBAM\b|\bETS\b|\bIPCC\b|\bUNFCCC\b|\bCOP\d{2}\b|\bGHG\b|\bCCUS\b|"
             r"net[- ]?zero|carbon\s*(?:price|pricing|tax|fee|credit|market|capture|border|emission|footprint|neutral)|"
             r"decarboni[sz]|scope\s*[123]|climate\s*(?:risk|crisis|change|action|policy|target|impact|loss|plan)|"
@@ -665,6 +700,9 @@ TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
 
+_ALLCAPS_WORD_RE = re.compile(r"(?<![A-Za-z0-9-])([A-Z])([A-Z]{4,})(?![A-Za-z0-9-])")
+
+
 def _norm_caps_match(m: re.Match) -> str:
     w = m.group(0)
     if w in _ACRONYM_KEEP:
@@ -672,19 +710,38 @@ def _norm_caps_match(m: re.Match) -> str:
     return m.group(1) + m.group(2).lower()
 
 
+def normalize_cjk_punctuation(text: str) -> str:
+    """將緊鄰中文之半形標點正規化為全形印刷標點，同時完整保留千分位數字 (1,200)、時間 (09:45)、比例與英文詞組。"""
+    if not text:
+        return ""
+    out = text
+    out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）]),\s*", "，", out)
+    out = re.sub(r"(?<=[A-Za-z0-9\)\]\％%]),\s*(?=[\u3400-\u9fff「『《〈（])", "，", out)
+    out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）]);\s*", "；", out)
+    out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）]):\s*(?!//)", "：", out)
+    out = re.sub(r"(?<!https)(?<!http)(?<=[A-Za-z]):\s*(?=[\u3400-\u9fff]|\d{4}年)", "：", out, flags=re.I)
+    out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）])\s*!\s*", "！", out)
+    out = re.sub(r"(?<=[A-Za-z0-9\)\]\％%])!(?=\s*[\u3400-\u9fff])", "！", out)
+    out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）])\s*\?\s*", "？", out)
+    out = re.sub(r"([，。！？；：])\s+(?=[\u3400-\u9fff])", r"\1", out)
+    out = re.sub(r"，{2,}", "，", out)
+    return out
+
+
 def normalize_tw_terms(text: str) -> str:
     out = text
     for k, v in TW_TERM_MAP.items():
         out = out.replace(k, v)
+    out = re.sub(r"\bHbm(4e|3e|[34])?\b", lambda m: "HBM" + (m.group(1).upper() if m.group(1) else ""), out)
     out = re.sub(r"([\u3400-\u9fff])\s+每股純益\s+([\u3400-\u9fff])", r"\1每股純益\2", out)
     out = re.sub(r"([\u3400-\u9fff])\s+每股純益", r"\1每股純益", out)
     out = re.sub(r"\.{3,}", "…", out)
-    # 若單句內全為大寫英文字母且達 6 個以上，保留專業縮寫白名單，其餘轉為首字大寫
+    # 僅針對 5 字元以上純英文字母全大寫單字轉為首字大寫（2–4 字元縮寫如 HBM/GPU/ETF 與含數字型號如 HBM4E 永不誤傷）
     uppers = sum(1 for c in out if "A" <= c <= "Z")
     lowers = sum(1 for c in out if "a" <= c <= "z")
     if uppers >= 6 and lowers == 0:
-        out = re.sub(r"\b([A-Z])([A-Z]{2,})\b", _norm_caps_match, out)
-    return out
+        out = _ALLCAPS_WORD_RE.sub(_norm_caps_match, out)
+    return normalize_cjk_punctuation(out)
 
 
 _SENT_END_RE = re.compile(r"[。！？!?]|(?<![\dA-Z])\.(?=\s|$)")
@@ -696,8 +753,8 @@ def clean_text(raw: str) -> str:
     text = re.sub(r"(繼續閱讀|閱讀全文|Read more).*$", "", text)
     text = WS_RE.sub(" ", text).strip()
     text = WIRE_PREFIX_RE.sub("", text).strip()
-    # 轉換非白名單的連續 4 個以上全大寫字母為首字大寫（保留 CBAM/IFRS/TCFD/TSMC/NVDA 等專業縮寫）
-    text = re.sub(r"\b([A-Z])([A-Z]{3,})\b", _norm_caps_match, text)
+    # 轉換非白名單的連續 5 個以上純字母全大寫單字為首字大寫（完整保留 HBM/DRAM/CBAM/IFRS/TSMC 等 2–4 字縮寫與 HBM4E 型號）
+    text = _ALLCAPS_WORD_RE.sub(_norm_caps_match, text)
     return normalize_tw_terms(WS_RE.sub(" ", text).strip())
 
 
@@ -1280,16 +1337,40 @@ def independent_articles(arts: list[Article]) -> list[Article]:
     return kept or arts[:1]
 
 
+_NON_ESG_TECH_DOMINANT_RE = re.compile(
+    r"\b(?:HBM[0-9A-Z]*|DDR[0-9]*|LPDDR[0-9X]*|GDDR[0-9X]*|DRAM|NAND|CoWoS|FOPLP|SoIC|RTX|GPU|NPU)\b|"
+    r"記憶體雙雄|晶圓代工|先進封裝|伺服器出貨|智慧手機|摺疊機|顯卡|遊戲主機|目標價|買超|賣超|漲停|跌停",
+    re.I,
+)
+_HIGH_SPEC_ESG_RE = re.compile(
+    r"碳費|碳稅|碳權|碳定價|碳關稅|碳邊境|碳排|碳交易|淨零|減碳|脫碳|去碳|零碳|範疇[一二三1-3]|溫室氣體|氣候風險|氣候變遷|氣候危機|"
+    r"綠電|再生能源|離岸風電|太陽能|儲能|氫能|綠氫|地熱|生質能|永續航空燃料|循環經濟|生物多樣性|自然資本|毀林|森林保育|海洋保育|藻礁|環評|"
+    r"強迫勞動|供應鏈人權|公正轉型|人權盡職調查|"
+    r"永續揭露|永續報告|永續分類法|綠色債券|永續債|綠色金融|永續金融|氣候金融|轉型金融|漂綠|"
+    r"\b(?:CBAM|IFRS\s*S[12]|ISSB|TCFD|TNFD|CSRD|ESRS|SFDR|RE100|SBTi|EUDR|UFLPA|COP\d{2}|CCUS|ESG)\b|"
+    r"net[- ]?zero|decarboni[sz]|carbon\s*(?:price|pricing|tax|fee|credit|border|emission|capture)|renewable\s*energy|"
+    r"offshore\s*wind|green\s*bond|sustainable\s*finance|climate\s*finance|greenwash|forced\s*labou?r|biodiversity",
+    re.I,
+)
+
+
 def classify_esg_pillars(arts: list[Article]) -> list[str]:
-    """學術級 ESG 四大構面分類器（嚴格過濾純公關、短訊災報與熱門股炒作）。"""
+    """學術級 ESG 四大構面分類器（嚴格過濾純公關、短訊災報、熱門股炒作與純半導體產品競爭誤判）。"""
     title_blob = " ".join(f"{a.title_orig} {a.title}" for a in arts)
     full_blob = " ".join(f"{a.title_orig} {a.title} {a.summary_orig} {a.summary}" for a in arts)
     if ESG_PR_DENY_RE.search(full_blob):
         return []
     if any(_DISASTER_BRIEF_RE.search(a.title) and len(a.summary) < 160 for a in arts):
         return []
-    has_dedicated_esg = any(a.source.group == "esg" and a.source.id != "cnyes_esg" for a in arts)
+    has_esg_group = any(a.source.group == "esg" for a in arts)
+    has_dedicated_esg = any(a.source.group == "esg" and a.source.id not in ("cnyes_esg",) for a in arts)
     if ROUTINE_HYPE_RE.search(title_blob) and not has_dedicated_esg:
+        return []
+    # 純半導體／記憶體／硬體規格競爭標題若未明確包含高專一性 ESG 詞彙，一律歸回商業與科技
+    if _NON_ESG_TECH_DOMINANT_RE.search(title_blob) and not _HIGH_SPEC_ESG_RE.search(title_blob):
+        return []
+    # 非 ESG 專屬頻道之主流商科媒體，標題本身須具備高專一性 ESG 關鍵字才允許跨入 ESG 專欄
+    if not has_esg_group and not _HIGH_SPEC_ESG_RE.search(title_blob):
         return []
 
     title_hits: list[str] = []
@@ -1659,6 +1740,8 @@ def attach_images(
             if a.url in sum_cache and len(sum_cache[a.url]) > len(a.summary) + 10:
                 a.summary = sum_cache[a.url]
             if a.image and len(a.summary) >= 90:
+                continue
+            if "news.google.com" in a.url:
                 continue
             needs_img = not a.image
             needs_desc = a.source.lang == "zh" and (
@@ -3167,13 +3250,20 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = D
         unv_str = unverified_notice(ind_arts)
         is_strategic = bool(_STRATEGIC_TOPIC_RE.search(f"{rep.title} {rep.summary}")) or any(a.source.id == "strategic" for a in arts)
         esg_dims = sc.get("esg_pillars") or []
+        summary_text = trim_complete_summary(rep.summary or (arts_sorted[0].summary or ""), 320)
+        # 排除無內文摘要之單源聚合短訊（如 Google News 純標題），確保每張卡片皆具完整摘要脈絡
+        if len(summary_text.strip()) < 35 and len(ind_arts) == 1:
+            below += 1
+            continue
+        has_local_zh = any(a.source.lang == "zh" for a in ind_arts)
         story = {
             "id": sid,
             "section": sec,
             "title": rep.title,
             "titleOriginal": rep.title_orig if rep.title_orig != rep.title else None,
             "lang": "zh",
-            "summary": trim_complete_summary(rep.summary or (arts_sorted[0].summary or ""), 320),
+            "originRegion": "tw" if has_local_zh else "intl",
+            "summary": summary_text,
             "source": rep.source.name,
             "url": rep.url,
             "publishedAt": pub_iso,
@@ -3248,11 +3338,17 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = D
     # 1. 策略專題（最多 2 則）
     _add_picks([s for s in fresh_pool if s.get("isStrategicTopic") and s.get("section") == "business_tech"], 2)
 
-    # 2. ESG 與環境配額（先求多源多樣性：每源最多 2 則；若不足再放寬）
-    _add_picks([s for s in fresh_pool if s.get("section") == "esg"], esg_quota, max_per_esg_source=2)
+    # 2. ESG 與環境配額（兼顧台灣本土永續與國際標竿平衡：預設 2–3 則台灣本土 + 2–3 則國際外電，每源最多 2 則）
+    esg_ordered_pool = [s for s in fresh_pool if s.get("section") == "esg"] + [
+        s for s in older_pool if s.get("section") == "esg"
+    ]
+    tw_esg_target = max(2, (esg_quota + 1) // 2) if esg_quota >= 4 else max(1, esg_quota // 2)
+    intl_esg_target = max(2, esg_quota - tw_esg_target) if esg_quota >= 4 else max(1, esg_quota - tw_esg_target)
+    _add_picks([s for s in esg_ordered_pool if s.get("originRegion") == "tw"], tw_esg_target, max_per_esg_source=2)
+    _add_picks([s for s in esg_ordered_pool if s.get("originRegion") == "intl"], intl_esg_target, max_per_esg_source=2)
     cur_esg = sum(1 for s in selected if s.get("section") == "esg")
     if cur_esg < esg_quota:
-        _add_picks([s for s in older_pool if s.get("section") == "esg"], esg_quota - cur_esg, max_per_esg_source=2)
+        _add_picks(esg_ordered_pool, esg_quota - cur_esg, max_per_esg_source=2)
     cur_esg = sum(1 for s in selected if s.get("section") == "esg")
     if cur_esg < esg_quota:
         _add_picks([s for s in candidates if s.get("section") == "esg"], esg_quota - cur_esg, max_per_esg_source=0)
@@ -3376,7 +3472,21 @@ def build_daily_briefing(
         )
         if p
     ]
-    market_line = "市場脈動：" + "、".join(mkt_parts) + "。" if mkt_parts else "全球主要股債與原物料報價已同步最新即時盤勢。"
+    now_tw = datetime.now(TZ)
+    today_iso = now_tw.date().isoformat()
+    twii_asof = str((by_id.get("twii") or {}).get("asOf") or "")
+    sp_asof = str((by_id.get("sp500") or {}).get("asOf") or "")
+    ref_asof = max(twii_asof, sp_asof)
+    is_closed_day = now_tw.weekday() >= 5 or (
+        bool(twii_asof) and twii_asof < today_iso and bool(sp_asof) and sp_asof < today_iso
+    )
+    if is_closed_day and re.match(r"^\d{4}-\d{2}-\d{2}$", ref_asof):
+        mkt_prefix = f"休市收盤脈動（{ref_asof[5:7]}/{ref_asof[8:10]}）："
+    elif is_closed_day:
+        mkt_prefix = "休市收盤脈動："
+    else:
+        mkt_prefix = "市場脈動："
+    market_line = mkt_prefix + "、".join(mkt_parts) + "。" if mkt_parts else "全球主要股債與原物料報價已同步最新即時盤勢。"
 
     def _story_bullet(st: dict, tag: str) -> str:
         title = clean_text(str(st.get("title") or ""))
@@ -3408,11 +3518,18 @@ def build_daily_briefing(
                 for s in stories[:5]
             ],
             "market_snapshot": market_line,
+            "is_market_closed_day": is_closed_day,
+            "last_close_date": ref_asof,
         }
+        closed_note = (
+            f"今日為週末或休市日（最近收盤日 {ref_asof}），第 3 條開頭標籤請固定寫『休市收盤：』並註明為前一交易日收盤表現，勿寫成今日盤中走勢。"
+            if is_closed_day
+            else "第 3 條開頭附 4 字主題標籤＋冒號，精簡綜整台美股與總經脈動。"
+        )
         prompt = (
             "你是頂級國際財經日報（如 FT / Bloomberg）繁體中文總編輯。請根據下列今日頭條與市場快照，"
-            "撰寫剛好 3 條『30 秒今日速讀』要點（每條 28～44 字，台灣正體中文，開頭附 4 字主題標籤＋冒號，"
-            "第 1、2 條提煉今日最重要的結構性商業／科技／深度主軸與關鍵數字，第 3 條精簡綜整台美股與總經脈動）。"
+            "撰寫剛好 3 條『30 秒今日速讀』要點（每條 28～46 字，台灣正體中文，開頭附 4 字主題標籤＋冒號，"
+            f"第 1、2 條提煉今日最重要的結構性商業／科技／ESG／深度主軸與關鍵數字；{closed_note}）。"
             "嚴禁捏造輸入未出現的數字。只回傳 JSON 字串陣列（長度 3）。\n"
             + json.dumps(brief_input, ensure_ascii=False)
         )
@@ -3661,10 +3778,10 @@ def collect_live(now: datetime) -> tuple[list[Article], list[dict]]:
             log.warning("來源 %s (%s) 失敗：%s", spec.name, feed.section, msg)
             return spec.id, [], msg
 
-    pool = cf.ThreadPoolExecutor(max_workers=min(40, max(6, len(feed_jobs))))
+    pool = cf.ThreadPoolExecutor(max_workers=min(48, max(6, len(feed_jobs))))
     try:
         futs = {pool.submit(_fetch_one, spec, feed): (spec, feed) for spec, feed in feed_jobs}
-        done, pending = cf.wait(futs, timeout=5.5)
+        done, pending = cf.wait(futs, timeout=6.0)
         for fut in done:
             spec, feed = futs[fut]
             try:
@@ -3677,9 +3794,9 @@ def collect_live(now: datetime) -> tuple[list[Article], list[dict]]:
         for fut in pending:
             spec, feed = futs[fut]
             fut.cancel()
-            msg = f"SoftTimeout (>5.5s): {feed.section}"
+            msg = f"SoftTimeout (>6.0s): {feed.section}"
             errs_by_source[spec.id].append(msg)
-            log.warning("來源 %s (%s) 超過 5.5 秒整體軟上限，略過以確保準點更新。", spec.name, feed.section)
+            log.warning("來源 %s (%s) 超過 6.0 秒整體軟上限，略過以確保準點更新。", spec.name, feed.section)
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
 
@@ -3746,8 +3863,21 @@ def _normalize_archive_key(title: str, url: str) -> tuple[str, str]:
     return clean_u, clean_t
 
 
+def _infer_archive_esg_dims(title: str, outline: str) -> list[str]:
+    blob = f"{title} {outline}".strip()
+    if not blob or ESG_PR_DENY_RE.search(blob):
+        return []
+    if _NON_ESG_TECH_DOMINANT_RE.search(title) and not _HIGH_SPEC_ESG_RE.search(title):
+        return []
+    hits = [lbl for lbl, pat in ESG_PILLARS if pat.search(title)]
+    for lbl, pat in ESG_PILLARS:
+        if lbl not in hits and pat.search(blob):
+            hits.append(lbl)
+    return hits[:3]
+
+
 def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
-    """將單期正式新聞合併進永久歸檔結構（同日合併去重、跨日避免重複洗版）。"""
+    """將單期正式新聞合併進永久歸檔結構（同日合併去重、跨日避免重複洗版，並回補 ESG 構面與量化指標供論文研究匯出）。"""
     if payload.get("dataMode") != "live":
         return archive_data
     date_str = str(payload.get("date") or "")[:10]
@@ -3759,6 +3889,32 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
         for d in (archive_data.get("days") or [])
         if d.get("date")
     }
+
+    # 自我修復既有歷史歸檔之標點／縮寫排印、修正舊版誤判之半導體非 ESG 條目，並為 2026-12-26 改版前之歷史永續報導回補 ESG 分類與四大構面標籤
+    for d_key, d_obj in days_map.items():
+        repaired_items: list[dict] = []
+        for raw_it in d_obj.get("items") or []:
+            it = dict(raw_it)
+            it["title"] = normalize_tw_terms(str(it.get("title") or "").strip())
+            if it.get("outline"):
+                it["outline"] = normalize_tw_terms(str(it.get("outline") or "").strip())
+            if it.get("section") == "esg":
+                if _NON_ESG_TECH_DOMINANT_RE.search(it["title"]) and not _HIGH_SPEC_ESG_RE.search(it["title"]):
+                    it["section"] = "business_tech"
+                    it.pop("esgDimensions", None)
+                else:
+                    dims = [str(x).strip() for x in (it.get("esgDimensions") or []) if str(x).strip()]
+                    if not dims:
+                        dims = _infer_archive_esg_dims(it["title"], it.get("outline", ""))
+                    if dims:
+                        it["esgDimensions"] = dims[:3]
+            elif d_key < "2026-12-26" and _HIGH_SPEC_ESG_RE.search(it["title"]):
+                dims = _infer_archive_esg_dims(it["title"], it.get("outline", ""))
+                if dims:
+                    it["section"] = "esg"
+                    it["esgDimensions"] = dims[:3]
+            repaired_items.append(it)
+        d_obj["items"] = repaired_items
 
     # 收集早於本日之歷史已歸檔鍵值，避免跨 24h 窗口的同一新聞重複出現在連續兩天
     seen_earlier_urls: set[str] = set()
@@ -3796,14 +3952,27 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
         if not title or not url:
             continue
         cu, ct = _normalize_archive_key(title, url)
-        entry = {
+        sec_val = st.get("section") if st.get("section") in ("esg", "deep") else "business_tech"
+        esg_dims = [str(d).strip() for d in (st.get("esgDimensions") or []) if str(d).strip()][:3]
+        if sec_val == "esg" and not esg_dims:
+            esg_dims = _infer_archive_esg_dims(title, str(st.get("summary") or ""))
+        metrics = [
+            str(f.get("metric") or "").strip()
+            for f in (st.get("core_facts") or [])
+            if isinstance(f, dict) and str(f.get("metric") or "").strip()
+        ][:3]
+        entry: dict = {
             "title": title,
             "outline": concise_archive_outline(str(st.get("summary") or ""), st.get("core_facts") or []),
             "source": str(st.get("source") or ""),
-            "section": st.get("section") if st.get("section") in ("esg", "deep") else "business_tech",
+            "section": sec_val,
             "url": url,
             "score": int(st.get("score") or 0),
         }
+        if sec_val == "esg" and esg_dims:
+            entry["esgDimensions"] = esg_dims
+        if metrics:
+            entry["metrics"] = metrics
         if (cu and cu in seen_earlier_urls) or (ct and ct in seen_earlier_titles):
             carryover_candidates.append(entry)
         else:
@@ -3824,14 +3993,22 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
             # 額外檢查標題重複（不同媒體 URL 指向完全相同標題）
             dup = next((v for v in by_key.values() if _normalize_archive_key(v["title"], "")[1] == ct and ct), None)
             if dup:
-                if entry["score"] > dup.get("score", 0):
+                if entry["score"] >= dup.get("score", 0):
                     dup.update(entry)
                 continue
             by_key[k] = entry
-        elif entry["score"] > prev.get("score", 0) or len(entry["outline"]) > len(prev.get("outline", "")) + 10:
-            prev["score"] = max(prev.get("score", 0), entry["score"])
-            if len(entry["outline"]) > len(prev.get("outline", "")):
-                prev["outline"] = entry["outline"]
+        else:
+            prev["section"] = entry["section"]
+            if entry.get("esgDimensions"):
+                prev["esgDimensions"] = entry["esgDimensions"]
+            elif entry["section"] != "esg":
+                prev.pop("esgDimensions", None)
+            if entry.get("metrics"):
+                prev["metrics"] = entry["metrics"]
+            if entry["score"] > prev.get("score", 0) or len(entry["outline"]) > len(prev.get("outline", "")) + 10:
+                prev["score"] = max(prev.get("score", 0), entry["score"])
+                if len(entry["outline"]) > len(prev.get("outline", "")):
+                    prev["outline"] = entry["outline"]
 
     merged_items = sorted(by_key.values(), key=lambda x: (-int(x.get("score") or 0), x.get("title", "")))[:32]
     if merged_items:
@@ -4693,6 +4870,19 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           <h2 id="pure-grid-heading">分類報導</h2>
           <p id="pure-grid-desc" class="section-header__desc"></p>
         </div>
+        <div id="esg-research-toolbar" class="esg-research-toolbar" hidden aria-label="ESG 學術構面篩選與論文研究匯出">
+          <div class="esg-pillar-filters" role="group" aria-label="依 ESG 四大構面篩選">
+            <button type="button" class="archive-sec-btn" data-esg-pillar="all" aria-pressed="true">全部構面</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="E 氣候與減碳" aria-pressed="false">E 氣候與減碳</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="E 能源轉型與資源" aria-pressed="false">E 能源轉型與資源</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="S 勞權與公正轉型" aria-pressed="false">S 勞權與公正轉型</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="G 永續揭露與金融" aria-pressed="false">G 永續揭露與金融</button>
+          </div>
+          <div class="research-export-actions" role="group" aria-label="匯出研究資料">
+            <button type="button" class="utility-btn" data-export-research="csv" data-export-scope="esg" title="匯出目前篩選之 ESG 報導為 UTF-8 CSV（適用 Excel / Stata / Python）">↓ 匯出 CSV</button>
+            <button type="button" class="utility-btn" data-export-research="md" data-export-scope="esg" title="匯出目前篩選之 ESG 報導為 Markdown 文獻筆記（適用 Obsidian / Notion）">↓ 匯出 Markdown</button>
+          </div>
+        </div>
         <div id="pure-grid-container" class="pure-story-grid"></div>
       </section>
 
@@ -4719,6 +4909,17 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           <div class="archive-toolbar__right">
             <p id="archive-stats" class="archive-stats">載入歷史歸檔中…</p>
             <button type="button" id="archive-expand-btn" class="utility-btn" data-archive-expand-all>展開全部日期</button>
+            <button type="button" class="utility-btn" data-export-research="csv" data-export-scope="archive" title="匯出目前篩選之歷史歸檔為 UTF-8 CSV（適用 Excel / Stata / Python）">↓ 匯出 CSV</button>
+            <button type="button" class="utility-btn" data-export-research="md" data-export-scope="archive" title="匯出目前篩選之歷史歸檔為 Markdown 文獻筆記">↓ 匯出 Markdown</button>
+          </div>
+        </div>
+        <div id="archive-esg-toolbar" class="esg-research-toolbar esg-research-toolbar--archive" hidden aria-label="歷史歸檔 ESG 構面細分篩選">
+          <div class="esg-pillar-filters" role="group" aria-label="依歷史 ESG 四大構面篩選">
+            <button type="button" class="archive-sec-btn" data-esg-pillar="all" aria-pressed="true">全部構面</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="E 氣候與減碳" aria-pressed="false">E 氣候與減碳</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="E 能源轉型與資源" aria-pressed="false">E 能源轉型與資源</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="S 勞權與公正轉型" aria-pressed="false">S 勞權與公正轉型</button>
+            <button type="button" class="archive-sec-btn" data-esg-pillar="G 永續揭露與金融" aria-pressed="false">G 永續揭露與金融</button>
           </div>
         </div>
         <div id="archive-container" class="archive-days"></div>
@@ -4820,12 +5021,17 @@ def _select_en_translation_shortlist(articles: list[Article], threshold: int) ->
 
     picked: list[Article] = []
     picked_ids: set[int] = set()
+    per_src_groups: dict[str, int] = {}
     esg_added = 0
     other_added = 0
 
     for tot, sec, grp_en in scored_en_groups:
+        lead_src = grp_en[0].source.id
+        # 避免單一高產量外電源（如單次 50 篇之 ESG News）獨佔翻譯名額，確保 FT / Guardian / ESG Today / ESG Dive 多元並陳
+        if sec == "esg" and per_src_groups.get(lead_src, 0) >= 3:
+            continue
         qualify = tot >= threshold - 3
-        if not qualify and sec == "esg" and esg_added < 9 and tot >= threshold - 6:
+        if not qualify and sec == "esg" and esg_added < 11 and tot >= threshold - 7:
             qualify = True
         elif not qualify and sec != "esg" and other_added < 4 and tot >= threshold - 8:
             qualify = True
@@ -4835,11 +5041,12 @@ def _select_en_translation_shortlist(articles: list[Article], threshold: int) ->
             if id(a) not in picked_ids:
                 picked.append(a)
                 picked_ids.add(id(a))
+        per_src_groups[lead_src] = per_src_groups.get(lead_src, 0) + 1
         if sec == "esg":
             esg_added += 1
         else:
             other_added += 1
-        if len(picked) >= 14:
+        if len(picked) >= 18:
             break
     log.info("雙語初篩外電翻譯名單：%d / %d 篇未譯外電。", len(picked), len(en_pending))
     return picked
