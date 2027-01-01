@@ -1,5 +1,5 @@
-/* Kyle's News Lightweight PWA Service Worker (Offline Shell + Fresh-First Data, v5) */
-const CACHE_NAME = "kyles-news-shell-v5";
+/* Kyle's News Lightweight PWA Service Worker (Offline Shell + Fresh-First Data, v6) */
+const CACHE_NAME = "kyles-news-shell-v6";
 const CORE_ASSETS = [
   "./",
   "./tokens.css",

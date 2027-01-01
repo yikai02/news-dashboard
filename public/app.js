@@ -487,6 +487,7 @@
     heatmapPinned: false,
     heatmapCollapsed: false,
     query: "",
+    targetStoryId: "",
     esgPillar: "all",
     expandedIds: new Set(),
     expandedPerspectives: new Set(),
@@ -2967,6 +2968,7 @@
       const url = new URL(window.location.href);
       url.searchParams.delete("view");
       url.searchParams.delete("section");
+      url.searchParams.delete("story");
       if (state.tab && state.tab !== "all") {
         url.searchParams.set("tab", state.tab);
       } else {
@@ -3054,6 +3056,13 @@
         state.query = q;
         const input = document.getElementById("news-search");
         if (input) input.value = q;
+      }
+      const storyParam = params.get("story");
+      if (storyParam && /^[A-Za-z0-9_-]{1,64}$/.test(storyParam.trim())) {
+        state.targetStoryId = storyParam.trim();
+        if (!tabParam && !params.get("view") && !params.get("section")) {
+          state.tab = "all";
+        }
       }
     } catch (_err) {
       // ignore
@@ -4419,6 +4428,34 @@
     }, 5 * 60 * 1000);
   }
 
+  function focusTargetStory() {
+    const sid = state.targetStoryId;
+    if (!sid) return;
+    state.targetStoryId = "";
+    const selector = `article[data-story-id="${CSS.escape(sid)}"]`;
+    const card = document.querySelector(selector);
+    if (!card) return;
+
+    state.expandedPerspectives.add(sid);
+    const btn = card.querySelector(`[data-toggle-perspective="${CSS.escape(sid)}"]`);
+    const body = card.querySelector(".perspective-panel__body");
+    if (btn) {
+      btn.setAttribute("aria-expanded", "true");
+      const lbl = btn.querySelector("[data-toggle-label]");
+      if (lbl) lbl.textContent = "收合";
+    }
+    if (body) body.setAttribute("data-open", "true");
+
+    document.querySelectorAll(".story-kbd-focus").forEach((el) => el.classList.remove("story-kbd-focus"));
+    card.classList.add("story-kbd-focus");
+    if (typeof card.scrollIntoView === "function") {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    setTimeout(() => {
+      card.classList.remove("story-kbd-focus");
+    }, 4500);
+  }
+
   async function loadNewsData() {
     if (state.tab === "archive") {
       loadArchiveData(false);
@@ -4461,6 +4498,7 @@
         updateMasthead(fresh);
         renderAll();
       }
+      focusTargetStory();
       refreshLiveMarketQuotes({ silent: true });
     } catch (err) {
       if (err && err.name === "AbortError") return;
