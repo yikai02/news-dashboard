@@ -208,6 +208,7 @@ test("createWidget renders small, medium, large, and lockscreen with strict line
   assert.equal(medTitleNodes.length, 2);
   for (const tn of medTitleNodes) {
     assert.equal(tn.lineLimit, 2);
+    assert.ok(tn.font.size >= 14.5, `Expected enlarged medium title font >= 14.5, got ${tn.font.size}`);
     assert.ok(tn.minimumScaleFactor > 0 && tn.minimumScaleFactor <= 0.95);
   }
   assert.equal(wMed.backgroundColor.kind, "dynamic");

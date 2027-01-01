@@ -201,7 +201,7 @@ function addStoryRow(parent, story, opts, palette, FontCtor, SizeCtor) {
   titleEl.font = FontCtor.semiboldSystemFont(opts.titleSize);
   titleEl.textColor = palette.ink;
   titleEl.lineLimit = opts.lineLimit;
-  titleEl.minimumScaleFactor = 0.86;
+  titleEl.minimumScaleFactor = 0.85;
 
   const metaText = formatMetaLine(story);
   if (metaText) {
@@ -240,21 +240,25 @@ function createWidget(result, widgetFamily = "medium", runtime = {}) {
     widget.url = lead ? lead.deepLink : SITE_URL;
 
     const head = widget.addText("KYLE'S NEWS · 焦點");
-    head.font = FontCtor.boldSystemFont(10);
+    head.font = FontCtor.boldSystemFont(10.5);
     head.lineLimit = 1;
 
     widget.addSpacer(2);
 
     const body = widget.addText(lead ? lead.title : "暫無法連線，點此開啟新聞儀表板");
-    body.font = FontCtor.semiboldSystemFont(12);
+    body.font = FontCtor.semiboldSystemFont(13);
     body.lineLimit = 2;
     body.minimumScaleFactor = 0.85;
     return widget;
   }
 
   // Home Screen Widget (Small / Medium / Large)
-  const pad = family === "small" ? 13 : 14;
-  widget.setPadding(pad, pad, pad, pad);
+  if (family === "medium") {
+    widget.setPadding(11, 13, 11, 13);
+  } else {
+    const pad = family === "small" ? 12 : 13;
+    widget.setPadding(pad, pad, pad, pad);
+  }
 
   // Header bar
   const header = widget.addStack();
@@ -266,33 +270,33 @@ function createWidget(result, widgetFamily = "medium", runtime = {}) {
 
   const brandText = family === "small" ? "KYLE'S NEWS" : "KYLE'S NEWS · 焦點頭條";
   const brand = header.addText(brandText);
-  brand.font = FontCtor.boldSystemFont(family === "small" ? 10 : 11);
+  brand.font = FontCtor.boldSystemFont(family === "small" ? 10.5 : 11.5);
   brand.textColor = palette.accent;
   brand.lineLimit = 1;
 
   if (family !== "small") {
     header.addSpacer();
     const updated = header.addText(formatUpdatedLabel(payload, fromCache));
-    updated.font = FontCtor.regularMonospacedSystemFont(10);
+    updated.font = FontCtor.regularMonospacedSystemFont(10.5);
     updated.textColor = palette.muted;
     updated.lineLimit = 1;
   }
 
-  widget.addSpacer(family === "small" ? 6 : 7);
+  widget.addSpacer(family === "medium" ? 4 : 6);
   addHairline(widget, palette.rule, SizeCtor);
-  widget.addSpacer(family === "small" ? 7 : 8);
+  widget.addSpacer(family === "medium" ? 5 : 7);
 
   if (stories.length === 0) {
     widget.url = SITE_URL;
     const msg = widget.addText("暫無法連線或尚無焦點資料");
-    msg.font = FontCtor.semiboldSystemFont(13);
+    msg.font = FontCtor.semiboldSystemFont(14);
     msg.textColor = palette.ink;
     msg.lineLimit = 2;
 
     widget.addSpacer(4);
 
     const sub = widget.addText("點此直接開啟 Kyle's News 網站");
-    sub.font = FontCtor.systemFont(11);
+    sub.font = FontCtor.systemFont(12);
     sub.textColor = palette.muted;
     sub.lineLimit = 1;
     widget.addSpacer();
@@ -306,10 +310,10 @@ function createWidget(result, widgetFamily = "medium", runtime = {}) {
       widget,
       lead,
       {
-        titleSize: 13,
-        metaSize: 10,
+        titleSize: 14.5,
+        metaSize: 10.5,
         lineLimit: 3,
-        barHeight: 42,
+        barHeight: 46,
         barGap: 7,
         assignRowUrl: false,
       },
@@ -319,7 +323,7 @@ function createWidget(result, widgetFamily = "medium", runtime = {}) {
     );
     widget.addSpacer();
     const foot = widget.addText(formatUpdatedLabel(payload, fromCache));
-    foot.font = FontCtor.regularMonospacedSystemFont(9);
+    foot.font = FontCtor.regularMonospacedSystemFont(9.5);
     foot.textColor = palette.muted;
     foot.lineLimit = 1;
     return widget;
@@ -329,15 +333,16 @@ function createWidget(result, widgetFamily = "medium", runtime = {}) {
   widget.url = SITE_URL;
   const rowOpts =
     family === "large"
-      ? { titleSize: 13.5, metaSize: 10.5, lineLimit: 2, barHeight: 34, barGap: 8, assignRowUrl: true }
-      : { titleSize: 13, metaSize: 10, lineLimit: 2, barHeight: 32, barGap: 8, assignRowUrl: true };
+      ? { titleSize: 15, metaSize: 11, lineLimit: 2, barHeight: 36, barGap: 8, assignRowUrl: true }
+      : { titleSize: 14.5, metaSize: 10.5, lineLimit: 2, barHeight: 34, barGap: 8, assignRowUrl: true };
 
   for (let i = 0; i < stories.length; i++) {
     addStoryRow(widget, stories[i], rowOpts, palette, FontCtor, SizeCtor);
     if (i < stories.length - 1) {
-      widget.addSpacer(family === "large" ? 9 : 7);
+      const gap = family === "large" ? 8 : 4;
+      widget.addSpacer(gap);
       addHairline(widget, palette.rule, SizeCtor);
-      widget.addSpacer(family === "large" ? 9 : 7);
+      widget.addSpacer(gap);
     }
   }
   widget.addSpacer();
