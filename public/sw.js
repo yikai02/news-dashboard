@@ -1,11 +1,8 @@
-/* Kyle's News Lightweight PWA Service Worker (Offline Shell + Fresh-First Data, v6) */
-const CACHE_NAME = "kyles-news-shell-v6";
-const CORE_ASSETS = [
+/* Kyle's News Lightweight PWA Service Worker (Offline Shell + 2.5s Lie-Fi Race + Fresh-First Data, v7) */
+const CACHE_NAME = "kyles-news-shell-v7";
+const NETWORK_TIMEOUT_MS = 2500;
+const CORE_SHELL_ASSETS = [
   "./",
-  "./tokens.css",
-  "./base.css",
-  "./styles.css",
-  "./app.js",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",
@@ -19,6 +16,32 @@ function buildOfflineDocumentResponse() {
       headers: { "Content-Type": "text/html; charset=utf-8" },
     }
   );
+}
+
+function tagOfflineCacheResponse(resp) {
+  if (!resp) return resp;
+  try {
+    const headers = new Headers(resp.headers);
+    headers.set("X-Kyles-Offline-Cache", "1");
+    return new Response(resp.body, {
+      status: resp.status,
+      statusText: resp.statusText,
+      headers,
+    });
+  } catch (_err) {
+    return resp;
+  }
+}
+
+function fetchWithTimeout(request, timeoutMs) {
+  if (typeof AbortController === "undefined") {
+    return fetch(request);
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(request, { signal: controller.signal }).finally(() => {
+    clearTimeout(timer);
+  });
 }
 
 async function pruneOlderVersionedEntries(cache, targetUrl) {
@@ -38,22 +61,59 @@ async function pruneOlderVersionedEntries(cache, targetUrl) {
   }
 }
 
+function extractVersionedAssetsFromHtml(htmlText) {
+  const out = [];
+  const re = /(?:href|src)=["'](\.\/(?:tokens\.css|base\.css|styles\.css|app\.js|manifest\.webmanifest)\?v=[a-zA-Z0-9_-]+)["']/g;
+  let m;
+  while ((m = re.exec(String(htmlText || "")))) {
+    out.push(m[1]);
+  }
+  return Array.from(new Set(out));
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) =>
-        Promise.allSettled(
-          CORE_ASSETS.map((asset) =>
-            fetch(asset, { cache: "no-cache" }).then((resp) => {
-              if (resp && resp.ok && resp.type === "basic") {
-                return cache.put(asset, resp);
+      .then(async (cache) => {
+        let discoveredVersioned = [];
+        try {
+          const docResp = await fetch("./", { cache: "no-cache" });
+          if (docResp && docResp.ok && docResp.type === "basic") {
+            const textCopy = docResp.clone();
+            await cache.put("./", docResp);
+            const html = await textCopy.text();
+            discoveredVersioned = extractVersionedAssetsFromHtml(html);
+          }
+        } catch (_err) {
+          // ignore install fetch failure
+        }
+
+        const discoveredPaths = new Set(
+          discoveredVersioned.map((a) => new URL(a, self.location.href).pathname)
+        );
+        const assetsToCache = Array.from(
+          new Set([
+            ...CORE_SHELL_ASSETS.filter(
+              (a) => a !== "./" && !discoveredPaths.has(new URL(a, self.location.href).pathname)
+            ),
+            ...discoveredVersioned,
+          ])
+        );
+
+        await Promise.allSettled(
+          assetsToCache.map(async (asset) => {
+            const fullUrl = new URL(asset, self.location.href);
+            const resp = await fetch(fullUrl.href, { cache: "no-cache" });
+            if (resp && resp.ok && (resp.type === "basic" || resp.type === "default")) {
+              await cache.put(fullUrl.href, resp.clone());
+              if (fullUrl.searchParams.has("v")) {
+                await cache.put(fullUrl.origin + fullUrl.pathname, resp);
               }
-              return undefined;
-            })
-          )
-        )
-      )
+            }
+          })
+        );
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -93,25 +153,30 @@ self.addEventListener("fetch", (event) => {
           headers: { Accept: req.headers.get("Accept") || "text/html" },
         })
       : new Request(req.url, { cache: "no-cache", credentials: "same-origin" });
+
     event.respondWith(
-      fetch(netReq)
-        .then((resp) => {
-          if (resp && resp.ok && resp.type === "basic") {
-            const copy = resp.clone();
-            caches
-              .open(CACHE_NAME)
-              .then((c) => c.put(normalizedKey, copy))
-              .catch(() => {});
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached =
+          (await cache.match(normalizedKey)) ||
+          (await cache.match(req)) ||
+          (isNavigate ? await cache.match("./") : null);
+
+        const persistIfOk = (resp) => {
+          if (resp && resp.ok && (resp.type === "basic" || resp.type === "default")) {
+            const putP = cache.put(normalizedKey, resp.clone()).catch(() => {});
+            if (typeof event.waitUntil === "function") event.waitUntil(putP);
           }
           return resp;
-        })
-        .catch(async () => {
-          const cache = await caches.open(CACHE_NAME);
-          const cached =
-            (await cache.match(normalizedKey)) ||
-            (await cache.match(req)) ||
-            (isNavigate ? await cache.match("./") : null);
-          if (cached) return cached;
+        };
+
+        try {
+          // 已有快取時啟用 2.5s Lie-Fi 網路競速逾時，避免地鐵弱網無限卡死
+          const resp = cached
+            ? await fetchWithTimeout(netReq, NETWORK_TIMEOUT_MS)
+            : await fetch(netReq);
+          return persistIfOk(resp);
+        } catch (_err) {
+          if (cached) return tagOfflineCacheResponse(cached);
           if (isNavigate) return buildOfflineDocumentResponse();
           if (url.pathname.endsWith(".xml")) {
             return new Response('<?xml version="1.0" encoding="UTF-8"?><error>offline</error>', {
@@ -123,12 +188,13 @@ self.addEventListener("fetch", (event) => {
             status: 503,
             headers: { "Content-Type": "application/json; charset=utf-8" },
           });
-        })
+        }
+      })
     );
     return;
   }
 
-  // 版本化靜態資源（?v=hash）：命中即秒開，不命中則網路更新並淘汰舊版 hash
+  // 版本化靜態資源（?v=hash）：優先精準命中，其次回退 baseKey 並於背景更新且淘汰舊版
   const isVersionedAsset = url.searchParams.has("v");
   const baseKey = url.origin + url.pathname;
 
@@ -139,10 +205,13 @@ self.addEventListener("fetch", (event) => {
         if (exactCached) return exactCached;
         try {
           const resp = await fetch(req);
-          if (resp && resp.ok && resp.type === "basic") {
-            cache.put(req, resp.clone()).catch(() => {});
-            cache.put(baseKey, resp.clone()).catch(() => {});
-            pruneOlderVersionedEntries(cache, url);
+          if (resp && resp.ok && (resp.type === "basic" || resp.type === "default")) {
+            const bgWork = Promise.all([
+              cache.put(req, resp.clone()).catch(() => {}),
+              cache.put(baseKey, resp.clone()).catch(() => {}),
+              pruneOlderVersionedEntries(cache, url),
+            ]);
+            if (typeof event.waitUntil === "function") event.waitUntil(bgWork);
           }
           return resp;
         } catch (_err) {
@@ -153,19 +222,25 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 非版本化靜態資源：Stale-While-Revalidate
+  // 非版本化靜態資源：Stale-While-Revalidate（離線永不回傳 undefined）
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(req);
       const netPromise = fetch(req)
         .then((resp) => {
-          if (resp && resp.ok && resp.type === "basic") {
-            cache.put(req, resp.clone()).catch(() => {});
+          if (resp && resp.ok && (resp.type === "basic" || resp.type === "default")) {
+            const putP = cache.put(req, resp.clone()).catch(() => {});
+            if (typeof event.waitUntil === "function") event.waitUntil(putP);
           }
           return resp;
         })
-        .catch(() => cached);
-      return cached || netPromise || Response.error();
+        .catch(() => cached || Response.error());
+
+      if (cached) {
+        if (typeof event.waitUntil === "function") event.waitUntil(netPromise);
+        return cached;
+      }
+      return netPromise;
     })
   );
 });
