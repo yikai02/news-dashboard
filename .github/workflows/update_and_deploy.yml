@@ -1,9 +1,9 @@
 name: 每日新聞抓取與 GitHub Pages 自動部署
 
 on:
-  # 方案 A：主排程由 Cloudflare Worker 每日 4 次保底（08:00、09:45、14:00、20:30），
-  # 加上網頁按「↻ 更新」或進站逾 30 分鐘透過 POST /api/refresh 即時觸發 workflow_dispatch；
-  # 同步保留 2 組 GitHub 原生 schedule 作為零過期兜底備援（上午逾 2 小時／晚間逾 6 小時未更新則自動補跑）。
+  # 主排程由 Cloudflare Worker 於台北活躍窗（08:00–20:30）每日 4 次保底（08:00、09:45、14:00、20:30），
+  # 20:30–08:00 為夜間靜默窗；另由網頁「↻ 更新」透過 POST /api/refresh 觸發手動更新。
+  # 同步保留 2 組 GitHub 原生 schedule 作為零過期兜底備援（夜間 <08:00 容忍 12h／上午 08:00–13:00 2h／午後 6h）。
   schedule:
     # UTC 02:15 -> 台灣時間 10:15 上午安全兜底
     - cron: '15 2 * * *'
@@ -15,6 +15,13 @@ on:
         description: '觸發來源（scheduled 排程 / manual 訪客手動）'
         required: false
         default: 'scheduled'
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - '.hallmark/**'
   push:
     branches:
       - main
@@ -26,6 +33,11 @@ on:
       - 'public/feed.xml'
       - '.hallmark/**'
       - 'README.md'
+      - 'docs/**'
+      - 'tests/**'
+      - 'cloudflare-worker/**'
+      - 'AGENTS.md'
+      - '.gitignore'
 
 permissions:
   contents: write
@@ -37,8 +49,59 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    name: 自動化測試檢查
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 簽出專案原始碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Node.js 環境
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 設定 Python 3.11 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 執行 JavaScript 語法檢查與單元測試
+        shell: bash
+        run: |
+          set -euo pipefail
+          for js_file in public/app.js public/sw.js public/widget/kyles-news-widget.js cloudflare-worker/worker.js; do
+            if [ -f "$js_file" ]; then
+              node --check "$js_file"
+            fi
+          done
+          shopt -s nullglob
+          mjs_tests=(tests/*.test.mjs)
+          if [ ${#mjs_tests[@]} -gt 0 ]; then
+            node --test "${mjs_tests[@]}"
+          else
+            echo "::notice::未偵測到 tests/*.test.mjs，略過 Node 測試。"
+          fi
+
+      - name: 執行 Python 語法檢查與單元測試
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/fetch_news.py
+          shopt -s nullglob
+          py_tests=(tests/test_*.py)
+          if [ ${#py_tests[@]} -gt 0 ]; then
+            python3 -m unittest discover -s tests -v
+          else
+            echo "::notice::未偵測到 tests/test_*.py，略過 Python 單元測試。"
+          fi
+
   update-and-build:
     name: 抓取新聞並構建靜態網站
+    needs: [test]
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     outputs:
@@ -50,7 +113,7 @@ jobs:
         with:
           fetch-depth: 20
 
-      - name: 檢查是否需要執行更新（防重複與過期兜底機制）
+      - name: 檢查是否需要執行更新（對齊夜間靜默窗與過期兜底機制）
         id: guard
         env:
           TZ: 'Asia/Taipei'
@@ -72,14 +135,21 @@ jobs:
               age_hours = 999.0
               if os.path.exists(target):
                   try:
-                      data = json.load(open(target, encoding="utf-8"))
+                      with open(target, encoding="utf-8") as fp:
+                          data = json.load(fp)
                       gen = str(data.get("generatedAt", ""))
                       if gen:
                           last_dt = datetime.fromisoformat(gen).astimezone(tz)
                           age_hours = (now - last_dt).total_seconds() / 3600.0
                   except Exception:
                       age_hours = 999.0
-              max_age = 2.0 if now.hour < 13 else 6.0
+              # 對齊台北 20:30–08:00 休眠靜默窗，終結夜間 02:29–07:23 排程延遲誤報
+              if now.hour < 8:
+                  max_age = 12.0
+              elif now.hour < 13:
+                  max_age = 2.0
+              else:
+                  max_age = 6.0
               if age_hours < max_age:
                   should_run = False
                   print(f"::notice::距上次更新僅 {age_hours:.1f} 小時（< {max_age:.1f}h），保底或即時更新運作正常，兜底備援略過。")
@@ -126,9 +196,54 @@ jobs:
             for attempt in 1 2 3; do
               git fetch origin main
               if ! git rebase -X theirs origin/main; then
+                echo "::warning::第 ${attempt} 次 rebase 發生衝突，改以 origin/main 為基底保留最新建置產物並重算雜湊"
+                TMP_BUILD=$(mktemp -d)
+                cp -a public/daily_news.json public/index.html public/feed.xml "$TMP_BUILD/"
+                cp -a public/archive "$TMP_BUILD/archive"
                 git rebase --abort || true
-                echo "::warning::第 ${attempt} 次 rebase 失敗"
-                exit 1
+                git reset --hard origin/main
+                cp -a "$TMP_BUILD/daily_news.json" "$TMP_BUILD/index.html" "$TMP_BUILD/feed.xml" public/
+                rm -rf public/archive && cp -a "$TMP_BUILD/archive" public/archive
+                rm -rf "$TMP_BUILD"
+                git add public/daily_news.json public/archive public/index.html public/feed.xml
+                git commit -m "chore(data): auto update daily news and index [skip ci]"
+              fi
+              # 防止並行 push 更新 app.js/styles.css 後 rebase 留下舊版 ?v= 雜湊
+              python3 - <<'PY'
+          import hashlib, pathlib, re
+
+          pub = pathlib.Path("public")
+          idx = pub / "index.html"
+          if idx.exists():
+              html = idx.read_text(encoding="utf-8")
+              updated = html
+              assets = [
+                  "tokens.css",
+                  "base.css",
+                  "styles.css",
+                  "app.js",
+                  "manifest.webmanifest",
+                  "icons/icon.svg",
+                  "icons/favicon-32.png",
+                  "icons/apple-touch-icon.png",
+                  "icons/og-cover.png",
+              ]
+              for asset in assets:
+                  p = pub / asset
+                  if p.exists():
+                      digest = hashlib.sha256(p.read_bytes()).hexdigest()[:8]
+                      updated = re.sub(
+                          rf"({re.escape(asset)})\?v=[0-9a-fA-F]{{8}}",
+                          rf"\1?v={digest}",
+                          updated,
+                      )
+              if updated != html:
+                  idx.write_text(updated, encoding="utf-8")
+                  print("::notice::已於 rebase 後同步重算 index.html 靜態資源版本雜湊")
+          PY
+              if ! git diff --quiet -- public/index.html; then
+                git add public/index.html
+                git commit --amend --no-edit
               fi
               if git push origin HEAD:main; then
                 pushed=true
@@ -187,7 +302,7 @@ jobs:
           esac
           if [ "$IS_FALLBACK" = "true" ]; then
             PRIORITY="default"
-            MSG="Kyle's News（${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 排程逾時未觸發（上午 >2h／晚間 >6h），請檢查 GitHub Token 是否到期。"
+            MSG="Kyle's News（${DEPLOY_TIME}）已由 GitHub 備援自動補更新！提醒：Cloudflare 排程逾時未觸發（夜間 >12h／上午 >2h／午後 >6h），請檢查 GitHub Token 是否到期。"
           else
             MSG="Kyle's News（${DEPLOY_TIME} 即時更新）已更新並部署完畢，點擊直接查看最新精選報導與台美市場數據！"
           fi
@@ -201,9 +316,9 @@ jobs:
 
   notify-failure:
     name: 建置異常即時告警
-    if: failure()
+    if: ${{ failure() && github.event_name != 'pull_request' }}
     timeout-minutes: 3
-    needs: [update-and-build, deploy]
+    needs: [test, update-and-build, deploy]
     runs-on: ubuntu-latest
     steps:
       - name: 發送失敗警示至 ntfy
