@@ -58,6 +58,7 @@ DEFAULT_HTML = ROOT / "public" / "index.html"
 DEFAULT_ARCHIVE = ROOT / "public" / "news_archive.json"
 DEFAULT_TARGET_COUNT = 22
 DEFAULT_THRESHOLD = 66
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
 SCHEMA_VERSION = 1
 SECTION_LABELS = {
     "business_tech": "商業與科技",
@@ -308,7 +309,6 @@ TW_TERM_MAP = {
     "信息": "資訊",
     "同比": "年增",
     "環比": "季增",
-    "基點": "個基點",
     "特朗普": "川普",
     "埃隆·馬斯克": "馬斯克",
     "阿斯麥": "艾司摩爾",
@@ -387,8 +387,9 @@ ESG_PR_DENY_RE = re.compile(
     r"文化祭|親子|志工日|淨灘|路跑|園遊會|運動推手獎|頒獎典禮|榮獲.{0,12}獎|獲頒.{0,12}獎|"
     r"友善輔具包|失智友善|公益活動|愛心捐|馬拉松|嘉年華|音樂會|普惠金融再進化|除息\s*0|"
     r"most-read stories|year-end gratitude|christmas gifts|year in wildlife|in pictures|podcast:|"
-    r"慈善晚宴|義賣|繪畫比賽|徵件|打卡抽|永續獎項|奪大獎|獲獎肯定|金獎肯定|雙展.{0,12}登場|大展.{0,12}登場|"
-    r"\bGCSA\b|\bTCSA\b|台灣企業永續獎|全球企業永續獎|獲獎數居冠|勇奪.{0,12}獎|蟬聯.{0,12}獎|一週回顧電子報",
+    r"慈善晚宴|義賣|繪畫比賽|徵件|打卡抽|永續獎項|奪大獎|獲獎肯定|金獎肯定|金級肯定|唯一金級|淨零標章|雙展.{0,12}登場|大展.{0,12}登場|"
+    r"\bGCSA\b|\bTCSA\b|台灣企業永續獎|全球企業永續獎|獲獎數居冠|勇奪.{0,12}獎|蟬聯.{0,12}獎|"
+    r"一[周週]回顧電子報|本[周週]大事回顧|一[周週]大事回顧|每[周週]要聞回顧|永續金融簡介|Sustainable\s+Finance\s+Brief",
     re.I,
 )
 ROUTINE_HYPE_RE = re.compile(
@@ -399,16 +400,26 @@ ROUTINE_HYPE_RE = re.compile(
 )
 _DISASTER_BRIEF_RE = re.compile(r"釀\d+死|失蹤|暴雨成災|強震釀|死傷慘重")
 TITLE_NOISE_RE = re.compile(
-    r"是買點嗎|買點到了嗎|該不該買|能進場嗎|能買嗎|可以撿嗎|台積公司董事會決議$|^盤中速報\s*[-－]|Meme幣|迷因幣|短時突破|一週回顧電子報",
+    r"是買點嗎|買點到了嗎|該不該買|能進場嗎|能買嗎|可以撿嗎|台積公司董事會決議$|^盤中速報\s*[-－]|Meme幣|迷因幣|短時突破|"
+    r"一[周週]回顧電子報|本[周週]大事回顧|一[周週]大事回顧|永續金融簡介|淨零標章|金級肯定",
     re.I,
 )
 SITE_BOILERPLATE_RE = re.compile(
-    r"提供.{0,20}報價|Yahoo奇摩股市|即時新聞、財經|訂閱電子報|追蹤我們|更多新聞請看|最完整.{0,12}新聞",
+    r"提供.{0,20}報價|Yahoo奇摩股市|即時新聞、財經|訂閱電子報|追蹤我們|更多新聞請看|最完整.{0,12}新聞|立即下載《|免費下載《|趨勢觀察報告",
     re.I,
+)
+_PROMO_CTA_RE = re.compile(
+    r"(?:[^。！？!?\n]{0,60}[？?]\s*)?(?:立即下載|免費下載|立即報名|點此下載|馬上訂閱)\s*《[^》]{2,40}》[^。！？!?\n]{0,120}[。！？!?]?\s*"
+    r"|(?:立即下載|免費下載)\s*《[^》]{2,40}》[^。！？!?\n]*[。！？!?]?\s*",
+    re.I,
+)
+_INLINE_BYLINE_RE = re.compile(
+    r"〔[^〕]{1,40}(?:記者|編譯|特派|撰文|報導|綜合|整理|中心)[^〕]{0,20}〕\s*"
 )
 WIRE_PREFIX_RE = re.compile(
     r"^(?:"
-    r"(?:\[[^\]]{1,40}\]|【[^】]{1,40}】|\([^\)]{1,40}(?:電|訊|報導|綜合|整理|中心|中央社)\))\s*"
+    r"(?:\[[^\]]{1,40}\]|【[^】]{1,40}】|〔[^〕]{1,40}(?:記者|編譯|特派|撰文|報導|電|訊|綜合|整理|中心)[^〕]{0,20}〕|\([^\)]{1,40}(?:電|訊|報導|綜合|整理|中心|中央社)\))\s*"
+    r"|[\u3400-\u9fffA-Za-z]{2,10}\s*[|｜]\s*[^\s，。；！？/／]{2,10}\s*[/／]\s*[^\n，。；！？]{1,12}?(?:報導|電|訊|綜合)\s*"
     r"|(?:(?:特派|資深)?記者|編譯|撰文)\s*[^\s，。；！？/]{2,8}\s*/\s*[^\n，。；！？]{1,12}?(?:報導|電|訊|綜合)\s*"
     r"|(?:(?:特派|資深)?記者|編譯|撰文)\s*[^\s，。；！？/]{2,6}\s+[^\n，。；！？/]{1,12}?(?:報導|電|訊)\s*"
     r"|(?:(?:特派|資深)?記者|編譯|撰文)[^\s，。；！？]{2,14}?(?:報導|電|訊)\s*"
@@ -537,6 +548,7 @@ STOP_EN = set(
 GENERIC_4GRAM = {
     "第一季", "第二季", "第三季", "第四季", "前三季", "前3季", "年增率",
     "公司表示", "新台幣", "預期明年", "資本支出", "每股純益", "稅後純益",
+    "資料中心", "就業機會", "人工智慧", "半導體廠",
 }
 
 IMPACT_CATS: dict[str, re.Pattern] = {
@@ -595,8 +607,9 @@ QUANT_FACT_RE = re.compile(
     re.I,
 )
 ANON_RE = re.compile(
+    r"^傳(?![統媒奇遞承感輸導染真播達訊送])[\u3400-\u9fff]|"
     r"(?:^|[\u3400-\u9fffA-Za-z0-9「『])傳(?:出|聞|將|要|擬|遭|喊|漲|減|砍|停|準備|考慮)|"
-    r"外傳|盛傳|知情人士|消息人士|不願具名|匿名|據傳|市場傳聞|未具名|"
+    r"外傳|盛傳|知情人士|消息人士|不願具名|不具名|匿名|據傳|市場傳聞|未具名|"
     r"people familiar|sources? said|unnamed|anonymous|reportedly",
     re.I,
 )
@@ -622,7 +635,7 @@ ANGLE_PROFILES: list[tuple[str, re.Pattern]] = [
     ("永續揭露與金融", re.compile(r"漂綠|永續揭露|永續報告|綠色債券|永續債|永續金融|氣候金融|轉型金融|ifrs|tcfd|tnfd|csrd|issb|taxonomy|greenwash|green\s*bond|sustainable\s*finance", re.I)),
     ("勞權與公正轉型", re.compile(r"強迫勞動|供應鏈人權|勞工權益|勞權|暫扣令|公正轉型|移工權益|職安|forced\s*labou?r|just\s*transition|uflpa", re.I)),
     ("地緣與外交", _DIPLOMACY_GEO_RE),
-    ("公共治理與法制", re.compile(r"主權基金|國發基金|長照|健保|照護|勞動|修法|法規|監管|立法|司法|跨部會|訴訟|反壟斷|國土|環評|國家隊|採購|regulation|policy|antitrust|compliance|sovereign\s*wealth", re.I)),
+    ("公共治理與法制", re.compile(r"主權基金|國發基金|長照|健保|照護|勞動|修法|法規|監管|立法|司法|跨部會|訴訟|反壟斷|國土|環評|國家隊|採購|財政|普發|年金|補助|預算|稅制|福利|regulation|policy|antitrust|compliance|sovereign\s*wealth", re.I)),
     ("總經與盤勢", _MARKET_WRAP_RE),
     ("算力與先進技術", _TECH_ARCH_STRONG_RE),
     ("產業與供應鏈", re.compile(r"晶圓代工|建廠|擴產|產能|供應鏈|訂單|出貨|併購|收購|整併|產線|市占|capacity|fab|packaging|supply\s*chain|merger|acquisition", re.I)),
@@ -635,7 +648,7 @@ def score_article_angle(text: str, title: str = "", used_angles: set[str] | None
     title_t = (title or "").strip()
     is_dip = bool(_DIPLOMACY_GEO_RE.search(title_t))
     is_wrap = bool(_MARKET_WRAP_RE.search(title_t)) and not bool(_TECH_ARCH_STRONG_RE.search(title_t))
-    is_pub = bool(re.search(r"主權基金|國發基金|長照|照護|健保|竊密|軍政府|外交", title_t))
+    is_pub = bool(re.search(r"主權基金|國發基金|長照|照護|健保|竊密|軍政府|外交|財政|普發|年金|補助|預算|稅制|福利", title_t))
 
     scores: list[tuple[int, str]] = []
     for label, pat in ANGLE_PROFILES:
@@ -712,7 +725,16 @@ class Article:
         return "zh" if (self.source.lang == "zh" or self.translated) else "en"
 
 
+def _validate_http_url(url: str) -> str:
+    cleaned = str(url or "").strip()
+    parsed = urllib.parse.urlsplit(cleaned)
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        raise ValueError(f"Unsupported URL scheme: {parsed.scheme or 'missing'}")
+    return cleaned
+
+
 def http_get(url: str, timeout: float = 10, max_bytes: int = 3_000_000, retries: int = 1) -> tuple[bytes, str, str]:
+    safe_url = _validate_http_url(url)
     last: Exception | None = None
     headers = {
         "User-Agent": UA,
@@ -722,7 +744,7 @@ def http_get(url: str, timeout: float = 10, max_bytes: int = 3_000_000, retries:
     }
     for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers=headers)
+            req = urllib.request.Request(safe_url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = resp.read(max_bytes)
                 return data, resp.geturl(), resp.headers.get_content_charset() or "utf-8"
@@ -751,6 +773,17 @@ TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
 
+def _strip_html(raw: str) -> str:
+    """先解碼 HTML 實體（支援雙層跳脫最多兩輪），再剝除所有 HTML 標籤避免 <p>/<h6> 外洩。"""
+    text = str(raw or "")
+    for _ in range(2):
+        unescaped = html.unescape(text)
+        if unescaped == text:
+            break
+        text = unescaped
+    return TAG_RE.sub(" ", text)
+
+
 _ALLCAPS_WORD_RE = re.compile(r"(?<![A-Za-z0-9-])([A-Z])([A-Z]{4,})(?![A-Za-z0-9-])")
 
 
@@ -767,10 +800,12 @@ def normalize_cjk_punctuation(text: str) -> str:
         return ""
     out = text
     out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）]),\s*", "，", out)
-    out = re.sub(r"(?<=[A-Za-z0-9\)\]\％%]),\s*(?=[\u3400-\u9fff「『《〈（])", "，", out)
+    out = re.sub(r"(?<=[A-Za-z0-9\)\]\％%]),\s*(?=[\u3400-\u9fff「『《〈（]|(?:19|20)\d{2}年)", "，", out)
+    out = re.sub(r"(?<=[％%]),\s*(?=\d)", "，", out)
     out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）]);\s*", "；", out)
     out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）]):\s*(?!//)", "：", out)
-    out = re.sub(r"(?<!https)(?<!http)(?<=[A-Za-z]):\s*(?=[\u3400-\u9fff]|\d{4}年)", "：", out, flags=re.I)
+    out = re.sub(r"(?<!https)(?<!http)(?<=[A-Za-z0-9]):\s*(?=[\u3400-\u9fff])", "：", out, flags=re.I)
+    out = re.sub(r"(?<!https)(?<!http)(?<=[A-Za-z]):\s*(?=\d{4}年)", "：", out, flags=re.I)
     out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）])\s*!\s*", "！", out)
     out = re.sub(r"(?<=[A-Za-z0-9\)\]\％%])!(?=\s*[\u3400-\u9fff])", "！", out)
     out = re.sub(r"(?<=[\u3400-\u9fff」』》〉）])\s*\?\s*", "？", out)
@@ -783,6 +818,8 @@ def normalize_tw_terms(text: str) -> str:
     out = text
     for k, v in TW_TERM_MAP.items():
         out = out.replace(k, v)
+    out = re.sub(r"個{2,}基點", "個基點", out)
+    out = re.sub(r"(?<!個)基點", "個基點", out)
     out = re.sub(r"\bHbm(4e|3e|[34])?\b", lambda m: "HBM" + (m.group(1).upper() if m.group(1) else ""), out)
     out = re.sub(r"([\u3400-\u9fff])\s+每股純益\s+([\u3400-\u9fff])", r"\1每股純益\2", out)
     out = re.sub(r"([\u3400-\u9fff])\s+每股純益", r"\1每股純益", out)
@@ -799,13 +836,20 @@ def normalize_tw_terms(text: str) -> str:
 
 
 _SENT_END_RE = re.compile(r"[。！？!?]|(?<![\dA-Z])\.(?=\s|$)")
-_SERIES_NUM_PREFIX_RE = re.compile(r"^(?!20\d{2}/)[\u3400-\u9fffA-Za-z]{2,8}\d{1,2}\s*[/／]\s*")
+_SERIES_NUM_PREFIX_RE = re.compile(r"^(?!20\d{2}/)[\u3400-\u9fffA-Za-z]{1,7}[\u3400-\u9fff]\d{1,2}\s*[/／]\s*(?!\d)")
+_WP_ELLIPSIS_END_RE = re.compile(r"\s*\[\s*(?:\.{2,}|…)\s*\][。.]?\s*$")
+_WP_ELLIPSIS_MID_RE = re.compile(r"\s*\[\s*(?:\.{2,}|…)\s*\]\s*")
+_DANGLING_NUM_END_RE = re.compile(r"[\u3400-\u9fff]\d+(?:\.\d*)?$")
 
 
 def clean_text(raw: str) -> str:
-    text = unicodedata.normalize("NFKC", html.unescape(TAG_RE.sub(" ", raw or "")))
+    text = unicodedata.normalize("NFKC", _strip_html(raw))
     text = re.sub(r"The post .*? appeared first on .*", "", text, flags=re.S)
     text = re.sub(r"(繼續閱讀|閱讀全文|Read more).*$", "", text)
+    text = _PROMO_CTA_RE.sub(" ", text)
+    text = _INLINE_BYLINE_RE.sub(" ", text)
+    text = _WP_ELLIPSIS_END_RE.sub("…", text)
+    text = _WP_ELLIPSIS_MID_RE.sub(" ", text)
     text = WS_RE.sub(" ", text).strip()
     text = WIRE_PREFIX_RE.sub("", text).strip()
     text = _SERIES_NUM_PREFIX_RE.sub("", text).strip()
@@ -815,19 +859,31 @@ def clean_text(raw: str) -> str:
 
 
 def trim_complete_summary(text: str, max_len: int = 900) -> str:
-    """裁切摘要時強制回溯至最近完整句尾標點（。！？），絕不在句子中間截斷。"""
-    t = WIRE_PREFIX_RE.sub("", WS_RE.sub(" ", text).strip()).strip()
+    """裁切摘要時強制回溯至最近完整句尾標點（。！？），剝除促銷／截斷殘符且絕不在數字中間截斷。"""
+    t = _PROMO_CTA_RE.sub(" ", str(text or ""))
+    t = _INLINE_BYLINE_RE.sub(" ", t)
+    t = _WP_ELLIPSIS_END_RE.sub("…", t)
+    t = _WP_ELLIPSIS_MID_RE.sub(" ", t)
+    t = WIRE_PREFIX_RE.sub("", WS_RE.sub(" ", t).strip()).strip()
     if not t:
         return ""
     if len(t) <= max_len:
         ends = [m.end() for m in _SENT_END_RE.finditer(t)]
-        if t[-1] in "。！？!?." or t.endswith("…"):
+        is_decimal_dot_end = bool(re.search(r"\d\.$", t))
+        if t[-1] in "。！？!?" or (t[-1] == "." and not is_decimal_dot_end) or t.endswith("…"):
             # 若本身為已截斷的刪節號片段且含完整句，回溯到最後一個完整句避免殘句
             if t.endswith("…") and ends and ends[-1] >= 24:
                 return t[:ends[-1]].strip()
             return t
         if ends and ends[-1] >= 24:
             return t[:ends[-1]].strip()
+        # 避免將上游 RSS 切在半個數字（如「投後估值2」）補上句號變成錯誤數據「投後估值2。」
+        if _DANGLING_NUM_END_RE.search(t):
+            clause_breaks = [m.start() for m in re.finditer(r"[，,；;]", t)]
+            if clause_breaks and clause_breaks[-1] >= 12:
+                return t[:clause_breaks[-1]].strip().rstrip("，,；;:： ") + "。"
+            stripped = re.sub(r"\d+(?:\.\d*)?$", "", t).rstrip("，,；;:： ")
+            return stripped + "…" if stripped else t
         # 無任何句尾標點且可能被 RSS 截斷於半句時，補齊至最後一個完整分句邊界
         clean_t = t.rstrip("，,；;:： ")
         return clean_t + "。" if len(clean_t) >= 12 else clean_t
@@ -843,7 +899,14 @@ def trim_complete_summary(text: str, max_len: int = 900) -> str:
     pauses = [m.start() for m in re.finditer(r"[；;]", window)]
     if pauses and pauses[-1] >= 24:
         return window[:pauses[-1]].strip() + "。"
-    return window.rstrip("，,；;:： ") + "…"
+    # 嚴禁在數字（如 2.5 或 23億美元）中間截斷
+    safe_win = window
+    if max_len < len(t) and re.search(r"[\d.,]$", safe_win) and re.match(r"^[\d.,%％億萬兆元美元倍成點]", t[max_len:]):
+        safe_win = re.sub(r"[\d.,]+$", "", safe_win)
+        clause_breaks = [m.start() for m in re.finditer(r"[，,；;：:、\s]", safe_win)]
+        if clause_breaks and clause_breaks[-1] >= 12:
+            safe_win = safe_win[:clause_breaks[-1]]
+    return safe_win.rstrip("，,；;:： ") + "…"
 
 
 def parse_date(raw: str | None) -> datetime | None:
@@ -954,11 +1017,12 @@ def parse_feed(raw: str, spec: SourceSpec, feed: FeedSpec) -> list[Article]:
         is_gnews = "news.google.com" in feed.url
         is_yahoo = "tw.stock.yahoo.com" in feed.url or "tw.news.yahoo.com" in feed.url
         raw_plain_title = normalize_tw_terms(
-            WS_RE.sub(" ", unicodedata.normalize("NFKC", html.unescape(TAG_RE.sub(" ", raw_title_val or "")))).strip()
+            WS_RE.sub(" ", unicodedata.normalize("NFKC", _strip_html(raw_title_val))).strip()
         )
-        raw_plain_summary = "" if is_gnews else normalize_tw_terms(
-            WS_RE.sub(" ", unicodedata.normalize("NFKC", html.unescape(TAG_RE.sub(" ", raw_summary or "")))).strip()
+        raw_plain_summary_cand = normalize_tw_terms(
+            WS_RE.sub(" ", unicodedata.normalize("NFKC", _strip_html(raw_summary))).strip()
         )
+        raw_plain_summary = "" if is_gnews else raw_plain_summary_cand
         pub_name, canon_org, wire_agency = _detect_wire_and_publisher(
             spec, raw_plain_title, raw_plain_summary, link, src_tag_text=src_tag_text
         )
@@ -967,12 +1031,19 @@ def parse_feed(raw: str, spec: SourceSpec, feed: FeedSpec) -> list[Article]:
             if m_gn:
                 pub_name = m_gn.group(1).strip()
         title = clean_text(raw_title_val)
-        summary = "" if is_gnews else trim_complete_summary(clean_text(raw_summary), 900)
+        if is_gnews:
+            title = re.sub(r"\s+-\s+[^-]{2,40}$", "", title).strip()
+            gnews_desc = clean_text(raw_summary)
+            if pub_name:
+                gnews_desc = re.sub(rf"\s*{re.escape(pub_name)}\s*$", "", gnews_desc).strip()
+            if title and gnews_desc.startswith(title):
+                gnews_desc = gnews_desc[len(title):].strip(" -—–:：|｜")
+            summary = trim_complete_summary(gnews_desc, 900) if len(gnews_desc) >= 20 else ""
+        else:
+            summary = trim_complete_summary(clean_text(raw_summary), 900)
         published = parse_date(child_text(n, "pubdate", "published", "updated", "date"))
         if not title or not link:
             continue
-        if is_gnews:
-            title = re.sub(r"\s+-\s+[^-]{2,40}$", "", title).strip()
         if is_yahoo:
             title = _SERIES_NUM_PREFIX_RE.sub("", title).strip()
         # 在電頭與【公告】標籤被 clean_text 剝除前先攔截雜訊公告、ESG 公關與買點猜謎
@@ -1023,8 +1094,8 @@ def parse_cnyes_json(raw: str, spec: SourceSpec, feed: FeedSpec) -> list[Article
             continue
         raw_t = re.sub(r"</?mark>", "", str(it.get("title") or ""))
         raw_s = re.sub(r"</?mark>", "", str(it.get("summary") or it.get("content") or ""))
-        raw_plain_t = normalize_tw_terms(WS_RE.sub(" ", unicodedata.normalize("NFKC", html.unescape(TAG_RE.sub(" ", raw_t)))).strip())
-        raw_plain_s = normalize_tw_terms(WS_RE.sub(" ", unicodedata.normalize("NFKC", html.unescape(TAG_RE.sub(" ", raw_s)))).strip())
+        raw_plain_t = normalize_tw_terms(WS_RE.sub(" ", unicodedata.normalize("NFKC", _strip_html(raw_t))).strip())
+        raw_plain_s = normalize_tw_terms(WS_RE.sub(" ", unicodedata.normalize("NFKC", _strip_html(raw_s))).strip())
         title = clean_text(raw_t)
         summary = trim_complete_summary(clean_text(raw_s), 900)
         if not title:
@@ -1063,51 +1134,6 @@ def parse_cnyes_json(raw: str, spec: SourceSpec, feed: FeedSpec) -> list[Article
     return out
 
 
-def fetch_source(spec: SourceSpec, now: datetime) -> tuple[list[Article], dict]:
-    status = {"id": spec.id, "name": spec.name, "group": spec.group, "section": spec.feeds[0].section if spec.feeds else "",
-              "ok": False, "count": 0, "error": None}
-    items: list[Article] = []
-    errors: list[str] = []
-
-    def _fetch_one(feed: FeedSpec) -> list[Article]:
-        data, _, charset = http_get(feed.url, timeout=4.5, retries=0)
-        text = decode(data, charset)
-        if feed.url.startswith("https://api.cnyes.com/"):
-            return parse_cnyes_json(text, spec, feed)
-        return parse_feed(text, spec, feed)
-
-    if len(spec.feeds) <= 1:
-        for feed in spec.feeds:
-            try:
-                items.extend(_fetch_one(feed))
-            except Exception as exc:  # noqa: BLE001
-                errors.append(f"{type(exc).__name__}: {exc}"[:160])
-                log.warning("來源 %s 失敗：%s", spec.name, errors[-1])
-    else:
-        with cf.ThreadPoolExecutor(max_workers=min(4, len(spec.feeds))) as fpool:
-            futs = {fpool.submit(_fetch_one, feed): feed for feed in spec.feeds}
-            for fut, feed in futs.items():
-                try:
-                    items.extend(fut.result())
-                except Exception as exc:  # noqa: BLE001
-                    errors.append(f"{type(exc).__name__}: {exc}"[:160])
-                    log.warning("來源 %s (%s) 失敗：%s", spec.name, feed.section, errors[-1])
-
-    cutoff = now - timedelta(hours=spec.max_age_h)
-    min_date = (now - timedelta(hours=spec.max_age_h + 12)).date()
-    kept = [
-        a for a in items
-        if a.published is not None
-        and a.published >= cutoff
-        and a.published.astimezone(TZ).date() >= min_date
-        and a.published <= now + timedelta(minutes=15)
-    ]
-    status["count"] = len(kept)
-    status["ok"] = bool(kept)
-    status["error"] = "; ".join(errors) if errors and not kept else None
-    return kept, status
-
-
 def is_relevant(a: Article) -> bool:
     title_blob = f"{a.title_orig} {a.title}"
     blob = f"{title_blob} {a.summary_orig} {a.summary}"
@@ -1135,13 +1161,22 @@ def _translate_gtx_single(text: str) -> str:
     url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q={q}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=4) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+        data = json.loads(resp.read(262_144).decode("utf-8"))
         translated = "".join(part[0] for part in (data[0] or []) if part and part[0])
         return normalize_tw_terms(translated.strip())
 
 
 _GTX_SENTINEL = "|||987654|||"
 _GTX_SEP_RE = re.compile(r"\s*(?:\|{2,3}\s*987654\s*\|{2,3}|\[+\s*(?:SEP|九月)\s*\]+)\s*", re.I)
+
+
+def _looks_mostly_english(text: str) -> bool:
+    s = str(text or "").strip()
+    if len(s) < 20:
+        return False
+    cjk_n = len(re.findall(r"[\u3400-\u9fff]", s))
+    lat_n = len(re.findall(r"[A-Za-z]", s))
+    return cjk_n < 3 and lat_n >= 15
 
 
 def _sanitize_tr_text(text: str) -> str:
@@ -1165,12 +1200,16 @@ def apply_translation_cache(articles: list[Article], cache: dict | None = None) 
         hit = tr_by_url.get(a.url) or tr_by_orig.get(a.title_orig.strip().lower())
         if hit and hit[0]:
             t_clean = _sanitize_tr_text(hit[0])
-            if t_clean:
-                a.title = t_clean
-                if hit[1]:
-                    a.summary = _sanitize_tr_text(hit[1])
-                a.translated = True
-                reused += 1
+            s_clean = _sanitize_tr_text(hit[1]) if hit[1] else ""
+            if s_clean and _looks_mostly_english(s_clean):
+                s_clean = ""
+            if t_clean and not _looks_mostly_english(t_clean):
+                if not a.summary_orig or bool(s_clean):
+                    a.title = t_clean
+                    if s_clean:
+                        a.summary = s_clean
+                    a.translated = True
+                    reused += 1
     if reused:
         log.info("外電翻譯快取命中 %d 篇（跳過重複 API 請求）。", reused)
     return reused
@@ -1185,15 +1224,15 @@ def translate_articles(articles: list[Article], cache: dict | None = None) -> No
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key:
-        model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        model = os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
         def _gemini_batch(batch: list[Article]) -> None:
-            payload_items = [{"title": a.title_orig, "summary": a.summary_orig} for a in batch]
+            payload_items = [{"index": idx, "title": a.title_orig, "summary": a.summary_orig} for idx, a in enumerate(batch)]
             prompt = (
                 "將下列英文財經與 ESG 永續新聞的標題與摘要翻成台灣正體中文，專有名詞採台灣業界慣用譯名"
                 "（如 CBAM、IFRS S1/S2、TCFD、RE100、聯準會、輝達、台積電），數字與單位照原文。"
-                "只回傳 JSON 陣列，每個元素含 title 與 summary，順序與數量必須和輸入完全相同。\n"
+                "只回傳 JSON 陣列，每個元素必須保留對應的 index、title 與 summary，順序與數量必須和輸入完全相同。\n"
                 + json.dumps(payload_items, ensure_ascii=False)
             )
             body = json.dumps({
@@ -1204,12 +1243,25 @@ def translate_articles(articles: list[Article], cache: dict | None = None) -> No
                 req = urllib.request.Request(url, data=body, headers={
                     "Content-Type": "application/json", "x-goog-api-key": key, "User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=8) as resp:
-                    result = json.load(resp)
+                    result = json.loads(resp.read(1_048_576).decode("utf-8"))
                 parsed = json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
-                for a, tr in zip(batch, parsed, strict=False):
+                if not isinstance(parsed, list):
+                    return
+                by_idx: dict[int, dict] = {}
+                for tr in parsed:
+                    if isinstance(tr, dict) and isinstance(tr.get("index"), int) and 0 <= tr["index"] < len(batch):
+                        by_idx[tr["index"]] = tr
+                if by_idx:
+                    pairs = [(batch[idx], tr) for idx, tr in by_idx.items()]
+                elif len(parsed) == len(batch):
+                    pairs = [(a, tr) for a, tr in zip(batch, parsed, strict=True) if isinstance(tr, dict)]
+                else:
+                    log.warning("Gemini 翻譯回傳筆數不符（預期 %d，實際 %d），略過此批改由 GTX 備援。", len(batch), len(parsed))
+                    return
+                for a, tr in pairs:
                     t = normalize_tw_terms(str(tr.get("title", "")).strip())
                     s = normalize_tw_terms(str(tr.get("summary", "")).strip())
-                    if t:
+                    if t and (not a.summary_orig or bool(s)):
                         a.title, a.summary, a.translated = t, s, True
             except Exception as exc:  # noqa: BLE001
                 log.warning("Gemini 翻譯失敗，改用 GTX 備援：%s", exc)
@@ -1260,14 +1312,25 @@ def _compile(entities: dict[str, list[str]]) -> dict[str, re.Pattern]:
 
 
 TITLE_SUBJ_RE = re.compile(
-    r"^([\u3400-\u9fff]{2,5}?)(?:1?\d月|前\d季|第[1-4一二三四]季|公布|營收|董事會|獲利|股價|遭|斥資|買入|買進|賣出|宣布|擬|今|昨日|盤中|與|攜手)"
+    r"^(?:([\u3400-\u9fff]{2,5}?)|([A-Za-z][A-Za-z0-9.-]{2,15}))\s*"
+    r"(?:執行長|CEO|財務長|董事長|創辦人|1?\d月|前\d季|第[1-4一二三四]季|公布|營收|董事會|獲利|股價|遭|砸|斥資|看好|買入|買進|賣出|宣布|擬|今|昨日|盤中|與|攜手|獲|投|建|擴|推|將)"
 )
+_KNOWN_SUBJ_FALLBACK_RE = re.compile(r"(美光|\bMicron\b|\bReddit\b|\bStarcloud\b|\bMeta\b)", re.I)
 NON_COMPANY_SUBJ = {
     "美國", "台灣", "台股", "美股", "日股", "陸股", "全球", "亞洲", "歐洲", "中國", "日本", "韓國",
     "外資", "法人", "市場", "大盤", "經濟", "今年", "去年", "明年", "今日", "本季", "最新", "重磅",
     "央行", "財政", "政院", "立院", "政府", "國際", "企業", "科技", "財經", "產業",
+    "the", "new", "why", "how", "fcc", "sec", "fed", "gdp", "cpi", "esg", "ipo", "etf", "ceo", "cfo",
+    "usa", "china", "taiwan", "japan", "korea", "europe", "global", "market", "stocks",
 }
-_SUBJ_ALIAS = {"台積": "台積電", "台積公司": "台積電"}
+_SUBJ_ALIAS = {
+    "台積": "台積電",
+    "台積公司": "台積電",
+    "micron": "美光",
+    "reddit": "reddit",
+    "starcloud": "starcloud",
+    "meta": "meta",
+}
 _EVENT_SYNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"現金股利|股息|股利|派息"), "配息"),
     (re.compile(r"認購|入股|買股|參股|注資|持股"), "投資"),
@@ -1289,7 +1352,7 @@ _EVENT_SYNS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"第[3３三]季|\bQ3\b", re.I), "第三季"),
     (re.compile(r"第[4４四]季|\bQ4\b", re.I), "第四季"),
 ]
-_MASK_GENERIC_RE = re.compile(r"宣布|指出|強調|表示|回應|爆料|曝|曝光|最新|消息|報導|今日|今年|去年|明年|市場|億元|新台幣|台幣|億美元|美元")
+_MASK_GENERIC_RE = re.compile(r"宣布|指出|強調|表示|回應|爆料|曝|曝光|最新|消息|報導|今日|今年|去年|明年|市場|億元|新台幣|台幣|億美元|美元|資料中心|就業機會|人工智慧|半導體廠")
 _DATE_FACT_RE = re.compile(r"^(?:19|20)\d{2}年?$|^\d{1,2}月$|^[1-4]季$|^[1-9]\d?年$|^[1-3]家$")
 
 
@@ -1326,9 +1389,17 @@ def annotate(articles: list[Article], strong: dict[str, re.Pattern], weak: dict[
         a.ents_strong = {k for k, p in strong.items() if p.search(title_blob)}
         a.ents_weak = {k for k, p in weak.items() if p.search(title_blob)}
 
-        m_subj = TITLE_SUBJ_RE.match(re.sub(r"^[\[【\(][^\]】\)]{1,18}[\]】\)]\s*", "", a.title).strip())
-        subj = _SUBJ_ALIAS.get(m_subj.group(1), m_subj.group(1)) if m_subj else ""
-        a.subj = "" if subj in NON_COMPANY_SUBJ else subj
+        clean_head = re.sub(r"^[\[【\(][^\]】\)]{1,18}[\]】\)]\s*", "", a.title).strip()
+        m_subj = TITLE_SUBJ_RE.match(clean_head)
+        raw_subj = (m_subj.group(1) or m_subj.group(2) or "").strip() if m_subj else ""
+        if not raw_subj:
+            m_known = _KNOWN_SUBJ_FALLBACK_RE.search(a.title)
+            if m_known:
+                raw_subj = m_known.group(1)
+        subj = _SUBJ_ALIAS.get(raw_subj, _SUBJ_ALIAS.get(raw_subj.lower(), raw_subj))
+        if subj and re.fullmatch(r"[A-Za-z0-9.-]+", subj):
+            subj = subj.lower()
+        a.subj = "" if (not subj or subj in NON_COMPANY_SUBJ or subj.lower() in NON_COMPANY_SUBJ) else subj
 
         # 未遮罩同義正規化標題與摘要 bigram，用於高召回跨媒體分群與轉載比對
         a.raw_bg = _bilingual_bigrams(title_blob)
@@ -1348,7 +1419,7 @@ def annotate(articles: list[Article], strong: dict[str, re.Pattern], weak: dict[
         for seg in re.findall(r"[\u3400-\u9fff]+", t_ev):
             toks.update(seg[i:i + 2] for i in range(len(seg) - 1))
             grams.update(seg[i:i + 4] for i in range(len(seg) - 3))
-        for w in re.findall(r"[A-Za-z][A-Za-z0-9]{3,}", f"{a.title_orig} {a.title}"):
+        for w in re.findall(r"[A-Za-z][A-Za-z0-9]{3,}", t_ev):
             if w.lower() not in STOP_EN:
                 toks.add(w.lower())
         a.tokens, a.grams4 = toks, grams - GENERIC_4GRAM
@@ -1356,7 +1427,7 @@ def annotate(articles: list[Article], strong: dict[str, re.Pattern], weak: dict[
 
 
 def similar(a: Article, b: Article) -> bool:
-    if a.subj and b.subj and a.subj != b.subj and not (a.subj in b.title and b.subj in a.title):
+    if a.subj and b.subj and a.subj.lower() != b.subj.lower() and not (a.subj.lower() in b.title.lower() and b.subj.lower() in a.title.lower()):
         return False
     strong_shared = a.ents_strong & b.ents_strong
     strong = len(strong_shared)
@@ -1567,8 +1638,14 @@ def detect_article_type(arts: list[Article], rep: Article | None = None) -> str:
     t = f"{target.title_orig} {target.title}"
     if _OPINION_TITLE_RE.search(t):
         return "opinion"
-    if target.source.id == "tnl" and not re.search(r"宣布|公布|裁決|通過|查獲|起訴|統計|報告顯示", t):
-        return "opinion"
+    if target.source.id == "tnl":
+        tnl_blob = f"{t} {(target.summary or '')[:120]}"
+        if not re.search(
+            r"宣布|公布|裁決|通過|查獲|起訴|統計|報告顯示|調查顯示|數據顯示|預告|草案|修法|修正|退場|上路|施行|實施|拍板|審議|三讀|"
+            r"教育部|衛福部|財政部|經濟部|環境部|金管會|勞動部|國發會|行政院|立法院|政院|立院",
+            tnl_blob,
+        ):
+            return "opinion"
     if sum(1 for a in arts if _OPINION_TITLE_RE.search(f"{a.title_orig} {a.title}")) * 2 >= len(arts):
         return "opinion"
     return "news"
@@ -1683,8 +1760,8 @@ def score_cluster(arts: list[Article]) -> dict:
 # 六、事實查核明細（core_facts / media_perspectives / unverified_notice）
 # ---------------------------------------------------------------------------
 def split_sentences(text: str, complete_only: bool = True) -> list[str]:
-    clean = re.sub(r"<[^>]+>", " ", text or "")
-    clean = normalize_tw_terms(WS_RE.sub(" ", unicodedata.normalize("NFKC", html.unescape(clean))).strip())
+    clean = normalize_tw_terms(WS_RE.sub(" ", unicodedata.normalize("NFKC", _strip_html(text))).strip())
+    clean = _INLINE_BYLINE_RE.sub(" ", _PROMO_CTA_RE.sub(" ", clean))
     clean = WIRE_PREFIX_RE.sub("", clean).strip()
     parts = re.split(r"(?<=[。！？!?])\s*|(?<![\dA-Z])\.\s+", clean)
     out: list[str] = []
@@ -1737,7 +1814,7 @@ def core_facts(arts: list[Article], summary_text: str = "") -> list[dict]:
             if is_single_source and norm_sum and (norm_s == norm_sum or _text_overlap_ratio(s, summary_text) >= 0.85):
                 continue
             seen_texts.add(norm_s)
-            f_set = {f for f in extract_facts(s) if not _DATE_FACT_RE.match(f)} or extract_facts(s)
+            f_set = {f for f in extract_facts(s) if not _DATE_FACT_RE.match(f)}
             candidate_sents.append({
                 "sentence": s,
                 "facts": f_set,
@@ -1890,9 +1967,12 @@ class _HeadMeta(HTMLParser):
             self.done = True
 
 
-def fetch_head_meta(url: str) -> tuple[str | None, str | None]:
-    host = urllib.parse.urlsplit(url).netloc
-    if not host or host.endswith("news.google.com"):
+def fetch_head_meta(url: str, allow_gnews_redirect: bool = False) -> tuple[str | None, str | None]:
+    parsed_url = urllib.parse.urlsplit(str(url or "").strip())
+    if parsed_url.scheme.lower() not in ("http", "https") or not parsed_url.netloc:
+        return None, None
+    host = parsed_url.netloc.lower()
+    if host.endswith("news.google.com") and not allow_gnews_redirect:
         return None, None
     deadline = time.monotonic() + 3.0
     try:
@@ -1900,6 +1980,12 @@ def fetch_head_meta(url: str) -> tuple[str | None, str | None]:
         parser = _HeadMeta()
         with urllib.request.urlopen(req, timeout=2.5) as resp:
             final = resp.geturl()
+            final_parsed = urllib.parse.urlsplit(final)
+            if final_parsed.scheme.lower() not in ("http", "https"):
+                return None, None
+            final_host = final_parsed.netloc.lower()
+            if final_host.endswith("news.google.com") or final_host.endswith("consent.google.com"):
+                return None, None
             charset = resp.headers.get_content_charset() or "utf-8"
             read = 0
             while read < 131_072 and not parser.done and time.monotonic() < deadline:
@@ -1920,11 +2006,6 @@ def fetch_head_meta(url: str) -> tuple[str | None, str | None]:
         return None, None
 
 
-def fetch_og_image(url: str) -> str | None:
-    img, _ = fetch_head_meta(url)
-    return img
-
-
 def attach_images(
     stories: list[dict],
     story_articles: dict[str, list[Article]],
@@ -1934,7 +2015,7 @@ def attach_images(
     """抓取合格新聞群組之網頁 <head>，補全高解析度 og:image 與完整 og:description 內文（支援快取重用與 4.5s 軟上限）。"""
     img_cache = images_cache or {}
     sum_cache = summaries_cache or {}
-    jobs: list[tuple[str, Article]] = []
+    jobs: list[tuple[str, Article, bool]] = []
     seen_urls: set[str] = set()
     for sid, arts in story_articles.items():
         top_candidates = sorted(arts, key=lambda x: x.source.priority)[:2]
@@ -1947,7 +2028,8 @@ def attach_images(
                 a.summary = sum_cache[a.url]
             if a.image and len(a.summary) >= 90:
                 continue
-            if "news.google.com" in a.url:
+            allow_gnews = a.source.id in ("tw_einfo", "tw_bt_esg")
+            if "news.google.com" in a.url and not allow_gnews:
                 continue
             needs_img = not a.image
             needs_desc = a.source.lang == "zh" and (
@@ -1956,12 +2038,12 @@ def attach_images(
             )
             if (needs_img or needs_desc) and a.url not in seen_urls:
                 seen_urls.add(a.url)
-                jobs.append((sid, a))
+                jobs.append((sid, a, allow_gnews))
     results: dict[str, tuple[str | None, str | None]] = {}
     if jobs:
         pool = cf.ThreadPoolExecutor(max_workers=min(16, len(jobs)))
         try:
-            futs = {pool.submit(fetch_head_meta, a.url): a for _, a in jobs}
+            futs = {pool.submit(fetch_head_meta, a.url, allow_gnews): a for _, a, allow_gnews in jobs}
             done, _pending = cf.wait(futs, timeout=3.5)
             for fut in done:
                 a = futs[fut]
@@ -2284,8 +2366,10 @@ def fetch_tpex_index() -> dict | None:
         return None
 
 
-def fetch_ndc_signal(args: argparse.Namespace) -> dict:
+def fetch_ndc_signal(args: argparse.Namespace, now: datetime | None = None) -> dict:
     """取得台灣景氣對策信號最新指標（支援手動覆寫與最新財經報導動態提取月份／分數／燈號）。"""
+    now_dt = now or datetime.now(TZ)
+    prev_month_default = (now_dt.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
     hist_base = [34, 35, 34, 36, 38, 37, 39, 39, 41, 40]
     base = {
         "id": "ndc",
@@ -2316,7 +2400,8 @@ def fetch_ndc_signal(args: argparse.Namespace) -> dict:
             "changePct": pct,
             "history": (hist_base[:-1] + [args.ndc_score])[-10:],
             "light": args.ndc_light or "紅燈",
-            "asOf": args.ndc_month or "2026-10",
+            "asOf": args.ndc_month or prev_month_default,
+            "fetchedAt": now_dt.isoformat(timespec="seconds"),
         }
     try:
         q = urllib.parse.quote("國發會 景氣燈號 分")
@@ -2332,7 +2417,7 @@ def fetch_ndc_signal(args: argparse.Namespace) -> dict:
 
         score_val = 40
         light_str = "紅燈（連11紅）"
-        as_of = "2026-10"
+        as_of = prev_month_default
         found_score = False
         found_light = False
         found_month = False
@@ -2376,6 +2461,7 @@ def fetch_ndc_signal(args: argparse.Namespace) -> dict:
             "history": hist,
             "light": light_str,
             "asOf": as_of,
+            "fetchedAt": now_dt.isoformat(timespec="seconds"),
         }
     except Exception as exc:  # noqa: BLE001
         log.debug("動態提取景氣燈號失敗，採用最近期公報值：%s", exc)
@@ -2384,7 +2470,7 @@ def fetch_ndc_signal(args: argparse.Namespace) -> dict:
             "status": "ok",
             "value": 40,
             "light": "紅燈（連11紅）",
-            "asOf": "2026-10",
+            "asOf": prev_month_default,
         }
 
 
@@ -2653,8 +2739,11 @@ def collect_macro(
     hist_cache: dict[str, list[float]] | None = None,
     cached_ndc: dict | None = None,
     cache_fresh: bool = False,
+    cached_chart_fetched_at: str = "",
+    now: datetime | None = None,
 ) -> dict:
     """抓取全時段總經與商品期貨（macro_indicators），及晨/晚報動態市場焦點（edition_markets / market_focus）。"""
+    now_dt = now or datetime.now(TZ)
     all_specs = list(MACRO_ANCHOR_SPECS)
     for ed_cfg in EDITION_MARKET_SPECS.values():
         all_specs.extend(ed_cfg["specs"])
@@ -2695,7 +2784,7 @@ def collect_macro(
             f_cnbc = pool.submit(fetch_cnbc_batch, cnbc_syms)
             f_twse = pool.submit(fetch_twse_mis, twse_exchs)
             f_tpex = pool.submit(fetch_tpex_index)
-            f_ndc = None if use_cached_ndc else pool.submit(fetch_ndc_signal, args)
+            f_ndc = None if use_cached_ndc else pool.submit(fetch_ndc_signal, args, now_dt)
             chart_futs = {pool.submit(fetch_cnbc_chart, sym): sym for sym in eager_chart_syms}
 
             twse_quotes = f_twse.result()
@@ -2800,7 +2889,7 @@ def collect_macro(
         _build_market_item(s, cnbc_quotes, cnbc_charts, cnbc_chart_dates, twse_quotes, twse_close, tpex_data, yahoo_data, sample_only, hist_cache=cache_map)
         for s in MACRO_ANCHOR_SPECS
     ]
-    macro_indicators.append(ndc_item if ndc_item is not None else fetch_ndc_signal(args))
+    macro_indicators.append(ndc_item if ndc_item is not None else fetch_ndc_signal(args, now_dt))
 
     edition_markets: dict[str, dict] = {}
     for ed_k, ed_cfg in EDITION_MARKET_SPECS.items():
@@ -2817,10 +2906,16 @@ def collect_macro(
         }
 
     active_key = edition_key if edition_key in edition_markets else "morning"
+    chart_fetched_at = (
+        cached_chart_fetched_at
+        if (cache_fresh and cached_chart_fetched_at)
+        else (now_dt.isoformat(timespec="seconds") if (not sample_only and cnbc_charts) else cached_chart_fetched_at)
+    )
     return {
         "macro_indicators": macro_indicators,
         "edition_markets": edition_markets,
         "activeEdition": active_key,
+        "chartHistoriesFetchedAt": chart_fetched_at,
     }
 
 
@@ -3189,8 +3284,10 @@ def fetch_yutinghao_briefing(
     sample_only: bool = False,
     cached_brief: dict | None = None,
     cache_age_h: float = 999.0,
+    now: datetime | None = None,
 ) -> dict:
     """從游庭皓官方 YouTube RSS 與 SoundCloud Podcast RSS 雙源並行擷取最新節目，並保留既有真實集數快取防掉集。"""
+    now_dt = now or datetime.now(TZ)
     channel_id = "UC0lbAQVpenvfA2QqzsRtL_g"
     channel_url = "https://www.youtube.com/@yutinghaofinance"
     live_url = "https://www.youtube.com/@yutinghaofinance/streams"
@@ -3206,7 +3303,7 @@ def fetch_yutinghao_briefing(
         "latest": {
             "title": "每日早晨財經速解讀｜市場總覽與台美股總經對策",
             "url": live_url,
-            "publishedAt": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
+            "publishedAt": now_dt.strftime("%Y-%m-%d %H:%M"),
             "outlineIntro": "本節目於每個交易日開盤前半小時直播，系統性盤點隔夜美股表現、美債殖利率動向、台股外資籌碼與重大總經政策事件。",
             "summaryPoints": [
                 "前半場｜全球總經與美股動向：整理隔夜美股指數、恐慌情緒與重要企業財報。",
@@ -3220,13 +3317,12 @@ def fetch_yutinghao_briefing(
     if sample_only:
         return fallback
 
-    # 若快取已有今日正式 YouTube 集數，或短時間熱快取／週末休播期已有有效集數，直接零延遲重用
-    now_dt = datetime.now(TZ)
+    # 依據 yutinghao 本身之 fetchedAt 判斷 6 小時 TTL，避免依賴 payload.generatedAt 導致永不過期
     today_iso = now_dt.date().isoformat()
-    if cached_brief and isinstance(cached_brief.get("latest"), dict):
+    if cached_brief and isinstance(cached_brief.get("latest"), dict) and cache_age_h <= 6.0:
         c_lat = cached_brief["latest"]
         c_dk = _extract_episode_date_key(c_lat.get("title", ""), c_lat.get("publishedAt", ""))
-        is_weekend_fresh = now_dt.weekday() >= 5 and cache_age_h <= 12.0
+        is_weekend_fresh = now_dt.weekday() >= 5 and cache_age_h <= 6.0
         is_warm_fresh = cache_age_h <= 2.0 and not (now_dt.weekday() < 5 and 8 <= now_dt.hour <= 10 and c_dk != today_iso)
         if c_lat.get("videoId") and (c_dk == today_iso or is_weekend_fresh or is_warm_fresh):
             log.info("游庭皓財經皓角命中快取（%s，age=%.1fh），跳過重複 RSS 擷取。", c_dk, cache_age_h)
@@ -3368,6 +3464,7 @@ def fetch_yutinghao_briefing(
             "liveStreamUrl": live_url,
             "podcastUrl": podcast_url,
             "status": status_val,
+            "fetchedAt": now_dt.isoformat(timespec="seconds"),
             "latest": clean_eps[0],
             "recent": clean_eps[1:4],
         }
@@ -3423,11 +3520,17 @@ def _series_prefix(title: str) -> str:
     return m.group(1).strip().lower() if m else ""
 
 
-def build_stories(articles: list[Article], threshold: int, target_count: int = DEFAULT_TARGET_COUNT) -> tuple[list[dict], dict[str, list[Article]], dict]:
+def build_stories(
+    articles: list[Article],
+    threshold: int,
+    target_count: int = DEFAULT_TARGET_COUNT,
+    now: datetime | None = None,
+) -> tuple[list[dict], dict[str, list[Article]], dict]:
     annotate(articles, _compile(STRONG_ENTITIES), _compile(WEAK_ENTITIES))
     groups = cluster(articles)
-    now_dt = datetime.now(TZ)
-    min_biz_date = (now_dt.date() - timedelta(days=1)).isoformat()
+    now_dt = now or datetime.now(TZ)
+    is_weekend_grace = now_dt.weekday() in (5, 6) or (now_dt.weekday() == 0 and now_dt.hour < 9)
+    min_biz_date = (now_dt.date() - timedelta(days=2 if is_weekend_grace else 1)).isoformat()
     candidates: list[dict] = []
     cand_articles: dict[str, list[Article]] = {}
     below = 0
@@ -3440,7 +3543,7 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = D
         ind_arts = independent_articles(arts)
         times = [a.published for a in ind_arts if a.published]
         pub_iso = max(times).isoformat(timespec="seconds") if times else None
-        # 嚴格確保非 ESG/深度之商業科技報導維持 24 小時新鮮度（避免 ESG 來源之過舊非 ESG 稿件混入商科）
+        # 嚴格確保非 ESG/深度之商業科技報導維持新鮮度（並與 collect_live 之週末寬限期對齊）
         if sec == "business_tech" and pub_iso and pub_iso[:10] < min_biz_date:
             below += 1
             continue
@@ -3460,11 +3563,15 @@ def build_stories(articles: list[Article], threshold: int, target_count: int = D
         is_strategic = bool(_STRATEGIC_TOPIC_RE.search(f"{rep.title} {rep.summary}")) or any(a.source.id == "strategic" for a in arts)
         esg_dims = sc.get("esg_pillars") or []
         summary_text = trim_complete_summary(rep.summary or (arts_sorted[0].summary or ""), 320)
+        is_trusted_tw_esg = sec == "esg" and any(a.source.id in ("tw_einfo", "tw_bt_esg") for a in ind_arts)
+        if len(summary_text.strip()) < 35 and is_trusted_tw_esg:
+            sec_hint = rep.source.feeds[0].section if rep.source.feeds else "台灣 ESG 永續"
+            summary_text = trim_complete_summary(f"【{rep.display_source}・{sec_hint}】{rep.title}。", 320)
         cf_list = core_facts(ind_arts, summary_text=summary_text)
         mp_list = perspectives(ind_arts)
         unv_str = unverified_notice(ind_arts)
-        # 排除無內文摘要之單源聚合短訊（如 Google News 純標題），確保每張卡片皆具完整摘要脈絡
-        if len(summary_text.strip()) < 35 and len(ind_arts) == 1:
+        # 排除無內文摘要之單源聚合短訊（如 Google News 純標題），但放行經認證的台灣 ESG 專業來源並於 attach_images 嘗試補全 og:description
+        if len(summary_text.strip()) < 35 and len(ind_arts) == 1 and not is_trusted_tw_esg:
             below += 1
             continue
         has_local_zh = any(a.source.lang == "zh" for a in ind_arts)
@@ -3657,6 +3764,7 @@ def build_daily_briefing(
     stories: list[dict],
     macro_indicators: list[dict],
     edition_markets: dict[str, dict],
+    now: datetime | None = None,
 ) -> dict:
     """產出 3 句『30 秒今日速讀』總編導讀：有 GEMINI_API_KEY 時以 AI 精煉串聯，否則自動由頭條與市場數據生成。"""
     tw_items = (edition_markets.get("evening") or {}).get("items") or []
@@ -3685,15 +3793,25 @@ def build_daily_briefing(
         )
         if p
     ]
-    now_tw = datetime.now(TZ)
+    now_tw = now or datetime.now(TZ)
     today_iso = now_tw.date().isoformat()
     twii_asof = str((by_id.get("twii") or {}).get("asOf") or "")
     sp_asof = str((by_id.get("sp500") or {}).get("asOf") or "")
     ref_asof = max(twii_asof, sp_asof)
+    is_weekday_preopen = now_tw.weekday() < 5 and now_tw.hour < 9
     is_closed_day = now_tw.weekday() >= 5 or (
-        bool(twii_asof) and twii_asof < today_iso and bool(sp_asof) and sp_asof < today_iso
+        now_tw.weekday() < 5
+        and now_tw.hour >= 10
+        and bool(twii_asof)
+        and twii_asof < today_iso
+        and bool(sp_asof)
+        and sp_asof < today_iso
     )
-    if is_closed_day and re.match(r"^\d{4}-\d{2}-\d{2}$", ref_asof):
+    if is_weekday_preopen and re.match(r"^\d{4}-\d{2}-\d{2}$", ref_asof):
+        mkt_prefix = f"開盤前・前日收盤（{ref_asof[5:7]}/{ref_asof[8:10]}）："
+    elif is_weekday_preopen:
+        mkt_prefix = "開盤前・前日收盤："
+    elif is_closed_day and re.match(r"^\d{4}-\d{2}-\d{2}$", ref_asof):
         mkt_prefix = f"休市收盤脈動（{ref_asof[5:7]}/{ref_asof[8:10]}）："
     elif is_closed_day:
         mkt_prefix = "休市收盤脈動："
@@ -3724,8 +3842,10 @@ def build_daily_briefing(
         return f"{tag}：{title}。"
 
     fallback_points: list[str] = []
+    targets: list[dict] = []
     if len(stories) >= 1:
         fallback_points.append(_story_bullet(stories[0], "焦點主軸"))
+        targets.append({"type": "story", "id": stories[0]["id"]})
     if len(stories) >= 2:
         sec_pick = (
             next((s for s in stories[1:] if s.get("section") == "esg"), None)
@@ -3733,11 +3853,13 @@ def build_daily_briefing(
         )
         tag = "永續焦點" if sec_pick.get("section") == "esg" else ("深度焦點" if sec_pick.get("section") == "deep" else "產業動向")
         fallback_points.append(_story_bullet(sec_pick, tag))
+        targets.append({"type": "story", "id": sec_pick["id"]})
     fallback_points.append(market_line)
+    targets.append({"type": "tab", "tab": "markets"})
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key and len(stories) >= 2:
-        model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
+        model = os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         brief_input = {
             "top_stories": [
@@ -3746,13 +3868,19 @@ def build_daily_briefing(
             ],
             "market_snapshot": market_line,
             "is_market_closed_day": is_closed_day,
+            "is_weekday_preopen": is_weekday_preopen,
             "last_close_date": ref_asof,
         }
-        closed_note = (
-            f"今日為週末或休市日（最近收盤日 {ref_asof}），第 3 條開頭標籤請固定寫『休市收盤：』並註明為前一交易日收盤表現，勿寫成今日盤中走勢。"
-            if is_closed_day
-            else "第 3 條開頭附 4 字主題標籤＋冒號，精簡綜整台美股與總經脈動。"
-        )
+        if is_weekday_preopen:
+            closed_note = (
+                f"目前為平日台北開盤前（前一交易日收盤 {ref_asof}），第 3 條開頭請固定寫『開盤前・前日收盤：』，勿寫成休市中。"
+            )
+        elif is_closed_day:
+            closed_note = (
+                f"今日為週末或休市日（最近收盤日 {ref_asof}），第 3 條開頭標籤請固定寫『休市收盤：』並註明為前一交易日收盤表現，勿寫成今日盤中走勢。"
+            )
+        else:
+            closed_note = "第 3 條開頭附 4 字主題標籤＋冒號，精簡綜整台美股與總經脈動。"
         prompt = (
             "你是頂級國際財經日報（如 FT / Bloomberg）繁體中文總編輯。請根據下列今日頭條與市場快照，"
             "撰寫剛好 3 條『30 秒今日速讀』要點（每條 28～46 字，台灣正體中文，開頭附 4 字主題標籤＋冒號，"
@@ -3771,16 +3899,16 @@ def build_daily_briefing(
                 headers={"Content-Type": "application/json", "x-goog-api-key": key, "User-Agent": UA},
             )
             with urllib.request.urlopen(req, timeout=6) as resp:
-                result = json.load(resp)
+                result = json.loads(resp.read(524_288).decode("utf-8"))
             parsed = json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
             if isinstance(parsed, list):
                 pts = [normalize_tw_terms(str(x).strip()) for x in parsed if str(x).strip()][:3]
                 if len(pts) == 3:
-                    return {"points": pts, "mode": "ai"}
+                    return {"points": pts, "targets": targets[:3], "mode": "ai"}
         except Exception as exc:  # noqa: BLE001
             log.debug("Gemini 30 秒導讀生成略過，採用自動規則版：%s", exc)
 
-    return {"points": fallback_points[:3], "mode": "auto"}
+    return {"points": fallback_points[:3], "targets": targets[:3], "mode": "auto"}
 
 
 def render_rss_feed(payload: dict, feed_path: Path) -> None:
@@ -3867,18 +3995,45 @@ def resolve_edition(choice: str, now: datetime) -> dict:
     }
 
 
-def load_existing_cache(out_dir: Path) -> dict:
-    """從既有 daily_news*.json 載入外電翻譯快取、首圖快取、走勢快取、景氣燈號與有效財經皓角集數。"""
+def _iso_age_hours(iso_str: str | None, now_dt: datetime) -> float:
+    if not iso_str:
+        return 999.0
+    try:
+        dt = datetime.fromisoformat(str(iso_str)).astimezone(TZ)
+        return max(0.0, (now_dt - dt).total_seconds() / 3600.0)
+    except Exception:  # noqa: BLE001
+        return 999.0
+
+
+def _prune_llm_cache(cache_map: dict[str, dict], active_urls: list[str], max_entries: int = 80) -> dict[str, dict]:
+    ordered: dict[str, dict] = {}
+    active_set = {str(u) for u in active_urls if u}
+    for k, v in (cache_map or {}).items():
+        ks = str(k or "")
+        if ks and isinstance(v, dict) and ks not in active_set:
+            ordered[ks] = v
+    for u in active_urls:
+        us = str(u or "")
+        if us and us in (cache_map or {}) and isinstance(cache_map[us], dict):
+            ordered[us] = cache_map[us]
+    return dict(list(ordered.items())[-max_entries:])
+
+
+def load_existing_cache(out_dir: Path, now: datetime | None = None) -> dict:
+    """從既有 daily_news*.json 載入外電翻譯快取、首圖快取、走勢快取、景氣燈號、LLM 標註快取與有效財經皓角集數。"""
     translations_by_url: dict[str, tuple[str, str]] = {}
     translations_by_orig: dict[str, tuple[str, str]] = {}
     images_by_url: dict[str, str] = {}
     summaries_by_url: dict[str, str] = {}
     market_histories: dict[str, list[float]] = {}
+    llm_cache: dict[str, dict] = {}
     cached_yutinghao: dict | None = None
+    yutinghao_age_h = 999.0
     cached_ndc: dict | None = None
     cache_fresh = False
+    chart_histories_fetched_at = ""
     min_cache_age_h = 999.0
-    now_dt = datetime.now(TZ)
+    now_dt = now or datetime.now(TZ)
 
     for fname in ("daily_news.json", "daily_news_morning.json", "daily_news_evening.json"):
         p = out_dir / fname
@@ -3891,17 +4046,21 @@ def load_existing_cache(out_dir: Path) -> dict:
         if data.get("dataMode") != "live":
             continue
 
-        gen_age_h = 999.0
-        gen_str = str(data.get("generatedAt") or "")
-        if gen_str:
-            try:
-                gen_dt = datetime.fromisoformat(gen_str).astimezone(TZ)
-                gen_age_h = max(0.0, (now_dt - gen_dt).total_seconds() / 3600.0)
-                min_cache_age_h = min(min_cache_age_h, gen_age_h)
-                if gen_age_h <= 6.0:
-                    cache_fresh = True
-            except Exception:  # noqa: BLE001
-                pass
+        gen_age_h = _iso_age_hours(data.get("generatedAt"), now_dt)
+        min_cache_age_h = min(min_cache_age_h, gen_age_h)
+
+        ch_fetched = str(data.get("chartHistoriesFetchedAt") or "")
+        if ch_fetched:
+            ch_age_h = _iso_age_hours(ch_fetched, now_dt)
+            if ch_age_h <= 6.0 and not cache_fresh:
+                cache_fresh = True
+                chart_histories_fetched_at = ch_fetched
+
+        raw_llm = data.get("llmCache")
+        if isinstance(raw_llm, dict):
+            for lk, lv in raw_llm.items():
+                if lk and isinstance(lv, dict):
+                    llm_cache.setdefault(str(lk), dict(lv))
 
         yb = data.get("yutinghaoBriefing")
         if (
@@ -3913,6 +4072,7 @@ def load_existing_cache(out_dir: Path) -> dict:
             and (yb["latest"].get("videoId") or "/streams" not in str(yb["latest"].get("url", "")))
         ):
             cached_yutinghao = yb
+            yutinghao_age_h = _iso_age_hours(yb.get("fetchedAt"), now_dt)
 
         mkt_items: list[dict] = []
         mkt_items.extend(data.get("macro_indicators") or [])
@@ -3925,8 +4085,10 @@ def load_existing_cache(out_dir: Path) -> dict:
         for it in mkt_items:
             if not isinstance(it, dict):
                 continue
-            if cached_ndc is None and it.get("id") == "ndc" and it.get("status") == "ok" and gen_age_h <= 12.0:
-                cached_ndc = dict(it)
+            if cached_ndc is None and it.get("id") == "ndc" and it.get("status") == "ok":
+                ndc_age_h = _iso_age_hours(it.get("fetchedAt"), now_dt)
+                if ndc_age_h <= 12.0:
+                    cached_ndc = dict(it)
             hist = it.get("history")
             if isinstance(hist, list) and len(hist) >= 5:
                 if it.get("id"):
@@ -3938,21 +4100,29 @@ def load_existing_cache(out_dir: Path) -> dict:
             u = st.get("url")
             t = _sanitize_tr_text(st.get("title") or "")
             s = _sanitize_tr_text(st.get("summary") or "")
+            if s and _looks_mostly_english(s):
+                s = ""
             t_orig = (st.get("titleOriginal") or "").strip()
             if u and st.get("imageUrl") and not IMAGE_REJECT_RE.search(st["imageUrl"]):
                 images_by_url.setdefault(u, st["imageUrl"])
             if u and s and len(s) >= 90:
                 summaries_by_url.setdefault(u, s)
-            if t and (t_orig or st.get("source") in EN_SOURCE_NAMES):
+            if t and not _looks_mostly_english(t) and (t_orig or st.get("source") in EN_SOURCE_NAMES):
                 if u:
-                    translations_by_url.setdefault(u, (t, s))
+                    prev_tr = translations_by_url.get(u)
+                    if not prev_tr or (not prev_tr[1] and s):
+                        translations_by_url[u] = (t, s)
                 if t_orig:
-                    translations_by_orig.setdefault(t_orig.lower(), (t, s))
+                    orig_k = t_orig.lower()
+                    prev_tr_o = translations_by_orig.get(orig_k)
+                    if not prev_tr_o or (not prev_tr_o[1] and s):
+                        translations_by_orig[orig_k] = (t, s)
             for src in st.get("sources") or []:
                 su = src.get("url")
                 sh = _sanitize_tr_text(src.get("headline") or "")
-                if su and sh and src.get("media") in EN_SOURCE_NAMES:
-                    translations_by_url.setdefault(su, (sh, ""))
+                if su and sh and not _looks_mostly_english(sh) and src.get("media") in EN_SOURCE_NAMES:
+                    if su not in translations_by_url:
+                        translations_by_url[su] = (sh, "")
 
     return {
         "translations_by_url": translations_by_url,
@@ -3961,10 +4131,12 @@ def load_existing_cache(out_dir: Path) -> dict:
         "summaries_by_url": summaries_by_url,
         "market_histories": market_histories,
         "yutinghao": cached_yutinghao,
+        "yutinghao_age_h": yutinghao_age_h,
         "ndc": cached_ndc,
         "cache_fresh": cache_fresh,
+        "chart_histories_fetched_at": chart_histories_fetched_at,
         "cache_age_h": min_cache_age_h,
-        "llm_cache": {},
+        "llm_cache": llm_cache,
     }
 
 
@@ -4011,11 +4183,11 @@ def enrich_stories_with_llm(stories: list[dict], llm_cache: dict | None = None) 
     if not api_key or not to_enrich:
         return cache_out
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite").strip() or "gemini-2.5-flash-lite"
+    model = os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     sys_prompt = (
         "你是頂級繁體中文財經與 ESG 日報總編輯。請對每筆報導輸出 JSON 陣列（順序與數量與輸入完全一致），"
-        "每筆包含欄位：articleType ('news'|'opinion'), perspectiveTag (必選下列之一："
+        "每筆必須保留與輸入完全相同的 id 與 index，並包含欄位：articleType ('news'|'opinion'), perspectiveTag (必選下列之一："
         + "、".join(_LLM_PERSPECTIVE_ENUM)
         + "), hasAnonymousSource (boolean), sourceWarningNote (若含『傳』、『知情人士』、『不願具名』等則填簡短警示，否則空字串), "
         "refinedTitle (台灣正體新聞標題，移除無意義編號前綴), refinedSummary (完整句號結尾之台灣正體摘要), "
@@ -4026,12 +4198,14 @@ def enrich_stories_with_llm(stories: list[dict], llm_cache: dict | None = None) 
         batch = to_enrich[i:i + 12]
         items_in = [
             {
+                "id": s.get("id") or str(idx),
+                "index": idx,
                 "title": s.get("title"),
                 "titleOriginal": s.get("titleOriginal") or "",
                 "source": s.get("source"),
                 "summary": (s.get("summary") or "")[:360],
             }
-            for s in batch
+            for idx, s in enumerate(batch)
         ]
         body = json.dumps({
             "contents": [{"parts": [{"text": sys_prompt + "\n" + json.dumps(items_in, ensure_ascii=False)}]}],
@@ -4043,15 +4217,37 @@ def enrich_stories_with_llm(stories: list[dict], llm_cache: dict | None = None) 
                 headers={"Content-Type": "application/json", "x-goog-api-key": api_key, "User-Agent": UA},
             )
             with urllib.request.urlopen(req, timeout=10) as resp:
-                data = json.load(resp)
+                data = json.loads(resp.read(1_048_576).decode("utf-8"))
             parsed = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-            if isinstance(parsed, list):
-                for st, ent in zip(batch, parsed, strict=False):
-                    if isinstance(ent, dict):
-                        _apply_entry(st, ent)
-                        u = str(st.get("url") or "")
-                        if u:
-                            cache_out[u] = ent
+            if not isinstance(parsed, list):
+                continue
+            by_id_map = {str(s.get("id") or ""): s for s in batch if s.get("id")}
+            matched_pairs: list[tuple[dict, dict]] = []
+            used_ids: set[int] = set()
+            has_explicit_key = any(isinstance(ent, dict) and ("id" in ent or "index" in ent) for ent in parsed)
+            if has_explicit_key:
+                for ent in parsed:
+                    if not isinstance(ent, dict):
+                        continue
+                    target_st: dict | None = None
+                    ent_id = str(ent.get("id") or "")
+                    if ent_id and ent_id in by_id_map:
+                        target_st = by_id_map[ent_id]
+                    elif isinstance(ent.get("index"), int) and 0 <= ent["index"] < len(batch):
+                        target_st = batch[ent["index"]]
+                    if target_st is not None and id(target_st) not in used_ids:
+                        used_ids.add(id(target_st))
+                        matched_pairs.append((target_st, ent))
+            elif len(parsed) == len(batch):
+                matched_pairs = [(st, ent) for st, ent in zip(batch, parsed, strict=True) if isinstance(ent, dict)]
+            else:
+                log.warning("Gemini 結構化標註回傳筆數不符（預期 %d，實際 %d），略過此批避免錯位。", len(batch), len(parsed))
+                continue
+            for st, ent in matched_pairs:
+                _apply_entry(st, ent)
+                u = str(st.get("url") or "")
+                if u:
+                    cache_out[u] = ent
         except Exception as exc:  # noqa: BLE001
             log.warning("Gemini 結構化標註略過（自動退回規則引擎備援）：%s", exc)
             break
@@ -4199,8 +4395,11 @@ def _infer_archive_esg_dims(title: str, outline: str) -> list[str]:
     return hits[:3]
 
 
+_DUP_BPS_RE = re.compile(r"個{2,}基點")
+
+
 def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
-    """將單期正式新聞合併進永久歸檔結構（同日合併去重、跨日避免重複洗版，並回補 ESG 構面與量化指標供論文研究匯出）。"""
+    """將單期正式新聞合併進永久歸檔結構（同日合併去重、跨日避免重複洗版，並保持歷史封閉分片不可變，僅在偵測到個{2,}基點時執行單次自癒修復）。"""
     if payload.get("dataMode") != "live":
         return archive_data
     date_str = str(payload.get("date") or "")[:10]
@@ -4212,32 +4411,32 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
         for d in (archive_data.get("days") or [])
         if d.get("date")
     }
+    target_date_obj = datetime.strptime(date_str, "%Y-%m-%d").date()
+    recent_cutoff_date = (target_date_obj - timedelta(days=7)).isoformat()
+    active_month = date_str[:7]
+    healed_months: set[str] = set()
 
-    # 自我修復既有歷史歸檔之標點／縮寫排印、修正舊版誤判之半導體非 ESG 條目，並為 2026-12-26 改版前之歷史永續報導回補 ESG 分類與四大構面標籤
+    # 僅針對偵測到「個{2,}基點」汙染的歷史條目做單次自癒修復；絕不重複改寫未變更的歷史封閉月份分片
     for d_key, d_obj in days_map.items():
+        day_changed = False
         repaired_items: list[dict] = []
         for raw_it in d_obj.get("items") or []:
             it = dict(raw_it)
-            it["title"] = normalize_tw_terms(str(it.get("title") or "").strip())
-            if it.get("outline"):
-                it["outline"] = normalize_tw_terms(str(it.get("outline") or "").strip())
-            if it.get("section") == "esg":
-                if _NON_ESG_TECH_DOMINANT_RE.search(it["title"]) and not _HIGH_SPEC_ESG_RE.search(it["title"]):
-                    it["section"] = "business_tech"
-                    it.pop("esgDimensions", None)
-                else:
-                    dims = [str(x).strip() for x in (it.get("esgDimensions") or []) if str(x).strip()]
-                    if not dims:
-                        dims = _infer_archive_esg_dims(it["title"], it.get("outline", ""))
-                    if dims:
-                        it["esgDimensions"] = dims[:3]
-            elif d_key < "2026-12-26" and _HIGH_SPEC_ESG_RE.search(it["title"]):
-                dims = _infer_archive_esg_dims(it["title"], it.get("outline", ""))
-                if dims:
-                    it["section"] = "esg"
-                    it["esgDimensions"] = dims[:3]
+            it_changed = False
+            for field in ("title", "outline", "summary"):
+                val = it.get(field)
+                if isinstance(val, str) and _DUP_BPS_RE.search(val):
+                    it[field] = _DUP_BPS_RE.sub("個基點", val)
+                    it_changed = True
+            if isinstance(it.get("metrics"), list) and any(isinstance(m, str) and _DUP_BPS_RE.search(m) for m in it["metrics"]):
+                it["metrics"] = [_DUP_BPS_RE.sub("個基點", m) if isinstance(m, str) else m for m in it["metrics"]]
+                it_changed = True
+            if it_changed:
+                day_changed = True
+                healed_months.add(d_key[:7])
             repaired_items.append(it)
-        d_obj["items"] = repaired_items
+        if day_changed:
+            d_obj["items"] = repaired_items
 
     # 收集早於本日之歷史已歸檔鍵值，避免跨 24h 窗口的同一新聞重複出現在連續兩天
     seen_earlier_urls: set[str] = set()
@@ -4284,7 +4483,9 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
             for f in (st.get("core_facts") or [])
             if isinstance(f, dict) and str(f.get("metric") or "").strip()
         ][:3]
+        sid = str(st.get("id") or "").strip() or ("s" + hashlib.sha1(f"{url}|{title}".encode("utf-8")).hexdigest()[:8])
         entry: dict = {
+            "id": sid,
             "title": title,
             "outline": concise_archive_outline(str(st.get("summary") or ""), st.get("core_facts") or []),
             "source": str(st.get("source") or ""),
@@ -4292,6 +4493,8 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
             "url": url,
             "score": int(st.get("score") or 0),
         }
+        if st.get("publishedAt"):
+            entry["publishedAt"] = str(st["publishedAt"])
         if sec_val == "esg" and esg_dims:
             entry["esgDimensions"] = esg_dims
         if metrics:
@@ -4318,9 +4521,14 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
             if dup:
                 if entry["score"] >= dup.get("score", 0):
                     dup.update(entry)
+                elif not dup.get("id"):
+                    dup["id"] = entry["id"]
                 continue
             by_key[k] = entry
         else:
+            prev["id"] = entry["id"]
+            if entry.get("publishedAt"):
+                prev["publishedAt"] = entry["publishedAt"]
             prev["section"] = entry["section"]
             if entry.get("esgDimensions"):
                 prev["esgDimensions"] = entry["esgDimensions"]
@@ -4346,6 +4554,9 @@ def merge_payload_into_archive(archive_data: dict, payload: dict) -> dict:
         "totalDays": len(sorted_days),
         "totalItems": total_items,
         "days": sorted_days,
+        "_recentCutoff": recent_cutoff_date,
+        "_activeMonth": active_month,
+        "_healedMonths": sorted(healed_months),
     }
 
 
@@ -4444,6 +4655,9 @@ def _write_sharded_archive(archive_dir: Path, archive_data: dict, force_all_mont
 
     months_meta: list[dict] = []
     written = 0
+    recent_cutoff = str(archive_data.get("_recentCutoff") or "")
+    active_month = str(archive_data.get("_activeMonth") or "")
+    healed_months = set(archive_data.get("_healedMonths") or [])
     for month_key in sorted(by_month.keys(), reverse=True):
         m_days = sorted(by_month[month_key], key=lambda x: x["date"], reverse=True)
         m_items = sum(len(d.get("items") or []) for d in m_days)
@@ -4457,11 +4671,15 @@ def _write_sharded_archive(archive_dir: Path, archive_data: dict, force_all_mont
             "totalItems": m_items,
             "days": m_days,
         }
+        is_recent_month = (
+            month_key == active_month
+            or (bool(recent_cutoff) and any(str(d.get("date") or "") >= recent_cutoff for d in m_days))
+        )
         should_write = force_all_months or not fpath.exists()
-        if not should_write:
+        if not should_write and (is_recent_month or month_key in healed_months):
             try:
                 old_obj = json.loads(fpath.read_text(encoding="utf-8"))
-                # 若該月日期內容相同，則不覆寫檔案以降低 Git diff 與 commit 體積
+                # 若該月日期內容相同，則不覆寫檔案亦不更動 updatedAt，確保 0-byte diff
                 if old_obj.get("days") != m_days:
                     should_write = True
             except Exception:  # noqa: BLE001
@@ -4544,8 +4762,16 @@ def atomic_write_text(path: Path, text: str) -> None:
             os.unlink(tmp)
 
 
-def render_dashboard_html(payload: dict, html_path: Path) -> None:
+def render_dashboard_html(payload: dict, html_path: Path, now: datetime | None = None) -> None:
     """以純靜態方式同步產出符合 Hallmark Editorial 規範之 index.html。"""
+    if now is not None:
+        now_tw_check = now.astimezone(TZ)
+    else:
+        try:
+            gen_str = str(payload.get("generatedAt") or "")
+            now_tw_check = datetime.fromisoformat(gen_str).astimezone(TZ) if gen_str else datetime.now(TZ)
+        except Exception:  # noqa: BLE001
+            now_tw_check = datetime.now(TZ)
     def esc_attr(v: object) -> str:
         """HTML 屬性與純文字標題專用跳脫：剝除 HTML 標籤且絕不插入 <abbr>。"""
         s = TAG_RE.sub("", str(v if v is not None else ""))
@@ -4562,7 +4788,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         try:
             dt = datetime.fromisoformat(iso_str).astimezone(TZ)
             base = dt.strftime("%m/%d %H:%M")
-            age_h = (datetime.now(TZ) - dt).total_seconds() / 3600.0
+            age_h = (now_tw_check - dt).total_seconds() / 3600.0
             if age_h >= 24:
                 return f"{base} · {int(age_h // 24)} 天前"
             return base
@@ -4635,8 +4861,10 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         if sym in TV_SPECIAL_URLS:
             return TV_SPECIAL_URLS[sym]
         if item.get("market") == "tw":
+            is_tpex = bool(re.search(r"\.TWO$", sym, flags=re.I))
             code = re.sub(r"\.TWO?$", "", sym, flags=re.I)
-            return f"https://tw.tradingview.com/symbols/TWSE-{urllib.parse.quote(code)}/"
+            ex = "TPEX" if is_tpex else "TWSE"
+            return f"https://tw.tradingview.com/symbols/{ex}-{urllib.parse.quote(code)}/"
         clean_us = sym.replace("-", ".")
         return f"https://tw.tradingview.com/symbols/{urllib.parse.quote(clean_us)}/"
 
@@ -4743,7 +4971,7 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         <span>檢視{"論點來源" if is_opinion else "事實查核"}與原始出處</span>
         <span data-toggle-label>展開</span>
       </button>
-      <div id="{esc_attr(drawer_id)}" class="factcheck-drawer" data-open="false">
+      <div id="{esc_attr(drawer_id)}" class="factcheck-drawer" data-open="false" aria-hidden="true" inert>
         <div class="factcheck-drawer__inner">
           <div class="factcheck-drawer__content">
             <dl class="score-breakdown" aria-label="四維度評分拆解">
@@ -4787,17 +5015,19 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         if not cleaned:
             return ""
         items = "".join(
-            f'<li class="esg-pillar" data-pillar="{infer_esg_pillar(tag)}">{esc(tag)}</li>'
+            f'<li><button type="button" class="esg-pillar" data-pillar="{infer_esg_pillar(tag)}" data-jump-esg-pillar="{esc_attr(tag)}">{esc(tag)}</button></li>'
             for tag in cleaned
         )
         return f'<ul class="esg-pillars" aria-label="ESG 永續構面">{items}</ul>'
 
     def render_lead(story: dict, idx: int) -> str:
         sec_label = SECTION_LABELS.get(str(story.get("section") or ""), "商業與科技")
+        lead_drawer_id = f"drawer-lead-{story['id']}"
         if story.get("imageUrl"):
             credit = story.get("imageCredit") or story.get("source") or "原始媒體"
+            img_perf_attrs = 'fetchpriority="high" decoding="async"' if idx == 0 else 'loading="lazy" decoding="async"'
             media_html = f"""<figure class="lead-story__media">
-              <img src="{esc_attr(story['imageUrl'])}" alt="{esc_attr(story['title'])}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback-story="{esc_attr(story['id'])}" />
+              <img src="{esc_attr(story['imageUrl'])}" alt="{esc_attr(story['title'])}" {img_perf_attrs} referrerpolicy="no-referrer" data-fallback-story="{esc_attr(story['id'])}" />
               <figcaption>圖／{esc(credit)}</figcaption>
             </figure>"""
         else:
@@ -4880,12 +5110,15 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
           <div class="lead-story__primary">
             <h3 class="lead-story__headline"><a href="{esc_attr(story['url'])}" target="_blank" rel="noopener noreferrer" data-story-link="{esc_attr(story['id'])}">{esc(story['title'])}</a></h3>
             <div class="story-meta">
-              <span class="story-meta__item story-meta__score" data-toggle-story="{esc_attr(story['id'])}" title="{esc_attr(SCORE_TIP)}" tabindex="0">重要性 {esc(story['score'])}</span>
+              <span class="story-meta__item story-meta__score" role="button" aria-expanded="false" aria-controls="{esc_attr(lead_drawer_id)}" data-toggle-story="{esc_attr(story['id'])}" title="{esc_attr(SCORE_TIP)}" tabindex="0">重要性 {esc(story['score'])}</span>
               <span class="story-meta__item">{esc(story['source'])}</span>
               <span class="story-meta__item">{esc(sec_label)}</span>
               {opinion_badge}
               <time class="story-meta__item" datetime="{esc_attr(story.get('publishedAt') or '')}">{esc(fmt_time(story.get('publishedAt')))}</time>
-              <button type="button" class="bookmark-btn" data-bookmark-story="{esc_attr(story['id'])}" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+              <span class="story-actions">
+                <button type="button" class="cite-btn" data-copy-cite="{esc_attr(story['id'])}" aria-label="複製引用格式" title="複製引用格式">引用</button>
+                <button type="button" class="bookmark-btn" data-bookmark-story="{esc_attr(story['id'])}" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+              </span>
             </div>
             {esg_pillars_html}
             {media_html}
@@ -4931,15 +5164,19 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             if story.get("unverified_notice") else ""
         )
         opinion_badge = '<span class="story-meta__item story-meta__opinion">評論觀點</span>' if story.get("articleType") == "opinion" else ""
+        front_drawer_id = f"drawer-front-{story['id']}"
         return f"""<article class="{cls}" data-story-id="{esc_attr(story['id'])}" data-story-url="{esc_attr(story['url'])}">
           <h3 class="story-card__headline"><a href="{esc_attr(story['url'])}" target="_blank" rel="noopener noreferrer" data-story-link="{esc_attr(story['id'])}">{esc(story['title'])}</a></h3>
           <div class="story-meta">
-            <span class="story-meta__item story-meta__score" data-toggle-story="{esc_attr(story['id'])}" title="{esc_attr(SCORE_TIP)}" tabindex="0">重要性 {esc(story['score'])}</span>
+            <span class="story-meta__item story-meta__score" role="button" aria-expanded="false" aria-controls="{esc_attr(front_drawer_id)}" data-toggle-story="{esc_attr(story['id'])}" title="{esc_attr(SCORE_TIP)}" tabindex="0">重要性 {esc(story['score'])}</span>
             <span class="story-meta__item">{esc(story['mediaCount'])} 家報導</span>
             <span class="story-meta__item">{esc(story['source'])}</span>
             {opinion_badge}
             <time class="story-meta__item" datetime="{esc_attr(story.get('publishedAt') or '')}">{esc(fmt_time(story.get('publishedAt')))}</time>
-            <button type="button" class="bookmark-btn" data-bookmark-story="{esc_attr(story['id'])}" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+            <span class="story-actions">
+              <button type="button" class="cite-btn" data-copy-cite="{esc_attr(story['id'])}" aria-label="複製引用格式" title="複製引用格式">引用</button>
+              <button type="button" class="bookmark-btn" data-bookmark-story="{esc_attr(story['id'])}" aria-pressed="false" aria-label="收藏此篇報導" title="收藏此篇報導">☆</button>
+            </span>
           </div>
           {esg_pillars_html}
           {body}
@@ -4963,6 +5200,10 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             return "0 篇（近期無新稿）"
         return "連線異常"
 
+    any_source_error = any(
+        (not s.get("ok")) and (s.get("status") == "error" or bool(s.get("error")))
+        for s in (payload.get("sourcesStatus") or [])
+    )
     src_status_html = "\n".join(
         f'<li class="source-status-item">{esc(s["name"])}（{esc(s.get("section") or s.get("group"))}）：{_fmt_src_status(s)}</li>'
         for s in payload.get("sourcesStatus", [])
@@ -5082,11 +5323,18 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             return f"{m.group(1)} 更新"
         return f"{u} 更新"
 
-    now_tw_check = datetime.now(TZ)
     today_iso_hdr = now_tw_check.date().isoformat()
     latest_ticker_asof = max((str(x.get("asOf") or "") for x in front_ticker_items), default="")
-    is_ssr_closed = now_tw_check.weekday() >= 5 or (bool(latest_ticker_asof) and latest_ticker_asof < today_iso_hdr)
-    if is_ssr_closed and re.match(r"^\d{4}-\d{2}-\d{2}$", latest_ticker_asof):
+    is_ssr_preopen = now_tw_check.weekday() < 5 and now_tw_check.hour < 9
+    is_ssr_closed = now_tw_check.weekday() >= 5 or (
+        now_tw_check.weekday() < 5
+        and now_tw_check.hour >= 10
+        and bool(latest_ticker_asof)
+        and latest_ticker_asof < today_iso_hdr
+    )
+    if is_ssr_preopen:
+        ticker_status_html = '<span id="front-ticker-status" class="ticker-status-badge" data-session="pre-open">開盤前・前日收盤</span>'
+    elif is_ssr_closed and re.match(r"^\d{4}-\d{2}-\d{2}$", latest_ticker_asof):
         ticker_status_html = f'<span id="front-ticker-status" class="ticker-status-badge" data-closed="true">休市中・資料截至 {latest_ticker_asof[5:7]}/{latest_ticker_asof[8:10]} 收盤</span>'
     elif is_ssr_closed:
         ticker_status_html = '<span id="front-ticker-status" class="ticker-status-badge" data-closed="true">休市中</span>'
@@ -5102,10 +5350,29 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     issue_num = max(1, int((payload.get("archiveMeta") or {}).get("totalDays") or 1))
     issue_badge = f"Vol. 1 · No. {issue_num}"
     briefing_points = (payload.get("dailyBriefing") or {}).get("points") or []
-    briefing_items_html = "".join(
-        f'<li><span class="exec-briefing__idx">0{i + 1}</span><span>{esc(pt)}</span></li>'
-        for i, pt in enumerate(briefing_points[:3])
-    )
+    briefing_targets = (payload.get("dailyBriefing") or {}).get("targets") or []
+    briefing_items_parts: list[str] = []
+    for i, pt in enumerate(briefing_points[:3]):
+        tgt = briefing_targets[i] if i < len(briefing_targets) and isinstance(briefing_targets[i], dict) else {}
+        if tgt.get("type") == "story" and tgt.get("id"):
+            btn_attr = f'data-briefing-story="{esc_attr(tgt["id"])}"'
+        elif tgt.get("type") == "tab" and tgt.get("tab"):
+            btn_attr = f'data-briefing-tab="{esc_attr(tgt["tab"])}"'
+        elif i == 0 and len(stories) >= 1:
+            btn_attr = f'data-briefing-story="{esc_attr(stories[0]["id"])}"'
+        elif i == 2:
+            btn_attr = 'data-briefing-tab="markets"'
+        else:
+            btn_attr = ""
+        attr_str = f" {btn_attr}" if btn_attr else ""
+        briefing_items_parts.append(
+            f'<li><button type="button" class="exec-briefing__btn"{attr_str}>'
+            f'<span class="exec-briefing__idx">0{i + 1}</span>'
+            f'<span class="exec-briefing__text">{esc(pt)}</span>'
+            f'<span class="exec-briefing__arrow" aria-hidden="true">→</span>'
+            f'</button></li>'
+        )
+    briefing_items_html = "".join(briefing_items_parts)
     exec_briefing_html = (
         f"""<section id="exec-briefing-section" class="exec-briefing" aria-labelledby="exec-briefing-heading">
         <div class="exec-briefing__head">
@@ -5172,13 +5439,14 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
         var mtc = document.getElementById("meta-theme-color");
-        if (mtc) mtc.setAttribute("content", theme === "dark" ? "#181A20" : "#F8F6F1");
+        if (mtc) mtc.setAttribute("content", theme === "dark" ? "#0A0C10" : "#F8F6F1");
       }} catch (_e) {{}}
     }})();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+TC:wght@700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="./tokens.css?v={v_tokens}" />
   <link rel="stylesheet" href="./base.css?v={v_base}" />
   <link rel="stylesheet" href="./styles.css?v={v_styles}" />
@@ -5200,8 +5468,9 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
             <label for="news-search">檢索</label>
             <input id="news-search" type="search" placeholder="搜尋新聞或代碼 ( / )" autocomplete="off" />
           </div>
-          <div class="utility-actions" role="group" aria-label="收藏、行情收合、即時更新、快捷鍵與切換主題">
+          <div class="utility-actions" role="group" aria-label="收藏、隱藏已讀、行情收合、即時更新、快捷鍵與切換主題">
             <button type="button" id="saved-filter-btn" class="utility-btn" data-toggle-saved-view aria-pressed="false" aria-label="僅檢視已收藏的報導" title="查看我的收藏">☆ 收藏</button>
+            <button type="button" id="hide-read-btn" class="utility-btn" data-toggle-hide-read aria-pressed="false" aria-label="切換隱藏已讀報導" title="隱藏已讀 ( h )">隱藏已讀</button>
             <button type="button" id="toggle-markets-btn" class="utility-btn" data-toggle-markets aria-pressed="false" aria-label="收合或展開首頁快覽報價帶">收合行情</button>
             <button type="button" id="refresh-news-btn" class="utility-btn" data-refresh-news aria-label="立即同步即時報價與雲端最新新聞">↻ 更新</button>
             <button type="button" id="theme-toggle" class="utility-btn" data-theme-toggle aria-label="切換深色或淺色主題" aria-pressed="false">
@@ -5377,9 +5646,12 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
       <div>
         <h2>媒體來源與即時收錄狀態</h2>
         <p id="masthead-stats" class="colophon__telemetry">{funnel_text}</p>
-        <ul id="source-status-list" class="source-status-list">
-          {src_status_html}
-        </ul>
+        <details id="source-diagnostics-details" class="colophon__details"{' open' if any_source_error else ''}>
+          <summary class="colophon__summary">媒體來源連線狀態明細</summary>
+          <ul id="source-status-list" class="source-status-list">
+            {src_status_html}
+          </ul>
+        </details>
       </div>
       <div>
         <h2>編採評分與查核原則</h2>
@@ -5411,11 +5683,15 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
         <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>移至下一篇／上一篇報導</dd></div>
         <div><dt><kbd>o</kbd></dt><dd>在新分頁開啟目前選中報導原文</dd></div>
         <div><dt><kbd>s</kbd></dt><dd>收藏／取消收藏目前選中報導</dd></div>
+        <div><dt><kbd>e</kbd></dt><dd>展開／收合目前選中報導之事實查核抽屜</dd></div>
+        <div><dt><kbd>h</kbd></dt><dd>切換「隱藏已讀」閱讀模式</dd></div>
         <div><dt><kbd>1</kbd> – <kbd>6</kbd></dt><dd>快速切換六大主分頁（總覽／市場／商業／ESG／深度／歸檔）</dd></div>
         <div><dt><kbd>?</kbd> / <kbd>Esc</kbd></dt><dd>開啟快捷鍵說明／關閉彈窗或清除搜尋</dd></div>
       </dl>
     </div>
   </div>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" hidden aria-hidden="true"></div>
 
   <script src="./app.js?v={v_app}" defer></script>
 </body>
@@ -5424,14 +5700,23 @@ def render_dashboard_html(payload: dict, html_path: Path) -> None:
     atomic_write_text(html_path, html_doc)
 
 
-def validate(payload: dict) -> list[str]:
+def validate(payload: dict, now: datetime | None = None) -> list[str]:
     problems = []
     for key in ("schemaVersion", "edition", "generatedAt", "updatedAt", "macro_indicators", "edition_markets", "stories", "sourcesStatus"):
         if key not in payload:
             problems.append(f"缺少欄位 {key}")
-    today_d = datetime.now(TZ).date()
-    min_biz_date = (today_d - timedelta(days=1)).isoformat()
-    min_ext_date = (today_d - timedelta(days=4)).isoformat()
+    if now is not None:
+        now_dt = now.astimezone(TZ)
+    else:
+        try:
+            gen_str = str(payload.get("generatedAt") or "")
+            now_dt = datetime.fromisoformat(gen_str).astimezone(TZ) if gen_str else datetime.now(TZ)
+        except Exception:  # noqa: BLE001
+            now_dt = datetime.now(TZ)
+    today_d = now_dt.date()
+    is_weekend_grace = now_dt.weekday() in (5, 6) or (now_dt.weekday() == 0 and now_dt.hour < 9)
+    min_biz_date = (today_d - timedelta(days=2 if is_weekend_grace else 1)).isoformat()
+    min_ext_date = (today_d - timedelta(days=5 if is_weekend_grace else 4)).isoformat()
     is_live = payload.get("dataMode") == "live"
     for s in payload.get("stories", []):
         for key in ("id", "title", "section", "score", "core_facts", "media_perspectives", "unverified_notice", "imageUrl", "url"):
@@ -5512,8 +5797,9 @@ def run(args: argparse.Namespace) -> int:
     ed = resolve_edition(args.edition, now)
     default_mkt = ed.get("defaultMarket", "evening")
 
+    llm_cache_out: dict[str, dict] = {}
     if mode == "live":
-        existing_cache = load_existing_cache(out_path.parent)
+        existing_cache = load_existing_cache(out_path.parent, now=now)
         with cf.ThreadPoolExecutor(max_workers=3) as top_pool:
             fut_live = top_pool.submit(collect_live, now)
             fut_macro = top_pool.submit(
@@ -5524,12 +5810,15 @@ def run(args: argparse.Namespace) -> int:
                 hist_cache=existing_cache.get("market_histories"),
                 cached_ndc=existing_cache.get("ndc"),
                 cache_fresh=bool(existing_cache.get("cache_fresh")),
+                cached_chart_fetched_at=str(existing_cache.get("chart_histories_fetched_at") or ""),
+                now=now,
             )
             fut_yt = top_pool.submit(
                 fetch_yutinghao_briefing,
                 False,
                 existing_cache.get("yutinghao"),
-                float(existing_cache.get("cache_age_h", 999.0)),
+                float(existing_cache.get("yutinghao_age_h", 999.0)),
+                now,
             )
             live_articles, statuses = fut_live.result()
             raw_fetched_count = sum(int(s.get("count") or 0) for s in statuses)
@@ -5539,14 +5828,18 @@ def run(args: argparse.Namespace) -> int:
             if shortlist_en:
                 translate_articles(shortlist_en, existing_cache)
             live_ready = [a for a in live_articles if a.source.lang == "zh" or a.translated]
-            stories, story_articles, stats = build_stories(live_ready, args.threshold, target_count=args.count)
+            stories, story_articles, stats = build_stories(live_ready, args.threshold, target_count=args.count, now=now)
             attach_images(
                 stories,
                 story_articles,
                 existing_cache.get("images_by_url"),
                 existing_cache.get("summaries_by_url"),
             )
-            enrich_stories_with_llm(stories, existing_cache.get("llm_cache"))
+            llm_cache_out = _prune_llm_cache(
+                enrich_stories_with_llm(stories, existing_cache.get("llm_cache")),
+                [str(s.get("url") or "") for s in stories],
+                max_entries=80,
+            )
             stories = promote_editorial_leads(stories, now)
             macro = fut_macro.result()
             yutinghao_briefing = fut_yt.result()
@@ -5559,14 +5852,14 @@ def run(args: argparse.Namespace) -> int:
             for s in SOURCES
         ]
         raw_fetched_count = len(seed_articles)
-        stories, story_articles, stats = build_stories(seed_articles, args.threshold, target_count=args.count)
+        stories, story_articles, stats = build_stories(seed_articles, args.threshold, target_count=args.count, now=now)
         attach_images(stories, story_articles)
         stories = promote_editorial_leads(stories, now)
-        macro = collect_macro(args, edition_key=default_mkt, sample_only=True)
-        yutinghao_briefing = fetch_yutinghao_briefing(sample_only=True)
+        macro = collect_macro(args, edition_key=default_mkt, sample_only=True, now=now)
+        yutinghao_briefing = fetch_yutinghao_briefing(sample_only=True, now=now)
         analysed_count = len(seed_articles)
 
-    daily_briefing = build_daily_briefing(stories, macro["macro_indicators"], macro["edition_markets"])
+    daily_briefing = build_daily_briefing(stories, macro["macro_indicators"], macro["edition_markets"], now=now)
     for rank, s in enumerate(stories, start=1):
         s["rank"] = rank
     lead_ids = [s["id"] for s in stories[:2]]
@@ -5584,13 +5877,15 @@ def run(args: argparse.Namespace) -> int:
         "dailyBriefing": daily_briefing,
         "macro_indicators": macro["macro_indicators"],
         "edition_markets": macro["edition_markets"],
+        "chartHistoriesFetchedAt": macro.get("chartHistoriesFetchedAt") or "",
+        "llmCache": llm_cache_out,
         "yutinghaoBriefing": yutinghao_briefing,
         "leadIds": lead_ids,
         "stories": stories,
         "stats": {**stats, "rawFetched": raw_fetched_count, "articlesAnalysed": analysed_count},
         "sourcesStatus": statuses,
     }
-    problems = validate(payload)
+    problems = validate(payload, now=now)
     if problems:
         log.error("輸出驗證失敗：%s", "; ".join(problems))
         return 2
@@ -5615,7 +5910,7 @@ def run(args: argparse.Namespace) -> int:
     atomic_write_json(out_path, payload, compact=True)
 
     html_path = Path(args.html) if getattr(args, "html", None) else out_path.parent / "index.html"
-    render_dashboard_html(payload, html_path)
+    render_dashboard_html(payload, html_path, now=now)
     feed_path = out_path.parent / "feed.xml"
     render_rss_feed(payload, feed_path)
     elapsed = time.monotonic() - t0
